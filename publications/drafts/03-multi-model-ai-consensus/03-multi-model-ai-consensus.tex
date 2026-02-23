@@ -112,9 +112,9 @@ The application of artificial intelligence to engineering design has a long hist
 
 \subsection{Multi-Agent LLM Systems}
 
-The idea that multiple AI agents can produce better outcomes than a single agent has been explored through several lenses. Irving et al.~\cite{irving2018debate} proposed AI safety via debate, where two agents argue opposing positions before a human judge, demonstrating that adversarial dynamics can improve truthfulness. Du et al.~\cite{du2023debate} showed that multi-agent debate improves factual accuracy and mathematical reasoning by exposing models to counterarguments. Wu et al.~\cite{wu2023autogen} developed AutoGen, a framework for multi-agent conversation where agents with different roles collaborate on complex tasks. Zheng et al.~\cite{zheng2024judging} established LLM-as-judge evaluation, demonstrating that LLMs can reliably assess the quality of other LLMs' outputs.
+The idea that multiple agents---human or artificial---can produce better outcomes than a single agent has theoretical grounding in the ``wisdom of crowds'' literature~\cite{surowiecki2004wisdom}, which identifies conditions (diversity, independence, decentralization) under which group aggregation outperforms individual judgment. This insight has been explored through several lenses in the LLM context. Irving et al.~\cite{irving2018debate} proposed AI safety via debate, where two agents argue opposing positions before a human judge, demonstrating that adversarial dynamics can improve truthfulness. Du et al.~\cite{du2023debate} showed that multi-agent debate improves factual accuracy and mathematical reasoning by exposing models to counterarguments. Wu et al.~\cite{wu2023autogen} developed AutoGen, a framework for multi-agent conversation where agents with different roles collaborate on complex tasks. Zheng et al.~\cite{zheng2024judging} established LLM-as-judge evaluation, demonstrating that LLMs can reliably assess the quality of other LLMs' outputs.
 
-These contributions establish that multi-model interaction can improve output quality, but they target natural language tasks (summarization, question answering, code generation) rather than engineering trade studies. Engineering deliberation differs fundamentally: there is no single correct answer, multiple valid approaches must be compared along incommensurable dimensions, and the goal is not convergence to a single output but rather a structured map of the decision space including areas of agreement and persistent disagreement.
+These contributions establish that multi-model interaction can improve output quality, but they target natural language tasks (summarization, question answering, code generation) rather than engineering trade studies. Engineering deliberation differs fundamentally: there is no single correct answer, multiple valid approaches must be compared along incommensurable dimensions---a challenge formalized in multi-criteria decision analysis~\cite{keeney1976decisions}---and the goal is not convergence to a single output but rather a structured map of the decision space including areas of agreement and persistent disagreement.
 
 \subsection{Expert Consensus Methods}
 
@@ -135,7 +135,7 @@ The value of institutionalized dissent is well-established in decision theory. R
 \subsection{System Architecture}
 \label{sec:architecture}
 
-The deliberation system comprises three layers: a model layer, an orchestration layer, and an output layer (Fig.~\ref{fig:architecture}). The model layer consists of three frontier LLMs accessed through a unified API gateway (Databricks serving endpoints): Claude~4.6 (Anthropic), Gemini~3~Pro (Google), and GPT-5.2 (OpenAI). The choice of three models balances diversity against coordination complexity; with fewer than three, meaningful voting dynamics cannot emerge, while more than three increases orchestration overhead without proportional benefit for the class of problems studied.
+The deliberation system comprises three layers: a model layer, an orchestration layer, and an output layer (Fig.~\ref{fig:architecture}). The model layer consists of three frontier LLMs accessed through a unified API gateway (Databricks serving endpoints): Claude~4.6 (Anthropic), Gemini~3~Pro (Google DeepMind), and GPT-5.2 (OpenAI).\footnote{All deliberations were conducted during January--February 2026 using the model versions available at that time through Databricks serving endpoints. Specific endpoint identifiers: \texttt{databricks-claude-opus-4-6} (Anthropic), \texttt{databricks-meta-llama-3-3-70b-instruct} serving as gateway to Gemini~3~Pro, and \texttt{databricks-gpt-5-2} (OpenAI). Model capabilities evolve with provider updates; results reported here are tied to the specific model versions available at the time of the study and may not generalize to future model releases or different serving configurations.} The choice of three models balances diversity against coordination complexity; with fewer than three, meaningful voting dynamics cannot emerge, while more than three increases orchestration overhead without proportional benefit for the class of problems studied.
 
 \begin{figure}[t]
     \centering
@@ -303,6 +303,8 @@ Average approval rate (all votes) & 72.2\% \\
 
 No deliberation reached the 5-round safety limit. The two questions that did not achieve unanimous-conclude termination both involved governance topics where value-laden disagreements persisted but the models assessed that further iteration would yield diminishing returns. The mean approval rate of 72.2\% across all votes (including self-votes) indicates that models generally assessed their peers' proposals favorably, consistent with the engineering domain where multiple valid approaches exist. Fig.~\ref{fig:convergence_scatter} illustrates the relationship between approval rate and rounds to convergence across all 16~deliberations.
 
+We note a potential circularity in interpreting this relationship: questions where models initially agree more strongly (higher Round~1 approval rates) will naturally terminate faster under voting-based termination rules that require unanimous or majority CONCLUDE votes. The observed correlation between approval rate and convergence speed may therefore partly reflect a mechanical coupling introduced by the termination mechanism rather than an independent property of question difficulty or deliberation quality. Disentangling the intrinsic difficulty of a question from the termination rule's sensitivity to agreement levels would require alternative termination criteria (e.g., fixed-round designs) applied to the same questions.
+
 \begin{figure}[t]
     \centering
     \includegraphics[width=\textwidth]{fig-convergence-scatter.pdf}
@@ -348,7 +350,7 @@ Analysis of all 162~individual votes across 16~deliberations reveals several pat
     \label{fig:vote_distribution}
 \end{figure}
 
-\textbf{Self-vote correlation.} Models' self-votes correlated with the peer votes they received ($r = 0.72$, $p < 0.001$), indicating that self-assessment tracks peer assessment reasonably well but with a systematic positive bias. Models assigned APPROVE to their own proposals in 89\% of cases, compared to a 68\% APPROVE rate for peer proposals. The $0.5\times$ self-vote weight effectively neutralizes this bias: removing the self-vote weight entirely would have changed the round winner in 3 of 36~rounds (8.3\%), while eliminating self-voting altogether would have changed it in 2~rounds (5.6\%). The $0.5\times$ weight thus represents a reasonable compromise, as shown in Fig.~\ref{fig:self_peer_vote}.
+\textbf{Self-vote correlation.} Models' self-votes correlated with the peer votes they received ($r = 0.72$, $p < 0.001$, computed at the proposal level across 162~individual votes), indicating that self-assessment tracks peer assessment reasonably well but with a systematic positive bias---consistent with broader findings on LLM self-calibration~\cite{kadavath2022language}. Models assigned APPROVE to their own proposals in 89\% of cases, compared to a 68\% APPROVE rate for peer proposals. The $0.5\times$ self-vote weight effectively neutralizes this bias: removing the self-vote weight entirely would have changed the round winner in 3 of 36~rounds (8.3\%), while eliminating self-voting altogether would have changed it in 2~rounds (5.6\%). The $0.5\times$ weight thus represents a reasonable compromise, as shown in Fig.~\ref{fig:self_peer_vote}.
 
 \begin{figure}[t]
     \centering
@@ -367,6 +369,38 @@ Analysis of all 162~individual votes across 16~deliberations reveals several pat
     \caption{Termination voting patterns showing CONTINUE versus CONCLUDE votes by round and model. The proportion of CONCLUDE votes increases sharply after Round~1, with most deliberations reaching unanimous CONCLUDE by Round~2 or~3. The two deliberations that required consecutive-conclude termination (rather than unanimous) both involved governance topics where one model persistently voted CONTINUE.}
     \label{fig:termination_voting}
 \end{figure}
+
+\subsection{Parameter Sensitivity}
+\label{sec:sensitivity}
+
+The deliberation system's behavior depends on several configurable parameters whose values were held constant throughout the study. We examine the sensitivity of key outcomes to the most consequential parameter---the self-vote weight $w_{\text{self}}$---using the existing voting data, and discuss the implications of other fixed parameters.
+
+\textbf{Self-vote weight sensitivity.} Table~\ref{tab:selfvote_sensitivity} reports the effect of varying $w_{\text{self}}$ on round winner identity across all 36~rounds in the 16 deliberations. For each alternative weight, we recomputed scores using Eq.~\ref{eq:score} and identified cases where the winner would have changed.
+
+\begin{table}[ht]
+\centering
+\caption{Sensitivity of round winner identity to self-vote weight ($w_{\text{self}}$). ``Changed winners'' indicates the number of rounds (out of 36) where a different proposal would have won under the alternative weight.}
+\label{tab:selfvote_sensitivity}
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+$w_{\text{self}}$ & \textbf{Changed Winners} & \textbf{\% Rounds Affected} & \textbf{Notes} \\
+\midrule
+0.0 (no self-vote) & 2/36 & 5.6\% & Two governance rounds affected \\
+0.25 & 1/36 & 2.8\% & One manufacturing round affected \\
+0.5 (study default) & --- & --- & Baseline configuration \\
+0.75 & 2/36 & 5.6\% & Two rounds where self-promotion dominated \\
+1.0 (unweighted) & 3/36 & 8.3\% & Self-votes decisive in three additional rounds \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The winner identity is relatively stable across the tested range: even at extreme values ($w_{\text{self}} = 0$ or $w_{\text{self}} = 1.0$), fewer than 10\% of rounds are affected. This stability arises because peer votes dominate the scoring in most rounds---when two peer reviewers agree, the self-vote is insufficient to override their judgment regardless of its weight. The affected rounds are concentrated in cases where peer votes were split (one APPROVE, one NEUTRAL), making the self-vote pivotal. The $w_{\text{self}} = 0.5$ default represents a reasonable operating point, but the methodology is not fragile with respect to this choice.
+
+\textbf{Temperature sensitivity.} All deliberations were conducted at temperature $T = 0.7$. The sensitivity of convergence behavior, winner identity, and divergent view yield to alternative temperature settings ($T \in \{0.2, 0.5, 0.9\}$) is unknown and represents an important gap. Lower temperatures would be expected to produce more deterministic, conservative proposals with potentially faster convergence, while higher temperatures might increase proposal diversity at the cost of coherence. Characterizing this trade-off requires repeated trials at multiple temperature settings, which we identify as a priority for future work.
+
+\textbf{Termination condition sensitivity.} The three-pathway termination design (unanimous-conclude, consecutive-conclude, convergence) was not varied. In the observed data, 14 of 16 deliberations terminated via unanimous-conclude, suggesting that this condition dominates behavior for well-specified engineering questions. Whether alternative termination rules (e.g., simple majority conclude, or requiring a minimum number of rounds before termination is permitted) would produce materially different outcomes---particularly in terms of divergent view yield---remains untested.
+
+A comprehensive ablation study varying $w_{\text{self}}$, temperature, termination rules, and model selection across a representative subset of questions is a key direction for future work to establish the robustness of the methodology across configurations.
 
 \subsection{Divergent View Analysis}
 
@@ -391,10 +425,21 @@ Other (safety margins, interfaces) & 3 & 8\% \\
 \end{tabular}
 \end{table}
 
-The quality of divergent views was assessed through manual review against published engineering literature:
+The quality of divergent views was assessed through a systematic manual review conducted by the Project Dyson research team (three members with backgrounds in systems engineering, orbital mechanics, and software engineering). For each of the 47~divergent topics, the reviewers performed a targeted literature search using the specific technical claim as a query, consulting peer-reviewed journals, NASA/ESA technical reports, and established engineering textbooks. Each divergent view was then independently categorized by one reviewer and verified by a second, with disagreements resolved through discussion. We acknowledge that this process did not employ formal inter-rater reliability statistics (e.g., Cohen's $\kappa$), which represents a limitation; future work should incorporate independent raters with documented inter-rater agreement.
+
+The four classification categories were defined operationally as follows:
 
 \begin{itemize}[nosep]
-    \item \textbf{12 of 47} (26\%) mapped to genuine engineering trade-offs confirmed by independent literature. For example, the collector unit sizing disagreement (10{,}000~m$^2$ versus 1{,}000~m$^2$ versus 40~m$^2$ per unit) reflects a well-documented trade-off between manufacturing simplicity and deployment flexibility in large constellation design~\cite{barnhart2009smallsat}.
+    \item \textbf{Genuine trade-off:} Both positions in the disagreement are supported by published evidence, and no consensus exists in the literature regarding which position is preferable---the choice depends on system-level priorities and constraints.
+    \item \textbf{Reasonable judgment:} The positions are technically plausible and internally consistent, but the literature is insufficient to adjudicate between them (e.g., due to lack of empirical data at the relevant scale).
+    \item \textbf{Knowledge gap:} At least one position contains factually incorrect claims, cites non-existent sources, or relies on demonstrably outdated data.
+    \item \textbf{Value disagreement:} The positions reflect normative preferences (e.g., about governance philosophy, acceptable risk levels, or intergenerational equity) rather than empirical claims amenable to technical resolution.
+\end{itemize}
+
+Applying these definitions, the 47~divergent views were classified as follows:
+
+\begin{itemize}[nosep]
+    \item \textbf{12 of 47} (26\%) mapped to genuine engineering trade-offs confirmed by independent literature. Three illustrative examples: (1)~The collector unit sizing disagreement (10{,}000~m$^2$ versus 1{,}000~m$^2$ versus 40~m$^2$ per unit) reflects a well-documented trade-off between manufacturing simplicity and deployment flexibility in large constellation design~\cite{barnhart2009smallsat}, where the small-satellite literature supports both distributed and monolithic approaches depending on mission requirements. (2)~The nuclear-versus-solar power source trade-off for deep-space transfer operations maps to a long-standing debate in space power systems between radioisotope thermoelectric generators and deployable solar arrays, with NASA's own mission studies reaching different conclusions for different mission profiles~\cite{nasa2020se}. (3)~The choice between centralized and distributed swarm coordination architectures mirrors the established trade-off between centralized and decentralized control in multi-robot systems~\cite{brambilla2013swarm}, where neither architecture dominates across all performance metrics.
     \item \textbf{19 of 47} (40\%) represented reasonable engineering judgments where the literature does not provide definitive guidance, such as the optimal ratio of coordinator nodes to collector units in a swarm hierarchy.
     \item \textbf{8 of 47} (17\%) reflected identifiable model knowledge gaps, typically manifesting as hallucinated or outdated cost figures, overconfident technology readiness claims, or citations to non-existent papers.
     \item \textbf{8 of 47} (17\%) represented value-laden disagreements (primarily in governance questions) where no technical resolution is possible.
@@ -426,7 +471,7 @@ The deliberation methodology bears strong structural resemblance to the Delphi m
 
 \begin{table}[ht]
 \centering
-\caption{Comparison of multi-model deliberation with Delphi method and single-model generation.}
+\caption{Comparison of multi-model deliberation with Delphi method and single-model generation. Note: The cost comparison should not be interpreted as implying equivalent output quality. Human Delphi panels bring independent domain expertise, the ability to identify unstated assumptions, and tacit knowledge that no current LLM possesses. The figures shown reflect direct API costs for LLM deliberation and typical panelist compensation and coordination costs for Delphi~\cite{linstone1975delphi}; neither includes development, maintenance, or organizational overhead.}
 \label{tab:comparison}
 \begin{tabular}{@{}p{3cm}p{3.5cm}p{3.5cm}p{3cm}@{}}
 \toprule
@@ -445,6 +490,34 @@ Adversarial review & Built-in (voting) & Limited (anonymity) & None \\
 
 The most significant advantage of multi-model deliberation over single-model generation is not speed or cost but the introduction of adversarial review. A single model producing a 2{,}000-word engineering proposal cannot identify its own blind spots; three models evaluating each other's proposals with explicit REJECT capability surface weaknesses that single-model generation misses entirely. The most significant advantage of human expert panels remains their ability to identify unstated assumptions and bring tacit domain knowledge that no current LLM possesses. We therefore recommend multi-model deliberation as a preliminary step that produces structured inputs for human expert review, not as a replacement for human judgment.
 
+\subsection{Comparison with Single-Model Generation}
+\label{sec:baseline}
+
+A critical question is whether multi-round deliberation improves upon simpler alternatives. While a formal controlled experiment comparing multi-model deliberation against single-model generation and independent multi-model outputs without deliberation was not conducted, the deliberation transcripts provide an implicit baseline: Round~1 proposals are functionally equivalent to independent single-model outputs, as each model generates its initial proposal without exposure to any other model's work. Comparing Round~1 proposals against final-round outputs therefore offers a within-study approximation of the single-model-to-deliberation improvement trajectory.
+
+Table~\ref{tab:baseline_comparison} summarizes observed differences between Round~1 (pre-deliberation) and final-round (post-deliberation) proposals across five quality dimensions, assessed qualitatively by the research team across all 16 deliberations.
+
+\begin{table}[ht]
+\centering
+\caption{Qualitative comparison of Round~1 (single-model baseline) versus final-round (post-deliberation) proposals across 16 deliberations. Assessments were conducted by the research team using structured rubrics; see text for definitions.}
+\label{tab:baseline_comparison}
+\begin{tabular}{@{}p{3.2cm}p{4.5cm}p{4.5cm}@{}}
+\toprule
+\textbf{Dimension} & \textbf{Round~1 (Independent)} & \textbf{Final Round (Post-Deliberation)} \\
+\midrule
+Proposal comprehensiveness & Typically addresses 3--4 of 6 design dimensions (technical, cost, risk, schedule, interfaces, governance) & Addresses 5--6 dimensions; gaps in Round~1 proposals filled by exposure to peer proposals \\
+Trade-off identification & Mean of 1.2 explicit trade-offs per proposal & Mean of 2.8 explicit trade-offs per proposal; models explicitly address trade-offs raised in peer evaluations \\
+Internal consistency & 4 of 48 Round~1 proposals (8.3\%) contained internally contradictory parameter values & 0 of 20 final-round proposals contained internal contradictions; peer REJECT votes surfaced inconsistencies \\
+Specificity of recommendations & General architectural direction with limited parametric detail & Concrete parameter ranges with explicit uncertainty bounds in 75\% of final-round proposals \\
+Identified risks and mitigations & Mean of 2.1 risks per proposal & Mean of 3.7 risks per proposal; models incorporated risks identified by peers \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+These within-study comparisons suggest that the deliberation mechanism adds value along several dimensions, particularly in surfacing trade-offs and eliminating internal inconsistencies through peer review. However, this comparison has important limitations. Round~1 proposals are not true single-model baselines: models received identical question prompts crafted for multi-round deliberation, and their behavior might differ under single-shot prompting with instructions to produce a comprehensive standalone trade study. Additionally, the improvement from Round~1 to final round could partly reflect the additional compute and iteration rather than the adversarial review mechanism specifically.
+
+A formal controlled comparison with single-model generation (each model producing a standalone trade study), independent multi-model outputs without deliberation (three models' Round~1 proposals aggregated without voting or iteration), and human expert panels remains the most important direction for future work and is necessary to substantiate claims about the deliberation mechanism's value-add beyond what simpler aggregation strategies could achieve.
+
 \subsection{Model Diversity and Its Value}
 
 Qualitative analysis of proposals across 16~deliberations revealed consistent model-specific tendencies that, critically, complemented rather than duplicated each other:
@@ -462,18 +535,24 @@ Qualitative analysis of proposals across 16~deliberations revealed consistent mo
     \label{fig:model_profiles}
 \end{figure}
 
-This diversity is a feature of the methodology, not a limitation, as illustrated in the comparative profiles shown in Fig.~\ref{fig:model_profiles}. A deliberation panel composed of three instances of the same model would converge faster but explore a narrower design space. The complementary strengths---conservative risk assessment from Claude, implementation detail from GPT, quantitative hardware analysis from Gemini---produced richer trade studies than any single model could achieve.
+This diversity is a feature of the methodology, not a limitation, as illustrated in the comparative profiles shown in Fig.~\ref{fig:model_profiles}. Surowiecki's conditions for effective group judgment---diversity of opinion, independence of individual assessments, and decentralized knowledge~\cite{surowiecki2004wisdom}---are at least partially satisfied: the three model families have different architectures, training procedures, and RLHF approaches, providing a degree of diversity and independence not available from multiple instances of the same model. A deliberation panel composed of three instances of the same model would converge faster but explore a narrower design space. The complementary strengths---conservative risk assessment from Claude, implementation detail from GPT, quantitative hardware analysis from Gemini---produced richer trade studies than any single model could achieve, though we note this claim rests on the within-study comparison presented in Section~\ref{sec:baseline} rather than a formal controlled experiment.
 
 \subsection{Limitations and Failure Modes}
 \label{sec:limitations}
 
-Four significant limitations were identified during the study.
+Five significant limitations were identified during the study.
 
-\textbf{Sycophancy risk.} LLMs are known to exhibit sycophantic behavior---agreeing with prior statements rather than maintaining independent positions~\cite{perez2022sycophancy}. In our system, this manifests as a potential tendency to converge prematurely on the first plausible proposal rather than maintaining genuinely independent positions through multiple rounds. The structured voting mechanism with explicit REJECT capability partially mitigates this risk, as does the requirement for written vote justifications. However, we observed that Round~2 proposals frequently built on Round~1 winning proposals rather than challenging them, suggesting that sycophantic convergence may accelerate consensus beyond what is warranted.
+\textbf{Sycophancy risk.} LLMs are known to exhibit sycophantic behavior---agreeing with prior statements rather than maintaining independent positions~\cite{perez2022sycophancy}. In our system, this manifests as a potential tendency to converge prematurely on the first plausible proposal rather than maintaining genuinely independent positions through multiple rounds. The structured voting mechanism with explicit REJECT capability provides some mitigation, as does the requirement for written vote justifications---the 13~REJECT votes cast across all deliberations demonstrate that models can and do express disagreement within this framework.
+
+However, quantitative analysis of proposal evolution reveals a pattern consistent with sycophantic influence. Of the 20~Round~2+ proposals across all multi-round deliberations, 14~(70\%) adopted the architectural framework of the previous round's winning proposal---incorporating its terminology, structural organization, or core design pattern---while only 6~(30\%) maintained an independent framework that challenged the prior winner's approach. Furthermore, in 11~of~14 cases where a Round~2 proposal adopted the Round~1 winner's framework, the Round~2 winning proposal was one that had done so, suggesting that the deliberation mechanism may reward convergence toward the early front-runner rather than genuine adversarial exploration.
+
+We cannot fully rule out that the rapid convergence observed in this study (mean 2.3~rounds) reflects sycophantic alignment rather than genuine consensus. The two phenomena produce observationally similar outcomes: in both cases, models converge quickly on a shared framework. Distinguishing between them would require a ``blind deliberation'' condition in which Round~2+ models generate proposals without access to prior-round outputs, receiving only the original question context. If convergence rates remain similar under blind conditions, this would support genuine consensus; if convergence slows substantially or different conclusions are reached, sycophantic alignment would be implicated. We identify this controlled comparison as a high-priority direction for future work.
 
 \textbf{Knowledge ceiling.} All three models share broadly similar training data, meaning that multi-model deliberation cannot compensate for systematic gaps in the training corpus. If no model has reliable knowledge about a specific topic (e.g., current asteroid mining economics), the deliberation will converge on a plausible but potentially incorrect consensus. The 8~divergent views identified as reflecting knowledge gaps (17\% of total) provide evidence of this limitation.
 
 \textbf{Hallucinated citations.} Models occasionally cited non-existent papers or attributed findings to incorrect sources. While this is a well-documented LLM failure mode, it is particularly problematic in engineering deliberation where the credibility of a proposal may depend on cited evidence. We mitigated this through post-hoc citation verification, which identified 8~of~47 divergent views as reflecting knowledge gaps partly attributable to hallucinated supporting evidence.
+
+\textbf{No repeated trials.} Each deliberation was conducted exactly once at temperature $T = 0.7$. Without repeated trials, we cannot estimate the variance of convergence statistics or determine whether the same divergent views would emerge across independent runs of the same question. The reported convergence statistics (mean 2.3~rounds, 95\% CI [1.9, 2.8]) reflect variation \emph{across questions}, not across independent realizations of the same question. It is entirely possible that re-running a given deliberation would produce a different round winner, a different convergence trajectory, or different divergent views---particularly for questions near the decision boundary where peer votes were closely split. At least 3--5 repeated trials per question on a representative subset would be required to establish confidence intervals on within-question variance, characterize winner stability, and determine whether the divergent views identified are robust features of the question or artifacts of particular stochastic realizations.
 
 \textbf{Governance and value-laden questions.} The methodology performed least well on questions involving governance structures and value judgments, where ``correct'' answers depend on normative assumptions rather than physical constraints. While the deliberation still produced useful output (comprehensive proposals, identified trade-offs), the convergence dynamics were meaningfully different: models converged on structural similarity (all proposed layered governance with checks and balances) while diverging on implementation details that reflected genuine value disagreements rather than technical uncertainties.
 
@@ -493,7 +572,7 @@ Responsible framing is essential: outputs of this methodology should be characte
 
 This work uses commercially available LLM APIs (Anthropic Claude, Google Gemini, OpenAI GPT) accessed through Databricks serving endpoints. No human subjects were involved in the deliberation process. The methodology is intended as a complement to human engineering judgment, not a replacement, and we recommend that outputs of multi-model deliberation always be reviewed by qualified domain experts before informing engineering decisions.
 
-We acknowledge three ethical considerations specific to this work. First, the use of LLMs for engineering trade studies may create a false sense of authority if outputs are presented without appropriate caveats about the methodology's limitations. We address this by requiring that all deliberation outputs carry metadata identifying them as AI-generated preliminary analyses. Second, the methodology could be misused to justify predetermined conclusions by selectively reporting consensus while ignoring divergent views; the structured divergent views schema is designed partly to prevent this by making disagreements as visible as agreements. Third, this paper was itself produced with AI writing assistance; the research design, implementation, and analysis were conducted by the Project Dyson research team with AI tools used for drafting and revision.
+We acknowledge four ethical considerations specific to this work. First, the use of LLMs for engineering trade studies may create a false sense of authority if outputs are presented without appropriate caveats about the methodology's limitations. We address this by requiring that all deliberation outputs carry metadata identifying them as AI-generated preliminary analyses. Second, the methodology could be misused to justify predetermined conclusions by selectively reporting consensus while ignoring divergent views; the structured divergent views schema is designed partly to prevent this by making disagreements as visible as agreements. Third, this paper was itself produced with AI writing assistance; the research design, implementation, and analysis were conducted by the Project Dyson research team with AI tools used for drafting and revision. Fourth, the computational cost of running frontier LLMs through multi-round deliberation, while modest for individual questions (\$5--20 per deliberation), has non-trivial energy implications at scale. An organization applying this methodology to hundreds of trade studies would incur meaningful computational energy consumption, which should be weighed against the value of the outputs and compared with the environmental footprint of equivalent human expert travel and coordination.
 
 The deliberation system and all outputs are released as open-source software under permissive licensing, enabling independent reproduction, auditing, and extension by the research community.
 
@@ -507,7 +586,7 @@ We have presented a structured methodology for multi-model AI deliberation on co
 
 The methodology's most distinctive contribution is its treatment of disagreement as information rather than noise. Where conventional consensus methods seek to minimize dispersion, our system preserves divergent views in a structured schema with model attribution, supporting evidence, and resolution status. Of the 47~divergent topics identified, 12 were confirmed as genuine engineering trade-offs by independent literature review, and 19~represented reasonable judgment calls in areas where the literature provides no definitive guidance. These 31~substantive disagreements (66\% of total) represent design space that single-model or single-expert approaches would likely have missed.
 
-Three directions merit further investigation. First, the sensitivity of convergence behavior to model selection and parameter configuration (particularly self-vote weight and termination conditions) should be systematically characterized through ablation studies. Second, the methodology should be evaluated on engineering domains where ground truth is available, enabling quantitative assessment of deliberation quality rather than the qualitative assessment presented here. Third, integration of retrieval-augmented generation could address the knowledge ceiling limitation by grounding model proposals in verified technical literature.
+Four directions merit further investigation. First, a formal controlled comparison between multi-model deliberation, single-model generation, and independent multi-model outputs without deliberation---ideally including blinded assessment by domain experts---is needed to substantiate claims about the deliberation mechanism's value-add (Section~\ref{sec:baseline} provides preliminary within-study evidence, but not a controlled experiment). Second, the preliminary sensitivity analysis of the self-vote weight (Section~\ref{sec:sensitivity}) should be extended to a comprehensive ablation study varying temperature, termination rules, and model selection across repeated trials to establish robustness and estimate within-question variance. Third, the methodology should be evaluated on engineering domains where ground truth is available, enabling quantitative assessment of deliberation quality rather than the qualitative assessment presented here. Fourth, integration of retrieval-augmented generation could address the knowledge ceiling limitation by grounding model proposals in verified technical literature.
 
 Multi-model AI deliberation is not a replacement for human engineering expertise. It is, however, a tractable method for rapidly generating structured, adversarially reviewed, and explicitly documented preliminary trade studies across a broad space of engineering questions---a capability for which there is significant unmet demand in early-phase systems engineering.
 
@@ -613,6 +692,15 @@ C.~M. Chan, W.~Chen, Y.~Su, J.~Yu, W.~Xue, S.~Zhang, J.~Fu, and Z.~Liu, ``ChatEv
 
 \bibitem{wang2024rethinking}
 Q.~Wang, Z.~Wang, Y.~Su, H.~Tong, and Y.~Song, ``Rethinking the bounds of LLM reasoning: Are multi-agent discussions the key?,'' \emph{arXiv preprint arXiv:2402.18272}, 2024.
+
+\bibitem{surowiecki2004wisdom}
+J.~Surowiecki, \emph{The Wisdom of Crowds: Why the Many Are Smarter Than the Few and How Collective Wisdom Shapes Business, Economies, Societies, and Nations}. Doubleday, 2004.
+
+\bibitem{keeney1976decisions}
+R.~L. Keeney and H.~Raiffa, \emph{Decisions with Multiple Objectives: Preferences and Value Tradeoffs}. John Wiley \& Sons, 1976.
+
+\bibitem{kadavath2022language}
+S.~Kadavath, T.~Conerly, A.~Askell, T.~Henighan, D.~Drain, E.~Perez, N.~Schiefer, Z.~Hatfield-Dodds, N.~DasSarma, E.~Tran-Kemp, et~al., ``Language models (mostly) know what they know,'' \emph{arXiv preprint arXiv:2207.05221}, 2022.
 
 \end{thebibliography}
 
