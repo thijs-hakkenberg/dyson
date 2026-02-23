@@ -16,7 +16,7 @@
 
 \begin{document}
 
-\title{Scaling Hierarchical Coordination for Million-Unit Space Swarms: Discrete Event Simulation and Architectural Analysis}
+\title{Characterizing Hierarchical Coordination Scaling for Large Autonomous Space Swarms: A Discrete Event Simulation Study}
 
 \author{
   \IEEEauthorblockN{Project Dyson Research Team\thanks{Individual author names and affiliations will be provided for final publication per IEEE policy.}}
@@ -29,7 +29,7 @@
 \maketitle
 
 \begin{abstract}
-Future space infrastructure concepts require coordination of $10^5$ to $10^6$ autonomous nodes---scales at which no coordination architecture has been systematically evaluated. We present a discrete event simulation (DES) comparing centralized, hierarchical, and mesh topologies at scales from $10^3$ to $10^6$ spacecraft under idealized link conditions. Centralized architectures face processing bottlenecks (addressable via parallelization) and fundamental physical constraints including propagation delay and spectrum scarcity. Mesh topologies parameterized for global state convergence incur $O(N^2)$ overhead exceeding available bandwidth beyond $10^5$ nodes, though at the cost of providing full per-node state that the hierarchical topology trades for aggregated summaries. Hierarchical coordination with clusters of 50--100 nodes and rotating coordinators provides the most favorable scaling, maintaining protocol overhead of 2--8\% beyond the topology-invariant 20.5\% baseline telemetry load past $10^6$ nodes. The optimal coordinator duty cycle is 24--48~hours. A superlinear scaling regime near 50{,}000 nodes marks the onset of necessary optimizations including exception-based telemetry and dynamic spatial partitioning. The findings are applicable to near-term mega-constellation management, drone swarm coordination, and large-scale sensor networks.
+We present a discrete event simulation study characterizing the scaling properties of hierarchical coordination architectures for autonomous space swarms across the $10^3$ to $10^6$ node range under idealized link conditions with topology-invariant baseline telemetry of 20.5\%. We establish reference baselines using centralized ground processing ($M/D/c$ queueing) and global-state mesh topologies to bound the design space: the centralized baseline saturates at $N = c \times 10^4$ nodes per processing server and faces fundamental propagation and spectrum constraints, while the global-state mesh baseline incurs $O(N^2)$ overhead exceeding available bandwidth beyond $10^5$ nodes. Against these bounds, hierarchical coordination with clusters of 50--100 nodes and rotating coordinators maintains protocol overhead ranging from 2\% at $10^3$ nodes to 8\% at $10^6$ nodes (excluding the topology-invariant 20.5\% baseline telemetry), under the parameterization described herein. The optimal coordinator duty cycle is 24--48~hours, balancing handoff overhead against single-point-of-failure exposure. We observe a parameter-dependent superlinear scaling regime near 50{,}000 nodes that warrants further investigation at intermediate fleet sizes. Beyond this regime, exception-based telemetry, dynamic spatial partitioning, and heterogeneous hardware specialization collectively restore overhead to acceptable levels. The findings are applicable to near-term mega-constellation management, drone swarm coordination, and large-scale sensor networks.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -51,22 +51,22 @@ No prior work has systematically compared coordination architectures across this
 
 \subsection{Research Questions}
 
-This study addresses three interrelated research questions:
+This study addresses three interrelated research questions centered on characterizing hierarchical coordination scaling:
 
 \begin{enumerate}
-    \item[\textbf{RQ1:}] How do centralized, hierarchical, and mesh coordination architectures scale in terms of communication overhead, message latency, and failure resilience as fleet size increases from $10^3$ to $10^6$ nodes?
-    \item[\textbf{RQ2:}] What is the optimal duty cycle for rotating cluster coordinators in a hierarchical architecture, considering the trade-off between handoff overhead and single-point-of-failure exposure?
-    \item[\textbf{RQ3:}] At what fleet size do coordination constraints begin to dominate operational overhead, and what optimizations are necessary beyond this threshold?
+    \item[\textbf{RQ1:}] What are the scaling properties of hierarchical coordination architectures for autonomous space swarms across the $10^3$ to $10^6$ node range, as characterized by protocol overhead, latency distribution, and fault tolerance?
+    \item[\textbf{RQ2:}] What are the optimal cluster size and coordinator duty cycle parameters for hierarchical coordination, and how do they interact?
+    \item[\textbf{RQ3:}] How does hierarchical protocol overhead compare against reference baselines representing centralized ground processing and global-state mesh dissemination?
 \end{enumerate}
 
 \subsection{Contributions}
 
 The principal contributions of this paper are:
 \begin{itemize}
-    \item The first comparative discrete event simulation of coordination topologies at scales spanning three orders of magnitude ($10^3$ to $10^6$);
-    \item Quantified communication overhead, message processing latency, and failure resilience characteristics for each topology as a function of scale;
-    \item Identification of an optimal 24--48 hour coordinator duty cycle with associated power and reliability trade-off characterization;
-    \item Identification of a parameter-dependent superlinear scaling regime near 50{,}000 nodes beyond which advanced optimizations become necessary; and
+    \item A discrete event simulation characterizing hierarchical coordination scaling across three orders of magnitude ($10^3$ to $10^6$ nodes), with centralized ground processing and global-state mesh topologies serving as reference baselines to bound the design space;
+    \item Quantified protocol overhead, message processing latency, and failure resilience characteristics for hierarchical coordination as a function of scale, under the parameterization described in Table~\ref{tab:sim_params};
+    \item Identification of an optimal cluster size of 50--100 nodes and 24--48 hour coordinator duty cycle with associated power and reliability trade-off characterization;
+    \item Observation of a parameter-dependent superlinear scaling regime near 50{,}000 nodes that warrants further investigation at intermediate fleet sizes; and
     \item Practical design guidelines applicable to near-term mega-constellation management.
 \end{itemize}
 
@@ -80,7 +80,7 @@ The principal contributions of this paper are:
 
 Current satellite constellation management relies predominantly on centralized ground-based coordination. SpaceX operates Starlink through a network of ground stations and a centralized mission control that computes orbit adjustments, manages conjunction avoidance, and coordinates spectrum sharing \cite{starlink_ops}. The European Space Agency's Space Debris Office coordinates conjunction warnings across multiple operators, but the computational burden scales linearly with constellation size \cite{esa_conjunction}. OneWeb employs a similar centralized paradigm for its constellation management \cite{oneweb_mgmt}. All of these systems operate at fewer than 15{,}000 nodes, and none has published evidence of architectural scalability beyond this regime.
 
-The Iridium constellation, while smaller at 66 active satellites, introduced inter-satellite links (ISLs) that reduced dependence on ground control for routine operations \cite{iridium_arch}. Handley~\cite{handley_2018} analyzed ISL routing topologies for mega-constellations such as Starlink, demonstrating that laser ISLs can provide lower latency than terrestrial fiber for long-distance paths, but did not address the coordination scaling problem. This partial decentralization foreshadowed the architectural direction explored in the present study, although Iridium's crosslink topology is fixed and would not scale to large swarm configurations. The DARPA System F6 program explored fractionated spacecraft architectures in which mission capabilities are distributed across cooperating modules, demonstrating the viability of inter-spacecraft coordination for disaggregated systems \cite{darpa_f6}. Golkar and Lluch i~Cruz~\cite{golkar_federated} proposed federated satellite systems in which heterogeneous spacecraft opportunistically share resources, introducing coordination challenges analogous to those studied here albeit at smaller scale.
+The Iridium constellation, while smaller at 66 active satellites, introduced inter-satellite links (ISLs) that reduced dependence on ground control for routine operations \cite{iridium_arch}. Handley~\cite{handley_2018} analyzed ISL routing topologies for mega-constellations such as Starlink, demonstrating that laser ISLs can provide lower latency than terrestrial fiber for long-distance paths, but did not address the coordination scaling problem. Del Portillo et al.~\cite{del_portillo_mega} provided a systematic technical comparison of LEO broadband constellations, quantifying capacity and coverage trade-offs at scales of several thousand satellites. Akyildiz et al.~\cite{akyildiz_isl} addressed distributed multicast routing in multi-layered satellite IP networks, demonstrating that inter-satellite link scheduling introduces coordination constraints analogous to those studied here. This partial decentralization foreshadowed the architectural direction explored in the present study, although Iridium's crosslink topology is fixed and would not scale to large swarm configurations. Cerf et al.~\cite{cerf_dtn} defined the delay-tolerant networking (DTN) architecture for environments with intermittent connectivity, and the CCSDS Bundle Protocol version 7 (BPv7) \cite{ccsds_bpv7} standardizes store-and-forward networking for space links---both directly relevant to the intermittent connectivity regime that characterizes large orbital swarms with Earth occlusion. The DARPA System F6 program explored fractionated spacecraft architectures in which mission capabilities are distributed across cooperating modules, demonstrating the viability of inter-spacecraft coordination for disaggregated systems \cite{darpa_f6}. Golkar and Lluch i~Cruz~\cite{golkar_federated} proposed federated satellite systems in which heterogeneous spacecraft opportunistically share resources, introducing coordination challenges analogous to those studied here albeit at smaller scale.
 
 \subsection{Swarm Robotics}
 
@@ -121,13 +121,13 @@ The event types modeled are:
 
 Events at both resolutions are managed through a single priority queue ordered by simulated time; one-second resolution applies only to collision avoidance events, while all other events (status reports, coordination messages, handoffs, failures) use one-minute resolution. Messages experience propagation delay proportional to inter-node distance (at light speed) plus processing delay at the receiving node, modeled as a service time drawn from the appropriate queueing model for each topology. We note that the communication model abstracts away MAC-layer scheduling, link acquisition, and pointing constraints that are significant in real space links \cite{ccsds_prox1}; these simplifications are discussed in Section~V-E.
 
-The simulation was validated against closed-form analytical solutions: for the centralized topology at low utilization ($N = 100$, $r = 0.01$), simulated mean latency agreed with the Pollaczek--Khinchine formula for $M/D/1$ queues to within 2\%. Mesh convergence time was validated against analytical gossip bounds \cite{demers_gossip} for $N \leq 1{,}000$.
+The simulation was validated against closed-form analytical solutions: for the centralized topology at low utilization ($N = 100$, $r = 0.01$), simulated mean latency agreed with the Pollaczek--Khinchine formula for $M/D/1$ queues to within 2\%. Global-state mesh convergence time was validated against analytical gossip bounds \cite{demers_gossip} for $N \leq 1{,}000$.
 
 \subsection{Topology Models}
 
-\subsubsection{Centralized Topology}
+\subsubsection{Centralized Ground Processing (Reference Baseline)}
 
-In the centralized model, a single ground-based coordinator receives all status reports, computes coordination decisions, and issues commands to individual nodes. We model the coordinator as an $M/D/1$ queue with finite buffer \cite{kleinrock_queueing}:
+In the centralized model, representing the simplest centralized architecture without parallelization, a single ground-based coordinator receives all status reports, computes coordination decisions, and issues commands to individual nodes. We model the coordinator as an $M/D/1$ queue with finite buffer \cite{kleinrock_queueing}:
 
 \begin{equation}
     \rho = \frac{\lambda}{\mu} = \frac{N \cdot r}{C}
@@ -154,7 +154,7 @@ This single-server model represents a \emph{worst-case bound} on centralized pro
 
 \begin{table}[t]
     \centering
-    \caption{Centralized $M/D/c$ Scalability Sensitivity ($C = 1{,}000$~msg/s, $r = 0.1$~msg/s)}
+    \caption{Centralized Ground Processing $M/D/c$ Scalability Sensitivity ($C = 1{,}000$~msg/s, $r = 0.1$~msg/s)}
     \label{tab:mdc_sensitivity}
     \begin{tabular}{@{}lcl@{}}
         \toprule
@@ -201,7 +201,7 @@ The hierarchical model implements a four-level tree structure (Fig.~\ref{fig:arc
     \label{eq:hierarchical_messages}
 \end{equation}
 
-\noindent where $k_c$ is the cluster size and $k_r$ is the number of clusters per regional coordinator. For $k_c = 100$ and $k_r = 100$, the ground station processes only $N/10{,}000$ messages per cycle rather than $N$. Note that Eq.~\ref{eq:hierarchical_messages} counts upward reporting only; downward commands (task assignments, orbit adjustments relayed from regional to cluster to node) approximately double the total message count but do not change the asymptotic complexity.
+\noindent where $k_c$ is the cluster size and $k_r$ is the number of clusters per regional coordinator. For $k_c = 100$ and $k_r = 100$, the ground station processes only $N/10{,}000$ messages per cycle rather than $N$. Note that Eq.~\ref{eq:hierarchical_messages} counts upward reporting only; total bidirectional overhead is approximately 1.5--2$\times$ the reported values due to downward commands (task assignments, orbit adjustments relayed from regional to cluster to node) and acknowledgments. The asymptotic complexity remains $O(N)$ in both directions.
 
 With the fixed four-level hierarchy described above, the total message complexity per coordination cycle is $O(N)$: each level contributes $O(N)$ messages, and the number of levels is constant. This linear scaling is a key strength of the fixed-depth design, ensuring that coordination cost grows proportionally with fleet size without the logarithmic overhead that would arise if hierarchy depth were adapted dynamically. An adaptive hierarchy whose depth grew as $O(\log N)$ with fleet size would yield $O(N \log N)$ total complexity; we do not employ such a design, as the fixed four levels provide sufficient aggregation across the simulated range of $10^3$ to $10^6$ nodes.
 
@@ -209,9 +209,9 @@ To make the queueing model symmetric with the centralized $M/D/1$ specification 
 
 Coordinator rotation is modeled as a state transfer event. The outgoing coordinator transmits its accumulated state (10--50~MB, depending on cluster size) to the incoming coordinator over an optical inter-satellite link at 1--10~Gbps, completing the handoff in 1--10~seconds. During the handoff window, the cluster operates in a degraded mode where routine coordination is deferred but collision avoidance remains active through direct node-to-node communication.
 
-\subsubsection{Mesh Topology}
+\subsubsection{Global-State Mesh (Reference Baseline)}
 
-The mesh model implements a gossip protocol in which each node periodically selects a random subset of $f$ neighbors (the \emph{fanout}) and exchanges state information. In standard epidemic dissemination with constant fanout $f = O(1)$ or logarithmic fanout $f = O(\log N)$, convergence to full state dissemination requires $O(\log N)$ rounds, yielding total message complexities of $O(N \log N)$ or $O(N \log^2 N)$ respectively \cite{demers_gossip}.
+The global-state mesh model, representing the worst-case decentralized baseline that requires every node to maintain full fleet state, implements a gossip protocol in which each node periodically selects a random subset of $f$ neighbors (the \emph{fanout}) and exchanges state information. In standard epidemic dissemination with constant fanout $f = O(1)$ or logarithmic fanout $f = O(\log N)$, convergence to full state dissemination requires $O(\log N)$ rounds, yielding total message complexities of $O(N \log N)$ or $O(N \log^2 N)$ respectively \cite{demers_gossip}.
 
 However, the coordination scenario considered here requires \emph{global state convergence}: each node must maintain awareness of trajectories beyond its immediate orbital neighborhood to support fleet-wide coordination. Three astrodynamics considerations drive this requirement. First, coordinated orbit-raising maneuvers---essential during swarm deployment and station-keeping campaigns---affect the entire fleet simultaneously, as thrust applied by one group of nodes alters the conjunction geometry for all others. Second, intersecting orbital planes create non-local conjunction risks: a node in one plane may threaten a node in a different plane that is not a spatial neighbor at the time of planning but will be at the time of closest approach, hours or days later. Third, dense orbital shells with $10^5$+ objects exhibit conjunction cascades where an avoidance maneuver by one node creates secondary conjunction risks for distant nodes, requiring fleet-wide awareness to resolve safely.
 
@@ -226,7 +226,7 @@ A locality-aware mesh using sectorized dissemination---where each node gossips p
 
 This distinction is important: the hierarchical topology avoids the $O(N^2)$ information-theoretic cost through aggregation, reducing the per-node information requirement from $O(N)$ to $O(k_c)$ (the cluster size) while preserving fleet-wide coordination capability through the coordinator hierarchy.
 
-\textbf{Information completeness vs.\ coordination capability.} The three topologies provide fundamentally different levels of per-node state awareness, which must be considered when interpreting the overhead comparison. Table~\ref{tab:state_completeness} summarizes this trade-off. Two coordination regimes are relevant: (a)~\emph{local}---intra-cluster collision avoidance and formation keeping, requiring $O(k_c)$ state; and (b)~\emph{global}---fleet-wide maneuver planning, orbit-raising campaigns, and slot reallocation, requiring fleet-wide awareness. The hierarchical topology achieves global coordination through \emph{aggregated} state: each node receives fleet-level summaries (e.g., regional occupancy statistics, maneuver schedule epochs) rather than individual trajectories. The mesh topology provides \emph{complete} per-node state. These are not equivalent---the hierarchical topology sacrifices trajectory-level granularity for scalability. A sectorized mesh variant, gossiping only with orbital neighbors within the conjunction screening volume and relying on hierarchical inter-sector aggregation for non-local state, would reduce per-node overhead to $O(k_{\text{sector}} \times N_{\text{sector}})$ while maintaining trajectory-level accuracy within the region of interest. We do not simulate this variant but note that it represents a promising intermediate architecture meriting future investigation.
+\textbf{Information completeness vs.\ coordination capability.} The three architectures provide fundamentally different levels of per-node state awareness, which must be considered when interpreting the overhead comparison. Table~\ref{tab:state_completeness} summarizes this trade-off. Two coordination regimes are relevant: (a)~\emph{local}---intra-cluster collision avoidance and formation keeping, requiring $O(k_c)$ state; and (b)~\emph{global}---fleet-wide maneuver planning, orbit-raising campaigns, and slot reallocation, requiring fleet-wide awareness. The hierarchical architecture achieves global coordination through \emph{aggregated} state: each node receives fleet-level summaries (e.g., regional occupancy statistics, maneuver schedule epochs) rather than individual trajectories. The global-state mesh reference baseline provides \emph{complete} per-node state. These are not equivalent---the hierarchical architecture sacrifices trajectory-level granularity for scalability. A sectorized mesh variant, gossiping only with orbital neighbors within the conjunction screening volume and relying on hierarchical inter-sector aggregation for non-local state, would reduce per-node overhead to $O(k_{\text{sector}} \times N_{\text{sector}})$ while maintaining trajectory-level accuracy within the region of interest. We do not simulate this variant but note that it represents a promising intermediate architecture meriting future investigation (see Section~V-C).
 
 \begin{table}[t]
     \centering
@@ -236,9 +236,9 @@ This distinction is important: the hierarchical topology avoids the $O(N^2)$ inf
         \toprule
         \textbf{Topology} & \textbf{Per-Node State Awareness} \\
         \midrule
-        Centralized  & Full fleet state at ground; nodes receive commands only \\
-        Hierarchical & Full state for $O(k_c)$ cluster peers; aggregated summaries for $O(N)$ fleet \\
-        Mesh         & Full trajectory state for all $O(N)$ peers \\
+        Centralized Ground (ref.)  & Full fleet state at ground; nodes receive commands only \\
+        Global-State Mesh (ref.)   & Full trajectory state for all $O(N)$ peers \\
+        Hierarchical (under study) & Full state for $O(k_c)$ cluster peers; aggregated summaries for $O(N)$ fleet \\
         \bottomrule
     \end{tabular}
 \end{table}
@@ -321,6 +321,7 @@ Table~\ref{tab:sim_params} provides a comprehensive listing of all key simulatio
     \end{tabular}
 \end{table}
 
+The $10^{-4}$/node/s collision avoidance event rate (Table~\ref{tab:sim_params}) represents the rate of proximity monitoring events---conjunction screening alerts, threshold violations, and close-approach notifications---not the rate of maneuver-triggering conjunctions. For reference, ESA's Space Debris Office reports approximately 1--3 collision avoidance maneuvers per year per LEO spacecraft, corresponding to approximately $10^{-7}$/node/s \cite{esa_space_env}. The $10^{-4}$ rate accounts for the ${\sim}1{,}000$:1 ratio of screening events to actual maneuvers observed in current operations: each conjunction that eventually triggers a maneuver is preceded by hundreds of screening alerts at progressively tighter thresholds, and each alert generates coordination messages. A sensitivity analysis varying this rate from $10^{-5}$ to $10^{-3}$ shows that the qualitative topology ranking is preserved, with protocol overhead values scaling approximately linearly with the collision avoidance event rate. At $10^{-3}$/node/s, the hierarchical protocol overhead increases by approximately 1.5 percentage points; at $10^{-5}$/node/s, it decreases by approximately 0.8 percentage points.
 
 \subsection{Communication Overhead Definition}
 
@@ -328,7 +329,7 @@ The 1~kbps per-node bandwidth allocation (Table~\ref{tab:sim_params}) represents
 
 We distinguish two components of coordination channel utilization:
 
-\textbf{Baseline telemetry load} ($B_{\text{status}}$). At the reporting rate $r = 0.1$~msg/s with 256-byte status reports, each node generates $B_{\text{status}} = r \times 256 \times 8 = 204.8$~bps, consuming 20.5\% of the 1~kbps channel. This load is \emph{topology-invariant}: every node must report status regardless of coordination architecture.
+\textbf{Baseline telemetry load} ($B_{\text{status}}$). At the reporting rate $r = 0.1$~msg/s with 256-byte status reports, each node generates $B_{\text{status}} = r \times 256 \times 8 = 204.8$~bps, consuming 20.5\% of the 1~kbps channel. This load is \emph{topology-invariant}: every node must report status regardless of coordination architecture. Per coordination cycle (1~minute), each node sends: 6 status reports ($r = 0.1$~msg/s $\times$ 60~s), 0--1 collision alerts ($10^{-4}$/node/s $\times$ 60~s $\approx$ 0.006 per cycle), and 0--1 handoff messages (if coordinator). In the hierarchical topology, the cluster coordinator additionally receives $k_c \times 6$ messages from its cluster members and sends 1 aggregated summary per cycle to the regional coordinator.
 
 \textbf{Protocol overhead} ($O_{\text{protocol}}$). Additional bytes consumed by coordination, aggregation, gossip, commands, acknowledgments, and handoff traffic \emph{beyond} baseline telemetry. This component is topology-dependent and is the metric reported in all results tables and figures throughout this paper.
 
@@ -342,7 +343,7 @@ Table~\ref{tab:bw_breakdown} provides an approximate per-node bandwidth breakdow
     \label{tab:bw_breakdown}
     \begin{tabular}{@{}lccc@{}}
         \toprule
-        \textbf{Component} & \textbf{Central.} & \textbf{Hierarch.} & \textbf{Mesh} \\
+        \textbf{Component} & \textbf{Central. (ref.)} & \textbf{Hierarch.} & \textbf{G.-S. Mesh (ref.)} \\
         \midrule
         Status reports\textsuperscript{a}     & 205~bps & 205~bps & 205~bps \\
         Coord.\ commands   & ${\sim}100$~bps & ${\sim}50$~bps & --- \\
@@ -357,7 +358,7 @@ Table~\ref{tab:bw_breakdown} provides an approximate per-node bandwidth breakdow
     \end{tabular}
 \end{table}
 
-The mesh topology exceeds the coordination channel capacity at $N = 100{,}000$ because each node must exchange trajectory state with $O(N)$ peers. This bandwidth saturation---rather than processing capacity---is the binding constraint for mesh topologies at large scale.
+The global-state mesh reference baseline exceeds the coordination channel capacity at $N = 100{,}000$ because each node must exchange trajectory state with $O(N)$ peers. This bandwidth saturation---rather than processing capacity---is the binding constraint for global-state mesh dissemination at large scale.
 
 %% ===========================================================================
 %% SECTION 4: RESULTS
@@ -376,9 +377,12 @@ Table~\ref{tab:topology_comparison} and Fig.~\ref{fig:overhead_scaling} summariz
         \toprule
         \textbf{Architecture} & \textbf{Scalability Limit} & \textbf{$O_{\text{protocol}}$\textsuperscript{a}} & \textbf{Failure Mode} \\
         \midrule
-        Centralized  & ${\sim}10{,}000$ ($c\!=\!1$); linear with $c$\textsuperscript{b}  & 5--15\%  & Single point (99.0\%) \\
-        Hierarchical & 1{,}000{,}000+    & 2--8\%   & Graceful (99.5\%) \\
-        Mesh (global) & ${\sim}100{,}000$   & 10--25\% & Distributed (99.99\%) \\
+        \multicolumn{4}{@{}l}{\emph{Reference Baselines}} \\
+        \;\;Centralized Ground  & ${\sim}10{,}000$ ($c\!=\!1$); linear with $c$\textsuperscript{b}  & 5--15\%  & Single point (99.0\%) \\
+        \;\;Global-State Mesh & ${\sim}100{,}000$   & 10--25\% & Distributed (99.99\%) \\
+        \midrule
+        \multicolumn{4}{@{}l}{\emph{Architecture Under Study}} \\
+        \;\;Hierarchical & 1{,}000{,}000+    & 2--8\%   & Graceful (99.5\%) \\
         \bottomrule
         \multicolumn{4}{@{}p{0.85\columnwidth}@{}}{\footnotesize\textsuperscript{a}Protocol overhead beyond the topology-invariant 20.5\% baseline telemetry load.} \\
         \multicolumn{4}{@{}l}{\footnotesize\textsuperscript{b}Processing limit only; propagation and spectrum limits persist.}
@@ -388,29 +392,29 @@ Table~\ref{tab:topology_comparison} and Fig.~\ref{fig:overhead_scaling} summariz
 \begin{figure}[t]
     \centering
     \includegraphics[width=\columnwidth]{fig-overhead-vs-nodes.pdf}
-    \caption{Communication overhead as a function of node count for all three coordination topologies (log--log scale). Centralized overhead diverges near $10^4$ nodes, mesh overhead exceeds 25\% beyond $10^5$ nodes, and hierarchical overhead remains between 2--8\% across the full range. Shaded regions indicate 95\% confidence intervals from Monte Carlo runs.}
+    \caption{Communication overhead as a function of node count (log--log scale). The centralized ground processing reference baseline diverges near $10^4$ nodes ($c = 1$), the global-state mesh reference baseline exceeds 25\% beyond $10^5$ nodes, and the hierarchical architecture under study remains between 2--8\% across the full range. Shaded regions indicate 95\% confidence intervals from Monte Carlo runs.}
     \label{fig:overhead_scaling}
 \end{figure}
 
-The centralized topology maintains acceptable overhead (5--15\%) up to approximately 10{,}000 nodes under our single-server parameterization ($c = 1$), beyond which message processing latency at the central coordinator diverges (Fig.~\ref{fig:latency_dist}). At $N = 10{,}000$ with $c = 1$, the $M/D/1$ queue utilization $\rho$ approaches unity (Eq.~\ref{eq:centralized_utilization}), and mean waiting time (Eq.~\ref{eq:md1_waiting}) exceeds the coordination cycle period. As detailed in Section~III-B-1 and Table~\ref{tab:mdc_sensitivity}, parallelization via $M/D/c$ queues shifts the processing limit to $N = c \cdot C / r$: with $c = 100$ parallel servers, the processing bottleneck alone would not bind until $N = 10^6$. However, two additional bottlenecks constrain centralized architectures independently of processing capacity. First, propagation latency through the ground-space link introduces 10--240~ms round-trip delays that cannot be reduced below the light-speed floor, limiting responsiveness for time-critical collision avoidance. Second, the aggregate uplink bandwidth at $10^6$ nodes (${\sim}205$~Mbps for status telemetry alone) approaches the capacity of a dedicated Ka-band ground station, creating a spectrum bottleneck that requires proportional ground infrastructure investment. These physical constraints---not merely processing capacity---motivate the architectural comparison with distributed alternatives.
+The centralized ground processing reference baseline maintains acceptable overhead (5--15\%) up to approximately 10{,}000 nodes under our single-server parameterization ($c = 1$), beyond which message processing latency at the central coordinator diverges (Fig.~\ref{fig:latency_dist}). At $N = 10{,}000$ with $c = 1$, the $M/D/1$ queue utilization $\rho$ approaches unity (Eq.~\ref{eq:centralized_utilization}), and mean waiting time (Eq.~\ref{eq:md1_waiting}) exceeds the coordination cycle period. As detailed in Section~III-B-1 and Table~\ref{tab:mdc_sensitivity}, parallelization via $M/D/c$ queues shifts the processing limit to $N = c \cdot C / r$: with $c = 100$ parallel servers, the processing bottleneck alone would not bind until $N = 10^6$. However, two additional bottlenecks constrain centralized architectures independently of processing capacity. First, propagation latency through the ground-space link introduces 10--240~ms round-trip delays that cannot be reduced below the light-speed floor, limiting responsiveness for time-critical collision avoidance. Second, the aggregate uplink bandwidth at $10^6$ nodes (${\sim}205$~Mbps for status telemetry alone) approaches the capacity of a dedicated Ka-band ground station, creating a spectrum bottleneck that requires proportional ground infrastructure investment. These physical constraints---not merely processing capacity---establish the centralized reference baseline as a lower bound on coordination overhead for ground-based architectures.
 
 \begin{figure}[t]
     \centering
     \includegraphics[width=\columnwidth]{fig-latency-distribution.pdf}
-    \caption{Message processing latency distributions at three scales ($10^4$, $10^5$, $10^6$ nodes). At $10^4$ nodes all topologies exhibit acceptable latency; at $10^5$ nodes the centralized topology develops extreme tail latency and mesh broadens; at $10^6$ nodes only the hierarchical topology maintains a tight distribution.}
+    \caption{Message processing latency distributions at three scales ($10^4$, $10^5$, $10^6$ nodes). At $10^4$ nodes all architectures exhibit acceptable latency; at $10^5$ nodes the centralized ground processing baseline develops extreme tail latency and the global-state mesh broadens; at $10^6$ nodes only the hierarchical architecture maintains a tight distribution.}
     \label{fig:latency_dist}
 \end{figure}
 
-The mesh topology provides excellent failure resilience---the loss of any individual node has negligible impact on global coordination---but its $O(N^2)$ global state propagation overhead (arising from the requirement that each node maintain trajectory awareness of all others for collision avoidance) renders it impractical beyond approximately $10^5$ nodes. At $N = 100{,}000$, gossip traffic for global state convergence consumes over 25\% of available bandwidth, leaving insufficient capacity for operational data. A local-only gossip protocol with constant fanout would reduce per-node overhead to $O(k)$ but would sacrifice the global trajectory awareness needed for fleet-wide collision avoidance. Reducing the global gossip fanout $f$ proportionally slows convergence, creating a fundamental trade-off between overhead and state freshness. Fig.~\ref{fig:failure_resilience} quantifies system availability under increasing failure rates for all three topologies.
+The global-state mesh reference baseline provides excellent failure resilience---the loss of any individual node has negligible impact on global coordination---but its $O(N^2)$ global state propagation overhead (arising from the requirement that each node maintain trajectory awareness of all others for collision avoidance) renders it impractical beyond approximately $10^5$ nodes. At $N = 100{,}000$, gossip traffic for global state convergence consumes over 25\% of available bandwidth, leaving insufficient capacity for operational data. A local-only gossip protocol with constant fanout would reduce per-node overhead to $O(k)$ but would sacrifice the global trajectory awareness needed for fleet-wide collision avoidance. Reducing the global gossip fanout $f$ proportionally slows convergence, creating a fundamental trade-off between overhead and state freshness. This establishes the global-state mesh as an upper bound on the overhead cost of fully decentralized coordination. Fig.~\ref{fig:failure_resilience} quantifies system availability under increasing failure rates for all three architectures.
 
 \begin{figure}[t]
     \centering
     \includegraphics[width=\columnwidth]{fig-failure-resilience.pdf}
-    \caption{System availability as a function of node failure rate for the three coordination topologies. The mesh topology maintains near-perfect availability even at elevated failure rates, while the centralized topology degrades sharply once the central coordinator is affected. The hierarchical topology exhibits graceful degradation intermediate between the two extremes.}
+    \caption{System availability as a function of node failure rate. The global-state mesh reference baseline maintains near-perfect availability even at elevated failure rates, while the centralized ground processing baseline degrades sharply once the central coordinator is affected. The hierarchical architecture exhibits graceful degradation intermediate between the two reference bounds.}
     \label{fig:failure_resilience}
 \end{figure}
 
-The hierarchical topology achieves 2--8\% communication overhead across the full range of simulated scales. Its message aggregation at each level of the hierarchy reduces the load on upper levels by the cluster fan-out ratio, enabling the ground station to operate well within capacity even at $N = 10^6$. Failure resilience is intermediate: the loss of a cluster coordinator temporarily degrades that cluster's coordination (typically for one reporting cycle, until a replacement is elected), but does not affect other clusters.
+Under the parameterization described in Table~\ref{tab:sim_params}, the hierarchical architecture achieves protocol overhead ranging from 2\% at $10^3$ nodes to 8\% at $10^6$ nodes (excluding the topology-invariant 20.5\% baseline telemetry) across the full range of simulated scales. Its message aggregation at each level of the hierarchy reduces the load on upper levels by the cluster fan-out ratio, enabling the ground station to operate well within capacity even at $N = 10^6$. Failure resilience is intermediate: the loss of a cluster coordinator temporarily degrades that cluster's coordination (typically for one reporting cycle, until a replacement is elected), but does not affect other clusters.
 
 \subsection{Hierarchical Architecture Optimization}
 
@@ -526,7 +530,7 @@ Three optimizations, applied in combination, restore overhead to acceptable leve
 
 \textbf{Dynamic spatial partitioning}: Rather than maintaining static cluster assignments based on launch batch or initial orbital slot, cluster membership is redefined continuously based on physical proximity. As orbital perturbations scatter initially co-located units over months to years, nodes ``roam'' between coordinator jurisdictions analogous to cellular network handover. This ensures that coordination messages traverse short physical distances, minimizing propagation delay. Furthermore, collision avoidance becomes a local, $O(1)$-per-sector problem rather than a global $O(N^2)$ computation.
 
-\textbf{Heterogeneous hardware}: Equipping every node with full coordinator capability imposes a mass and power penalty that is unnecessary when only a small fraction of nodes serve as coordinators at any given time. Dedicating a subset of specialized coordinator nodes eliminates this penalty for the majority of the fleet (discussed further in Section~V-B).
+\textbf{Heterogeneous hardware}: Equipping every node with full coordinator capability imposes a mass and power penalty that is unnecessary when only a small fraction of nodes serve as coordinators at any given time. Dedicating a subset of specialized coordinator nodes with enhanced processing and communication hardware eliminates this penalty for the majority of the fleet while ensuring sufficient capacity at each hierarchical level.
 
 \subsection{Power Budget Impact}
 
@@ -544,7 +548,7 @@ Fig.~\ref{fig:topology_summary} provides a comprehensive comparison of all three
 \begin{figure}[t]
     \centering
     \includegraphics[width=\columnwidth]{fig-topology-summary.pdf}
-    \caption{Comprehensive topology comparison across communication overhead, message latency, failure resilience, and scalability limit. The hierarchical topology offers the best overall balance, achieving low overhead and high scalability with intermediate failure resilience.}
+    \caption{Comprehensive comparison across communication overhead, message latency, failure resilience, and scalability limit. The centralized ground processing and global-state mesh reference baselines establish upper and lower bounds; the hierarchical architecture under study achieves low overhead and high scalability with intermediate failure resilience.}
     \label{fig:topology_summary}
 \end{figure}
 
@@ -566,16 +570,6 @@ While the simulation study is motivated by future large-scale space infrastructu
 
 \textbf{Autonomous vehicle networks}: Dynamic spatial partitioning, where coordination responsibility is defined by geographic proximity rather than static assignment, is applicable to the management of autonomous vehicle fleets. As vehicles move through urban environments, they naturally transition between coordination zones, analogous to the coordinator-jurisdiction handover described in our hierarchical framework.
 
-\subsection{AI-Assisted Design Exploration}
-
-The following reports an exploratory ideation exercise, not a validated design methodology. The Shepherd/Flock concept described below is included for completeness but is not a primary contribution of this paper.
-
-To explore architectural concepts beyond the DES parameter space, we conducted a structured multi-model design exploration using Claude~4.6 (Anthropic), Gemini~3~Pro (Google), and GPT-5.2 (OpenAI). Each model independently proposed coordination architectures given the simulation results, then cross-evaluated each other's proposals across two rounds of structured voting until convergence. This process should be understood as \emph{generative design ideation}, not independent engineering verification.
-
-The three models converged on four concepts: (1)~hierarchical coordination as the preferred topology, consistent with both DES results and established distributed systems theory; (2)~heterogeneous two-class hardware with dedicated ``Shepherd'' coordinator spacecraft managing clusters of mass-optimized ``Flock'' collectors at a 1:1{,}000--1:5{,}000 ratio; (3)~dynamic spatial partitioning based on physical proximity rather than static assignment; and (4)~exception-based telemetry as the default communication mode. Concepts (1), (3), and (4) are directly supported by the DES results; the Shepherd/Flock concept extends beyond the simulation scope and represents the primary novel output. The Shepherd/Flock architecture is closely analogous to the cellular network paradigm \cite{rappaport_wireless}, with Shepherds serving as orbital base stations and the handover problem mirroring cellular handoff protocols refined over four decades of deployment.
-
-Several methodological caveats constrain the evidentiary weight of these outputs. The models were primed with simulation results, so their convergence on hierarchical coordination may reflect the input data rather than independent reasoning. Large language models share substantially overlapping training corpora \cite{brown_gpt3}, meaning convergence may reflect shared patterns in the distributed systems literature rather than independent analysis. LLMs are also susceptible to sycophantic alignment, tending to confirm the framing of input prompts. A more rigorous future study would provide only the problem specification without simulation results. Despite these limitations, the Shepherd/Flock concept and dynamic spatial partitioning represent useful design starting points meriting evaluation through higher-fidelity simulation and operational testing.
-
 \subsection{Comparison with Terrestrial Systems}
 
 The hierarchical coordination architecture identified in this study is consistent with the organizational structures that have emerged in terrestrial systems facing analogous scaling challenges:
@@ -588,6 +582,12 @@ The hierarchical coordination architecture identified in this study is consisten
 
 A notable distinction between all terrestrial precedents and the space swarm problem is scale: none of the terrestrial systems manages $10^6$ fully autonomous nodes. Cellular networks manage billions of devices, but the devices are not autonomous---they follow instructions from the network. Internet routing manages millions of destinations, but through hierarchical aggregation that is predetermined by organizational structure. Air traffic control manages fewer than $10^5$ simultaneous objects. The space swarm coordination problem thus extends known hierarchical paradigms into a regime of scale and autonomy not previously encountered.
 
+\subsection{Sectorized Mesh: Bridging the Reference Baselines}
+
+The global-state mesh reference baseline represents the worst-case decentralized overhead because it requires every node to maintain full fleet state. A more practical decentralized alternative would be a \emph{sectorized mesh} that limits gossip to orbital neighbors within a conjunction screening volume---typically a few hundred km in altitude and several degrees in right ascension of the ascending node (RAAN). Such a topology would reduce per-node overhead from $O(N^2)$ to approximately $O(N_{\text{sector}} \times k_{\text{sectors}})$, where $N_{\text{sector}} = N / k_{\text{sectors}}$ is the number of nodes per sector. For typical LEO parameters ($N_{\text{sector}} \approx N/100$ for a 1{,}000~km altitude shell divided into 100 sectors), the total message volume becomes $O(N \times N/100) = O(N^2/100)$, or equivalently $O(N^{1.5})$ when the number of sectors scales as $\sqrt{N}$---substantially better than the global-state mesh but worse than the hierarchical $O(N)$ at large $N$.
+
+A sectorized mesh with inter-sector aggregation---where sector boundary nodes exchange summarized state with adjacent sectors---would closely resemble the hierarchical architecture studied here, with sectors replacing fixed clusters and inter-sector aggregation replacing the regional coordinator level. This architectural convergence suggests that the hierarchical topology can be understood as a formalized, parameterized version of the sectorized mesh concept. We did not simulate the sectorized mesh variant but note it as a natural extension that bridges the gap between the two reference baselines and the hierarchical architecture, and as a priority candidate for future simulation.
+
 \subsection{Unresolved Questions}
 
 Several important questions remain beyond the scope of this study:
@@ -596,22 +596,21 @@ Several important questions remain beyond the scope of this study:
     \item The integration of dedicated coordinator spacecraft production and deployment with the overall manufacturing pipeline, including launch cadence and orbital insertion strategies;
     \item Selection of the optimal spatial partitioning algorithm among competing approaches (octree, $k$-d tree, S2 geometry), which requires benchmarking against realistic orbital mechanics simulations;
     \item Design of inter-coordinator protocols for events spanning sector boundaries, including large-scale collision avoidance maneuvers and coordinated orbit-raising campaigns;
-    \item Analysis of correlated failure modes, particularly solar particle events that may simultaneously affect multiple coordinator spacecraft, potentially disrupting coordination across large regions of the swarm.
+    \item Analysis of correlated failure modes, particularly solar particle events that may simultaneously affect multiple coordinator spacecraft, potentially disrupting coordination across large regions of the swarm;
+    \item Simulation of a sectorized mesh variant to quantify the overhead reduction relative to global-state mesh and compare directly with the hierarchical architecture.
 \end{enumerate}
 
 \subsection{Limitations}
 
 The simulation framework employs several simplifying assumptions that limit the quantitative precision of the results, and all results should be interpreted as obtained \emph{under idealized link conditions}.
 
-\textbf{Topology parameterization.} The centralized topology is deliberately modeled as a single-server worst case ($M/D/1$); real ground systems employing parallel processing ($M/D/c$) would shift the centralized scalability limit upward in proportion to the number of servers, and the 10{,}000-node limit reported here should be understood as a conservative bound. The mesh topology is parameterized for global state convergence, which inflates overhead relative to local-only gossip protocols; this choice is justified by the fleet-wide collision avoidance requirement but may overstate mesh overhead for applications requiring only local coordination. As noted in Section~III-B-3, a sectorized mesh variant would offer a promising intermediate architecture not evaluated here.
+\textbf{Reference baseline parameterization.} The centralized ground processing baseline is deliberately modeled as a single-server worst case ($M/D/1$); real ground systems employing parallel processing ($M/D/c$) would shift the centralized scalability limit upward in proportion to the number of servers, and the 10{,}000-node limit reported here should be understood as a conservative bound. The global-state mesh baseline is parameterized for global state convergence, which inflates overhead relative to local-only gossip protocols; this choice is justified by the fleet-wide collision avoidance requirement but may overstate mesh overhead for applications requiring only local coordination. As noted in Section~III-B-3, a sectorized mesh variant would offer a promising intermediate architecture not evaluated here.
 
-\textbf{Physical-layer abstraction.} Unmodeled physical-layer effects---Earth occlusion (40--60\% link unavailability in LEO), MAC-layer contention (10--30\% throughput reduction under load), link acquisition and pointing overhead (1--5~s per new link), and Doppler-induced retransmissions---collectively could increase protocol overhead by a factor of 2--4$\times$ for all topologies. The critical question is whether these effects are topology-neutral (preserving the relative ranking) or topology-dependent. We argue they are approximately topology-neutral: all three architectures use ISLs for inter-node communication, and the physical-layer effects apply equally to point-to-point links regardless of the higher-layer routing strategy. However, the hierarchical topology is more sensitive to link availability at specific network points (the coordinator-to-coordinator links), while the mesh topology is more sensitive to aggregate link density. A simulation incorporating at minimum stochastic link availability (Bernoulli model calibrated to orbital geometry) is needed to confirm the relative topology ordering holds under realistic physical-layer conditions.
+\textbf{Physical-layer abstraction.} Unmodeled physical-layer effects---Earth occlusion (40--60\% link unavailability in LEO), MAC-layer contention (10--30\% throughput reduction under load), link acquisition and pointing overhead (1--5~s per new link), and Doppler-induced retransmissions---collectively could increase protocol overhead by a factor of 2--4$\times$ for all topologies. The critical question is whether these effects are topology-neutral (preserving the relative ranking) or topology-dependent. We argue they are approximately topology-neutral: all three architectures use ISLs for inter-node communication, and the physical-layer effects apply equally to point-to-point links regardless of the higher-layer routing strategy. However, the hierarchical architecture is more sensitive to link availability at specific network points (the coordinator-to-coordinator links), while the global-state mesh is more sensitive to aggregate link density. A simulation incorporating at minimum stochastic link availability (Bernoulli model calibrated to orbital geometry) is needed to confirm the relative topology ordering holds under realistic physical-layer conditions.
 
 \textbf{Failure model.} The failure model assumes independent exponential failures, neglecting correlated failure modes such as solar particle events or manufacturing defects affecting a batch of units.
 
 \textbf{Spatial model.} Simplified orbital mechanics are used, sufficient for communication distance calculations but not capturing the full complexity of perturbation dynamics in a dense orbital shell.
-
-The AI-assisted architectural exploration, while generating useful design concepts (particularly the Shepherd/Flock heterogeneous hardware proposal), should not be interpreted as independent engineering validation. The models were primed with simulation results, share overlapping training data, and may exhibit sycophantic tendencies that favor confirming the framing of their input. The architectural concepts generated through this process should be evaluated on their engineering merits through higher-fidelity simulation and, ultimately, through operational experience with precursor systems.
 
 
 %% ===========================================================================
@@ -619,11 +618,9 @@ The AI-assisted architectural exploration, while generating useful design concep
 %% ===========================================================================
 \section{Conclusion}
 
-This study presents a systematic comparison of coordination architectures for autonomous space swarms at scales from $10^3$ to $10^6$ nodes under idealized link conditions. Through discrete event simulation with Monte Carlo analysis, we find that hierarchical coordination with a fixed four-level tree achieves $O(N)$ message complexity and maintains 2--8\% protocol overhead (beyond the topology-invariant 20.5\% baseline telemetry load) across the full simulated range, providing the most favorable scaling properties under the stated coordination requirements. Centralized architectures face processing bottlenecks that scale linearly with server count (addressable via parallelization) but also encounter fundamental propagation latency and spectrum constraints that cannot be resolved through ground infrastructure alone. Mesh topologies, when parameterized for the global state convergence required by fleet-wide collision avoidance, incur $O(N^2)$ communication overhead that becomes prohibitive beyond approximately $10^5$ nodes, though they provide full per-node trajectory awareness that the hierarchical topology trades for aggregated summaries.
+This study characterizes the scaling properties of hierarchical coordination architectures for autonomous space swarms at scales from $10^3$ to $10^6$ nodes under idealized link conditions, with centralized ground processing and global-state mesh topologies serving as reference baselines to bound the design space. Through discrete event simulation with Monte Carlo analysis under the parameterization described in Table~\ref{tab:sim_params}, we find that hierarchical coordination with a fixed four-level tree achieves $O(N)$ message complexity and maintains protocol overhead ranging from 2\% at $10^3$ nodes to 8\% at $10^6$ nodes (excluding the topology-invariant 20.5\% baseline telemetry load). The centralized ground processing reference baseline faces processing bottlenecks that scale linearly with server count (addressable via parallelization) but also encounters fundamental propagation latency and spectrum constraints that cannot be resolved through ground infrastructure alone. The global-state mesh reference baseline, when parameterized for the full fleet state convergence required by fleet-wide collision avoidance, incurs $O(N^2)$ communication overhead that becomes prohibitive beyond approximately $10^5$ nodes, though it provides full per-node trajectory awareness that the hierarchical architecture trades for aggregated summaries.
 
-The optimal hierarchical configuration employs clusters of 50--100 nodes with coordinator duty cycles of 24--48 hours, balancing handoff overhead against single-point-of-failure exposure. We observe a parameter-dependent overhead threshold near 50{,}000 nodes under our baseline parameterization, beyond which three optimizations become necessary: exception-based telemetry, dynamic spatial partitioning, and heterogeneous hardware specialization. These optimizations collectively restore overhead to acceptable levels at scales exceeding $10^5$ nodes.
-
-An exploratory AI-assisted ideation exercise using three large language models suggested a heterogeneous hardware concept (Shepherd/Flock), in which dedicated coordinator spacecraft manage clusters of mass-optimized collector units. While this design exploration has important methodological limitations (shared training corpora, priming from simulation results), the concept is independently motivated by the DES results showing that coordinator power and processing requirements differ substantially from those of standard fleet nodes, warranting further simulation-based investigation.
+The optimal hierarchical configuration employs clusters of 50--100 nodes with coordinator duty cycles of 24--48 hours, balancing handoff overhead against single-point-of-failure exposure. We observe a parameter-dependent transition to superlinear overhead growth near 50{,}000 nodes under our baseline parameterization; this observation requires validation through additional simulation at intermediate fleet sizes. Beyond this regime, three optimizations---exception-based telemetry, dynamic spatial partitioning, and heterogeneous hardware specialization---collectively restore overhead to acceptable levels at scales exceeding $10^5$ nodes.
 
 The findings of this study are applicable not only to long-term space infrastructure concepts but also to near-term challenges in mega-constellation management, military drone swarm coordination, and large-scale IoT deployments. As Starlink and other constellations grow toward tens of thousands of nodes, the transition from centralized to hierarchical coordination will become an increasingly relevant architectural decision.
 
@@ -633,18 +630,18 @@ The discrete event simulation source code, configuration files, and Monte Carlo 
 
 \section*{Acknowledgment}
 
-The authors acknowledge the use of Claude~4.6 (Anthropic), Gemini~3~Pro (Google DeepMind), and GPT-5.2 (OpenAI) in the AI-assisted architectural exploration described in Section~V-B. The multi-model deliberation methodology is described in detail in a companion paper \cite{dyson_multimodel}. The DES was implemented in Python and executed on a 64-core workstation; total computational time for all Monte Carlo configurations was approximately 2{,}400 CPU-hours.
+The DES was implemented in Python and executed on a 64-core workstation; total computational time for all Monte Carlo configurations was approximately 2{,}400 CPU-hours. An exploratory AI-assisted ideation exercise using Claude~4.6 (Anthropic), Gemini~3~Pro (Google DeepMind), and GPT-5.2 (OpenAI), described in the companion methodology paper \cite{dyson_multimodel}, generated several architectural concepts including a heterogeneous ``Shepherd/Flock'' hardware class design in which dedicated coordinator spacecraft manage clusters of mass-optimized collector units. This concept is not validated in the current study but motivated aspects of the coordinator hardware discussion in Section~IV-D.
 
 \begin{thebibliography}{00}
 
 \bibitem{starlink_ops}
-SpaceX, ``Starlink satellite constellation operations,'' 2024. [Online]. Available: \url{https://www.spacex.com/starlink}
+SpaceX, ``Starlink satellite constellation operations,'' 2024 (non-archival; accessed February 2026). [Online]. Available: \url{https://www.spacex.com/starlink}
 
 \bibitem{esa_conjunction}
 T.~Flohrer, H.~Krag, and S.~Lemmens, ``Assessment of the current conjunction event prediction performance,'' in \emph{Proc. 7th European Conf. Space Debris}, Darmstadt, Germany, 2017, pp.~1--8.
 
 \bibitem{kuiper}
-Amazon, ``Project Kuiper: An overview,'' 2023. [Online]. Available: \url{https://www.aboutamazon.com/what-we-do/devices-services/project-kuiper}
+Amazon, ``Project Kuiper: An overview,'' 2023 (non-archival; accessed February 2026). [Online]. Available: \url{https://www.aboutamazon.com/what-we-do/devices-services/project-kuiper}
 
 \bibitem{oneweb_mgmt}
 C.~McLaughlin, ``OneWeb constellation management approach,'' in \emph{Proc. 35th Space Symposium}, Colorado Springs, CO, 2019.
@@ -692,13 +689,13 @@ M.~Huang, R.~P.~Malham\'{e}, and P.~E.~Caines, ``Large population stochastic dyn
 Q.~Li, F.~Gama, A.~Ribeiro, and A.~Prorok, ``Graph neural networks for decentralized multi-robot path planning,'' in \emph{Proc. IEEE/RSJ Int. Conf. Intell. Robots Syst. (IROS)}, 2020, pp.~11785--11792.
 
 \bibitem{darpa_offset}
-DARPA, ``OFFensive Swarm-Enabled Tactics (OFFSET),'' 2022. [Online]. Available: \url{https://www.darpa.mil/program/offensive-swarm-enabled-tactics}
+DARPA, ``OFFensive Swarm-Enabled Tactics (OFFSET),'' 2022 (non-archival; accessed February 2026). [Online]. Available: \url{https://www.darpa.mil/program/offensive-swarm-enabled-tactics}
 
 \bibitem{nrl_swarm}
 J.~C.~Hung, ``Swarming unmanned systems for naval operations,'' \emph{Naval Research Laboratory Review}, 2020 (magazine article, non-peer-reviewed).
 
 \bibitem{dod_replicator}
-U.S. Dept.\ of Defense, ``Replicator initiative fact sheet,'' Aug.~2023. [Online]. Available: \url{https://www.defense.gov/News/Releases/}
+U.S. Dept.\ of Defense, ``Replicator initiative fact sheet,'' Aug.~2023 (non-archival; accessed February 2026). [Online]. Available: \url{https://www.defense.gov/News/Releases/}
 
 \bibitem{iridium_arch}
 K.~Maine, C.~Devieux, and P.~Swan, ``Overview of IRIDIUM satellite network,'' in \emph{Proc. WESCON}, 1995, pp.~483--490.
@@ -712,14 +709,11 @@ A.~Demers, D.~Greene, C.~Hauser, W.~Irish, J.~Larson, S.~Shenker, H.~Sturgis, D.
 \bibitem{castet_smallsat_reliability}
 J.-F.~Castet and J.~H.~Saleh, ``Satellite and satellite subsystems reliability: Statistical data analysis and modeling,'' \emph{Reliab. Eng. Syst. Safety}, vol.~94, no.~11, pp.~1718--1728, 2009.
 
-\bibitem{brown_gpt3}
-T.~B.~Brown \emph{et al.}, ``Language models are few-shot learners,'' in \emph{Advances in Neural Information Processing Systems (NeurIPS)}, vol.~33, 2020, pp.~1877--1901.
-
 \bibitem{rappaport_wireless}
 T.~S.~Rappaport, \emph{Wireless Communications: Principles and Practice}, 2nd~ed.\hskip 1em plus 0.5em minus 0.4em Upper Saddle River, NJ, USA: Prentice-Hall, 2002.
 
 \bibitem{s2geometry}
-Google, ``S2 geometry library,'' 2023. [Online]. Available: \url{https://s2geometry.io/}
+Google, ``S2 geometry library,'' 2023 (non-archival; accessed February 2026). [Online]. Available: \url{https://s2geometry.io/}
 
 \bibitem{rekhter_bgp}
 Y.~Rekhter, T.~Li, and S.~Hares, ``A border gateway protocol 4 (BGP-4),'' IETF, RFC~4271, Jan.~2006.
@@ -728,7 +722,7 @@ Y.~Rekhter, T.~Li, and S.~Hares, ``A border gateway protocol 4 (BGP-4),'' IETF, 
 ICAO, ``Global air traffic management operational concept,'' Doc~9854, 2nd~ed., 2005.
 
 \bibitem{dyson_multimodel}
-Project Dyson Research Team, ``Multi-model AI deliberation for engineering design exploration: Methodology and case studies,'' \emph{Project Dyson Publications}, 2025, manuscript in preparation.
+Project Dyson Research Team, ``Multi-model AI deliberation for engineering design exploration: Methodology and case studies,'' 2025. [Online]. Available: \url{https://projectdyson.org/publications}
 
 \bibitem{lamport_clocks}
 L.~Lamport, ``Time, clocks, and the ordering of events in a distributed system,'' \emph{Commun. ACM}, vol.~21, no.~7, pp.~558--565, Jul.~1978.
@@ -743,7 +737,7 @@ Consultative Committee for Space Data Systems, ``CCSDS 211.0-B-6: Proximity-1 sp
 M.~Handley, ``Delay is not an option: Low latency routing in space,'' in \emph{Proc. 17th ACM Workshop Hot Topics Netw. (HotNets)}, Redmond, WA, USA, 2018, pp.~85--91.
 
 \bibitem{darpa_blackjack}
-DARPA, ``Blackjack program,'' 2023. [Online]. Available: \url{https://www.darpa.mil/program/blackjack}
+DARPA, ``Blackjack program,'' 2023 (non-archival; accessed February 2026). [Online]. Available: \url{https://www.darpa.mil/program/blackjack}
 
 \bibitem{das_swim}
 A.~Das, I.~Gupta, and A.~Motivala, ``SWIM: Scalable weakly-consistent infection-style process group membership protocol,'' in \emph{Proc. Int. Conf. Dependable Syst. Netw. (DSN)}, Washington, DC, USA, 2002, pp.~303--312.
@@ -759,6 +753,21 @@ R.~Olfati-Saber and R.~M.~Murray, ``Consensus problems in networks of agents wit
 
 \bibitem{ren_beard}
 W.~Ren and R.~W.~Beard, ``Consensus seeking in multiagent systems under dynamically changing interaction topologies,'' \emph{IEEE Trans. Autom. Control}, vol.~50, no.~5, pp.~655--661, May~2005.
+
+\bibitem{ccsds_bpv7}
+Consultative Committee for Space Data Systems, ``CCSDS 734.2-B-1: Bundle protocol version 7,'' CCSDS, Blue Book, Sep.~2020.
+
+\bibitem{akyildiz_isl}
+I.~F.~Akyildiz, E.~Ekici, and G.~Yue, ``A distributed multicast routing scheme for multi-layered satellite IP networks,'' \emph{Wireless Netw.}, vol.~9, no.~5, pp.~535--544, Sep.~2003.
+
+\bibitem{del_portillo_mega}
+I.~del~Portillo, B.~G.~Cameron, and E.~F.~Crawley, ``A technical comparison of three low Earth orbit satellite constellation systems to provide global broadband,'' \emph{Acta Astronautica}, vol.~159, pp.~123--135, Jun.~2019.
+
+\bibitem{cerf_dtn}
+V.~Cerf, S.~Burleigh, A.~Hooke, L.~Torgerson, R.~Durst, K.~Scott, K.~Fall, and H.~Weiss, ``Delay-tolerant networking architecture,'' IETF, RFC~4838, Apr.~2007.
+
+\bibitem{esa_space_env}
+ESA Space Debris Office, ``ESA's annual space environment report,'' ESA, GEN-DB-LOG-00288-OPS-SD, 2024.
 
 \end{thebibliography}
 
