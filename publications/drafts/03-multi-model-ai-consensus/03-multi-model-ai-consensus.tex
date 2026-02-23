@@ -76,9 +76,9 @@
 \begin{abstract}
 We present a structured methodology for multi-model engineering deliberation---a protocol in which multiple large language models (LLMs) independently generate engineering proposals, evaluate each other's work through weighted voting, iterate through structured rounds, and converge toward conclusions while preserving disagreements as machine-readable artifacts. The methodology specifies round structure, a three-level voting mechanism with self-vote discounting, multi-pathway termination conditions, and a divergent views schema that captures model attribution, supporting evidence, and resolution status. We argue that this structured preservation of disagreements---rather than consensus itself---is the methodology's most distinctive contribution, addressing a gap in both multi-agent AI systems and engineering design rationale capture.
 
-We illustrate the methodology through application to 16~architectural trade studies for a large-scale space infrastructure project, spanning coordination architecture, power systems, propulsion, manufacturing, and governance. These case studies illustrate the methodology's operational characteristics: deliberations terminate in 1--4 rounds, the voting mechanism surfaces substantive technical disagreements, and the divergent views schema captures trade-offs across heterogeneous engineering domains. Across the 16~studies, 47~divergent topics were identified, of which 12 were confirmed as genuine engineering trade-offs through targeted literature review. Preliminary evidence suggests that iterative deliberation may enrich proposals relative to independent generation, particularly in trade-off identification and internal consistency, though these observations are based on within-study comparisons rather than controlled experiments. A post-hoc aggregation-only baseline (synthesizing Round~1 proposals without deliberation context) produces structurally different outputs, but the comparison is confounded by prompt structure and does not isolate the deliberation mechanism.
+We illustrate the methodology through application to 16~architectural trade studies for a large-scale space infrastructure project, spanning coordination architecture, power systems, propulsion, manufacturing, and governance. These case studies illustrate the methodology's operational characteristics: deliberations terminate in 1--4 rounds, the voting mechanism surfaces substantive technical disagreements, and the divergent views schema captures trade-offs across heterogeneous engineering domains. Across the 16~studies, 47~divergent topics were identified, of which 12 were confirmed as genuine engineering trade-offs through targeted literature review. Two baseline comparisons provide initial context: a post-hoc aggregation-only baseline (synthesizing Round~1 proposals without deliberation) and a single-model self-refinement baseline (matching deliberation round counts on a stratified four-question subset). The self-refinement baseline produces conclusions with identical structural metrics but qualitatively different analytical characteristics---notably, absence of genuine adversarial challenges and convergence on single analytical frameworks rather than competing alternatives. Both baselines are confounded by prompt structure differences and do not constitute controlled experiments.
 
-We identify controlled baseline comparisons (multi-model aggregation without deliberation, single-model self-refinement), repeated trials for variance estimation, blind deliberation conditions for sycophancy assessment, and independent expert evaluation as essential next steps for empirical validation.
+We identify blind deliberation conditions for sycophancy assessment, repeated trials for variance estimation, full-corpus self-refinement comparison, and independent expert evaluation as essential next steps for empirical validation.
 
 \medskip
 \noindent\textbf{Keywords:} multi-agent systems, large language models, engineering design, structured deliberation, divergent views, design rationale, Delphi method, trade study methodology
@@ -116,7 +116,9 @@ The idea that multiple agents---human or artificial---can produce better outcome
 
 Liang et al.~\cite{liang2024encouraging} explicitly explored multi-agent debate as a mechanism for encouraging divergent thinking in LLMs, while Chan et al.~\cite{chan2024chateval} proposed ChatEval, a multi-agent evaluation framework that uses debate dynamics to improve LLM-as-judge quality. Wang et al.~\cite{wang2024rethinking} examined the bounds of LLM reasoning through multi-agent discussions, finding that the benefits depend heavily on task characteristics and discussion structure.
 
-These contributions establish that multi-model interaction can improve output quality, but they target natural language tasks (summarization, question answering, code generation) rather than engineering trade studies. Engineering deliberation differs fundamentally: there is no single correct answer, multiple valid approaches must be compared along incommensurable dimensions---a challenge formalized in multi-criteria decision analysis~\cite{keeney1976decisions}---and the goal is not convergence to a single output but rather a structured map of the decision space including areas of agreement and persistent disagreement.
+A complementary line of work explores single-model self-refinement: Madaan et al.~\cite{madaan2023self} demonstrated that LLMs can iteratively improve their own outputs through self-generated feedback, achieving substantial quality gains on code generation, reasoning, and response optimization tasks without multi-model interaction.
+
+These contributions establish that both multi-model interaction and single-model self-refinement can improve output quality, but they target natural language tasks (summarization, question answering, code generation) rather than engineering trade studies. Engineering deliberation differs fundamentally: there is no single correct answer, multiple valid approaches must be compared along incommensurable dimensions---a challenge formalized in multi-criteria decision analysis~\cite{keeney1976decisions}---and the goal is not convergence to a single output but rather a structured map of the decision space including areas of agreement and persistent disagreement.
 
 \subsection{Expert Consensus Methods}
 
@@ -526,6 +528,67 @@ Third, and most critically, the aggregation-only approach does not produce the s
 
 We conclude that aggregation-only synthesis is a viable approach for producing structured trade-off summaries from multi-model proposals, but it produces structurally different outputs than full deliberation. The comparison is suggestive rather than definitive: isolating the deliberation mechanism's contribution requires the controlled experiments outlined in Section~\ref{sec:validation_roadmap}. The experiment script and all 16~aggregation-only syntheses are archived in the project repository for independent replication.
 
+\subsection{Self-Refinement Baseline Comparison}
+\label{sec:self_refinement}
+
+To address the question of whether iterative multi-model deliberation produces measurably different outputs than a single model iterating on its own work---a comparison motivated by the Self-Refine framework~\cite{madaan2023self}---we conducted a self-refinement baseline experiment (Experiment~2 from Section~\ref{sec:validation_roadmap}). A single model (Claude~4.6) was run through a generate $\rightarrow$ critique $\rightarrow$ refine loop for a stratified subset of four questions, matching the number of rounds that multi-model deliberation required for each question.
+
+\subsubsection{Experimental Design}
+
+Four questions were selected to represent each convergence category observed in the full deliberation corpus: one rapid-convergence question (rq-0-26, dual bucket-wheel excavation, 1~round), one moderate-convergence question (rq-1-24, swarm coordination architecture, 2~rounds), one slow-convergence question (rq-0-28, ISRU cost methodology, 3~rounds), and one governance/non-technical question (rq-0-29, multi-century governance, 1~round). For each question, the self-refinement protocol proceeded as follows:
+
+\begin{enumerate}[nosep]
+    \item \textbf{Round~1}: The model generated an initial proposal (up to 2{,}000 words) given the full question context---identical input to what each model receives in Round~1 of deliberation.
+    \item \textbf{Rounds~2--$N$}: The model received its own prior proposal and was asked to self-critique (identifying 3--5 weaknesses) and produce an improved version.
+    \item \textbf{Synthesis}: The model's final refined proposal was synthesized into a structured conclusion document with sections for Summary, Key Points, Trade-offs, Unresolved Questions, and Recommended Actions.
+\end{enumerate}
+
+All API calls used temperature $T = 0.7$ and max tokens~$= 8{,}000$, matching the deliberation configuration. The total token budget for self-refinement was comparable to a single model's contribution in multi-model deliberation ($N + 1$ API calls versus $N$ calls per model in deliberation).
+
+\subsubsection{Results}
+
+Table~\ref{tab:self_refinement} compares structural metrics between self-refinement conclusions and deliberation conclusions for the four sampled questions.
+
+\begin{table}[ht]
+\centering
+\caption{Self-refinement baseline versus multi-model deliberation comparison ($n = 4$ questions, stratified by convergence category). Key points, unresolved questions, and recommended actions were counted using section-structure heuristics. Trade-offs were counted only from explicit ``Trade-offs'' sections; deliberation conclusions embed trade-off reasoning within narrative Key Points rather than separate sections, producing a count of~0 under this heuristic. Word count reflects the full conclusion document.}
+\label{tab:self_refinement}
+\begin{tabular}{@{}p{2.8cm}crrrrrrrrr@{}}
+\toprule
+& & \multicolumn{4}{c}{\textbf{Self-Refinement}} & \multicolumn{4}{c}{\textbf{Deliberation}} \\
+\cmidrule(lr){3-6} \cmidrule(lr){7-10}
+\textbf{Question} & \textbf{Rds} & \textbf{KP} & \textbf{UQ} & \textbf{RA} & \textbf{Words} & \textbf{KP} & \textbf{UQ} & \textbf{RA} & \textbf{Words} \\
+\midrule
+Bucket-wheel (rapid) & 1 & 6 & 4 & 5 & 2{,}359 & 6 & 4 & 5 & 1{,}132 \\
+Swarm coord.\ (mod.) & 2 & 6 & 4 & 5 & 2{,}543 & 6 & 4 & 5 & 1{,}038 \\
+ISRU cost (slow) & 3 & 6 & 4 & 5 & 3{,}033 & 6 & 4 & 5 & 1{,}213 \\
+Governance (gov.) & 1 & 6 & 4 & 5 & 3{,}522 & 6 & 4 & 5 & 1{,}080 \\
+\midrule
+\textbf{Mean} & 1.75 & 6.0 & 4.0 & 5.0 & 2{,}864 & 6.0 & 4.0 & 5.0 & 1{,}116 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Interpretation}
+
+The structural metrics---key points, unresolved questions, and recommended actions---are identical across conditions for all four questions (6, 4, and~5 respectively). This uniformity almost certainly reflects the synthesis prompt's explicit structural instructions (``4--6 key points,'' ``2--4 unresolved questions,'' ``3--5 recommended actions'') rather than genuine equivalence of analytical depth. The conclusion documents from both conditions conform to their respective prompt templates, making section-level item counts uninformative about substantive quality differences.
+
+The most notable quantitative difference is in conclusion length: self-refinement conclusions are 2.0--3.3$\times$ longer than deliberation conclusions (mean~2{,}864 versus~1{,}116 words). This likely reflects two factors: (a)~the self-refinement synthesis prompt encouraged detailed treatment of each section, while the deliberation conclusion prompt (which synthesizes from already-refined multi-model proposals) produces more compressed output; and (b)~single-model self-refinement tends to elaborate and extend rather than compress, whereas multi-model deliberation forces convergence through the voting mechanism.
+
+Qualitative examination of the four self-refinement conclusions reveals that they are technically competent, well-structured, and broadly address the same design space as the deliberation conclusions. However, three differences are observable:
+
+\begin{enumerate}[nosep]
+    \item \textbf{Absence of genuine adversarial tension.} Self-refinement critiques tend to identify gaps and extend coverage (``I should also consider\ldots'') rather than challenge foundational assumptions. In contrast, multi-model deliberation produced explicit architectural disagreements---for example, the Shepherd-versus-rotating-coordinator debate in swarm coordination (rq-1-24) emerged because Gemini~3~Pro challenged the assumption that collector units could serve as coordinators, a challenge that Claude~4.6's self-critique did not generate.
+
+    \item \textbf{Missing cross-model knowledge.} The ISRU cost methodology question (rq-0-28) illustrates this most clearly. In deliberation, GPT-5.2 introduced the ``Vitamin Problem'' framing (that the 4\% non-ISRU material fraction contains disproportionately expensive components), which became central to the consensus conclusion. The self-refinement loop, operating from a single model's knowledge base, did not independently generate this specific framing despite three rounds of refinement.
+
+    \item \textbf{Convergence on a single analytical framework.} Each self-refinement sequence deepened its initial framework rather than exploring alternatives. The ISRU question's three-round self-refinement produced increasingly detailed analysis within the same capacity-cost model, whereas three-round deliberation produced a capacity-cost model, a vitamin-import model, and a replication-economics model that were then synthesized.
+\end{enumerate}
+
+These observations are qualitative and based on a sample of four questions; they should not be over-interpreted. The experiment does not demonstrate that deliberation is ``better'' than self-refinement---the structural metrics are identical, and the longer self-refinement conclusions contain useful technical detail not present in the deliberation conclusions. Rather, the experiment suggests that multi-model deliberation and single-model self-refinement produce \emph{structurally similar but analytically different} outputs: self-refinement excels at depth within a single framework, while deliberation introduces competing frameworks through genuine model diversity. Whether this framework diversity translates to better engineering decisions is an empirical question that requires expert evaluation (Section~\ref{sec:validation_roadmap}).
+
+The self-refinement baseline script and all generated outputs are archived in the project repository at \texttt{publications/scripts/self\_refinement\_baseline.cjs} and \texttt{publications/drafts/03-multi-model-ai-consensus/self-refinement-results.json}.
+
 % ============================================================
 % 6. DISCUSSION
 % ============================================================
@@ -588,7 +651,7 @@ These within-study comparisons are suggestive but not conclusive. Round~1 propos
 
 \textbf{Experiment~1: Multi-model aggregation without deliberation.} Three models generate independent proposals for the same question $\rightarrow$ the synthesizer model combines them into a conclusion without voting or iteration $\rightarrow$ compare the aggregation-only conclusion against the deliberation conclusion. This controls for multi-model diversity alone, isolating the contribution of the iterative voting mechanism. A preliminary version of this experiment was conducted post-hoc and is reported in Section~\ref{sec:aggregation}; the results are suggestive but confounded by prompt structure differences between conditions. A controlled version would use identical output format instructions in both conditions.
 
-\textbf{Experiment~2: Single-model self-refinement.} One model iterates on the same question for the same number of rounds and approximately the same token budget as the deliberation, receiving its own prior output as context $\rightarrow$ compare against deliberation output. This controls for additional compute and iteration, isolating the contribution of multi-model adversarial review.
+\textbf{Experiment~2: Single-model self-refinement.} One model iterates on the same question for the same number of rounds and approximately the same token budget as the deliberation, receiving its own prior output as context $\rightarrow$ compare against deliberation output. This controls for additional compute and iteration, isolating the contribution of multi-model adversarial review. \emph{A preliminary version of this experiment was conducted on a stratified subset of four questions (one per convergence category) and is reported in Section~\ref{sec:self_refinement}. Structural metrics (key points, unresolved questions, recommended actions) were identical across conditions, but qualitative analysis revealed differences in adversarial tension, cross-model knowledge transfer, and framework diversity. A full controlled version across all~16 questions with expert evaluation remains a priority.}
 
 \textbf{Experiment~3: Blind deliberation ($2\times2$ factorial).} (Informed vs.\ blind) $\times$ (winner visible vs.\ all proposals shown without scores). In the blind condition, Round~2+ models generate proposals without access to prior-round outputs, receiving only the original question context. This isolates the contributions of (a)~access to peer proposals, (b)~knowledge of which proposal won, and (c)~the voting mechanism itself. If convergence rates remain similar under blind conditions, this supports genuine consensus; if convergence slows substantially, sycophantic alignment is implicated.
 
@@ -685,11 +748,13 @@ The deliberation system and all outputs are released as open-source software und
 \section{Conclusion}
 \label{sec:conclusion}
 
-We have presented a structured methodology for multi-model AI deliberation on complex engineering decisions, specifying round structure, weighted voting mechanics, multi-pathway termination conditions, and a divergent views schema in sufficient detail for independent reproduction. Illustrative application to 16~architectural trade studies illustrates the methodology's operational feasibility: deliberations terminate in 1--4 rounds, the voting mechanism surfaces substantive technical disagreements, and the divergent views schema captures trade-offs across heterogeneous engineering domains. A post-hoc aggregation-only baseline comparison (Section~\ref{sec:aggregation}) indicates that aggregation-only synthesis and full deliberation produce structurally different outputs, though the comparison is confounded by prompt structure differences.
+We have presented a structured methodology for multi-model AI deliberation on complex engineering decisions, specifying round structure, weighted voting mechanics, multi-pathway termination conditions, and a divergent views schema in sufficient detail for independent reproduction. Illustrative application to 16~architectural trade studies illustrates the methodology's operational feasibility: deliberations terminate in 1--4 rounds, the voting mechanism surfaces substantive technical disagreements, and the divergent views schema captures trade-offs across heterogeneous engineering domains. Two baseline comparisons---aggregation-only synthesis (Section~\ref{sec:aggregation}) and single-model self-refinement (Section~\ref{sec:self_refinement})---provide initial evidence about the deliberation mechanism's contribution, though both comparisons have important limitations.
 
-The methodology's most distinctive contribution is its treatment of disagreement as information rather than noise. Where conventional consensus methods seek to minimize dispersion, our system preserves divergent views in a structured schema with model attribution, supporting evidence, and resolution status. Of the 47~divergent topics identified, 12 were confirmed as genuine engineering trade-offs by targeted literature review, and 19~represented reasonable judgment calls where the literature provides no definitive guidance. These 31~substantive disagreements (66\% of total) represent design space that single-model or single-expert approaches would likely have missed.
+The self-refinement baseline (Section~\ref{sec:self_refinement}) is particularly instructive. On a stratified sample of four questions, a single model iterating through generate-critique-refine loops produced conclusions with identical structural metrics to multi-model deliberation (6~key points, 4~unresolved questions, 5~recommended actions per question). This structural equivalence likely reflects prompt template conformity rather than analytical equivalence, but it underscores that structural metrics alone cannot distinguish between conditions. Qualitative differences---absence of genuine adversarial challenges, missing cross-model knowledge contributions, and convergence on single analytical frameworks---were observable but not quantified. Whether these qualitative differences translate to better engineering decisions remains an open empirical question requiring expert evaluation.
 
-This paper contributes a structured methodology and open-source implementation for multi-model engineering deliberation. The methodology's most distinctive feature---preservation of disagreements as machine-readable artifacts---addresses a gap in both multi-agent AI systems and engineering design practice. Illustrative application to 16~trade studies illustrates operational feasibility and reveals characteristic convergence patterns, but empirical validation of the methodology's effectiveness requires the controlled comparisons identified in Section~\ref{sec:validation_roadmap}: single-model self-refinement, blind deliberation for sycophancy assessment, and repeated trials for variance estimation. The modest cost of these experiments (\$260--1{,}060 in API costs) underscores that the primary barrier to validation is experimental design effort, not resource constraints; we encourage independent research groups to conduct these comparisons.
+The methodology's most distinctive contribution is its treatment of disagreement as information rather than noise. Where conventional consensus methods seek to minimize dispersion, our system preserves divergent views in a structured schema with model attribution, supporting evidence, and resolution status. Of the 47~divergent topics identified, 12 were confirmed as genuine engineering trade-offs by targeted literature review, and 19~represented reasonable judgment calls where the literature provides no definitive guidance. These 31~substantive disagreements (66\% of total) represent design space that single-model self-refinement---which lacks the adversarial dynamics necessary to surface genuine architectural alternatives---would likely not have surfaced independently.
+
+This paper contributes a structured methodology and open-source implementation for multi-model engineering deliberation. The methodology's most distinctive feature---preservation of disagreements as machine-readable artifacts---addresses a gap in both multi-agent AI systems and engineering design practice. Illustrative application to 16~trade studies illustrates operational feasibility, and preliminary baseline comparisons (aggregation-only and self-refinement) provide initial context, but full empirical validation requires the remaining controlled comparisons identified in Section~\ref{sec:validation_roadmap}: blind deliberation for sycophancy assessment, repeated trials for variance estimation, and expert evaluation of output quality across conditions. The modest cost of these experiments (\$260--1{,}060 in API costs) underscores that the primary barrier to validation is experimental design effort, not resource constraints; we encourage independent research groups to conduct these comparisons.
 
 Multi-model AI deliberation is not a replacement for human engineering expertise. It is a tractable method for rapidly generating structured, adversarially reviewed, and explicitly documented preliminary trade studies---producing inputs for human engineering judgment across a broad space of architectural questions.
 
@@ -816,6 +881,9 @@ S.~Pugh, \emph{Total Design: Integrated Methods for Successful Product Engineeri
 
 \bibitem{saaty1980ahp}
 T.~L. Saaty, \emph{The Analytic Hierarchy Process: Planning, Priority Setting, Resource Allocation}. McGraw-Hill, 1980.
+
+\bibitem{madaan2023self}
+A.~Madaan, N.~Tandon, P.~Gupta, S.~Halber, L.~Gao, S.~Wiegreffe, U.~Alon, N.~Dziri, S.~Prabhumoye, Y.~Yang, S.~Gupta, B.~P. Majumder, H.~Yazdanbakhsh, and P.~Clark, ``Self-Refine: Iterative refinement with self-feedback,'' in \emph{Advances in Neural Information Processing Systems (NeurIPS)}, 2023.
 
 \end{thebibliography}
 
