@@ -309,6 +309,8 @@ delivered still fits the stated 15–30% end-to-end range (it needs 20.6%). The 
 the rq-2-20 table do not match 35% either (Conservative implies 25%, Aggressive 50%).
 *Film:* uses 4.9 TW gross and 1 TW delivered.
 
+**Update 2026-12-23.** `content.ts` now says 4.9 TW gross. Delivered power is restated in CI-36. The consensus text of rq-2-20 is unchanged; a dated note was added to the question.
+
 ### CI-33 · No BOM item for the link to Earth — `phase-2` · open
 Phase 2 promises 1 TW to Earth, but no item covers relay stations or ground receivers. rq-2-20
 prices ~1,000 receivers at $2–5T, 5–13× the whole Phase 2 BOM ($0.375T). The specs that put
@@ -316,10 +318,14 @@ microwave arrays on each collector do not close at 0.7 AU: 5.8 GHz over 0.3–1.
 apertures of ~75–180 km at both ends. *Film:* optical to a relay, microwave to the ground, with
 the relay labelled "not yet in the parts list".
 
+**Update 2026-12-23.** Relays and ground stations are now *proposed* items (bom-2-4, bom-2-5), outside the phase total until the panel has assessed them (`reconciliation/phase-2/findings.yaml`, P2-F02).
+
 ### CI-34 · Earth delivery is in Phase 2 or in Phase 3+ — rq-1-11, rq-2-20 · open
 rq-1-11 concludes Earth delivery is "Phase 3+", at ~10,000+ units. rq-2-20 and the Phase 2
 objectives put 100 GW at ~10,000 units and 1 TW at 100,000, both inside Phase 2. The unit counts
 agree; the phase labels do not. *Film:* follows rq-2-20.
+
+**Update 2026-12-23.** Both conclusions name about the same unit count. The plan keeps Earth delivery in Phase 2 and states thresholds in delivered power. Put to the panel as P2-F05.
 
 ### CI-35 · Phase 1 waits for all of Phase 0 without needing its product — `phase-1` · open
 `content.ts` makes Phase 1 depend on Phase 0, so the timeline starts it when 0B ends. The
@@ -327,3 +333,39 @@ assembly-node consensus uses Earth-made feedstock in Phase 1, the first 1,000–
 Earth-made, and 0B is a gated option producing Fe-Ni only (D-01). An overlap looks possible; how
 much, and what Phase 1 does need from 0A, is an open question. *Explorer and film:* keep the
 sequential nominal dates.
+
+**Update 2026-12-23.** Registered as rq-1-52 with three options and a proposed bet: design work and an Earth-made pilot from year 4, node launch after KDP-0B. Nominal dates in the explorer are unchanged.
+
+## Found in the BOM and plan review (2026-12-23)
+
+Models in `publications/scripts/{power_link,swarm_buildup,lunar_catch}_model.py`; results in
+`publications/data/phase12-gaps/results.json`; plan in `reconciliation/PLAN-2026-12.md`.
+
+### CI-36 · Link efficiency assumed for Phase 2 is higher than a stage-by-stage chain gives — `phase-2` · open
+rq-2-20 uses 15–30% and rq-1-11 2.7–10.6%. One laser hop plus one microwave hop gives 11–16%
+(P10–P90), so 100,000 collectors deliver 0.5–0.8 TW and 1 TW needs 130,000–190,000. Most stage
+ranges are judgement. *BOM:* quantity left at 100,000, shortfall stated in the description.
+
+### CI-37 · The ±50 km catch zone does not fit a throw to Sun–Earth L1 — `bom-1-5` · open
+Claude's 2.4 km/s design aims at Sun–Earth L1; the consensus asks for a ±50 km zone. That zone
+allows 4.5 cm/s of launch-speed error for a two-day flight to Earth–Moon L2 but 0.04–1.2 cm/s to
+Sun–Earth L1. *Explorer:* the proposed catcher is shown at Earth–Moon L2 distance.
+
+### CI-38 · The mass drivers have no cargo in Phase 1 — `bom-1-5`, `bom-1-1` · open
+All 1,000 Phase 1 collectors weigh 0.07–1.9 kt at the models' unit masses and are made on Earth.
+One driver throws 8.8–31.5 kt a year. See rq-1-53.
+
+### CI-39 · Factory count is not stated, and wear sets a floor — `bom-2-3` · open
+Five factories copy themselves; no spec says how many there should be in the end. With collectors
+lasting 10–25 years, about 530 factories are needed just to keep 1 TW running. `film/PHASING.md`
+said factory growth was probably not the limit; it left out wear and is corrected. See rq-2-34.
+
+### CI-40 · Coordinator spacecraft are specified but in no parts list — `bom-1-7`, `bom-2-1` · open
+The collector consensus has "Shepherd" craft for every 1,000–5,000 collectors (20–100 for Phase 2).
+bom-1-7 covers only the 0.45–2.1 kg box on each collector.
+
+### CI-41 · Collectors output DC, and nothing on them can send it — `bom-2-1` · open
+The consensus separates collecting from transmitting. Cables cannot bridge 10–50 km spacing, and a
+collecting station in the swarm drops the link to about 3%. The remaining option, the collector as a
+240 m wide laser emitter, is unproven. See rq-2-6 and rq-2-36. *Explorer and film:* light leaves the
+collector directly.

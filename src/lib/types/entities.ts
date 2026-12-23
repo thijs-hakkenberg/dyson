@@ -27,7 +27,8 @@ export type QuestionType =
 	| 'simulation' // Computational modeling
 	| 'engineering-decision' // Design tradeoff analysis
 	| 'discussion' // Stakeholder consensus building
-	| 'analysis'; // Quantitative analysis, calculations
+	| 'analysis' // Quantitative analysis, calculations
+	| 'programme-trade'; // A bet: options, trade axes, a proposed position and when to revisit it
 
 // Question slug type
 export type QuestionSlug = string;

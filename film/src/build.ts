@@ -1,8 +1,6 @@
 /** Geometry for the film. Spacecraft come from the explorer's element models (true size, metres). */
 import * as T from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
-import { ELEMENT_MODELS } from '$explore/core/models';
-import { buildElement } from '$explore/scene/models/build';
 import { clamp, smooth } from './camera';
 
 export function rng(seed: number) {
@@ -33,30 +31,6 @@ export function fbm(x: number, y: number, z: number, oct = 5) {
 	return s;
 }
 
-export function element(bomId: string): T.Group {
-	const m = ELEMENT_MODELS.find((e) => e.bomId === bomId);
-	if (!m) throw new Error('no element model ' + bomId);
-	const g = buildElement(m);
-	g.traverse((o) => { o.castShadow = o.receiveShadow = (o as T.Mesh).isMesh && !((o as T.Mesh).material as T.Material).transparent; });
-	return g;
-}
-export const sizeOf = (bomId: string) => ELEMENT_MODELS.find((e) => e.bomId === bomId)!.params.size;
-
-/** Children fly in one after another and lock into place. */
-export function assembler(g: T.Group, spread: number, seed = 1) {
-	const r = rng(seed);
-	const parts = g.children.map((c) => ({ c, p: c.position.clone(), q: c.quaternion.clone(), s: c.scale.clone(), dir: new T.Vector3(r() - 0.5, r() - 0.5, r() - 0.5).normalize(), ax: new T.Vector3(r() - 0.5, r() - 0.5, r() - 0.5).normalize(), k: r() }));
-	const n = parts.length;
-	return (f: number) => {
-		parts.forEach((p, i) => {
-			const a = clamp(f * 1.35 - (i / n) * 1.0, 0, 0.35) / 0.35;
-			const e = smooth(0, 1, a);
-			p.c.visible = a > 0.001;
-			p.c.position.copy(p.p).addScaledVector(p.dir, (1 - e) * spread * (0.6 + p.k));
-			p.c.quaternion.copy(p.q).multiply(new T.Quaternion().setFromAxisAngle(p.ax, (1 - e) * 1.6));
-		});
-	};
-}
 
 /** Instanced copy of a model, one InstancedMesh per material. */
 export function instanced(g: T.Group, count: number): { group: T.Group; set: (i: number, m: T.Matrix4) => void; commit: (n: number) => void } {
@@ -165,65 +139,6 @@ export function asteroid(R: number) {
 	return grp;
 }
 
-/** Hex collector whose six petals fold out from a closed bud. 50,000 m², 277 m corner to corner. */
-export const HEX_R = Math.sqrt((2 * 5e4) / (3 * Math.sqrt(3)));
-export function collectorBud() {
-	const g = new T.Group();
-	const L = HEX_R;
-	const src = element('bom-2-1');
-	let pv: T.Material | null = null, foil: T.Material | null = null, hull: T.Material | null = null;
-	src.traverse((o) => { const m = o as T.Mesh; if (!m.isMesh) return; const s = m.material as T.MeshStandardMaterial; if (s.map) pv = s; else if (s.metalness > 0.8) foil ??= s; else hull ??= s; });
-	const petals: T.Group[] = [];
-	for (let i = 0; i < 6; i++) {
-		const a = (i / 6) * Math.PI * 2, w = Math.PI / 6;
-		const hinge = new T.Group();
-		hinge.rotation.y = -a;
-		const arm = new T.Group();
-		arm.position.x = 6;
-		const geo = new T.BufferGeometry();
-		const N = 14, P: number[] = [], U: number[] = [], I: number[] = [];
-		const ap = L * Math.cos(w) - 6;
-		for (let y = 0; y <= N; y++) for (let x = 0; x <= N; x++) {
-			const rr = (y / N) * ap, half = (rr + 6) * Math.tan(w);
-			const zz = (x / N - 0.5) * 2 * half;
-			P.push(rr, 0, zz); U.push(rr / 9, zz / 9);
-			if (x < N && y < N) { const k = y * (N + 1) + x; I.push(k, k + 1, k + N + 1, k + 1, k + N + 2, k + N + 1); }
-		}
-		geo.setAttribute('position', new T.Float32BufferAttribute(P, 3));
-		geo.setAttribute('uv', new T.Float32BufferAttribute(U, 2));
-		geo.setIndex(I);
-		geo.computeVertexNormals();
-		const sheet = new T.Mesh(geo, pv!);
-		sheet.castShadow = sheet.receiveShadow = true;
-		arm.add(sheet);
-		for (const s of [-1, 0, 1]) {
-			const l = s ? ap / Math.cos(w) : ap;
-			const b = new T.Mesh(new T.CylinderGeometry(0.35, 0.5, l, 6), hull!);
-			b.rotation.z = -Math.PI / 2;
-			b.position.set(l / 2, 0.4, 0);
-			const p = new T.Group();
-			p.rotation.y = -s * w;
-			p.position.z = s * 6 * Math.tan(w);
-			p.add(b);
-			arm.add(p);
-		}
-		hinge.add(arm);
-		g.add(hinge);
-		petals.push(arm);
-	}
-	const hub = new T.Mesh(new T.CylinderGeometry(7.5, 7.5, 6, 6), foil!);
-	hub.position.y = -2;
-	hub.castShadow = true;
-	g.add(hub);
-	return {
-		group: g,
-		open: (f: number) => petals.forEach((p, i) => {
-			const e = smooth(0, 1, clamp(f * 1.4 - (i % 2) * 0.22 - i * 0.03, 0, 1));
-			p.rotation.z = (1 - e) * -1.5 + Math.sin(e * Math.PI) * 0.05;
-			p.scale.set(0.35 + 0.65 * e, 1, 0.16 + 0.84 * e);
-		})
-	};
-}
 
 /** Two-stage rocket, 121 m tall, with a service tower. Size class of today's largest launchers. */
 export function rocket() {

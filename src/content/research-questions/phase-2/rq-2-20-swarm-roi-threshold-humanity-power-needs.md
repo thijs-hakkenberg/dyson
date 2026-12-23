@@ -4,7 +4,7 @@ slug: "swarm-roi-threshold-humanity-power-needs"
 title: "Swarm operational threshold for meeting humanity's energy needs"
 questionType: "discussion"
 priority: "critical"
-status: "open"
+status: "investigating"
 sourcePhase: "phase-2"
 sourceBOMItemId: "bom-2-1"
 sourceBOMItemSlug: "collector-satellites"
@@ -88,3 +88,8 @@ Each definition implies a different threshold.
 6. **Phase 2 vs. Phase 3 Boundary Definition**: Determine whether the ROI threshold falls within Phase 2 (100,000 units) or requires Phase 3 expansion. If Phase 2 completion is insufficient to meet threshold, what unit count marks the transition, and how does this inform Phase 3 scale targets?
 
 7. **Break-Even Timeline Estimation**: Given projected construction rates (units/year), transmission efficiency trajectory, and demand growth, estimate the calendar year at which the swarm first meets 10%, 50%, and 100% of contemporary demand. This timeline defines the "payback period" for project investment.
+
+
+## Results so far
+
+2026-12-23: 100,000 reference collectors make 4.9 TW, not 9.5 (CI-32). At the 11–16% link of rq-2-23 they deliver 0.5–0.8 TW, so Tier 2 (1 TW) needs 130,000–190,000. Tier 1 (100 GW) needs 13,000–19,000 rather than about 10,000. With Tier 1 in Phase 2, this question's answer stands on when Earth gets power, and the "Phase 3+" label in rq-1-11 refers to the same unit count.

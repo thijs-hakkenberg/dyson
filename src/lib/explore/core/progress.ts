@@ -17,7 +17,12 @@ const STAGES: Record<string, [number, number]> = {
 	'bom-0-13': [0.45, 0.8], // receiving node before the first product arrives
 	'bom-1-4': [0, 0.3], // assembly node before collectors
 	'bom-1-5': [0.05, 0.45],
-	'bom-1-1': [0.2, 1]
+	'bom-1-1': [0.2, 1],
+	// Proposed items (services/proposed-bom.ts)
+	'bom-1-8': [0.1, 0.5],
+	'bom-1-9': [0.2, 0.55],
+	'bom-2-4': [0.1, 0.9],
+	'bom-2-5': [0, 0.9]
 };
 
 export function itemProgress(bomId: string, phaseId: string, year: number): number {

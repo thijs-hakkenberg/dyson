@@ -1,7 +1,6 @@
-/** Hero spacecraft shared between scenes. All in metres. */
+/** Spacecraft and robots shared by the explorer and the film. All in metres. */
 import * as T from 'three';
-import { Kit, Limb, M } from './kit';
-import { mix, smooth, type V3 } from './camera';
+import { Kit, Limb, M, mix, smooth, type V3 } from './kit';
 
 /** Sealed canister for feed or product, standing on its base: 1.1 m across, 1.5 m tall. */
 export function canister(band: 'orange' | 'lampB' | 'copper' = 'orange', seg = 1) {

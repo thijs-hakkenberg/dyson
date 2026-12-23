@@ -17,7 +17,8 @@ export type Anchor =
 	/** Heliocentric band between two radii (AU), near the ecliptic */
 	| { kind: 'band'; rMin: number; rMax: number; thicknessDeg?: number }
 	| { kind: 'lagrange'; body: PlanetId; point: LagrangePoint }
-	| { kind: 'body'; body: PlanetId | 'moon' }
+	/** At a body: on its surface, or `altKm` above it */
+	| { kind: 'body'; body: PlanetId | 'moon'; altKm?: number }
 	/** Attached to N highest-value objects of the synthetic NEA population */
 	| { kind: 'nea'; count: number }
 	| { kind: 'shells'; layers: { rAU: number; tempK: number }[] }
@@ -335,6 +336,26 @@ export const PLACEMENTS: Placement[] = [
 		alternatives: [],
 		visual: 'none'
 	},
+	{
+		bomId: 'bom-1-8',
+		slug: 'lunar-feedstock-plant',
+		phaseId: 'phase-1',
+		anchor: { kind: 'body', body: 'moon' },
+		baselineModels: [],
+		note: 'Proposed, no model consensus. At the breech of each lunar mass driver.',
+		alternatives: [],
+		visual: 'marker'
+	},
+	{
+		bomId: 'bom-1-9',
+		slug: 'cargo-catcher',
+		phaseId: 'phase-1',
+		anchor: { kind: 'body', body: 'moon', altKm: 64_500 },
+		baselineModels: [],
+		note: 'Proposed, no model consensus. Shown at the distance of Earth–Moon L2, ~64,500 km from the Moon (direction not to scale). A catch straight at Sun–Earth L1 needs roughly ten times better launch accuracy.',
+		alternatives: [],
+		visual: 'marker'
+	},
 	// ── Phase 2 ────────────────────────────────────────────────────────────
 	{
 		bomId: 'bom-2-1',
@@ -379,6 +400,26 @@ export const PLACEMENTS: Placement[] = [
 		note: 'Self-replicating facilities; location not fixed in consensus.',
 		alternatives: [],
 		visual: 'none'
+	},
+	{
+		bomId: 'bom-2-4',
+		slug: 'power-relay-stations',
+		phaseId: 'phase-2',
+		anchor: { kind: 'body', body: 'earth', altKm: 35_786 },
+		baselineModels: [],
+		note: 'Proposed, no model consensus. Geostationary altitude; rq-1-11 also names Sun–Earth L1, where a 5.8 GHz link to the ground would need antennas of ~14 km at both ends.',
+		alternatives: [],
+		visual: 'marker'
+	},
+	{
+		bomId: 'bom-2-5',
+		slug: 'ground-receiving-stations',
+		phaseId: 'phase-2',
+		anchor: { kind: 'body', body: 'earth' },
+		baselineModels: [],
+		note: 'Proposed, no model consensus. ~1,000 sites worldwide; one marker stands for all.',
+		alternatives: [],
+		visual: 'marker'
 	},
 	// ── Phase 3a — Matrioshka Brain ────────────────────────────────────────
 	{

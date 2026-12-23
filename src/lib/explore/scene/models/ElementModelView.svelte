@@ -11,7 +11,9 @@
 	import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 	import { onDestroy } from 'svelte';
 	import WbLabel from '../workbench/WbLabel.svelte';
-	import { buildElement, disposeTree, extent, ghostify } from './build';
+	import { buildElement, designOf, disposeTree, extent, ghostify, structureBox } from './build';
+	import { renewMats } from './kit';
+	import type { Callout } from './designs';
 	import { formatLength, ghostLineup, niceLength, type ElementModel } from '../../core/models';
 	import { MODEL_COLORS } from '../../core/theme';
 
@@ -40,41 +42,60 @@
 	// ── Main model ─────────────────────────────────────────────────────────
 	const built = $derived.by(() => {
 		const obj = buildElement(model);
-		const ext = extent(obj) || model.params.size;
+		const size = structureBox(obj).getSize(new Vector3());
+		const ext = Math.max(size.x, size.y, size.z) || model.params.size;
 		const s = target / ext; // scene units per metre
 		const g = new Group();
 		obj.scale.setScalar(s);
 		g.add(obj);
-		return { group: g, obj, s, ext };
+		return { group: g, obj, s, ext, callouts: obj.userData.callouts as Callout[] };
 	});
 
 	// ── Ghost line-up (full mode) ─────────────────────────────────────────
 	const ghosts = $derived.by(() => {
 		if (mode !== 'full') return [];
 		const slots = ghostLineup(model, target);
-		let x = target * 0.75;
+		let x = -target * 0.45;
 		return slots.map((slot) => {
 			const v = slot.variant;
-			const obj = v.archetype
-				? buildElement(model, { size: v.size, ...v.params }, v.archetype)
-				: buildElement(model, { ...model.params, ...v.params, size: v.size });
+			const obj = buildElement(model, { size: v.size }, v.like);
 			const ext = extent(obj) || slot.variant.size;
 			const k = slot.sceneSize / ext;
 			obj.scale.setScalar(k);
 			ghostify(obj, slot.variant.model ? MODEL_COLORS[slot.variant.model] : '#94a3b8');
 			const w = Math.max(slot.sceneSize, target * 0.08);
-			x += w / 2 + target * 0.15;
-			const pos: [number, number, number] = [x, 0, -target * 0.25];
+			x += w / 2 + target * 0.1;
+			const pos: [number, number, number] = [x, 0, -target * 0.9 - slot.sceneSize * 0.5];
 			x += w / 2;
 			return { slot, obj, pos, w };
 		});
 	});
 
+	// ── Close-up of a part too small to see on the whole ──────────────────
+	const detail = $derived.by(() => {
+		const d = mode === 'full' ? designOf(model.bomId).detail : undefined;
+		if (!d) return null;
+		renewMats();
+		const obj = d.build(), box = structureBox(obj), size = box.getSize(new Vector3()), ext = Math.max(size.x, size.y, size.z);
+		const s = (target * 0.8) / ext, group = new Group();
+		obj.position.copy(box.getCenter(new Vector3())).multiplyScalar(-s);
+		obj.scale.setScalar(s);
+		group.add(obj);
+		return { group, label: d.label, sub: `close-up · ${formatLength(ext)} across` };
+	});
+
 	onDestroy(() => {
+		if (detail) disposeTree(detail.group);
 		disposeTree(built.group);
 		for (const g of ghosts) disposeTree(g.obj);
 	});
 	let prevBuilt: Group | null = null;
+	let prevDetail: Group | null = null;
+	$effect(() => {
+		const g = detail?.group ?? null;
+		if (prevDetail && prevDetail !== g) disposeTree(prevDetail);
+		prevDetail = g;
+	});
 	let prevGhosts: { obj: import('three').Object3D }[] = [];
 	$effect(() => {
 		const g = built.group;
@@ -119,13 +140,22 @@
 <T.Group bind:ref={turn}>
 	<T is={built.group} />
 	{#if mode === 'full'}
-		{#each model.callouts as c (c.label)}
-			<T.Group position={[c.at[0] * built.ext * built.s, c.at[1] * built.ext * built.s, c.at[2] * built.ext * built.s]}>
-				<WbLabel id="callout:{c.label}" label={c.label} color="#e2e8f0" selected={false} onpick={() => {}} />
+		{#each built.callouts as [label, p] (label)}
+			<T.Group position={[p[0] * built.s, p[1] * built.s, p[2] * built.s]}>
+				<WbLabel id="callout:{label}" {label} color="#e2e8f0" selected={false} onpick={() => {}} />
 			</T.Group>
 		{/each}
 	{/if}
 </T.Group>
+
+{#if detail}
+	<T.Group position={[-target * 1.15, 0, 0]}>
+		<T.Group rotation={[0.35, -0.5, 0]}><T is={detail.group} /></T.Group>
+		<T.Group position={[0, -target * 0.5, 0]}>
+			<WbLabel id="detail" label={detail.label} sub={detail.sub} color="#e2e8f0" selected={false} onpick={() => {}} />
+		</T.Group>
+	</T.Group>
+{/if}
 
 {#if bar}
 	<T is={bar.line} />
