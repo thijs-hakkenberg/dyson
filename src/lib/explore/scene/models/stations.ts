@@ -75,13 +75,24 @@ export function wheelRover(bodyL: number) {
 
 /** Bucket-wheel digger, working towards +x. */
 export function digger() {
-	const dig = wheelRover(5); { const k = new Kit(); k.box('white', 2.6, 1.3, 1.9, [-1, 2, 0]); k.box('orange', 2.62, 0.16, 1.92, [-1, 2.45, 0]); k.box('graphite', 0.1, 0.5, 1.3, [0.31, 2.2, 0]); k.cyl('steel', 0.05, 1.6, [-2, 3.2, 0.6]); k.box('white', 0.4, 0.22, 0.3, [-2, 4.05, 0.6]); k.box('pv', 2.4, 0.05, 1.9, [-1, 2.75, 0], [0, 0, 0.12], 0); for (const s of [-1, 1]) { k.box('white', 4.2, 0.3, 0.16, [2.9, 1.75, s * 0.95], [0, 0, 0.12]); k.box('lampW', 0.1, 0.18, 0.3, [0.35, 2.7, s * 0.7], undefined, 0); } k.box('steel', 5.2, 0.12, 0.9, [-3.6, 2.6, -0.2], [0, 0, -0.42]); for (const s of [-1, 1]) k.box('grey', 5.2, 0.3, 0.06, [-3.6, 2.72, -0.2 + s * 0.45], [0, 0, -0.42]); dig.g.add(k.build()); }
+	const dig = wheelRover(5); { const k = new Kit(); k.box('white', 2.6, 1.3, 1.9, [-1, 2, 0]); k.box('orange', 2.62, 0.16, 1.92, [-1, 2.45, 0]); for (let i = 0; i < 5; i++) k.box('grey', 0.05, 0.05, 1.2, [0.32, 1.75 + i * 0.14, 0], undefined, 0); for (const z of [-0.2, 0.2]) k.cyl('graphite', 0.07, 0.08, [-1.78, 4.05, 0.6 + z * 0.5], 'x'); k.cyl('steel', 0.05, 1.6, [-2, 3.2, 0.6]); k.box('white', 0.4, 0.22, 0.3, [-2, 4.05, 0.6]); k.box('pv', 2.4, 0.05, 1.9, [-1, 2.75, 0], [0, 0, 0.12], 0); for (const s of [-1, 1]) { k.box('white', 4.2, 0.3, 0.16, [2.9, 1.75, s * 0.95], [0, 0, 0.12]); k.box('lampW', 0.1, 0.18, 0.3, [0.35, 2.7, s * 0.7], undefined, 0); } k.box('steel', 5.2, 0.12, 0.9, [-3.6, 2.6, -0.2], [0, 0, -0.42]); for (const s of [-1, 1]) k.box('grey', 5.2, 0.3, 0.06, [-3.6, 2.72, -0.2 + s * 0.45], [0, 0, -0.42]); dig.g.add(k.build()); }
 	const wheel = new T.Group(); { const k = new Kit(); k.cyl('steel', 0.95, 1.5, [0, 0, 0], 'z'); for (const s of [-1, 1]) { k.ring('orange', 1.05, 0.06, [0, 0, s * 0.8], 'z', 40); } for (let i = 0; i < 10; i++) { const a = i * 0.6283; k.box('grey', 0.5, 0.1, 1.5, [Math.cos(a) * 1.15, Math.sin(a) * 1.15, 0], [0, 0, a + 0.5], 0.02); k.box('steel', 0.1, 0.42, 1.5, [Math.cos(a) * 1.3, Math.sin(a) * 1.3, 0], [0, 0, a + 0.1], 0.02); } wheel.add(k.build()); } wheel.position.set(4.9, 1.35, 0); dig.g.add(wheel);
 	return { ...dig, wheel };
 }
-/** Dump hauler with a load of soil. */
+/** Robot cart with a tipping tub of soil: no cab, the same at both ends, steered by cameras and lidar. */
 export function hauler() {
-	const h = wheelRover(4.6), k = new Kit(); k.box('white', 1, 1, 2, [2.3, 1.9, 0]); k.box('lampW', 0.06, 0.12, 1.4, [2.82, 1.8, 0], undefined, 0); for (const s of [-1, 1]) k.box('orange', 3.6, 1, 0.12, [-0.4, 1.95, s * 1.2], [s * 0.2, 0, 0]); k.box('orange', 0.12, 1, 2.3, [1.35, 1.95, 0]); k.box('orange', 0.12, 1, 2.3, [-2.2, 1.95, 0]); h.g.add(k.build()); const heap = new T.Mesh(new T.SphereGeometry(1, 24, 12).scale(1.75, 0.55, 1.15), skin(new T.MeshStandardMaterial({ color: '#4b4844', roughness: 1 }), 'rock', 0.3)); heap.position.set(-0.4, 2.1, 0); heap.castShadow = true; h.g.add(heap);
+	const h = wheelRover(4.6), k = new Kit();
+	k.box('grey', 4.3, 0.22, 1.7, [0, 1.42, 0]); for (const s of [-1, 1]) k.cyl('steel', 0.09, 1.5, [0.9, 1.62, s * 0.7], 'x'); // tipping rams
+	for (const s of [-1, 1]) { k.box('orange', 3.7, 0.95, 0.1, [0, 2.02, s * 1.2], [s * 0.24, 0, 0]); k.box('steel', 3.8, 0.1, 0.16, [0, 2.48, s * 1.31]); k.box('orange', 0.1, 0.95, 2.3, [s * 1.85, 2.02, 0], [0, 0, -s * 0.2]); k.box('steel', 0.16, 0.1, 2.66, [s * 1.95, 2.48, 0]); for (const x of [-1.2, -0.4, 0.4, 1.2]) k.box('steel', 0.08, 0.9, 0.08, [x, 2.0, s * 1.28], [s * 0.24, 0, 0]); }
+	for (const s of [-1, 1]) { // a flat sensor bar at each end
+		k.box('white', 0.34, 0.3, 1.9, [s * 2.3, 1.32, 0]); k.box('haz', 0.08, 0.16, 1.7, [s * 2.5, 1.12, 0], undefined, 0.01);
+		for (const z of [-0.72, 0.72]) { k.cyl('graphite', 0.085, 0.08, [s * 2.5, 1.36, z], 'x'); k.cyl('steel', 0.1, 0.05, [s * 2.47, 1.36, z], 'x'); k.box('lampW', 0.03, 0.07, 0.24, [s * 2.48, 1.36, z * 0.62], undefined, 0); }
+		k.cyl('graphite', 0.13, 0.15, [s * 2.3, 1.56, 0]); k.cyl('steel', 0.14, 0.04, [s * 2.3, 1.66, 0]); // lidar
+	}
+	k.cyl('steel', 0.035, 1.5, [-2.3, 2.2, 0.82]); k.box('white', 0.2, 0.12, 0.34, [-2.3, 2.98, 0.82]); for (const z of [-0.1, 0.1]) k.cyl('graphite', 0.045, 0.05, [-2.18, 2.98, 0.82 + z], 'x'); k.cyl('steel', 0.012, 0.6, [-2.3, 3.3, 0.72]); k.ball('lampA', 0.05, [-2.3, 3.1, 0.95]); // camera mast
+	k.box('white', 0.9, 0.42, 0.24, [0, 1.12, 1.02]); k.box('rad', 0.9, 0.36, 0.03, [0, 1.12, -1.02], undefined, 0); // battery and radiator
+	h.g.add(k.build());
+	const heap = new T.Mesh(new T.SphereGeometry(1, 24, 12).scale(1.85, 0.5, 1.2), skin(new T.MeshStandardMaterial({ color: '#4b4844', roughness: 1 }), 'rock', 0.3)); heap.position.set(0, 2.25, 0); heap.castShadow = true; h.g.add(heap);
 	return h;
 }
 /** Packing hall: hopper, press, furnace, banding ring, loading gantry. Open on the +z side. */

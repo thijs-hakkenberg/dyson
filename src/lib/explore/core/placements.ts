@@ -538,7 +538,7 @@ export const PLACEMENTS: Placement[] = [
 		phaseId: 'phase-3b',
 		anchor: { kind: 'axis', rAU: 1.0 },
 		baselineModels: [],
-		note: 'Caplan-type thermonuclear jet on the thrust axis. Position and jet geometry shown schematically.',
+		note: 'Caplan-type thermonuclear jet on the thrust axis, on the side opposite the mirror. Position and jet geometry shown schematically.',
 		alternatives: [],
 		visual: 'jet'
 	},

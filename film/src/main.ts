@@ -5,11 +5,16 @@ import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 import { add, mul, viewAt, type V3 } from './camera';
-import { DURATION, FPS, KEYS } from './story';
-import { createWorld } from './world';
-import { drawHud } from './hud';
+
+/** One module per film; ?film= picks it */
+const films = {
+	swarm: async () => ({ ...(await import('./story')), ...(await import('./world')), ...(await import('./hud')) }),
+	matrioshka: () => import('./concept/matrioshka'),
+	engine: () => import('./concept/engine')
+};
 
 const q = new URLSearchParams(location.search);
+const { DURATION, FPS, KEYS, createWorld, drawHud } = await films[(q.get('film') ?? 'swarm') as keyof typeof films]();
 const W = Number(q.get('w') ?? 1920), H = Math.round((W * 9) / 16);
 const renderer = new T.WebGLRenderer({ antialias: false, logarithmicDepthBuffer: true, powerPreference: 'high-performance', preserveDrawingBuffer: true });
 renderer.setSize(W, H, false);

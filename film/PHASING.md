@@ -6,7 +6,7 @@ Checked before making the film, because its order and counters depend on it. Ari
 
 | # | Finding | Evidence | In the film |
 |---|---------|----------|-------------|
-| 1 | **Phase 2 output is overstated about 2×.** 50,000 m² at 0.7 AU and 35% is 48.6 MW per unit, so 100,000 units make 4.9 TW, not 9.5 TW. | rq-2-20, `content.ts` bom-2-1 | Uses 4.9 TW and, since the second cut, 0.5 TW delivered: 10.3% end to end, the median of the emitter model (rq-2-36). The first cut said 1 TW. |
+| 1 | **Phase 2 output is overstated about 2×.** 50,000 m² at 0.7 AU and 35% is 48.6 MW per unit, so 100,000 units make 4.9 TW, not 9.5 TW. | rq-2-20, `content.ts` bom-2-1 | Uses 4.9 TW at the collectors and 0.32 TW delivered: 6.5%, counting heat and every stage of the link (rq-2-37). Earlier cuts said 1 TW, then 0.5 TW. The same study finds that arrays in geostationary orbit deliver more per m² of film. |
 | 2 | **The link to Earth is missing from the parts list.** At 0.3–1.7 AU, 5.8 GHz needs apertures of about 75–180 km at both ends; units are 0.28 km. Optical links to relays, then microwave to the ground, do close (about 0.3–0.8 km, then about 2 km). No BOM item covers relays, or the ~1,000 ground stations rq-2-20 prices at $2–5T, against $0.375T for all of Phase 2. | rq-1-11, rq-2-20 | Shows a relay. Relays and ground stations joined the parts list provisionally on 2026-12-23 (D-06). |
 | 3 | **Two conclusions disagree on when Earth gets power.** rq-1-11 says Phase 3+; rq-2-20 and the Phase 2 objectives say 1 TW by the end of Phase 2. Both put the switch near 10,000 units, which is inside Phase 2. | both conclusions | Follows rq-2-20. |
 | 4 | **Phase 1 does not depend on asteroid metal.** The node starts on Earth-made feedstock and the first 1,000–2,000 units are Earth-made, but the timeline starts Phase 1 only when all of Phase 0 ends. 0B is a gated option that makes iron-nickel, not solar cells. Phase 1 could overlap Phase 0; how much is open. | bom-1-4 consensus, D-01 | Asteroid work is shown as a pathfinder and an option. |
@@ -32,8 +32,30 @@ The first cut did not match the specification in three places. Now the plant has
 - Points are enlarged, and beams and swarm glow are made visible. A real collector would be around magnitude 20, far too faint to see.
 - One hillside, one town and one relay stand for many. The coast is California's at 34.7° N; the town is invented.
 - Machines are cut open to show the work. Their size follows the specs; their layout, colours and mechanisms are mostly my own design.
+- The asteroid tug leaves in seconds. Its real push is far too weak to see, and its plumes would be fainter. The canisters that fly themselves up to it are invented.
 - The asteroid plant is shown at full production. In the plan that is a gated option.
 - The press, furnace and packing line on the Moon are invented. The specs only give a 100 kg payload and reusable carriers.
 - The mass driver fires every 3.2 s. The spec says 10–30 shots an hour. Packages leaving the track are drawn as streaks.
 - A factory copies itself in seconds, module by module, and collectors stand closer together than they would fly.
 - Orbits are slowed, and the swarm is drawn as 44 orbits filled one after another. Counters follow actual departures.
+- The robot arm that moves the ore canister, and the relay's structure, are my own design. The specs name neither.
+
+## Concept films
+
+Phase 3 has early specifications only, so both films carry a "Concept" mark and end on open questions. Contradictions met on the way are CI-54 to CI-60.
+
+**Matrioshka brain**
+
+- Shell distances follow one of the proposals. Temperatures are calculated, because the specified ones are impossible at those distances (CI-54).
+- Shells are drawn as closed skins with a visible edge. Real ones would be swarms of separate sheets.
+- Shell colours stand for heat; the eye would see nothing. Tiles, sheets, robots and signals are enlarged.
+- Growth from a trillion tiles to full shells takes seconds. It needs 32 doublings and half of Mercury (CI-55).
+- Tile layers are pulled apart to show them, and thicker than specified.
+
+**Stellar engine**
+
+- Uses the specified thrust of 3×10¹⁸ N for 1.3 million years without a pause. Helium alone would give a quarter of that (CI-57); the footnote says so.
+- The mirror cap is drawn as visible points. Each mirror is 100 km across and would be far too small to see.
+- Jets, gas streams and lifting rings are enlarged. The Sun's surface is dimmed by a factor of many thousands.
+- Gliese 710 passes at 0.0636 pc ([Bailer-Jones 2022](https://arxiv.org/abs/2207.06258)). Its direction in the film is made up.
+- Both paths are straight lines: the pull of the galaxy and of the passing star is left out.
