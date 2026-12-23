@@ -60,9 +60,18 @@ float cut(vec2 p){float h=0.;for(int i=0;i<3;i++){float x=abs(p.x-tr[i].x)/.733,
 	const ingots = new Bits(new T.BoxGeometry(1, 1, 1), glowMat(0.8, 0.45), 40); site.add(ingots.o);
 	const arm = new Limb(site, 5.2, 0.16, 'orange', 'white'); { const b = new Kit(); b.cyl('white', 0.5, 0.7, [PX + 1.7, 7.0, 45.2]); b.cyl('orange', 0.34, 0.5, [PX + 1.7, 7.5, 45.2]); site.add(b.build()); }
 	const rack = new T.Group(); { const c = canister('copper'); for (let i = 0; i < 3; i++) for (let j = 0; j < 2; j++) { const o = c.clone(); o.position.set(PX - 1.6 + i * 1.25, Y0 + 0.62, 48.6 + j * 1.3); rack.add(o); } } site.add(rack);
-	// canister on its way from the robot to the plant, on a guide line
-	const flyer = canister(); { const j = new Kit(); j.box('white', 0.9, 0.3, 0.9, [0, 1.75, 0]); for (const x of [-1, 1]) for (const z of [-1, 1]) { j.box('grey', 0.18, 0.18, 0.18, [x * 0.5, 1.75, z * 0.5]); } j.ball('lampA', 0.07, [0, 1.95, 0]); for (const s of [-1, 1]) j.ring('steel', 0.13, 0.03, [s * 0.25, 2.05, 0], 'x'); flyer.add(j.build()); } site.add(flyer);
-	const line = new Strut('steel', 0.022); site.add(line.o);
+	// a two-joint arm on the plant's corner takes canisters out of the robots and sets them in the intake
+	const flyer = canister(); site.add(flyer);
+	const SH = new T.Vector3(PX - 4.6, 13.1, -1.4), reach = new Limb(site, 23, 0.3, 'white', 'white', new T.Group());
+	{ const k = new Kit(), [x, y, z] = [SH.x, SH.y, SH.z]; k.truss('steel', [x, gh(x, z), z], [x, y - 1.5, z], 1.3, 0.07, 1.4); k.cyl('graphite', 1.1, 0.2, [x, gh(x, z) + 0.1, z]); for (const h of [8, 11]) k.truss('steel', [x, h, z], [PX - 2.6, h - 1.2, z + 0.6], 0.6, 0.04, 0.8); k.cyl('white', 0.72, 1.3, [x, y - 0.95, z]); k.cyl('orange', 0.75, 0.2, [x, y - 0.5, z]); k.box('white', 0.7, 0.8, 0.9, [x + 0.9, y - 1, z]); k.box('lampG', 0.03, 0.08, 0.2, [x + 1.27, y - 0.8, z], undefined, 0); site.add(k.build()); }
+	const joint = (r: number) => { const k = new Kit(); k.cyl('orange', r, r * 2.5, [0, 0, 0], 'x'); for (const q of [-1, 1]) { k.cyl('graphite', r * 0.78, 0.08, [q * r * 1.27, 0, 0], 'x'); k.cyl('steel', r * 0.3, 0.12, [q * r * 1.3, 0, 0], 'x'); } const g = k.build(); site.add(g); return g; }, shoulder = joint(0.55), elbow = joint(0.46);
+	shoulder.position.copy(SH);
+	const collars = [0.16, 0.5, 0.84].map(() => { const k = new Kit(); k.cyl('graphite', 0.345, 0.16, [0, 0, 0]); k.box('copper', 0.08, 0.16, 0.08, [0.36, 0, 0]); return [k.build(), k.build()].map((o) => (site.add(o), o)); });
+	const cable = [new Strut('rubber', 0.045), new Strut('rubber', 0.045)]; cable.forEach((c) => site.add(c.o));
+	// wrist and gripper: three jaws close on the canister's rim, two cameras and a lamp watch them
+	const hand = new T.Group(), jaws: T.Group[] = []; { const k = new Kit(); k.cyl('white', 0.3, 0.7, [0, 1.35, 0]); k.cyl('orange', 0.32, 0.14, [0, 1.15, 0]); k.cyl('graphite', 0.24, 0.2, [0, 1.75, 0], 'x'); k.cyl('steel', 0.52, 0.16, [0, 0.92, 0]); k.ring('orange', 0.53, 0.04, [0, 0.92, 0]); for (const q of [-1, 1]) { k.box('white', 0.16, 0.16, 0.26, [q * 0.36, 1.2, 0.2]); k.cyl('graphite', 0.055, 0.06, [q * 0.36, 1.1, 0.26]); } k.box('lampW', 0.12, 0.03, 0.12, [0, 0.83, 0.4], undefined, 0); hand.add(k.build());
+		for (let i = 0; i < 3; i++) { const j = new T.Group(), q = new Kit(); q.box('steel', 0.1, 0.72, 0.2, [0, -0.32, 0]); q.box('orange', 0.18, 0.12, 0.24, [-0.04, -0.66, 0]); q.cyl('graphite', 0.07, 0.26, [0, 0, 0], 'z'); j.add(q.build()); const a = (i * 2 * Math.PI) / 3 + 0.5, p = new T.Group(); p.rotation.y = -a; j.position.set(0.47, 0.86, 0); p.add(j); hand.add(p); jaws.push(j); } } site.add(hand);
+	const REST = new T.Vector3(PX - 7, 18.5, -4), tip = new T.Vector3(), wristAt = new T.Vector3(), along = new T.Vector3(), bend = new T.Vector3(-0.35, 1, -0.25).normalize(), up3 = new T.Vector3(0, 1, 0);
 	const ship = DESIGNS['bom-0-4'].build(); site.add(ship); const sc = scout(); site.add(sc);
 	const lights = [st.light('#ff9a58'), st.light('#fff0dc')];
 
@@ -71,7 +80,12 @@ float cut(vec2 p){float h=0.;for(int i=0;i<3;i++){float x=abs(p.x-tr[i].x)/.733,
 		TR[0][1] = dig + 1.75 * MS;
 		bots.forEach((b, i) => { const z = i === 0 ? dig : dig * 0.8 - 3 - i * 2, x = TR[i][0]; uT.tr.value[i].set(x, z + 1.75 * MS, TR[i][2]); b.o.position.set(x, 0.33, z); b.m.update((z + 30 + i) / MS, t + i, (lx, lz) => (gh(x + lx * MS, z + lz * MS) - 0.33) / MS); b.can.visible = i > 0 || t < S.T.ride[0]; b.an.forEach((a) => a.s.set(new T.Vector3(x + a.x * 1.1 * MS, 0.33 + 0.98 * MS, z + a.z * MS), a.p)); });
 		// canister
-		const cp = S.canisterPos(t); flyer.visible = t >= S.T.ride[0] && t < S.T.ride[1] + 0.05; flyer.position.set(...cp); flyer.scale.setScalar(MS); line.o.visible = t > S.T.ride[0] - 1.5 && t < S.T.ride[1] + 1.5; line.set(new T.Vector3(0.0, 3.1, S.minerZ(S.T.ride[0]) - 0.55 * MS), new T.Vector3(PX, 16.25, 2.4));
+		const [r0, r1] = S.T.ride, cp = S.canisterPos(t), top = 1.5 * MS; flyer.visible = t >= r0 && t < r1 + 0.4; flyer.position.set(...cp); flyer.scale.setScalar(MS);
+		const from = S.canisterPos(Math.max(r0, Math.min(r1, t))), hx = t < r0 ? S.minerZ(t) - 0.4 : from[2]; tip.set(from[0], from[1] + top, hx);
+		tip.lerp(REST, t < r0 ? 1 - smooth(r0 - 4.5, r0 - 0.5, t) : smooth(r1 + 0.5, r1 + 3.5, t)); if (t < r0) tip.y += 1.2 * (1 - smooth(r0 - 1.4, r0 - 0.4, t)) * smooth(r0 - 4.5, r0 - 3, t);
+		hand.position.copy(tip).y -= 0.68; const grip = smooth(r0 - 0.5, r0 - 0.05, t) * (1 - smooth(r1, r1 + 0.4, t)); jaws.forEach((j) => (j.rotation.z = 0.5 * (1 - grip)));
+		wristAt.copy(tip).y += 1.07; reach.set(SH, wristAt, bend); elbow.position.copy(reach.k); const yaw = Math.atan2(wristAt.x - SH.x, wristAt.z - SH.z); for (const g of [shoulder, elbow, hand]) g.rotation.y = yaw;
+		([[SH, reach.k], [reach.k, wristAt]] as const).forEach(([a, b], i) => { along.subVectors(b, a).normalize(); collars.forEach((c, n) => { c[i].position.lerpVectors(a, b, [0.16, 0.5, 0.84][n]); c[i].quaternion.setFromUnitVectors(up3, along); c[i].scale.setScalar(i ? 0.78 : 1); }); cable[i].set(a.clone().addScaledVector(bend, -0.42), b.clone().addScaledVector(bend, i ? -0.3 : -0.42)); });
 		// drums, melter
 		dg.rotation.x = t * 1.1; spin.rotation.x = t * 0.75; more.forEach(([d, r], i) => { d.rotation.x = t * 1.1 + i; r.rotation.x = t * 0.75 + 0.6 * (i + 1); });
 		grains.begin(); const hs = (i: number, s: number) => { const q = Math.sin(i * 127.1 + s * 311.7) * 43758.5453; return q - Math.floor(q); };

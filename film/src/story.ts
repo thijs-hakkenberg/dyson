@@ -54,8 +54,9 @@ export const DRUM: V3 = [PLANT_X, 9.2, 8.4];
 export const MELT: V3 = [PLANT_X, 13.4, 22];
 export const minerZ = (t: number) => -12 + (t - 38) * 0.4;
 export const canisterPos = (t: number): V3 => {
-	const e = smooth(T.ride[0], T.ride[1], t), z0 = minerZ(T.ride[0]) - 0.4;
-	return [mix(0, PLANT_X, e), mix(0.33 + 1.44 * 0.733, 14.2, e), mix(z0, 2.4, e)];
+	const [a, b] = T.ride, z0 = minerZ(a) - 0.4, y0 = 0.33 + 1.44 * 0.733;
+	const lift = smooth(a, a + 1.3, t), swing = smooth(a + 0.9, b - 1.2, t), lower = smooth(b - 1.5, b, t);
+	return [mix(0, PLANT_X, swing), mix(mix(y0, y0 + 2.2, lift), 17.2, swing) - 3 * lower, mix(z0, 2.4, swing)];
 };
 // Moon site: the breech is the origin, the track runs along +x, the Sun is low on −x +z
 export const DL = 3400;
@@ -87,6 +88,11 @@ export const rocketPos = (t: number): V3 => {
 	const h = rocketAlt(t);
 	return site(PAD_W + Math.pow(h / 2.2e5, 1.6) * 2.4e5, PLAIN + 9 + h, PAD_S);
 };
+
+/** Tilt from vertical towards the west, along the direction of flight: a rocket points where it goes. */
+export const rocketTilt = (t: number) => { const h = rocketAlt(t); return h < 1 ? 0 : Math.atan(1.6 * (2.4e5 / 2.2e5) * Math.pow(h / 2.2e5, 0.6)); };
+/** Direction of flight in site axes (west, up, south) */
+export const rocketAxis = (t: number): V3 => [Math.sin(rocketTilt(t)), Math.cos(rocketTilt(t)), 0];
 
 // ── Plan figures ────────────────────────────────────────────────────────────
 /** Nominal windows of the explorer timeline: P0 2030–2042.5, P1 –2067.5, P2 –2142.5 */
@@ -169,7 +175,8 @@ export const KEYS: Key[] = [
 	{ t: 182, focus: at(FOUNDRY), d: 2.9e4, sx: 0.15, dir: norm([-0.25, 0.6, 0.8]), up: Y },
 	{ t: 187.8, focus: at([0, 0, 0]), d: 4.6e11, sx: 0.2, dir: norm([0.25, 0.5, 0.84]), up: Y },
 	{ t: 203, focus: at([0.3 * AU, 0, 0]), d: 3.9e11, sx: 0.2, dir: norm([0.55, 0.34, 0.74]), up: Y },
-	{ t: 209.5, focus: at(RELAY), d: 6200, sx: 0.1, dir: norm([-0.4, 0.1, 0.92]), up: Y },
+	{ t: 208, focus: at(RELAY), d: 15500, sx: 0.12, dir: norm([-0.66, 0.4, 0.64]), up: Y },
+	{ t: 213.2, focus: at(RELAY), d: 9000, sx: 0.12, dir: norm([-0.2, 0.36, 0.9]), up: Y },
 	{ t: 218.5, focus: at(site(3300, PLAIN + 60, 250)), d: 4300, dir: sd(-0.9, 0.3, 0.42), up: N },
 	{ t: 225, focus: people, d: 8.5, shift: 0.55, dir: sd(-1, 0.12, -0.12), up: N },
 	{ t: 234, focus: people, d: 5.6, shift: 0.66, dir: sd(-1, 0.03, -0.3), up: N }
@@ -183,7 +190,7 @@ export const CAPTIONS: Caption[] = [
 	{ a: 20, b: 27.5, title: 'Until now', body: ['nearly everything in space was built down there,', 'and sized to fit inside a rocket.'] },
 	{ a: 32, b: 37.2, title: 'Start with a small asteroid', body: ['Gravity here is so weak that', 'a kicked stone may never land.'] },
 	{ a: 38.6, b: 48, title: 'Dig', body: ['So the robots grip the ground, and cut under a sealed hood.', 'Two drums turn against each other to cancel the push.'] },
-	{ a: 50, b: 56, title: 'Seal and carry', body: ['Nothing loose is left outside.', 'Rock travels in closed canisters.'] },
+	{ a: 50, b: 56, title: 'Seal and carry', body: ['Nothing loose is left outside.', 'An arm hands closed canisters to the plant.'] },
 	{ a: 57.6, b: 62.6, title: 'Sort', body: ['A magnetic drum holds on to the metal.', 'Bare rock flies past, to be packed and put back.'] },
 	{ a: 64.2, b: 69.6, title: 'Melt', body: ['No gravity to settle a melt, so the furnace spins.', 'Iron and nickel sink outwards, slag floats in.'] },
 	{ a: 71.2, b: 77, title: 'Cast', body: ['Ingots cool on their way to the tug.', 'Full production is an option, decided on the evidence.'] },
@@ -213,6 +220,7 @@ export const LABELS: Label[] = [
 	{ a: 28.6, b: 32.6, at: () => ROCK, text: 'Near-Earth asteroid', ring: true },
 	{ a: 41, b: 46.5, at: (t) => rk(0, 0.75, minerZ(t) + 1.76), text: 'Cutting drums' },
 	{ a: 42, b: 48.5, at: (t) => rk(0, 2.0, minerZ(t) - 0.4), text: 'Ore canister' },
+	{ a: 50.2, b: 54.4, at: (t) => { const c = canisterPos(t); return rk(c[0], c[1] + 1.3, c[2]); }, text: 'Gripper' },
 	{ a: 58.6, b: 62.8, at: () => rk(PLANT_X - 1, 7.3, 12.2), text: 'Metal' },
 	{ a: 58.6, b: 62.8, at: () => rk(PLANT_X - 1, 8.4, 13.1), text: 'Rock' },
 	{ a: 77.6, b: 82, at: () => rk(PLANT_X, 13, 22), text: 'Processing plant' },
@@ -228,6 +236,7 @@ export const LABELS: Label[] = [
 	{ a: 173, b: 177.4, at: () => fl(COPY[0], COPY[1] + 60, COPY[2]), text: 'The copy' },
 	{ a: 187.5, b: 205, at: () => EARTH, text: 'Earth' },
 	{ a: 187.5, b: 203, at: () => [0, 0, 0], text: 'Sun' },
-	{ a: 207.5, b: 212, at: () => RELAY, text: 'Relay station' },
+	{ a: 207.2, b: 212, at: () => add(RELAY, [0, 2600, 0]), text: 'Laser cells, facing the swarm' },
+	{ a: 209.8, b: 214, at: () => add(RELAY, [1000, 1500, -500]), text: 'Microwave discs, facing Earth' },
 	{ a: 215, b: 221, at: () => RECT, text: 'Receiver field' }
 ];
