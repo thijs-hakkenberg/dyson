@@ -1,445 +1,51 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 950" width="1000" height="950">
-  <defs>
-    <style>
-      .bg { fill: #0a1628; }
-      .grid { stroke: #1a2d4a; stroke-width: 0.5; }
-      .grid-major { stroke: #1e3654; stroke-width: 1; }
-      .outline { fill: none; stroke: #4a9eff; stroke-width: 1.5; }
-      .outline-thin { fill: none; stroke: #4a9eff; stroke-width: 0.75; }
-      .outline-detail { fill: none; stroke: #3a7acc; stroke-width: 0.5; }
-      .outline-accent { fill: none; stroke: #ff9f43; stroke-width: 1; }
-      .fill-panel { fill: #1a3a6a; fill-opacity: 0.4; stroke: #4a9eff; stroke-width: 0.75; }
-      .fill-body { fill: #0d2240; fill-opacity: 0.6; stroke: #4a9eff; stroke-width: 1.5; }
-      .fill-reflector { fill: #2a3a4a; fill-opacity: 0.3; stroke: #c0d0e0; stroke-width: 0.75; }
-      .fill-pv { fill: #1a2a5a; fill-opacity: 0.6; stroke: #6a8aff; stroke-width: 1; }
-      .fill-thermal { fill: #2d1a0a; fill-opacity: 0.4; stroke: #e67e22; stroke-width: 0.75; }
-      .fill-instrument { fill: #1a3a2a; fill-opacity: 0.4; stroke: #2ecc71; stroke-width: 0.75; }
-      .dim { stroke: #6ab0ff; stroke-width: 0.5; fill: none; marker-end: url(#arrowBlue); marker-start: url(#arrowBlueRev); }
-      .dim-line { stroke: #6ab0ff; stroke-width: 0.5; stroke-dasharray: 4,3; }
-      .label { font-family: 'Courier New', monospace; fill: #8ec8ff; font-size: 9px; }
-      .label-sm { font-family: 'Courier New', monospace; fill: #6a9fd4; font-size: 7px; }
-      .label-lg { font-family: 'Courier New', monospace; fill: #4a9eff; font-size: 11px; font-weight: bold; }
-      .label-title { font-family: 'Courier New', monospace; fill: #ffffff; font-size: 16px; font-weight: bold; letter-spacing: 2px; }
-      .label-subtitle { font-family: 'Courier New', monospace; fill: #6ab0ff; font-size: 10px; letter-spacing: 1px; }
-      .label-accent { font-family: 'Courier New', monospace; fill: #ff9f43; font-size: 9px; }
-      .label-green { font-family: 'Courier New', monospace; fill: #2ecc71; font-size: 8px; }
-      .label-red { font-family: 'Courier New', monospace; fill: #e74c3c; font-size: 8px; }
-      .label-silver { font-family: 'Courier New', monospace; fill: #c0d0e0; font-size: 8px; }
-      .label-blue { font-family: 'Courier New', monospace; fill: #6a8aff; font-size: 8px; }
-      .label-orange { font-family: 'Courier New', monospace; fill: #e67e22; font-size: 8px; }
-      .label-spec { font-family: 'Courier New', monospace; fill: #8ec8ff; font-size: 8px; }
-      .callout { stroke: #4a6a8f; stroke-width: 0.5; fill: none; }
-    </style>
-    <marker id="arrowBlue" markerWidth="6" markerHeight="4" refX="5" refY="2" orient="auto">
-      <path d="M0,0 L6,2 L0,4" fill="none" stroke="#6ab0ff" stroke-width="0.5"/>
-    </marker>
-    <marker id="arrowBlueRev" markerWidth="6" markerHeight="4" refX="1" refY="2" orient="auto">
-      <path d="M6,0 L0,2 L6,4" fill="none" stroke="#6ab0ff" stroke-width="0.5"/>
-    </marker>
-    <pattern id="gridPattern" width="20" height="20" patternUnits="userSpaceOnUse">
-      <line x1="0" y1="0" x2="0" y2="20" class="grid"/>
-      <line x1="0" y1="0" x2="20" y2="0" class="grid"/>
-    </pattern>
-    <pattern id="gridMajor" width="100" height="100" patternUnits="userSpaceOnUse">
-      <line x1="0" y1="0" x2="0" y2="100" class="grid-major"/>
-      <line x1="0" y1="0" x2="100" y2="0" class="grid-major"/>
-    </pattern>
-  </defs>
-
-  <rect class="bg" width="1000" height="950"/>
-  <rect fill="url(#gridPattern)" width="1000" height="950" opacity="0.3"/>
-  <rect fill="url(#gridMajor)" width="1000" height="950" opacity="0.3"/>
-
-  <!-- Title block -->
-  <rect x="20" y="15" width="480" height="55" fill="none" stroke="#4a9eff" stroke-width="1"/>
-  <text class="label-title" x="35" y="38">SOLAR POWER ARRAY — 25 kW MODULE</text>
-  <text class="label-subtitle" x="35" y="55">PROJECT DYSON · BOM-0-5 · PHASE 0 · MULTI-MODEL CONSENSUS</text>
-  <text class="label-sm" x="520" y="30">SCALE: NOT TO SCALE</text>
-  <text class="label-sm" x="520" y="42">DATE: 2026-03-19</text>
-  <text class="label-sm" x="520" y="54">CONCENTRATOR DESIGN · 10× RATIO</text>
-
-  <!-- ============================================ -->
-  <!-- ARRAY MODULE — CROSS-SECTION / SIDE VIEW    -->
-  <!-- ============================================ -->
-
-  <text class="label-lg" x="300" y="95" text-anchor="middle">ARRAY MODULE — SIDE VIEW (CROSS-SECTION)</text>
-
-  <!-- Sunlight arrows (incoming from top-left) -->
-  <g opacity="0.35" stroke="#ffdd44" stroke-width="0.5">
-    <line x1="60" y1="105" x2="140" y2="165"/>
-    <line x1="100" y1="105" x2="180" y2="165"/>
-    <line x1="140" y1="105" x2="220" y2="165"/>
-    <line x1="180" y1="105" x2="260" y2="165"/>
-    <line x1="220" y1="105" x2="300" y2="165"/>
-    <line x1="260" y1="105" x2="340" y2="165"/>
-    <line x1="300" y1="105" x2="380" y2="165"/>
-    <line x1="340" y1="105" x2="420" y2="165"/>
-    <line x1="380" y1="105" x2="460" y2="165"/>
-  </g>
-  <text class="label-sm" x="50" y="103" fill="#ffdd44">INCOMING SUNLIGHT · 1,361 W/m²</text>
-
-  <!-- Reflector A (left, angled ~15° inward) -->
-  <line x1="80" y1="140" x2="280" y2="220" stroke="#c0d0e0" stroke-width="2"/>
-  <!-- Reflective surface shimmer -->
-  <g opacity="0.15" stroke="#ffffff" stroke-width="4">
-    <line x1="90" y1="145" x2="270" y2="215"/>
-  </g>
-  <!-- Reflector backing detail -->
-  <line x1="80" y1="143" x2="280" y2="223" stroke="#3a4a5a" stroke-width="0.5" stroke-dasharray="3,3"/>
-  <text class="label-silver" x="130" y="165">REFLECTOR A</text>
-  <text class="label-silver" x="130" y="175">20m × 10m</text>
-  <text class="label-silver" x="130" y="185">Al on Kapton</text>
-
-  <!-- Reflector B (right, angled ~15° inward) -->
-  <line x1="520" y1="140" x2="320" y2="220" stroke="#c0d0e0" stroke-width="2"/>
-  <g opacity="0.15" stroke="#ffffff" stroke-width="4">
-    <line x1="510" y1="145" x2="330" y2="215"/>
-  </g>
-  <line x1="520" y1="143" x2="320" y2="223" stroke="#3a4a5a" stroke-width="0.5" stroke-dasharray="3,3"/>
-  <text class="label-silver" x="420" y="165">REFLECTOR B</text>
-  <text class="label-silver" x="420" y="175">20m × 10m</text>
-  <text class="label-silver" x="420" y="185">85% specular</text>
-
-  <!-- Concentrated light beams (converging on receiver) -->
-  <g opacity="0.25" stroke="#ffaa22" stroke-width="0.75">
-    <line x1="150" y1="175" x2="290" y2="228"/>
-    <line x1="180" y1="185" x2="293" y2="228"/>
-    <line x1="210" y1="195" x2="296" y2="228"/>
-    <line x1="240" y1="205" x2="298" y2="228"/>
-    <line x1="450" y1="175" x2="310" y2="228"/>
-    <line x1="420" y1="185" x2="307" y2="228"/>
-    <line x1="390" y1="195" x2="304" y2="228"/>
-    <line x1="360" y1="205" x2="302" y2="228"/>
-  </g>
-  <text class="label-orange" x="300" y="218" text-anchor="middle" font-size="6">10× CONCENTRATED</text>
-
-  <!-- PV Receiver Strip -->
-  <rect class="fill-pv" x="265" y="225" width="70" height="14" rx="2"/>
-  <text class="label-blue" x="300" y="235" text-anchor="middle" font-size="6">PV RECEIVER STRIP</text>
-
-  <!-- Thermal radiator (back of receiver) -->
-  <g transform="translate(265, 239)">
-    <line class="outline-detail" x1="5" y1="0" x2="5" y2="10" stroke="#e67e22" stroke-width="0.5"/>
-    <line class="outline-detail" x1="15" y1="0" x2="15" y2="10" stroke="#e67e22" stroke-width="0.5"/>
-    <line class="outline-detail" x1="25" y1="0" x2="25" y2="10" stroke="#e67e22" stroke-width="0.5"/>
-    <line class="outline-detail" x1="35" y1="0" x2="35" y2="10" stroke="#e67e22" stroke-width="0.5"/>
-    <line class="outline-detail" x1="45" y1="0" x2="45" y2="10" stroke="#e67e22" stroke-width="0.5"/>
-    <line class="outline-detail" x1="55" y1="0" x2="55" y2="10" stroke="#e67e22" stroke-width="0.5"/>
-    <line class="outline-detail" x1="65" y1="0" x2="65" y2="10" stroke="#e67e22" stroke-width="0.5"/>
-  </g>
-  <text class="label-orange" x="345" y="248">THERMAL RADIATOR</text>
-  <text class="label-orange" x="345" y="258">ε > 0.9 · 12.5 kW/m² reject</text>
-  <text class="label-orange" x="345" y="268">Eq. temp ~117°C</text>
-
-  <!-- Structural truss (connecting reflectors to receiver) -->
-  <!-- Left truss members -->
-  <line class="outline-thin" x1="80" y1="140" x2="265" y2="225"/>
-  <line class="outline-thin" x1="80" y1="143" x2="265" y2="250"/>
-  <line class="outline-detail" x1="130" y1="200" x2="265" y2="230"/>
-  <!-- Right truss members -->
-  <line class="outline-thin" x1="520" y1="140" x2="335" y2="225"/>
-  <line class="outline-thin" x1="520" y1="143" x2="335" y2="250"/>
-  <line class="outline-detail" x1="470" y1="200" x2="335" y2="230"/>
-
-  <!-- Structural hub / PMU (below receiver) -->
-  <rect class="fill-body" x="270" y="260" width="60" height="35" rx="3"/>
-  <text class="label" x="300" y="276" text-anchor="middle" font-size="6">PMU + HUB</text>
-  <text class="label" x="300" y="286" text-anchor="middle" font-size="5">DC-DC · POINTING</text>
-
-  <!-- Inflatable booms (edge stiffeners on reflectors) -->
-  <circle cx="80" cy="140" r="3" fill="none" stroke="#ff9f43" stroke-width="0.75"/>
-  <circle cx="520" cy="140" r="3" fill="none" stroke="#ff9f43" stroke-width="0.75"/>
-  <text class="label-accent" x="50" y="135" text-anchor="end">INFLATABLE</text>
-  <text class="label-accent" x="50" y="145" text-anchor="end">BOOM</text>
-  <text class="label-accent" x="530" y="135">INFLATABLE</text>
-  <text class="label-accent" x="530" y="145">BOOM</text>
-
-  <!-- Attachment point -->
-  <line class="outline" x1="300" y1="295" x2="300" y2="315"/>
-  <circle cx="300" cy="318" r="4" fill="#0d2240" stroke="#4a9eff" stroke-width="1"/>
-  <text class="label" x="315" y="318">ATTACHMENT TO STRING BUS</text>
-
-  <!-- Dimensions -->
-  <line class="dim" x1="80" y1="330" x2="520" y2="330"/>
-  <line class="dim-line" x1="80" y1="145" x2="80" y2="335"/>
-  <line class="dim-line" x1="520" y1="145" x2="520" y2="335"/>
-  <text class="label" x="300" y="345" text-anchor="middle">~20 m REFLECTOR SPAN</text>
-
-  <!-- View label -->
-  <text class="label-lg" x="300" y="365" text-anchor="middle">SINGLE ARRAY MODULE · 25 kW · 123 kg</text>
-
-  <!-- ============================================ -->
-  <!-- TOP VIEW — MODULE                           -->
-  <!-- ============================================ -->
-
-  <g transform="translate(560, 90)">
-    <text class="label-lg" x="190" y="0" text-anchor="middle">TOP VIEW</text>
-
-    <!-- Reflector A (top) -->
-    <rect class="fill-reflector" x="30" y="15" width="320" height="70" rx="2"/>
-    <g opacity="0.15" stroke="#ffffff" stroke-width="0.3">
-      <line x1="30" y1="35" x2="350" y2="35"/>
-      <line x1="30" y1="55" x2="350" y2="55"/>
-      <line x1="30" y1="75" x2="350" y2="75"/>
-    </g>
-    <text class="label-silver" x="190" y="50" text-anchor="middle">REFLECTOR A · 20m × 10m · Al/Kapton</text>
-
-    <!-- PV Receiver strip (center) -->
-    <rect class="fill-pv" x="30" y="92" width="320" height="16" rx="1"/>
-    <!-- Cell grid lines -->
-    <g opacity="0.3" stroke="#6a8aff" stroke-width="0.3">
-      <line x1="60" y1="92" x2="60" y2="108"/>
-      <line x1="90" y1="92" x2="90" y2="108"/>
-      <line x1="120" y1="92" x2="120" y2="108"/>
-      <line x1="150" y1="92" x2="150" y2="108"/>
-      <line x1="180" y1="92" x2="180" y2="108"/>
-      <line x1="210" y1="92" x2="210" y2="108"/>
-      <line x1="240" y1="92" x2="240" y2="108"/>
-      <line x1="270" y1="92" x2="270" y2="108"/>
-      <line x1="300" y1="92" x2="300" y2="108"/>
-      <line x1="330" y1="92" x2="330" y2="108"/>
-    </g>
-    <!-- Bypass diode markers -->
-    <g opacity="0.5">
-      <circle cx="75" cy="100" r="1.5" fill="#2ecc71"/>
-      <circle cx="135" cy="100" r="1.5" fill="#2ecc71"/>
-      <circle cx="195" cy="100" r="1.5" fill="#2ecc71"/>
-      <circle cx="255" cy="100" r="1.5" fill="#2ecc71"/>
-      <circle cx="315" cy="100" r="1.5" fill="#2ecc71"/>
-    </g>
-    <text class="label-blue" x="190" y="103" text-anchor="middle" font-size="5">PV RECEIVER · 20m × 1m · a-Si · BYPASS DIODES /10cm</text>
-
-    <!-- Reflector B (bottom) -->
-    <rect class="fill-reflector" x="30" y="115" width="320" height="70" rx="2"/>
-    <g opacity="0.15" stroke="#ffffff" stroke-width="0.3">
-      <line x1="30" y1="135" x2="350" y2="135"/>
-      <line x1="30" y1="155" x2="350" y2="155"/>
-      <line x1="30" y1="175" x2="350" y2="175"/>
-    </g>
-    <text class="label-silver" x="190" y="150" text-anchor="middle">REFLECTOR B · 20m × 10m · Al/Kapton</text>
-
-    <!-- Structural booms (edges) -->
-    <line x1="28" y1="15" x2="28" y2="185" stroke="#ff9f43" stroke-width="1.5"/>
-    <line x1="352" y1="15" x2="352" y2="185" stroke="#ff9f43" stroke-width="1.5"/>
-    <line x1="30" y1="13" x2="350" y2="13" stroke="#ff9f43" stroke-width="1"/>
-    <line x1="30" y1="187" x2="350" y2="187" stroke="#ff9f43" stroke-width="1"/>
-    <!-- Diagonal stiffeners -->
-    <line x1="30" y1="15" x2="350" y2="100" stroke="#ff9f43" stroke-width="0.5" opacity="0.3"/>
-    <line x1="30" y1="185" x2="350" y2="100" stroke="#ff9f43" stroke-width="0.5" opacity="0.3"/>
-
-    <!-- PMU hub (center of receiver strip) -->
-    <rect class="fill-body" x="170" y="88" width="40" height="24" rx="2"/>
-    <text class="label" x="190" y="103" text-anchor="middle" font-size="5">PMU</text>
-
-    <!-- Dimensions -->
-    <line class="dim" x1="30" y1="200" x2="350" y2="200"/>
-    <text class="label" x="190" y="212" text-anchor="middle">20 m</text>
-    <line class="dim" x1="365" y1="15" x2="365" y2="185"/>
-    <text class="label" x="375" y="100" font-size="7">~21 m</text>
-
-    <text class="label-sm" x="190" y="225" text-anchor="middle">400 m² TOTAL REFLECTOR · 20 m² RECEIVER</text>
-  </g>
-
-  <!-- ============================================ -->
-  <!-- POWER HIERARCHY (bottom left)               -->
-  <!-- ============================================ -->
-
-  <g transform="translate(40, 410)">
-    <text class="label-lg" x="240" y="0" text-anchor="middle">POWER SYSTEM HIERARCHY</text>
-
-    <!-- Power Station level -->
-    <rect x="155" y="15" width="170" height="28" fill="#0d2240" fill-opacity="0.4" stroke="#4a9eff" stroke-width="1" rx="3"/>
-    <text class="label" x="240" y="33" text-anchor="middle">POWER STATION · 500 MW</text>
-
-    <line class="outline-detail" x1="240" y1="43" x2="240" y2="55"/>
-
-    <!-- Cluster level -->
-    <rect x="135" y="55" width="210" height="28" fill="#0d2240" fill-opacity="0.4" stroke="#4a9eff" stroke-width="0.75" rx="3"/>
-    <text class="label" x="240" y="73" text-anchor="middle">POWER CLUSTER × 10 · 50 MW each</text>
-
-    <line class="outline-detail" x1="240" y1="83" x2="240" y2="95"/>
-
-    <!-- String level -->
-    <rect x="120" y="95" width="240" height="28" fill="#0d2240" fill-opacity="0.4" stroke="#4a9eff" stroke-width="0.75" rx="3"/>
-    <text class="label" x="240" y="113" text-anchor="middle">POWER STRING × 20 · 2.5 MW each</text>
-
-    <line class="outline-detail" x1="240" y1="123" x2="240" y2="135"/>
-
-    <!-- Module level (highlighted) -->
-    <rect x="100" y="135" width="280" height="35" fill="#0d2240" fill-opacity="0.4" stroke="#ff9f43" stroke-width="1.5" rx="3"/>
-    <text class="label-accent" x="240" y="150" text-anchor="middle" font-size="9">ARRAY MODULE × 100 · 25 kW each</text>
-    <text class="label-accent" x="240" y="162" text-anchor="middle" font-size="7">← THIS BLUEPRINT</text>
-
-    <!-- Module internals -->
-    <g transform="translate(80, 180)">
-      <line class="outline-detail" x1="160" y1="0" x2="40" y2="10"/>
-      <line class="outline-detail" x1="160" y1="0" x2="110" y2="10"/>
-      <line class="outline-detail" x1="160" y1="0" x2="190" y2="10"/>
-      <line class="outline-detail" x1="160" y1="0" x2="270" y2="10"/>
-      <line class="outline-detail" x1="160" y1="0" x2="330" y2="10"/>
-
-      <rect x="5" y="12" width="70" height="20" fill="#2a3a4a" fill-opacity="0.3" stroke="#c0d0e0" stroke-width="0.5" rx="2"/>
-      <text class="label-silver" x="40" y="25" text-anchor="middle" font-size="5">CONCENTRATOR</text>
-
-      <rect x="85" y="12" width="50" height="20" fill="#1a2a5a" fill-opacity="0.4" stroke="#6a8aff" stroke-width="0.5" rx="2"/>
-      <text class="label-blue" x="110" y="25" text-anchor="middle" font-size="5">PV CELLS</text>
-
-      <rect x="145" y="12" width="50" height="20" fill="#0d2240" fill-opacity="0.4" stroke="#4a9eff" stroke-width="0.5" rx="2"/>
-      <text class="label" x="170" y="25" text-anchor="middle" font-size="5">PMU</text>
-
-      <rect x="205" y="12" width="50" height="20" fill="#0d2240" fill-opacity="0.4" stroke="#ff9f43" stroke-width="0.5" rx="2"/>
-      <text class="label-accent" x="230" y="25" text-anchor="middle" font-size="5">FRAME</text>
-
-      <rect x="265" y="12" width="60" height="20" fill="#0d2240" fill-opacity="0.4" stroke="#e67e22" stroke-width="0.5" rx="2"/>
-      <text class="label-orange" x="295" y="25" text-anchor="middle" font-size="5">POINTING</text>
-    </g>
-
-    <!-- Total counts -->
-    <text class="label-sm" x="240" y="230" text-anchor="middle">TOTAL: 20,000 MODULES · 500 MW · ~2,500 tonnes</text>
-  </g>
-
-  <!-- ============================================ -->
-  <!-- END VIEW (structural frame)                 -->
-  <!-- ============================================ -->
-
-  <g transform="translate(530, 410)">
-    <text class="label-lg" x="180" y="0" text-anchor="middle">STRUCTURAL FRAME — END VIEW</text>
-
-    <!-- Top truss node -->
-    <circle cx="180" cy="30" r="4" fill="#0d2240" stroke="#ff9f43" stroke-width="1"/>
-
-    <!-- Reflector attachment lines (V-shape up from top) -->
-    <line x1="180" y1="30" x2="60" y2="55" stroke="#c0d0e0" stroke-width="1.5"/>
-    <line x1="180" y1="30" x2="300" y2="55" stroke="#c0d0e0" stroke-width="1.5"/>
-    <text class="label-silver" x="55" y="52" text-anchor="end">REFL A</text>
-    <text class="label-silver" x="305" y="52">REFL B</text>
-
-    <!-- Truss diagonal members -->
-    <line x1="180" y1="30" x2="130" y2="100" stroke="#ff9f43" stroke-width="0.75"/>
-    <line x1="180" y1="30" x2="230" y2="100" stroke="#ff9f43" stroke-width="0.75"/>
-
-    <!-- Mid truss nodes -->
-    <circle cx="130" cy="100" r="3" fill="#0d2240" stroke="#ff9f43" stroke-width="0.75"/>
-    <circle cx="230" cy="100" r="3" fill="#0d2240" stroke="#ff9f43" stroke-width="0.75"/>
-
-    <!-- PV receiver between mid nodes -->
-    <rect class="fill-pv" x="130" y="95" width="100" height="10" rx="1"/>
-    <text class="label-blue" x="180" y="103" text-anchor="middle" font-size="5">PV RECEIVER</text>
-
-    <!-- Lower truss members -->
-    <line x1="130" y1="100" x2="100" y2="150" stroke="#ff9f43" stroke-width="0.75"/>
-    <line x1="230" y1="100" x2="260" y2="150" stroke="#ff9f43" stroke-width="0.75"/>
-    <line x1="130" y1="100" x2="260" y2="150" stroke="#ff9f43" stroke-width="0.5" opacity="0.5"/>
-    <line x1="230" y1="100" x2="100" y2="150" stroke="#ff9f43" stroke-width="0.5" opacity="0.5"/>
-
-    <!-- Bottom truss nodes -->
-    <circle cx="100" cy="150" r="3" fill="#0d2240" stroke="#ff9f43" stroke-width="0.75"/>
-    <circle cx="260" cy="150" r="3" fill="#0d2240" stroke="#ff9f43" stroke-width="0.75"/>
-
-    <!-- Bottom cross member -->
-    <line x1="100" y1="150" x2="260" y2="150" stroke="#ff9f43" stroke-width="1"/>
-
-    <!-- PMU/Hub -->
-    <rect class="fill-body" x="150" y="155" width="60" height="25" rx="2"/>
-    <text class="label" x="180" y="170" text-anchor="middle" font-size="6">PMU / HUB</text>
-
-    <!-- Attachment -->
-    <line class="outline" x1="180" y1="180" x2="180" y2="195"/>
-    <circle cx="180" cy="198" r="3" fill="#0d2240" stroke="#4a9eff" stroke-width="0.75"/>
-
-    <!-- Truss specs -->
-    <text class="label-accent" x="180" y="220" text-anchor="middle">25 mm OD CFRP TUBES</text>
-    <text class="label-accent" x="180" y="230" text-anchor="middle" font-size="7">3D-PRINTED Al JOINTS · 60 kg TOTAL</text>
-  </g>
-
-  <!-- ============================================ -->
-  <!-- SPECS TABLE (bottom right)                  -->
-  <!-- ============================================ -->
-
-  <g transform="translate(700, 650)">
-    <text class="label-lg" x="270" y="0" text-anchor="end">MODULE SPECS</text>
-    <line class="outline-thin" x1="0" y1="5" x2="270" y2="5"/>
-
-    <text class="label-spec" x="0" y="20">Reflector area ... 400 m² (2×200)</text>
-    <text class="label-spec" x="0" y="31">Reflector mass ... 10 kg</text>
-    <text class="label-spec" x="0" y="42">PV receiver ...... 20 m² (20×1 m)</text>
-    <text class="label-spec" x="0" y="53">PV mass .......... 6 kg</text>
-    <text class="label-spec" x="0" y="64">Cell type ........ a-Si thin film</text>
-    <text class="label-spec" x="0" y="75">Efficiency ....... 8% (10-sun)</text>
-    <text class="label-spec" x="0" y="86">Concentration .... 10×</text>
-    <text class="label-spec" x="0" y="97">Output ........... 25 kW BOL</text>
-    <text class="label-spec" x="0" y="108">Specific power ... 203 W/kg</text>
-    <text class="label-spec" x="0" y="119">Frame mass ....... 60 kg (CFRP)</text>
-    <text class="label-spec" x="0" y="130">PMU + cable ...... 15 kg</text>
-    <text class="label-spec" x="0" y="141">Pointing ......... 8 kg (CMG)</text>
-    <text class="label-spec" x="0" y="152">Thermal .......... 8 kg</text>
-    <text class="label-spec" x="0" y="163">Total mass ....... 123 kg</text>
-    <text class="label-spec" x="0" y="174">Degradation ...... 2%/yr (a-Si)</text>
-    <text class="label-spec" x="0" y="185">Life ............. 15 years</text>
-    <text class="label-spec" x="0" y="196">Voltage .......... 600V DC</text>
-
-    <line class="outline-thin" x1="0" y1="204" x2="270" y2="204"/>
-    <text class="label-lg" x="0" y="220">STATION TOTAL</text>
-    <text class="label-spec" x="0" y="234">Modules .......... 20,000</text>
-    <text class="label-spec" x="0" y="245">Total power ...... 500 MW</text>
-    <text class="label-spec" x="0" y="256">Total mass ....... ~2,500 t</text>
-    <text class="label-spec" x="0" y="267">Storage .......... 500 MWh Li-ion</text>
-    <text class="label-spec" x="0" y="278">Budget ........... ~$500M ($1/W)</text>
-  </g>
-
-  <!-- ============================================ -->
-  <!-- IN-SITU PATHWAY (bottom center-left)        -->
-  <!-- ============================================ -->
-
-  <g transform="translate(40, 680)">
-    <text class="label-lg" x="220" y="0" text-anchor="middle">IN-SITU MANUFACTURING PATHWAY</text>
-
-    <!-- Gen 1 -->
-    <rect x="0" y="15" width="150" height="55" fill="#0d1a30" fill-opacity="0.3" stroke="#4a9eff" stroke-width="0.75" rx="3"/>
-    <text class="label-lg" x="75" y="32" text-anchor="middle">GEN 1</text>
-    <text class="label-sm" x="75" y="42" text-anchor="middle">EARTH-LAUNCHED</text>
-    <text class="label-spec" x="10" y="56">a-Si on steel foil</text>
-    <text class="label-spec" x="10" y="66">Kapton reflectors</text>
-
-    <!-- Arrow -->
-    <line x1="155" y1="42" x2="175" y2="42" stroke="#4a9eff" stroke-width="1" marker-end="url(#arrowBlue)"/>
-
-    <!-- Gen 2 -->
-    <rect x="180" y="15" width="150" height="55" fill="#0d1a30" fill-opacity="0.3" stroke="#ff9f43" stroke-width="1" rx="3"/>
-    <text class="label-lg" x="255" y="32" text-anchor="middle" fill="#ff9f43">GEN 2</text>
-    <text class="label-sm" x="255" y="42" text-anchor="middle" fill="#ff9f43">IN-SITU MANUFACTURED</text>
-    <text class="label-spec" x="190" y="56">FeS₂ or a-Si from asteroid</text>
-    <text class="label-spec" x="190" y="66">Al foil reflectors</text>
-
-    <!-- Material sources -->
-    <text class="label-sm" x="220" y="85" text-anchor="middle">Fe, S, Si, Al — all from asteroid regolith</text>
-  </g>
-
-  <!-- ============================================ -->
-  <!-- LEGEND                                      -->
-  <!-- ============================================ -->
-
-  <g transform="translate(50, 910)">
-    <rect x="0" y="-8" width="8" height="8" fill="#2a3a4a" stroke="#c0d0e0" stroke-width="0.75" rx="1"/>
-    <text class="label-silver" x="12" y="0">REFLECTORS</text>
-
-    <rect x="100" y="-8" width="8" height="8" fill="#1a2a5a" stroke="#6a8aff" stroke-width="0.75" rx="1"/>
-    <text class="label-blue" x="112" y="0">PV CELLS</text>
-
-    <rect x="185" y="-8" width="8" height="8" fill="#0d2240" stroke="#ff9f43" stroke-width="0.75" rx="1"/>
-    <text class="label-accent" x="197" y="0">STRUCTURE</text>
-
-    <rect x="275" y="-8" width="8" height="8" fill="#2d1a0a" stroke="#e67e22" stroke-width="0.75" rx="1"/>
-    <text class="label-orange" x="287" y="0">THERMAL</text>
-
-    <rect x="355" y="-8" width="8" height="8" fill="#0d2240" stroke="#4a9eff" stroke-width="0.75" rx="1"/>
-    <text class="label" x="367" y="0">ELECTRONICS</text>
-
-    <text class="label-sm" x="470" y="0">MULTI-MODEL CONSENSUS · CLAUDE 4.6 / GEMINI 3 PRO / GPT-5.2</text>
-  </g>
-
-  <!-- Border -->
-  <rect x="5" y="5" width="990" height="940" fill="none" stroke="#4a9eff" stroke-width="2" rx="2"/>
-  <rect x="8" y="8" width="984" height="934" fill="none" stroke="#1e3654" stroke-width="0.5" rx="1"/>
-
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1120" width="1600" height="1120" role="img" aria-label="Blueprint of Site Power, Arrays and Storage">
+<style>.g{fill:#0a1628}.f{fill:none;stroke:#1e3654}.o{fill:none;stroke:#8cc4ff;stroke-width:.75;stroke-linecap:round;stroke-linejoin:round}.d{fill:none;stroke:#4a9eff;stroke-width:1}.c{fill:none;stroke:#ffb25c;stroke-width:1}.b{fill:#0a1628}text{font-family:ui-monospace,Menlo,Consolas,monospace;fill:#cfe4ff;font-size:12.5px}.h{fill:#4a9eff;font-weight:700;font-size:13px}.s{fill:#8aa6c8;font-size:12px}.w{fill:#ffb25c;font-size:12px}.n{fill:#ffb25c;font-size:13px;font-weight:700}.T{font-size:26px;font-weight:700;fill:#fff}</style>
+<rect class="g" width="1600" height="1120"/><rect class="f" x="12" y="12" width="1576" height="1096"/><rect class="f" x="30" y="96" width="1060" height="610"/>
+<text x="30" y="54" class="T">Site Power, Arrays and Storage</text><text x="30" y="78" class="s">BOM-0-5  ·  Space Resource Processing  ·  4 MW BOL (2–8 MW)</text>
+<path class="o" transform="translate(105 160.5)" d="M206 201l-63-78.5M140 118.5l-62.5-77.5M80.5 42l60.5 75M146.5 124l60 75M259.5 220l-62.5-77.5M193.5 137.5l-62.5-77.5M133.5 61l60 74.5M199 142.5l60.5 75.5M80.5 42l62 77.5M146.5 124.5l61.5 76.5M312.5 239l-63-78.5M246.5 156.5l-62.5-77.5M187 80l60.5 75M252.5 161.5l60.5 75.5M133.5 61l62.5 77.5M199 142.5l63 78.5M366 258l-63-78.5M300 175.5l-62.5-77.5M240 99l60 74.5M307 182l59 74M187 80l62 77.5M252.5 161.5l62 77.5M419 277l-63-78.5M353 194.5l-62.5-77.5M293.5 118l60.5 75M359 199.5l60.5 75.5M240 99l62.5 77.5M305.5 180.5l63 78.5M472.5 296l-3-4M448 265.5l-2.5-3M438 253l-28.5-35.5M406.5 213.5l-62.5-77.5M346.5 137l60.5 75M413.5 220l25 31-26.5-32.5M448.5 263.5l1 1.5M470 290.5l2.5 3.5 1 .5M293.5 118l62.5 77.5M359 199.5l63 78.5M525.5 315l-39-49M457 229.5l-59.5-74.5M400 156l58 72M488 265.5l38 47.5M346.5 137l62.5 77.5M469.5 290l5.5 7M579 334l-63-78.5M513 251.5l-62.5-77.5M453 175l50 62M504.5 238.5l9 11.5M518.5 256.5l60.5 75.5 1 .5M400 156l59 73.5M488 265.5l40.5 50.5M631.5 352l-62-77.5M566 270.5l-62-77.5M506.5 194l60.5 75M572 275.5l60.5 75.5M453 175l62.5 77.5M518.5 256.5l63 78.5M685.5 372l-63-78.5M619.5 289.5l-62.5-77.5M560 213l60.5 75M625.5 294.5l59.5 74.5M506.5 194l62.5 77.5M572 275.5l63 78.5M738 390l-62-77.5M672.5 308.5l-62-77.5M613 232l60 74.5M678.5 313.5l60.5 75M559.5 213l62.5 77.5M625 294.5l63 78.5M792 410l-63-78.5M726 327.5l-62.5-77.5M666.5 251l60.5 75M732 332.5l60.5 75M613 232l62.5 77.5M678.5 313.5l63 78.5M845.5 429l-63-78.5M779 346.5l-62-77.5M719.5 270l60 74.5M785 351.5l60.5 75M666.5 251l62 77.5M732 332.5l62 77.5M719.5 270l62.5 77.5M785 351.5l63 78.5M895.5 448l-426-151.5M454.5 291l-298.5-106.5M157 186.5l297.5 106M469.5 298l428.5 152.5M206 199l1 .5M259 218l1.5 .5M312.5 237l1 .5M366 256.5l1 0M419 275l1 .5M525.5 313l.5 .5M632.5 351.5l1 0M685.5 370l1 .5M739 389l1 .5M792 408l.5 .5M845.5 427l1 .5M830.5 366.5l-352-125.5M438 226.5l-347.5-124M91.5 104.5l346.5 123.5M479.5 243l352 125.5M140.5 117l.5 .5M246.5 155l1 .5M353 193l1 .5M406.5 212l1 .5M513 250l1 .5M566 269l1 .5M619.5 288l1 .5M673 307l1 .5M726 326l1 .5M779.5 345l1 .5M765.5 285l-741-264.5M25.5 22.5l741 264M27.5 16.5l740 264M25.5 18l743 264.5-.5 1M770.5 288.5l-2.5 0-1.5-1.5-1-2.5 1-2 2-2.5 2.5-1 2.5 .5 1.5 1 1 2.5-1 2.5-2 2-2.5 1M902.5 455.5l2.5 0 2.5-1 1.5-2 1-2.5-.5-2-134.5-167.5M909.5 448l-.5-.5M900.5 454l-134-167M900.5 454l2 1.5M470 409l0-74.5M470 325.5l0-37M455 408l0-76.5M455 322.5l0-33M455 269.5l0-3M544 442l-78.5-115M467 330l75 110M468.5 323l77.5 113M466.5 324l79 115.5M546.5 438.5l-.5-.5-.5 0M546 481l.5 0 .5 0 .5 0 .5 0 .5 0 .5 0 .5-.5M547 438.5l-.5 0M547.5 438.5l-.5 0M548 438.5l-.5 0M548.5 438.5l-.5 0M549 438l-.5 .5M549.5 438l-.5 0M550.5 480l0-30M550.5 441l0-3.5M549 436.5l.5 0 2 .5 2 .5 1.5 .5 1 1 1 1 0 1 0 1-1 1-1 .5-1.5 .5-2 1-2 0-2 0-2 0-2 0-2-.5-1.5-1-1-.5-.5-1-.5-1 .5-1 .5-1 1-1 1 0M548.5 436l.5 .5M548 436l.5 0M547.5 436l.5 0M547 436l.5 0M546.5 436l.5 0M546 436.5l.5-.5M545.5 436.5l.5 0 1.5 0 2 0M545 480l0-30M545 441l0-3.5M545.5 480.5l.5 .5M367 428l89.5-98.5M457.5 326.5l-93 102.5M456.5 323l-93 103.5M455.5 322l-92 102M360 426l-.5-.5-.5 0M359.5 468.5l.5 0 .5 0 .5 0 .5 0 .5 0 .5 0 .5-.5M360.5 426l-.5 0M361 426l-.5 0M361.5 426l-.5 0M362 426l-.5 0M362.5 425.5l-.5 .5M363 425.5l-.5 0M363.5 467.5l0-30M363.5 427l0-2M362.5 424l.5 0M362 423.5l.5 .5-1.5 0-1.5 0 .5-.5 .5 0 .5 0 .5 0 .5 0M359 424l.5 0M358.5 467.5l0-30M358.5 428.5l0-3.5M359 468l.5 .5M471 337l1.5 4M473 343l1.5 3.5M475 348.5l.5 1M476 351l2.5 7M479 359.5l.5 1M471 336.5l9.5 26.5M469.5 338l9.5 27M469.5 346l6.5 19M470 348.5l5 14M479.5 359.5l-.5 .5M480 359.5l-.5 0M480.5 359.5l-.5 0M481 390.5l0-19M481 362.5l0-4M480 357.5l.5 .5 2 .5 2 .5 1.5 .5 1 1 .5 1 .5 .5-.5 1-.5 1-1 1-1.5 .5-2 .5-2 .5-2 0-2 0-2.5-.5-1.5-.5-1.5-.5-1-1-.5-.5M479.5 357.5l.5 0M479 357.5l.5 0M478.5 357.5l.5 0M478 357.5l.5 0M475.5 389.5l0-18M11 25l-5-.5-3.5-2.5-2.5-4 0-4.5 2-5 3.5-4 4.5-3 5-1.5 5 .5 3.5 2.5 2.5 4 0 4.5-2 5-3.5 4-4.5 3-5 1.5M143 195l4.5 .5 5.5-1.5 4.5-3 3-3.5M37.5 20l-14-17M138.5 191.5l.5 1-136.5-170.5M139 192.5l4 2.5M475.5 272.5l20.5-11.5M439.5 224.5l1-.5M439 225l.5-.5M438.5 225.5l.5-.5M438.5 226.5l0-1M438.5 258.5l0-31.5M438.5 259l0-.5M440 260.5l-.5 0-.5-1-.5-.5M440.5 261l-.5-.5M440.5 261l33 11.5 1 0 .5 0 .5 0M635.5 383l-.5-.5-.5-.5-.5-.5-.5 0-49-17.5-1 0-.5 0-.5 .5-26.5 14.5-.5 .5-.5 .5 0 1M635.5 384l0-1-1-1M635.5 418.5l0-34.5M635.5 420l0-1M635.5 420l0-1.5 0 1 0 .5-.5 .5-.5 .5M608 436l23-13M555 416l0-34.5M555 417l0-1M556.5 418.5l-1-.5 0-.5-.5-.5M557 418.5l-.5 0M557 418.5l49 17.5 1 0 .5 0 .5 0M455 277l-3.5-1-2.5-1-2-1.5-1.5-2 0-1.5 0-1.5 1.5-2 2-1 2-1M451.5 288l3.5 1 3.5 .5 4 .5 3.5-.5 3.5-.5 3.5-1 2.5-1 2-1.5 1.5-1.5 .5-2 0-12-.5 1.5-1.5 2-2 1.5-2.5 1-3.5 1-3.5 .5-3.5 0-4 0-3.5-.5M479.5 282l-.5-1.5M445.5 280.5l0 1.5 0-12M445.5 282l0 2 1.5 1.5 2 1.5 2.5 1M541.5 449l2 .5 2 .5 2 0 2 0 2-.5 2-.5 1.5-.5 1-1 1-1 0-.5 0-5M557 446l0-1M538.5 444.5l0 .5-.5 1 0-5M538 446l.5 .5 .5 1 1 1 1.5 .5M357 432.5l-2-.5-1.5-1-1-.5-1-1 0-1 0-1 1-1 1-.5 1.5-1 2-.5 1 0M355 436.5l2 .5 2 .5 2 0 2 0 2-.5 2-.5 1.5-.5 1-1 1-1 0-.5 0-5 0 1-1 1-1 .5-1.5 1-2 .5-2 0-2 0-2 0-2 0M370.5 427.5l0 1M370.5 433.5l0-1M369.5 426.5l1 1M369 426l.5 .5M351.5 432.5l0 1 0-5M351.5 433.5l0 1 1 .5 1 1 1.5 .5M472.5 370.5l1.5 .5 2.5 .5 2 0 2 0 2-.5 2-.5 1.5-1 1-.5 .5-1 .5-1 0-5M488 367l-.5-1 0-.5M480 358l.5 0M472.5 359l1.5-.5M471 359.5l1.5-.5M470 360.5l1-1M469.5 361l.5-.5M470 369l1 1 1.5 .5M627 393.5l0-3.5M627 394l0-.5M617.5 399.5l9-5M568.5 372.5l1-.5M571 371l2-1M627 389.5l0-.5M443 426.5l-8-2.5-7-3-5.5-4-3.5-4-1-4.5 1-4.5 3.5-4 5-4 7-3 8.5-2.5 9.5-1.5 2 0M435 430l8 2.5 9.5 1.5 10 .5 9.5-.5 9.5-1.5 8.5-2.5 7-3 5-4 3.5-4 1-4.5 0-6-1 4.5-3.5 4-5 3.5-7 3.5-8.5 2.5-9.5 1-9.5 .5-10-.5-9.5-1M505.5 404l1 4.5M506.5 414.5l0-1M502 400l3.5 4M497 396l5 4M490 393l7 3M481.5 390.5l8.5 2.5M472 389l9.5 1.5M470 389l2 0M418.5 412l-.5 2.5 0-6M418 414.5l1 4.5 3.5 4 5.5 4 7 3M483.5 403l3.5 .5 3 .5-3.5-.5-3-.5 0 1 0 1 .5 .5M483.5 406l0-1M485.5 406.5l-2-.5M486.5 406.5l-3 0 0-1 3 .5 3 0 3 .5 3 .5 3 0 3.5 .5 1.5 0M483.5 404l0 1.5M486.5 404.5l-3-.5M489.5 407l-3-.5M490 405l-3.5-.5M490 404l3 0 3 .5 3 .5 3 .5 3 0-3-.5-3 0M492.5 407.5l-3-.5M493 405l-3 0M493.5 407.5l-1 0M496 405.5l-3-.5M499 406l-3-.5M502 406.5l-3-.5M505 406.5l-3 0M505 405.5l3 .5 3 .5 3 0 3 .5 3 .5M507.5 409l-.5 0M508 408.5l-1.5-.5M508 407l-3-.5M510.5 409.5l-3-.5M511 408.5l-3 0M511 407.5l-3-.5M513.5 409.5l-3 0 3 .5 3.5 0 3 .5-3.5-.5-3-.5M514 409l-3-.5M514 407.5l-3 0M517 409.5l-3-.5M517 408l-3-.5M519.5 407l-2.5 0M520 409.5l-3 0M520 408.5l-3-.5M522 410.5l-2 0 2 .5M522 410l-2-.5M521 408.5l-1 0M527 408l2.5 .5 3 0-3.5 0-2-.5M529 410.5l-.5 0M529 409.5l-2-.5M532 411.5l-3 0 3 .5 3 0-3-.5M532 411l-3-.5M532 409.5l-3 0M532.5 408.5l3 .5 3 0 3 .5 2.5 0 3-.5-2.5 .5-3 0M535 411l-3 0M535.5 410l-3.5-.5M538 412l-3 0 3 .5 3 0-3-.5M538 411.5l-3-.5M538.5 410l-3 0M541 411.5l-3 0M541.5 410.5l-3-.5M544.5 412.5l-3.5 0M544 411.5l-3 0M544 410.5l-2.5 0M548 412l-3.5 .5 3-.5 3-1 3-1-2.5 1-3 1M547 411l-3 .5M547 410l-3 .5M547 409l2.5-1 2.5-.5 .5-.5-2.5 1-3 1M550 410.5l-3 .5M549.5 409l-2.5 1M552.5 409.5l-2.5 1M552 408.5l-2.5 .5M552 407.5l3-1M555 406l-2.5 1M554.5 409.5l-1 .5 1.5-.5M554.5 409l-2 .5M555 407l-3 1.5M622 417l5.5 2-5-2M626.5 422l-5-2 0-.5 5 1.5 5 2 5.5 1.5 5 1.5 5 1.5 5.5 2 5 1.5 5 1.5 5.5 2 5 1.5 5 2 5 1.5 5 1.5 4.5 2 4.5 1.5 3.5 2 4 1.5 4 2 3.5 2 3.5 1.5 4 2 3.5 1.5 3.5 2 3.5 2 3.5 1.5 3.5 2 4 2 3.5 1.5 3.5 2 3.5 1.5 .5 1 1 .5 .5-1 .5-1 0-1-1-.5-3.5-1.5-4-2-3.5-1.5-3.5-2-3.5-2-3.5-1.5-3.5-2-4-1.5-3.5-2-3.5-2-3.5-1.5-4-2-3.5-2-4-1.5-4-2-4.5-1.5-4.5-2-5-1.5-5-2-5.5-1.5-5-2-5-1.5-5-1.5-5.5-2-5-1.5-5-1.5-5.5-2-5-1.5-5-1.5M621.5 418l0 1.5M627 420l-5.5-2 .5-1M632 423.5l-5.5-1.5 5 1.5 5.5 1.5-5-1.5M632 421.5l-5-1.5M638 422l-5.5-1.5M637 423l-5-1.5M643 424l-5-2M642 427l-5-2M642.5 425l-5.5-2M647.5 428.5l-5.5-1.5 5 1.5 5.5 1.5-5-1.5M647.5 426.5l-5-1.5M653.5 427l-5.5-1.5M652.5 428l-5-1.5M658.5 429l-5-2M657.5 432l-5-2M658 430l-5.5-2M663 433.5l-5.5-1.5 5 1.5 5 1.5 5.5 2-5-2-5-1.5M663 431.5l-5-1.5M669 432l-5.5-1.5M668 433l-5-1.5M674 434l-5-2M673.5 435l-5.5-2M679 435.5l-5-1.5M678 438.5l-5-1.5M678.5 436.5l-5-1.5M684 437l-5-1.5M683.5 440l-5.5-1.5 5 2 5 1.5 5 2 4 1.5 4 2 4 1.5 3.5 2 4 2 3.5 1.5 3.5 2 3.5 1.5 4 2 3.5 2 3.5 1.5 3.5 2 3.5 1.5 3.5 2 4 2 3.5 1.5M683.5 438l-5-1.5M689.5 439l-5.5-2M688.5 442l-5-2M688.5 440l-5-2M694.5 441l-5-2M693.5 444l-5-2M693 441.5l-4.5-1.5M699 442.5l-4.5-1.5M698 445.5l-4.5-1.5M697 443.5l-4-2M703 444.5l-4-2M702 447.5l-4-2M701 445l-4-1.5M706.5 446.5l-3.5-2M705.5 449.5l-1.5-1M702.5 448l-.5-.5M705 447l-4-2M710.5 448l-4-1.5M709.5 451l-4-1.5M708.5 449l-3.5-2M714 450l-3.5-2M713 453l-3.5-2M712.5 450.5l-4-1.5M718 452l-4-2M717 455l-4-2M716 452.5l-3.5-2M721.5 453.5l-3.5-1.5M719 456l-2-1M719.5 454l-3.5-1.5M725 455.5l-3.5-2M724 458.5l-3.5-2M723.5 456l-4-2M728.5 457l-3.5-1.5M727.5 460l-2-1M727 458l-3.5-2M732.5 459l-4-2M731.5 462l-4-2M730.5 459.5l-3.5-1.5M736 461l-3.5-2M735 464l-3.5-2M734 461.5l-3.5-2M739.5 462.5l-3.5-1.5M738.5 465.5l-2-1M737.5 463l-3.5-1.5M743 464.5l-3.5-2M742 467.5l-3.5-2M741 465l-3.5-2M746.5 466.5l-3.5-2M745.5 469l-3.5-1.5M744.5 467l-3.5-2M750 468l-3.5-1.5M749 471l-3.5-2M748.5 468.5l-4-1.5M754 470l-4-2M754 471l-2-1M753.5 472l-2-1M753 473l-4-2M751.5 471.5l.5-1-3.5-2M752 470.5l1-1"/>
+<path class="d" d="M46 687v5h68.0v-5"/>
+<text x="122.04828365911008" y="692" class="s">2 m</text>
+<path class="c" d="M780.4 439.6L825.7 447.5"/><circle class="c b" cx="825.7" cy="447.5" r="13"/>
+<text x="825.7" y="452.5" class="n" text-anchor="middle">1</text>
+<path class="c" d="M567.3 454.8L573.5 500.4"/><circle class="c b" cx="573.5" cy="500.4" r="13"/>
+<text x="573.5" y="505.4" class="n" text-anchor="middle">2</text>
+<path class="c" d="M652.5 600.8L671.9 642.5"/><circle class="c b" cx="671.9" cy="642.5" r="13"/>
+<text x="671.9" y="647.5" class="n" text-anchor="middle">3</text>
+<path class="c" d="M700.2 536.2L733.3 568.1"/><circle class="c b" cx="733.3" cy="568.1" r="13"/>
+<text x="733.3" y="573.1" class="n" text-anchor="middle">4</text>
+<rect class="f" x="30" y="720" width="343.3333333333333" height="370"/>
+<text x="42" y="740" class="h">FRONT VIEW</text>
+<path class="o" transform="translate(69 846)" d="M22.5 69.5l0-66 0 65.5-16 0 0-26M6.5 3.5l0 66 16 0M6.5 39.5l0-2M6.5 35.5l0-31M6.5 3.5l16 0-15 0M39 69.5l0-66 0 65.5-15.5 0 0-65.5 0 66 15.5 0M23.5 3.5l15.5 0M56 69.5l0-66 0 65.5-16 0 0-65.5 0 66 16 0M40 3.5l16 0M73 69.5l0-66 0 65.5-16 0 0-65.5 0 66 16 0M57 3.5l16 0M89.5 69.5l0-66 0 65.5-16 0 0-65.5 0 66 16 0M73.5 3.5l16 0M106.5 69.5l0-66 0 65.5-16 0 0-65.5 0 66 16 0M90.5 3.5l16 0M123 34.5l0-31-16 0 0 66 15 0M107 69l0-65.5M107 69l11 0M120 69l2 0M140 69.5l0-66 0 65.5-6 0M124 3.5l0 31M140 69.5l-15 0M124 3.5l16 0M125 69l7 0M157 69.5l0-66 0 65.5-16 0 0-65.5 0 66 16 0M141 3.5l16 0M173.5 69.5l0-66 0 65.5-16 0 0-65.5 0 66 16 0M157.5 3.5l16 0M190.5 69.5l0-66 0 65.5-16 0 0-65.5 0 66 16 0M174.5 3.5l16 0M207 69.5l0-66 0 65.5-16 0 0-65.5 0 66 16 0M191 3.5l16 0M224 69.5l0-66 0 65.5-16 0 0-65.5 0 66 16 0M208 3.5l16 0M240.5 69.5l0-66 0 65.5-15.5 0 0-65.5 0 66 15.5 0M225 3.5l15.5 0M241 69.5l-106.5 0M132.5 69.5l-7 0M121.5 69.5l-2 0M117.5 69.5l-110.5 0M241 70l0-.5 0-1-107.5 0M7 70l110.5 0M119.5 70l2 0M125.5 70l115.5 0M135.5 69.5l104.5 0M22 68.5l1 0M39 68.5l1 0M56 68.5l1 0M73 68.5l1 0M89.5 68.5l1 0M106.5 68.5l1 0M139.5 68.5l1 0M156.5 68.5l1 0M173.5 68.5l1 0M190.5 68.5l1 0M224 68.5l1 0M7 68.5l114.5 0M125.5 68.5l6 0M241 36.5l-111.5 0M117.5 36.5l-110.5 0M241 37l0-.5 0-1-111.5 0 0 8.5M7 37l110.5 0M129.5 37l111.5 0M22 35.5l1 0M39 35.5l1 0M56 35.5l1 0M73 35.5l1 0M89.5 35.5l1 0M106.5 35.5l1 0M139.5 35.5l1 0M156.5 35.5l1 0M173.5 35.5l1 0M190.5 35.5l1 0M224 35.5l1 0M7 35.5l110.5 0 0 8.5M241 3.5l-234 0M241 4l0-.5 0-.5-233 0M7 4l234 0M7 3l234 0M242.5 3.5l-.5 0-.5 0-.5 0-.5-.5 .5-.5 .5-.5 .5 0 .5 0 .5 .5 .5 .5-.5 .5-.5 0M242 71l.5-.5 .5 0 .5-.5 0-67M243.5 70l-.5-.5M240.5 70l0-67M240.5 70l.5 .5 .5 0 .5 .5M124 39l-.5 0-.5 0M123.5 86l.5 0M125.5 86l0-36.5M125.5 46.5l0-1.5M123.5 86l-.5 0M122 84l0-18.5M122 62.5l0-12M122 46l0-1M150 85l-25.5-24.5M125.5 62.5l24.5 24-.5 0-.5 0M125.5 62.5l23 22.5M125.5 61l24 23M125.5 61l25.5 24.5-.5 0-.5 0-.5 0-.5 0M151 96l0-9M151 85l0-.5M150 96l0-9M150 85l0-.5M110.5 86.5l12.5-24.5M123.5 61l-12.5 24 0-.5M123 60.5l-12.5 25-1 0 13-25M122.5 61l-12 23 11.5-22.5M121.5 64.5l-1.5 3 1-2M117 73.5l-2 3.5 .5-1M113 81l-1 2M111 96l0-9M109.5 96l0-9M109.5 85l0-.5M110 84.5l12-23.5M121 64.5l-.5 1M116 74l-1.5 3M121.5 65l-10.5 20M121.5 65.5l-10 19M5 4l-1.5 .5-1.5-.5-1-.5-.5-.5-.5-1 .5-.5 .5-1 1-.5 1.5 0 1.5 0 1 .5 1 1 0 .5 0 1-1 .5-1 .5M3.5 73l1.5-.5 1-.5 1-.5 0-1 0-68.5M7 70.5l0-.5M0 70.5l0-68.5M0 70.5l.5 1 .5 .5 1 .5 1.5 .5M118.5 34.5l10.5 0M118.5 45l10.5 0M160.5 85l0-9.5 0 1M143.5 85l0-5M143.5 78l0-2.5 0 1M144.5 74.5l15.5 0M144.5 85.5l4 0M152 85.5l8 0M124.5 46.5l-1 0-1 0-.5 0-1 0-.5 0-.5 0M123.5 50l1 0 1 0 .5 0 1 0 .5 0M125.5 46.5l-1 0M126 46.5l-.5 0M127 46.5l-1 0M127.5 46.5l-.5 0M128 50l0-3.5M122 50l-1 0-.5 0-.5 0M119.5 50l0-3.5M122 50l.5 0 1 0M150.5 86.5l.5 0 .5 0 .5 0M151.5 85.5l-.5 0M152 85.5l-.5 0M153 86.5l0-1M148 86.5l0-1M150 86.5l.5 0M110.5 85.5l-.5 0-.5 0-.5 0-.5 0M110 86.5l.5 0 .5 0 .5 0M111 85.5l-.5 0M111.5 85.5l-.5 0M112.5 86.5l0-1M109 86.5l-.5 0M108 86.5l0-1M109 86.5l.5 0 .5 0M144 75l16.5 0M126 84.5l-2.5 0-2.5 0 1 0M123.5 86.5l2.5 0 2.5 0 2 0 1.5 0 1.5 0 .5 0M128.5 84.5l-2.5 0 1 0 .5 .5 .5 0 .5 0 1 0-.5 0-.5-.5 2 0 1.5 0 1.5 0 .5 0M134.5 86.5l0-2M125 84.5l1 0M123.5 86.5l-2.5 0-2 0-2 0-2 0-1 0-1 0M119 84.5l2 0M117 84.5l2 0M115 84.5l2 0M114 84.5l1 0M113 84.5l1 0M112.5 86.5l0-2M127 84l.5 0 .5 0-1 0M127.5 84.5l-1 0M127.5 84.5l-.5 0 1 0-.5 0 1 0-.5 0M128.5 84l-.5 0 1 0-.5 0 .5 .5-.5 0M129 84l.5 0 .5 .5-.5 0-.5 0M129.5 84.5l-.5-.5M130 85l-.5 0M130 84.5l.5 0-1 0M130.5 85l-.5 0M130.5 85l-.5-.5M130.5 84.5l.5 0 .5 0-1 0M131 85l-.5 0 1 0-.5 0M132 85l-.5 0M132 84.5l-.5 0 1 0 .5 .5-.5 0-.5 0-.5-.5M132.5 85l-.5-.5M133 85l.5 0-1 0M133.5 85l.5 0 .5 0 .5 0-1 0M134.5 86l-.5 0M135 85.5l-.5 0M135 85.5l-.5-.5M135 86l-.5 0 1 0-.5 0M135.5 85.5l-.5 0M135.5 85.5l-.5-.5 1 .5-.5 0M136 86l-.5 0 1 0-.5 0 1 0-.5 0-.5-.5 .5 0 .5 0-1 0M137 86l-.5-.5M137 85.5l.5 0 .5 0 .5 0-1 0M137.5 86l-1 0M137.5 86l-.5 0 .5 .5 .5 0 1 0 .5-.5-1 0-1 0 .5 0-1 0M138.5 86l-.5 0M139 86l-.5 0M139 85.5l-.5 0 1 0-.5 0 .5-.5 1 0-.5 0-.5 .5M139.5 86l-.5 0 1-.5-.5 .5 .5 0 .5-.5 .5-.5-1 .5 .5-.5 .5-.5 .5-.5 .5-.5 .5 0-.5 .5-1 .5M141 85.5l-1 .5M141 85l-.5 0M141.5 85l-1 .5M141.5 85l-.5 .5M141.5 85l-.5 0 .5-.5 .5-.5-.5 0M142 85l-.5 0 .5-.5 .5 0-1 0M142.5 84.5l-.5 .5M142.5 84l-.5 .5M142.5 84l-.5 0M143 84l-.5 .5M143 83.5l-.5 .5M142.5 83.5l1-.5-.5 .5-.5 0 .5-.5 .5-.5M143.5 83.5l-.5 .5M143.5 83.5l-.5 0M143.5 83l.5-.5M144 83l-.5 .5M160.5 82l1.5 .5-1.5 0 1 0 1.5 .5-1.5 0-1-.5 1.5 .5-1.5 0 1 0 1.5 .5-1.5 0-1-.5M162 82.5l1 0 1.5 .5-1.5 0-1 0 1 .5 1 0-1-.5-1-.5M164 83l-1 0 1.5 .5-1.5 0 1 .5 1.5 0-1-.5 1 0-1-.5M165.5 83.5l-1.5-.5M165.5 83.5l-1.5 0 1 .5 1.5 .5-1-.5M165.5 83.5l1 0 1.5 .5-1-.5-1.5 0 1 .5 1 .5-1 0 1.5 0-1-.5-1.5-.5M168 84l1 0 1.5 .5-1.5 0-1.5 0 1.5 .5-1-.5 1 0-1-.5M170 84.5l-1-.5M170 85l-1-.5 1.5 .5-1.5 0 1 0 1.5 0-1.5-.5M170.5 84.5l1 0 1.5 .5-1.5 0-1 0 1 .5-1.5-.5M171.5 85l-1-.5M172.5 85l-1 0 1 .5-1 0 1 .5 1.5 0-1.5-.5 1.5 0-1.5-.5M173 85.5l-1.5 0M173 85.5l-1.5-.5M173 85l1 0 1.5 .5-1.5 0-1 0 1 .5 1 0-1-.5-1-.5M175 85.5l-1 0 1.5 .5-1.5 0 1 .5 1.5 0-1.5-.5 1.5 0-1.5-.5M175.5 85.5l1 0 1.5 .5-1.5 0-1 0 1 .5 1 0 1.5 0-1 0-1.5-.5-1-.5M178 86.5l-1.5 0M178 86l1 0 1.5 0 1.5 0 1 0 1.5 0-1 0-1.5 0M179 87l-1-.5M180.5 86.5l-1.5 0 1.5 .5-1.5 0M182 86.5l-1.5 0 1.5 .5-1.5 0M183.5 86.5l-1.5 0 1 0 1.5 0-1 0M183 87l-1 0M184.5 87l-1.5 0M184.5 86l1.5 0 1 0 1.5 0-1 0-1.5 0M186 86.5l-1.5 0M186 87l-1.5 0M187.5 86.5l-1.5 0 1 0 1.5 0-1 0M187.5 87l-1.5 0 1 0 1.5 0-1 0M188.5 86l1.5 0 1 0 1.5 0-1 0-1.5 0M190 86.5l-1.5 0M190 87l-1.5 0 1.5-.5 1.5 0 1 0-1 .5-1.5 0 1 0 1.5 0 1.5 0 1 0 1.5 0 1.5 0 1 0M191 86.5l-1 0M192.5 86.5l-1.5 0M192.5 86l1.5 0 1 0 1.5 0 1.5 0 1 0M194 86.5l-1.5 0M195.5 86.5l-1.5 0 1 0 1.5 0-1 0M198 86.5l-1.5 0M199 86.5l-1 0"/>
+<path class="d" d="M69.0 958.0v12m0-6h243.3m0-6v12"/>
+<text x="190.7" y="982" class="s" text-anchor="middle">29 m</text>
+<path class="d" d="M322.3 846.0h12m-6 0v96.0m-6 0h12"/>
+<text class="s" transform="translate(346.3 894.0) rotate(-90)" text-anchor="middle">11.4 m</text>
+<rect class="f" x="383.3333333333333" y="720" width="343.3333333333333" height="370"/>
+<text x="395.3333333333333" y="740" class="h">SIDE VIEW</text>
+<path class="o" transform="translate(463 764)" d="M153 189l-.5 .5M6 10l144 181.5 .5 0 1-1 1.5-1 1.5-1 1-1 .5-.5-144.5-181.5 0 .5-1 .5-1.5 1-1.5 1.5-1 .5-.5 .5M6.5 9.5l2.5-2 2.5-1.5M11.5 5.5l-2.5 2M153 189.5l3-2.5M153 189.5l2.5-2M76 121.5l0 4M76 135l0 94.5M86 229.5l0-94.5-2.5 0-2.5 0-2.5 0-2.5 0-2 0-2 0-1.5 0-.5 0M86 125.5l0-4M79 230.5l0-64.5M83 166l0 64.5M82 164l0 64.5M80 164l0 64.5M79 228l0 3-1 0-1 0-1 0-1 0M79 235l0 25M81 228l-.5 0M80.5 260l.5 0 .5 0M81.5 228l-.5 0M83 260l0-25M83 231l0-3M21 231l55-61.5M76 166.5l-57.5 64.5M75.5 165.5l-57.5 64.5M76 171l-53.5 59M16 228l0 3-1 0-1 0-1 0-1 0M16 235l0 25M18 228l-.5 0M17.5 260l.5 0 .5 0M18.5 228l-.5 0M20 260l0-25M85.5 165l34 37.5M142 228l2 2M86 166.5l31.5 36M142.5 229.5l1 1.5M86 169.5l29.5 33M86 171l28 31M142 235l0 25M144 228l-.5 0M143.5 260l.5 0 .5 0M144.5 228l-.5 0M146 260l0-25M146 231l0-3M0 12l74.5 93.5M87 121.5l3 3.5M92.5 128.5l54.5 68.5 .5-.5 1.5-1 2.5-2 3-2.5 3-2 2.5-2 1.5-1.5 .5-.5-56.5-71M.5 11.5l-.5 .5 7.5-6-3 2-2.5 2-1.5 1.5 7-5.5 3-2.5 2.5-2 1.5-1 .5-.5 75 94.5M14.5 .5l-7 5.5 7.5-6M13 1.5l-5.5 4.5-5.5 4M105 94l.5 .5 .5 .5 0 1 0 23.5 0 1-.5 .5-.5 0-1 .5M104 94l1 0M82 94l22 0M75 121l-.5 0 0-.5-.5-1 0-23.5M76 121.5l-1-.5M94.5 121.5l-18.5 0M141.5 202l.5 .5 0 .5 .5 1 0 26-.5 .5 0 .5 .5 0 1.5 0 1.5 0 1.5 0 1 0 1 0 .5 0 .5 0M140.5 202l1 0M112.5 202l28 0M111.5 202l1 0M111 202.5l.5-.5M111.5 231.5l-.5-.5-.5-.5 0-.5 0-26 0-1 .5-.5M112.5 231.5l-1 0M138.5 231.5l-26 0M69.5 126l0 9M70.5 126l-.5 0M72 126l-1.5 0M74 126l-2 0M76 126l-2 0 1.5 0M78.5 126l-2.5 0M81 126l-2.5 0M83.5 126l-2.5 0M86 126l-2.5 0M88 126l-2 0M86 135l2 0 2 0 1 0 1 0M90 126l-2 0M91 126l-1 0M92 126l-1 0M92.5 135l0-9M74.5 231l0 3.5M75 234.5l1 0 1 0 1 0 1.5 0 1.5 0 1.5 0 1 0 1.5 0 1 0 .5 0 .5 0M79.5 231l-1.5 0M81 231l-1.5 0M82.5 231l-1.5 0M83.5 231l-1 0M85 231l-1.5 0-.5 0M86 231l-1 0M86.5 231l-.5 0M87 231l-.5 0M87.5 234.5l0-3.5M83.5 234.5l-.5 0M79 234.5l-1 0M11.5 231l0 3.5M12 234.5l1 0 1 0 1 0 1.5 0 1.5 0 1.5 0 1 0 1.5 0 1 0 .5 0 .5 0M16.5 231l-1.5 0M18 231l-1.5 0M19.5 231l-1.5 0M20.5 231l-1 0M22 231l-1.5 0M23 231l-1 0M23.5 231l-.5 0-.5 0M24 231l-.5 0M24.5 234.5l0-3.5M20.5 234.5l-.5 0M16 234.5l-1 0M137.5 232l0 .5M145.5 234.5l1.5 0 1 0 1 0 .5 0 .5 0M150.5 234.5l0-3.5M146 231l1 0M147 234.5l-1 0M121.5 203.5l10 0M131.5 207.5l-10 0M121 206.5l0-2.5M132 206.5l0-2.5M51.5 229.5l0 4.5 .5 0 2.5 0 3.5 0 4.5 0 5.5 0 6.5 0M52 229.5l-.5 0M54.5 229.5l-2.5 0M58 229.5l-3.5 0M62.5 229.5l-4.5 0M68 229.5l-5.5 0M74.5 229.5l-6.5 0M79 229.5l-4.5 0 1 0M87.5 229.5l-4.5 0M94 229.5l-6.5 0 3.5 0M87.5 234l6.5 0 5.5 0 4.5 0 3.5 0 2.5 0 .5 0 0-1-1-.5 .5 0M99.5 229.5l-5.5 0-1-.5-1.5 0 0-1 1 .5 1.5 0 1 .5 1.5 0 1.5 .5 1 0M104 229.5l-4.5 0M107.5 229.5l-3.5 0-2 0-1.5-.5-1-.5-1.5 0-1-.5-1.5 0-1-.5-1.5 0-.5-.5 1 .5 1.5 0 1 .5 1.5 0 1 .5 1.5 0 1.5 .5 1 0 1.5 .5 1 0 1.5 .5 1 0 1.5 .5 1 0 1.5 .5M110 229.5l-2.5 0M110.5 229.5l-.5 0M110.5 231l0-1.5M86.5 229.5l1 0M92 227.5l-.5 .5M93 227.5l-1 0 .5-.5M94.5 228l-1.5-.5M95.5 229.5l-1.5 0M95.5 228l-1 0M97 228.5l-1.5-.5M98 228.5l-1 0M99.5 229l-1.5-.5M102 229l-1.5 0-1 0M103 229.5l-1-.5M102.5 231.5l-1 0M101.5 231l-.5 0M101.5 230.5l-.5-.5M104.5 229.5l-1.5 0-1 0M103.5 231.5l-1 0M103 231.5l-1.5-.5M103 230.5l-1.5 0M105.5 230l-1-.5M105 231.5l-.5 0M105 232l-1.5-.5M104 231.5l-1 0M104 231l-1-.5M104.5 230l-1.5-.5M107 230l-1.5 0-1 0M106 232l-1 0M105.5 232l-1.5-.5M105.5 231l-1.5 0M108 230.5l-1-.5M107.5 232l-.5 0-1.5 0M107.5 232.5l-1.5-.5M106.5 231.5l-1-.5M107 230.5l-1.5-.5M109.5 230.5l-1.5 0-1 0M108.5 232.5l-1 0M108 232.5l-1-.5M108 231.5l-1.5 0M110.5 231l-1-.5M110 233l-1.5-.5M109.5 232.5l-1.5 0M109 232l-1-.5M109.5 231l-1.5-.5M111 233l-1 0M110.5 232l-1.5 0M110.5 231l-1 0M113 233l-1 0-1.5 0M112.5 233.5l-1.5-.5M111.5 232l-1 0M112 231.5l-1.5-.5M113.5 233.5l-1 0M113 232.5l-1.5-.5M113 231.5l-1 0M115.5 233.5l-.5 0-1.5 0M114.5 233.5l-1.5-.5M114 232.5l-1 0M114.5 232l-1.5-.5M117 233.5l-1.5 0-1 0M116 234l-1-.5M115.5 232.5l-1.5 0M115.5 232l-1 0M118 233.5l-1 0 1-.5 1-.5 1-1M117.5 234l-1.5 0M116.5 232.5l-1 0M116.5 232l-1 0M119.5 233l-1.5 .5M119.5 233l-1 .5-1 .5M117.5 232.5l-1 0M117.5 231.5l-1 .5M120.5 232.5l-1 .5M120 232.5l-1.5 1M118.5 231.5l-1 1M121.5 231.5l-1 1M120.5 231.5l-.5 1M126.5 222.5l1.5 .5 1.5 1 1 1 1.5 .5 1.5 1 1.5 .5 1.5 1 1 .5 1.5 1 1.5 .5 1 1 1 .5 1.5 .5 .5 .5-1-.5-1-1-1.5-.5-1.5-1-1-.5-1.5-1-1.5-.5-1.5-1-1-.5-1.5-1-1.5-.5-1.5-1-1-.5-1-.5-.5 .5-.5 .5 0 1 1 0 1 1 1.5 .5 1.5 1 1.5 1 1.5 .5 1 1 1.5 .5 1.5 1 1.5 .5 1 1 1.5 .5 1 0-1-.5-1-.5-1.5-1-1-.5-1.5-1-1.5-.5-1-1-1.5-.5-1.5-1-1.5-.5-1.5-1-1-.5-1.5-1M127 225l-1.5-.5M127 223.5l-1-.5M128.5 226l-1.5-1M128.5 224.5l-1.5-1M130 226.5l-1.5-.5M130 225l-1.5-.5M131 227.5l-1-1M131.5 226l-1.5-1M132.5 228l-1.5-.5M132.5 226.5l-1-.5M134 229l-1.5-1M134 227.5l-1.5-1M135.5 229.5l-1.5-.5M135.5 228l-1.5-.5M137 230.5l-1.5-1M137 229l-1.5-1M138 231l-1-.5M138 229.5l-1-.5M139.5 232l-1.5-1M139.5 230.5l-1.5-1M140.5 232.5l-1-.5M141 231l-1.5-.5M141 233l-.5-.5M142 232l-1-1M143 232.5l-1-.5M145.5 233l-1-.5M143.5 233.5l-1-.5 .5 0 .5 0 .5 0-1-.5M145.5 233.5l.5 .5-.5 1M145 235l-.5 .5-.5 0-.5 0-.5 0-1 0-.5 0-.5 0-1 0-.5-.5 .5 0 1 0 .5 0 .5 0 .5 0 .5 0 .5 0 .5 0 .5 0 .5 0M143.5 233.5l1-.5-.5 0M145 234.5l.5-.5M143 233.5l.5 0 .5 0 1 0M144.5 234.5l.5 0M142.5 233.5l.5 0M144 234.5l.5 0M142 233.5l.5 0M143.5 234.5l.5 0M141.5 233.5l.5 0-1 0 .5 0M142.5 234.5l1 0M141.5 233l-.5 0-.5 0-1 0-.5 0-.5 0-1 0 .5 0M142 234l.5 .5M141.5 235l1 0M141.5 234l.5 0M140.5 233.5l.5 0M140.5 234l1 0M140.5 235l.5 0M139 235l.5 0 1 0M140 233.5l.5 0M140 234l.5 0M138 235l1 0-.5 0-1 0 .5 0M139 233l1 .5M139.5 234l.5 0M138.5 234l1 0M136.5 234.5l1 .5-.5 0-1 0-.5 0 1-.5-.5 0-.5 0-1 0 1 .5M137 233l.5 0M138 234l.5 0M135.5 234l1 0 0-1-1-.5 .5 0 1 .5-1 0-.5 0-.5 0-.5 1 0 .5M137.5 234l.5 0M137 234.5l.5 .5M135 234l.5 0M136.5 233l.5 0M136.5 234l1 0M136.5 234l0 .5 .5 0M134.5 234l.5 0M135 233l.5-.5"/>
+<path class="d" d="M463.0 1040.0v12m0-6h162.0m0-6v12"/>
+<text x="544" y="1064" class="s" text-anchor="middle">7.12 m</text>
+<path class="d" d="M635.0 764.0h12m-6 0v260.0m-6 0h12"/>
+<text class="s" transform="translate(659.0 894.0) rotate(-90)" text-anchor="middle">11.4 m</text>
+<rect class="f" x="736.6666666666666" y="720" width="353.3333333333333" height="370"/>
+<text x="748.6666666666666" y="740" class="h">TOP VIEW</text>
+<path class="o" transform="translate(775.7 864.1)" d="M22.5 4l0 52 0-52.5-16 0 0 52.5 0-5M6.5 35.5l0-5M6.5 28.5l0-10M22.5 4l-15 0M6.5 56l16 0M39 4l0 52 0-52.5-15.5 0 0 52.5 0-52 15.5 0M23.5 56l15.5 0M56 4l0 52 0-52.5-16 0 0 52.5 0-52 16 0M40 56l16 0M73 4l0 52 0-52.5-16 0 0 52.5 0-52 16 0M57 56l16 0M89.5 4l0 52 0-52.5-16 0 0 52.5 0-52 16 0M73.5 56l16 0M106.5 4l0 52 0-52.5-16 0 0 52.5 0-52 16 0M90.5 56l16 0M123 4l0 16.5 0-17-16 0 0 52.5 0-52 16 0M123 31.5l0 24.5 0-25M107 56l16 0M140 4l0 52 0-52.5-16 0 0 17 0-16.5 16 0M124 56l0-24.5M124 31l0 25 16 0M157 4l0 52 0-52.5-16 0 0 52.5 0-52 16 0M141 56l16 0M173.5 4l0 52 0-52.5-16 0 0 52.5 0-52 16 0M157.5 56l16 0M190.5 4l0 52 0-52.5-16 0 0 52.5 0-52 16 0M174.5 56l16 0M207 4l0 52 0-52.5-16 0 0 52.5 0-52 16 0M191 56l16 0M224 4l0 52 0-52.5-16 0 0 52.5 0-52 16 0M208 56l16 0M240.5 4l0 52 0-52.5-15.5 0 0 52.5 0-52 15.5 0M225 56l15.5 0M240 4.5l-233 0M7 3.5l233 0M7 3l234 0 .5-.5 .5-.5 .5 .5 .5 .5 .5 .5-.5 .5M7 3.5l234 0 0 .5-234 0M240 30.5l-110.5 0 111.5 0 0-1-111.5 0 110.5 0M117.5 30.5l-110.5 0M7 29.5l110.5 0M7 29l110.5 0M129.5 29l111.5 0M241 57l-234 0 0 1-1 1-1 .5-1.5 .5-1.5-.5-1-.5-.5-1-.5-1 .5-1 .5-1 1-.5 1.5 0 1.5 0 1 .5 1 1 0 1 0-54 0-1.5-1-.5-1-1-1.5 0-1.5 0-1 1-.5 .5-.5 1.5 0 54M8 56.5l232 0M7 55.5l234 0 0 1-235 0M7 55l234 0M242.5 57.5l-.5 0-.5 0-.5-.5-.5-.5 .5-.5 .5-.5 .5 0 .5 0 .5 .5 .5 .5-.5 .5-.5 .5M243.5 3.5l0 53M241 3l-.5 .5 0 53M139.5 29l1 0M0 3l0 .5M129.5 31l0-9.5M117.5 21.5l0 9.5M123 32.5l1 0M129 20.5l-10.5 0M157 19l1 0M158 7l-1 0M124.5 34l-1 0M156.5 15l1 0M157.5 11l-1 0M124.5 40.5l-1 .5-.5-.5M123.5 19l1 0M123 19l.5 0M139.5 16l.5 0-.5 .5M140 16l.5-.5 .5-.5-.5 0-1 .5M140.5 15l-.5 .5M141 15.5l-1 .5M141 14.5l-.5 .5M141 15.5l-.5 0M173.5 8l.5-.5-.5 0M174 8l-.5 0M174 7.5l.5 0M174.5 7l-.5 .5M174.5 7l-.5 0M190 8l1 0M191.5 8l-1.5-.5M191 8.5l-.5-.5M191 8.5l-1 0"/>
+<path class="d" d="M775.7 939.9v12m0-6h243.3m0-6v12"/>
+<text x="897.3" y="963.9" class="s" text-anchor="middle">29 m</text>
+<path class="d" d="M1029.0 864.1h12m-6 0v59.8m-6 0h12"/>
+<text class="s" transform="translate(1053.0 894.0) rotate(-90)" text-anchor="middle">7.12 m</text>
+<text x="1110" y="108" class="h">PARTS</text>
+<path class="d" d="M1110 114h460"/>
+<text x="1110" y="132" class="t">1 Roll-out blanket · ~350 W/m²</text>
+<text x="1110" y="149" class="t">2 Mast and azimuth drive</text>
+<text x="1110" y="166" class="t">3 Ground anchors</text>
+<text x="1110" y="183" class="t">4 Converter and tether outlet</text>
+<text x="1110" y="224" class="h">DIMENSIONS</text>
+<path class="d" d="M1110 230h460"/>
+<text x="1110" y="248" class="t">One roll-out wing 10 × 28 m (2 per ~200 kW unit); site</text>
+<text x="1110" y="265" class="t">2–8 MW BOL in 200–500 kW modules</text>
+<text x="1110" y="286" class="s">Site total depends on illumination class and anchoring</text>
+<text x="1110" y="307" class="s">One model's dimensions, no consensus size (Claude).</text>
+<text x="1110" y="324" class="s">Drawn at 28 m.</text>
+<rect class="f" x="1110" y="1024" width="460" height="66"/><text x="1122" y="1044" class="t">From the consensus specification</text><text x="1122" y="1062" class="s">Project Dyson · orthographic views and one 3D view</text><text x="1122" y="1079" class="s">Drawn from the explorer model by build-blueprints.js</text>
 </svg>

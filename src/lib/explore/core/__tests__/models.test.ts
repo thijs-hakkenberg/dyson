@@ -11,6 +11,7 @@ import {
 } from '../models';
 import { ENTITIES } from '../registry';
 import { buildElement, extent, ghostify } from '../../scene/models/build';
+import { DESIGNS } from '../../scene/models/designs';
 import { Mesh } from 'three';
 
 const bomIds = ENTITIES.filter((e) => e.kind === 'bom').map((e) => e.id);
@@ -18,6 +19,12 @@ const bomIds = ENTITIES.filter((e) => e.kind === 'bom').map((e) => e.id);
 describe('element models', () => {
 	it('every BOM item has a model or is marked non-physical', () => {
 		for (const id of bomIds) expect(!!elementModel(id) || id in NON_PHYSICAL, id).toBe(true);
+	});
+
+	it('every model has a design and callouts, and nothing is left without a model by accident', () => {
+		for (const m of ELEMENT_MODELS) expect(DESIGNS[m.bomId]?.callouts.length, m.bomId).toBeGreaterThan(1);
+		expect(Object.keys(DESIGNS).sort()).toEqual(ELEMENT_MODELS.map((m) => m.bomId).sort());
+		expect(Object.keys(NON_PHYSICAL).sort()).toEqual(['bom-0-10', 'bom-0-11', 'bom-0-17', 'bom-0-7', 'bom-3a-5']);
 	});
 
 	it('model ids are unique and refer to real BOM items', () => {

@@ -113,7 +113,8 @@ export function computeQuestionStats(questions: ResearchQuestion[]): QuestionSta
 			simulation: 0,
 			'engineering-decision': 0,
 			discussion: 0,
-			analysis: 0
+			analysis: 0,
+			'programme-trade': 0
 		},
 		byPriority: {
 			critical: 0,

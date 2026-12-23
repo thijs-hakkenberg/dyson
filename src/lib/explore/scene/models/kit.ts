@@ -1,8 +1,24 @@
-/** Parts kit for the film's machines: surfaces drawn in metres by shader, and a builder that merges parts by material. */
+/**
+ * Parts kit for the machines in the explorer and the film (film/): surfaces drawn in metres by shader,
+ * and a builder that merges parts by material.
+ */
 import * as T from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
-import { NOISE } from './shaders';
+
+export type V3 = [number, number, number];
+export const mix = (a: number, b: number, t: number) => a + (b - a) * t;
+export const smooth = (a: number, b: number, x: number) => {
+	const t = Math.min(1, Math.max(0, (x - a) / (b - a)));
+	return t * t * (3 - 2 * t);
+};
+/** Value noise for shaders */
+export const NOISE = `
+float h31(vec3 p){p=fract(p*.1031);p+=dot(p,p.zyx+31.32);return fract((p.x+p.y)*p.z);}
+float vn(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+return mix(mix(mix(h31(i),h31(i+vec3(1,0,0)),f.x),mix(h31(i+vec3(0,1,0)),h31(i+vec3(1,1,0)),f.x),f.y),
+mix(mix(h31(i+vec3(0,0,1)),h31(i+vec3(1,0,1)),f.x),mix(h31(i+vec3(0,1,1)),h31(i+vec3(1,1,1)),f.x),f.y),f.z);}
+float fbm(vec3 p){float a=.5,s=0.;for(int i=0;i<6;i++){s+=a*vn(p);p=p*2.03+7.1;a*=.5;}return s;}`;
 
 type Kind = 'panel' | 'foil' | 'pv' | 'rad' | 'haz' | 'rock' | 'brushed' | 'none';
 const COLOR: Record<Kind, string> = {
@@ -33,7 +49,7 @@ export function skin<M extends T.MeshStandardMaterial>(m: M, kind: Kind, S = 1, 
 			.replace('#include <common>', `#include <common>\n#define S ${S.toFixed(3)}\nvarying vec3 vO,vOn;${NOISE}
 vec2 face(vec3 p,vec3 n){vec3 a=abs(n);return a.x>a.y&&a.x>a.z?p.zy:a.y>a.z?p.xz:p.xy;}
 float seam(vec2 q){vec2 i=floor(q),f=q-i;float d=1.;if(h31(vec3(i,1.))>.42)d=min(d,f.x);if(h31(vec3(i.x+1.,i.y,1.))>.42)d=min(d,1.-f.x);if(h31(vec3(i,2.))>.42)d=min(d,f.y);if(h31(vec3(i.x,i.y+1.,2.))>.42)d=min(d,1.-f.y);return d;}
-vec3 bump(vec3 n,float h){vec3 px=dFdx(-vViewPosition),py=dFdy(-vViewPosition);float k=length(px)/max(length(dFdx(vO)),1e-6);h*=k;vec3 a=cross(py,n),b=cross(n,px);float d=dot(px,a);vec3 g=sign(d)*(dFdx(h)*a+dFdy(h)*b);return normalize(abs(d)*n-g);}`)
+vec3 bump(vec3 n,float h){vec3 px=dFdx(-vViewPosition),py=dFdy(-vViewPosition);float k=max(length(px)/max(length(dFdx(vO)),1e-6),1e-30);px/=k;py/=k;vec3 a=cross(py,n),b=cross(n,px);float d=dot(px,a);vec3 g=sign(d)*(dFdx(h)*a+dFdy(h)*b);return normalize(abs(d)*n-g);}`)
 			.replace('#include <color_fragment>', `#include <color_fragment>\nfloat kR=1.;{${COLOR[kind]}}`)
 			.replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor=clamp(roughnessFactor*kR,.04,1.);')
 			.replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>\n{${BUMP[kind] ?? ''}}`);
@@ -44,7 +60,7 @@ vec3 bump(vec3 n,float h){vec3 px=dFdx(-vViewPosition),py=dFdy(-vViewPosition);f
 }
 const std = (color: string, metalness: number, roughness: number, o: T.MeshStandardMaterialParameters = {}) => new T.MeshStandardMaterial({ color, metalness, roughness, ...o });
 const lamp = (c: string, k: number) => new T.MeshBasicMaterial({ color: new T.Color(c).multiplyScalar(k) });
-export const M = {
+const makeMats = () => ({
 	white: skin(std('#a9adb2', 0.15, 0.5), 'panel', 1.3),
 	big: skin(std('#a2a7ae', 0.2, 0.5), 'panel', 4.5),
 	grey: skin(std('#5d636c', 0.45, 0.5), 'panel', 0.9),
@@ -64,7 +80,10 @@ export const M = {
 	rubber: std('#c8641e', 0, 0.6),
 	glass: new T.MeshStandardMaterial({ color: '#9fc4e8', metalness: 0.2, roughness: 0.06, transparent: true, opacity: 0.13, depthWrite: false, side: T.DoubleSide }),
 	lampW: lamp('#fff2dc', 2.6), lampA: lamp('#ff9c33', 2.4), lampG: lamp('#4dffa0', 1.6), lampB: lamp('#6fb7ff', 3), hot: lamp('#ff7a22', 3.2), white_hot: lamp('#ffd08a', 4)
-};
+});
+/** Shared palette. `renewMats` swaps in fresh materials, so one model can be changed or disposed without touching another. */
+export const M = makeMats();
+export const renewMats = () => void Object.assign(M, makeMats());
 export type Mat = keyof typeof M;
 type V = [number, number, number];
 const UP = new T.Vector3(0, 1, 0);

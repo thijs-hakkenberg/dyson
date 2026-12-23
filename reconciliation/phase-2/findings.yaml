@@ -1,0 +1,82 @@
+# Swarm Expansion: completeness and closure findings, input to the model re-assessment.
+#
+# Produced 2026-12-23 while planning the construction film and following up its gaps
+# (film/PHASING.md, CI-32 to CI-41 in src/lib/explore/CONSENSUS-ISSUES.md).
+# Findings are claims for the models to test, not decisions. Same format as reconciliation/phase-0/findings.yaml.
+
+phase: phase-2
+title: Swarm Expansion
+spec_generation: 'Consensus documents dated 2026-02, synthesised from Claude Opus 4.x, Gemini 3 Pro and GPT-5.2'
+items:
+  bom-2-1: collector-satellites
+  bom-2-2: maintenance-drones
+  bom-2-3: manufacturing-expansion
+
+findings:
+  - id: P2-F01
+    kind: closure
+    severity: blocking
+    items: [bom-2-1]
+    title: '100,000 collectors deliver about 0.6 TW, not 1 TW'
+    evidence:
+      - 'content.ts: ~9.5 TW gross (corrected to 4.9 TW on 2026-12-23, CI-32)'
+      - 'publications/scripts/power_link_model.py: laser to relay to microwave, 10.8 / 13.1 / 15.8% (P10/P50/P90)'
+      - 'rq-2-20: 15-30% end to end; rq-1-11: 2.7-10.6%'
+    analysis: >
+      1 TW needs 130,000-190,000 units of the reference design. Most stage ranges are judgement.
+    question: >
+      Give your own stage-by-stage efficiency with sources. Then set the unit count for 100 GW and 1 TW.
+
+  - id: P2-F02
+    kind: gap
+    severity: blocking
+    items: [bom-2-1]
+    title: 'No item carries the power to Earth'
+    evidence:
+      - 'Phase 2 objectives: 1 TW delivered, ~1,000 ground stations'
+      - 'rq-2-20: stations cost $2-5T; whole Phase 2 BOM is $0.375T'
+    analysis: >
+      Proposed as bom-2-4 (relays, ~100 of 10 GW, ~6 Mt, assumed areal masses) and bom-2-5 (ground stations, 4 km for 1 GW at 230 W/m2).
+    question: >
+      Specify both items. Is there an architecture that avoids multi-kilometre light receivers in orbit?
+
+  - id: P2-F03
+    kind: closure
+    severity: blocking
+    items: [bom-2-3]
+    title: 'Five factories have no stated end number, and wear sets a high floor'
+    evidence:
+      - 'BOM: 5 self-replicating facilities, 12-month cycle; consensus 18-24 months'
+      - 'consensus: 2,000-5,000 m2/day of film per node; collector life 10-25 years'
+      - 'publications/scripts/swarm_buildup_model.py: ~530 factories just to replace worn collectors at 1 TW'
+    analysis: >
+      With 320 factories 1 TW is not reached within 150 years in 98% of draws; with 1,280 the median is year 30.
+    question: >
+      State the fleet size, the copying policy and factory life. What limits copying: parts from Earth, ore, or quality?
+
+  - id: P2-F04
+    kind: gap
+    severity: major
+    items: [bom-2-1]
+    title: 'The collector has no transmitter'
+    evidence:
+      - 'collector-satellites consensus: collectors output DC only, separate transmission'
+      - 'rq-2-6 (power export interface) open; DC cables cannot span 10-50 km spacing'
+    analysis: >
+      With no transmitter on the collector, an aggregator adds a second conversion and drops the link to ~3%. With one, the film must act as a 240 m phased emitter held to ~1 nanoradian.
+    question: >
+      Which is it? Give the mass, efficiency and pointing budget of the choice.
+
+  - id: P2-F05
+    kind: contradiction
+    severity: minor
+    items: [bom-2-1]
+    title: 'Phase label of Earth delivery'
+    evidence:
+      - 'rq-1-11: "Phase 3+", ~10,000+ units'
+      - 'rq-2-20 and Phase 2 objectives: 100 GW at ~10,000 units, in Phase 2'
+    analysis: >
+      Same unit count, different label (CI-34).
+    question: >
+      Confirm Phase 2, and restate thresholds in delivered power, not units.
+

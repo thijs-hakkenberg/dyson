@@ -1,5 +1,6 @@
 import type { Phase, BlogPost, BOMItem, TimelineNode, PhaseDependencyGraph } from '$lib/types';
 import { DECISION_GATES } from './decision-gates';
+import { PROPOSED_BOM } from './proposed-bom';
 import { PHASE_0_TOTALS, phase0BomItems } from './phase-0-bom';
 
 /**
@@ -43,7 +44,8 @@ export const PHASES: Phase[] = [
 			'Establish swarm control and communication network',
 			'Deploy mass drivers for lunar material transport',
 			'Begin power transmission tests',
-			'Initiate ground receiver site selection (10-20 stations) for Phase 2 power delivery'
+			'Initiate ground receiver site selection (10-20 stations) for Phase 2 power delivery',
+			'Fly a relay pilot: laser in, microwave down, one pilot receiving station (proposed)'
 		],
 		bom: [
 			{
@@ -212,6 +214,7 @@ export const PHASES: Phase[] = [
 				]
 			}
 		],
+		proposedBom: PROPOSED_BOM['phase-1'],
 		totalCost: 158000000000,
 		estimatedDuration: '20-30 years',
 		dependencies: ['phase-0'],
@@ -222,7 +225,7 @@ export const PHASES: Phase[] = [
 		number: 2,
 		title: 'Swarm Expansion',
 		description:
-			'Scale up satellite production and deployment to achieve grid-significant power delivery (~1 TW to Earth). CAPACITY COST MODEL: Self-replicating ISRU foundries produce 100,000 units; cost represents seed investment, bootstrap operations, and "vitamin" imports rather than unit-count multiplication.',
+			'Scale up satellite production and deployment to achieve grid-significant power delivery (goal ~1 TW to Earth; the December 2026 review puts 100,000 units at ~0.6 TW). CAPACITY COST MODEL: Self-replicating ISRU foundries produce 100,000 units; cost represents seed investment, bootstrap operations, and "vitamin" imports rather than unit-count multiplication.',
 		status: 'planned',
 		objectives: [
 			'Achieve self-sustaining production capacity via self-replicating foundries',
@@ -230,14 +233,14 @@ export const PHASES: Phase[] = [
 			'Reach Tier 1 threshold: 100 GW delivered to Earth (political sustainability milestone)',
 			'Reach Tier 2 threshold: 1 TW delivered to Earth (grid significance, irreversibility)',
 			'Deploy ~1,000 ground receiver stations',
-			'Establish redundant power transmission grid with 15-30% end-to-end efficiency',
+			'Establish redundant power transmission grid (15-30% end-to-end assumed; stage-by-stage estimate 11-16%, rq-2-23)',
 			'Develop autonomous maintenance systems'
 		],
 		bom: [
 			{
 				id: 'bom-2-1',
 				name: 'Solar Collector Satellites',
-				description: 'ISRU-manufactured swarm elements using Reference architecture (50,000 m², 0.7 AU, 35% efficiency). Cost represents seed foundries + bootstrap + vitamin imports, not unit-count multiplication. At 100k units: ~9.5 TW gross generation, ~1 TW delivered to Earth.',
+				description: 'ISRU-manufactured swarm elements using Reference architecture (50,000 m², 0.7 AU, 35% efficiency). Cost represents seed foundries + bootstrap + vitamin imports, not unit-count multiplication. At 100k units: ~4.9 TW gross; at an estimated 11–16% link efficiency that delivers ~0.5–0.8 TW to Earth, so 1 TW needs ~130,000–190,000 units (rq-2-23).',
 				quantity: 100000,
 				unit: 'units',
 				unitCost: 2000000,
@@ -306,6 +309,7 @@ export const PHASES: Phase[] = [
 				costBasis: 'CAPACITY MODEL: PRIMARY COST DRIVER. Seed foundry development + first-generation replication validation + quality assurance systems. Self-replicating foundries with 12-month cycle produce all subsequent capacity.'
 			}
 		],
+		proposedBom: PROPOSED_BOM['phase-2'],
 		totalCost: 375000000000,
 		estimatedDuration: '50-100 years',
 		dependencies: ['phase-1'],
@@ -839,6 +843,50 @@ export const PHASE_1_TIMELINE: PhaseDependencyGraph = {
 			linkTo: '/plan/phase-1/bom/swarm-control-system'
 		},
 		{
+			id: 'lunar-plant-dev',
+			name: 'Lunar Feedstock Plant (proposed)',
+			type: 'activity',
+			startMonth: 24,
+			endMonth: 96,
+			dependencies: ['mass-driver-design'],
+			status: 'pending',
+			criticalPath: false,
+			linkTo: '/plan/phase-1/bom/lunar-feedstock-plant'
+		},
+		{
+			id: 'catcher-pilot',
+			name: 'Cargo Catcher Pilot (proposed)',
+			type: 'milestone',
+			startMonth: 72,
+			endMonth: 120,
+			dependencies: ['mass-driver-deploy'],
+			status: 'pending',
+			criticalPath: false,
+			linkTo: '/plan/phase-1/bom/cargo-catcher'
+		},
+		{
+			id: 'relay-pilot',
+			name: 'Relay Pilot: Laser In, Microwave Down (proposed)',
+			type: 'milestone',
+			startMonth: 132,
+			endMonth: 180,
+			dependencies: ['initial-swarm'],
+			status: 'pending',
+			criticalPath: false,
+			linkTo: '/plan/phase-2/bom/power-relay-stations'
+		},
+		{
+			id: 'receiver-sites',
+			name: 'Receiver Sites and Pilot Station (proposed)',
+			type: 'activity',
+			startMonth: 60,
+			endMonth: 300,
+			dependencies: [],
+			status: 'pending',
+			criticalPath: false,
+			linkTo: '/plan/phase-2/bom/ground-receiving-stations'
+		},
+		{
 			id: 'isru-decision',
 			name: 'ISRU Transition Decision',
 			type: 'decision',
@@ -988,6 +1036,17 @@ export const PHASE_2_TIMELINE: PhaseDependencyGraph = {
 			criticalPath: false
 		},
 		{
+			id: 'relay-production',
+			name: 'Relay Station Production (proposed)',
+			type: 'activity',
+			startMonth: 60,
+			endMonth: 480,
+			dependencies: ['factory-2-deploy'],
+			status: 'pending',
+			criticalPath: false,
+			linkTo: '/plan/phase-2/bom/power-relay-stations'
+		},
+		{
 			id: 'factory-3-4-deploy',
 			name: 'Factories 3-4 Deployment',
 			type: 'milestone',
@@ -1014,7 +1073,7 @@ export const PHASE_2_TIMELINE: PhaseDependencyGraph = {
 			type: 'milestone',
 			startMonth: 480,
 			endMonth: 540,
-			dependencies: ['exponential-growth', 'ground-receiver-network'],
+			dependencies: ['exponential-growth', 'ground-receiver-network', 'relay-production'],
 			status: 'pending',
 			criticalPath: true,
 			linkTo: '/plan/phase-2/bom/collector-satellites'

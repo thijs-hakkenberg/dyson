@@ -4,7 +4,7 @@ slug: "lunar-electromagnetic-launch-material-export"
 title: "Lunar electromagnetic launch systems for material export"
 questionType: "analysis"
 priority: "medium"
-status: "open"
+status: "investigating"
 sourcePhase: "phase-1"
 sourceBOMItemId: "bom-1-5"
 sourceBOMItemSlug: "mass-drivers"
@@ -70,3 +70,8 @@ The viability of the Moon as a feedstock source depends critically on the cost a
 4. **Track Siting Optimization**: Analyze optimal lunar surface locations considering: solar illumination (polar rim vs. equatorial), line-of-sight to target orbits, proximity to processing facilities (rq-1-50), and terrain suitability for track construction.
 
 5. **Technology Heritage Assessment**: Review current terrestrial electromagnetic launch developments (EMALS, railgun programs) and assess technology readiness for adaptation to lunar conditions. Identify the critical technology gaps requiring pre-Phase-1 demonstration.
+
+
+## Results so far
+
+2026-12-23: aim accuracy and catch speeds are in rq-1-25. What the drivers would carry, and when, is now its own question (rq-1-53).

@@ -4,6 +4,7 @@
 	 * orbiting it, and its divergent views as forks. Layout comes from
 	 * core/workbench.ts; long text lives in the DOM inspector, not in 3D.
 	 */
+	import { DESIGNS } from '../models/designs';
 	import { T, useTask } from '@threlte/core';
 	import { CameraControls, type CameraControlsRef } from '@threlte/extras';
 	import {
@@ -31,7 +32,7 @@
 	import type { Vec3 } from '../../core/registry';
 	import type { WbFork } from '../../core/workbench';
 	import ElementModelView from '../models/ElementModelView.svelte';
-	import { elementModel, GHOST_MAX_RATIO } from '../../core/models';
+	import { elementModel } from '../../core/models';
 
 	const layout = $derived(wb.layout);
 	const data = $derived(wb.data);
@@ -41,17 +42,10 @@
 	const modelView = $derived(explorer.wbView === 'model' && !!em);
 	/** Scene size of the main model in model view */
 	const FULL = 6;
-	/** Look target in model view: shifted right when a ghost line-up exists */
+	/** Model view frames the main model (and its close-up); the ghosts stand behind it */
 	const modelFrame = $derived.by(() => {
-		if (!em) return { x: 0, dist: 15 };
-		let w = FULL * 0.75;
-		for (const v of em.variants) {
-			const r = Math.min(GHOST_MAX_RATIO, Math.max(0.06, v.size / em.params.size));
-			w += Math.max(FULL * r, FULL * 0.08) + FULL * 0.15;
-		}
-		const span = em.variants.length ? FULL * 0.5 + w : FULL;
-		const x = em.variants.length ? (w - FULL * 0.5) / 2 : 0;
-		return { x, dist: Math.max(13, span * 1.25) };
+		const detail = !!em && !!DESIGNS[em.bomId]?.detail;
+		return { x: detail ? -FULL * 0.55 : em?.variants.length ? FULL * 0.12 : 0, dist: detail ? 13.5 : 10 };
 	});
 
 	const v = (p: Vec3) => new Vector3(p[0], p[1], p[2]);
