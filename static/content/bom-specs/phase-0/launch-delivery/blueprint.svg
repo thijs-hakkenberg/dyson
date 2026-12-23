@@ -39,9 +39,10 @@
 <text x="1110" y="166" class="t">3 Iodine cartridges ×2, ~5 t each</text>
 <text x="1110" y="207" class="h">DIMENSIONS</text>
 <path class="d" d="M1110 213h460"/>
-<text x="1110" y="231" class="t">Launch cargo in a fairing up to 8 × 18 m: Earth</text>
-<text x="1110" y="248" class="t">departure carrier with two sealed iodine cartridges</text>
-<text x="1110" y="269" class="s">Programme delivery ~960–1,220 t</text>
-<text x="1110" y="290" class="s">Consensus dimensions. Drawn at 18 m.</text>
+<text x="1110" y="231" class="t">Fairing up to 8 × 18 m (Gemini) with an Earth</text>
+<text x="1110" y="248" class="t">departure carrier and two sealed iodine cartridges</text>
+<text x="1110" y="265" class="t">(Claude)</text>
+<text x="1110" y="286" class="s">Programme delivery ~960–1,220 t</text>
+<text x="1110" y="307" class="s">Consensus dimensions. Drawn at 18 m.</text>
 <rect class="f" x="1110" y="1024" width="460" height="66"/><text x="1122" y="1044" class="t">From the consensus specification</text><text x="1122" y="1062" class="s">Project Dyson · orthographic views and one 3D view</text><text x="1122" y="1079" class="s">Drawn from the explorer model by build-blueprints.js</text>
 </svg>

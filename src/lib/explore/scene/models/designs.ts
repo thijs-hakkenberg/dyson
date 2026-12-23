@@ -10,7 +10,7 @@
 import * as T from 'three';
 import { HEX_R, canister, collector, miner, scout, spider, tug } from './craft';
 import { Kit, M, type Mat, type V3 } from './kit';
-import { TY, breech, digger, foundryModules, hauler, melterRotor, oreDrum, packHall, pallet, plantHall, trussBay } from './stations';
+import { TY, breech, digger, foundryModules, hauler, melterRotor, oreDrum, packHall, pallet, plantHall, plantYard, trussBay } from './stations';
 
 export type Callout = [label: string, at: V3];
 export interface Detail {
@@ -152,9 +152,7 @@ const processingPlant = () => {
 	for (let i = 0; i < 6; i++) line.add(at(cans.clone(), [-1.6 + (i % 3) * 1.25, 6.62, 48.6 + Math.floor(i / 3) * 1.3]));
 	for (const x of [-20, 0, 20]) { const l = line.clone(); l.position.x = x; g.add(l); }
 	g.add(kit((q) => {
-		for (const s of [-1, 1]) { q.truss('steel', [s * 12, 17.5, 25], [s * 20, 21, 25], 1.4, 0.07); for (let i = 0; i < 5; i++) { q.box('radBig', 0.14, 23, 7.2, [s * 31.8, 26, 10 + i * 7.6], [0, 0, 0], 0.02); } q.truss('steel', [s * 31.8, 14, 6], [s * 31.8, 14, 45], 1, 0.06, 2); q.rod('steel', [s * 20, 21, 25], [s * 31.8, 14, 25], 0.2); q.rod('white', [s * 31.8, 14, 25], [s * 29, 0, 25], 0.3); }
-		q.box('dark', 46, 0.3, 5, [0, 5.4, 54]); for (let i = 0; i < 9; i++) q.box('steel', 3.6, 0.8 + (i % 3) * 0.5, 3.4, [-20 + i * 5, 6, 54.2]);
-		q.cyl('white', 2.6, 9, [-10, 4.2, 58], 'x'); q.cyl('orange', 2.64, 0.6, [-7, 4.2, 58], 'x'); q.cyl('white', 2.6, 9, [8, 4.2, 58], 'x');
+		plantYard(q, 0);
 	}));
 	return g;
 };
@@ -381,10 +379,13 @@ const cargoCatcher = () => {
 // ── Phase 2 ────────────────────────────────────────────────────────────────
 const powerCollector = () => {
 	const g = openCollector(), k = new Kit(0.6);
-	// shadow side: emitter tiles across the film, driven from one master laser at the hub
-	const s = 9.5; for (let i = -14; i <= 14; i++) for (let j = -14; j <= 14; j++) { const x = (i + (j % 2 ? 0.5 : 0)) * s, z = j * s * 0.87, r = Math.hypot(x, z); if (r > HEX_R * 0.84 || r < 9) continue; k.box('graphite', 1.5, 0.14, 1.5, [x, -0.9, z], undefined, 0); k.box('lampB', 0.8, 0.06, 0.8, [x, -1.02, z], undefined, 0); }
-	k.cyl('copper', 1.3, 1.4, [0, -5, 0]); k.ring('lampB', 1.1, 0.12, [0, -5.75, 0]);
+	k.cyl('copper', 1.3, 1.4, [0, -5, 0]); k.truss('white', [0, -5, 0], [0, -84, 0], 2.4, 3, 5); k.cyl('orange', 2, 2.4, [0, -85, 0]);
 	g.add(k.build());
+	// a second sheet that turns to the relay while the film faces the Sun (rq-2-36): stiff laser tiles, 120 m across
+	const e = new Kit(0.6), R = 60, s = 6; e.cyl('graphite', R, 0.12, [0, 0, 0]); e.ring('steel', R, 0.35, [0, 0, 0]); ringOf(6, (a) => e.rod('steel', [0, 1.2, 0], polar(R, a, 0.3), 0.25));
+	for (let i = -11; i <= 11; i++) for (let j = -12; j <= 12; j++) { const x = (i + (j % 2 ? 0.5 : 0)) * s, z = j * s * 0.87, r = Math.hypot(x, z); if (r > R - 3 || r < 5) continue; e.box('dark', 4.6, 0.14, 4, [x, -0.15, z], undefined, 0); e.box('lampB', 0.7, 0.06, 0.7, [x, -0.25, z], undefined, 0); }
+	e.cyl('white', 1, 3, [0, -1.6, 0]); // 2 m mirror for the pilot beam
+	const m = e.build(); m.position.set(0, -87, 0); m.rotation.set(0.45, 0, 0.3); g.add(m);
 	return g;
 };
 const servicer = () => {
@@ -404,11 +405,11 @@ const foundry = () => {
 };
 const relayStation = () => {
 	const k = new Kit(0.8); // metres
-	sheet(k, 'pvBig', 1900, 22, 6, 0); k.cyl('dark', 120, 70, [0, 30, 0]); hexFrame(k, 'steel', 1900, 9, -20);
-	ringOf(6, (a) => k.truss('steel', polar(1890, a + PI / 6, -20), polar(1890, a + PI / 2, -20), 40, 3, 60));
-	k.add('radBig', new T.CylinderGeometry(1500, 1500, 6, 6), [0, -60, 0]);
-	k.truss('white', [0, -60, 0], [0, -760, 0], 90, 6, 100); k.cyl('white', 150, 200, [0, -500, 0]); k.cyl('orange', 153, 24, [0, -450, 0]);
-	ringOf(10, (a) => { const c = polar(1720, a, -900); k.cyl('grey', 500, 16, c); k.cyl('copper', 486, 6, [c[0], c[1] - 12, c[2]]); k.ring('orange', 500, 9, c); k.truss('steel', [0, -700, 0], [c[0], c[1] + 10, c[2]], 34, 3, 60); });
+	sheet(k, 'pvBig', 3250, 30, 6, 0); k.cyl('dark', 140, 80, [0, 40, 0]); hexFrame(k, 'steel', 3250, 14, -26);
+	ringOf(6, (a) => k.truss('steel', polar(3230, a + PI / 6, -26), polar(3230, a + PI / 2, -26), 60, 3, 100));
+	k.add('radBig', new T.CylinderGeometry(1500, 1500, 6, 6), [0, -80, 0]);
+	k.truss('white', [0, -80, 0], [0, -960, 0], 110, 6, 120); k.cyl('white', 170, 220, [0, -640, 0]); k.cyl('orange', 174, 26, [0, -580, 0]);
+	ringOf(10, (a) => { const c = polar(1720, a, -1100); k.cyl('grey', 500, 16, c); k.cyl('copper', 486, 6, [c[0], c[1] - 12, c[2]]); k.ring('orange', 500, 9, c); k.truss('steel', [0, -900, 0], [c[0], c[1] + 10, c[2]], 34, 3, 60); });
 	return k.build();
 };
 const relayDetail = () => kit((k) => {
@@ -540,7 +541,7 @@ const stabiliser = () => {
 export const DESIGNS: Record<string, Design> = {
 	'bom-0-1': { size: 20, build: scoutCraft, callouts: [['Solar arrays · 3.6–4 kW BOL', [7, 0, 0]], ['VNIR/SWIR + thermal-IR remote sensing', [-0.3, 0.2, 1.8]], ['Sampler arm (T18)', [1.05, -3.4, 3]], ['X/Ka high-gain antenna', [0, 1.9, -0.6]]] },
 	'bom-0-2': { size: 4.5, build: minerRobot, callouts: [['Enclosed drum head · ~2 t/h', [0, 1.1, 2]], ['Gripping feet (T16)', [1.95, 0.1, 0.8]], ['2 kV DC power tether', [0, 1.7, -1.6]], ['Sealed canister', [0, 2.9, -0.55]]] },
-	'bom-0-3': { size: 71, build: processingPlant, callouts: [['Process lines ×3', [-20, 18, 48]], ['Spun induction melter', [0, 19.5, 22]], ['Magnetic sorting drum', [20, 11, 6]], ['Radiators · ~1,700 m² of surface', [31.8, 38, 25]], ['Tailings, kept enclosed', [-10, 7.4, 60]], ['Product pallets for the tugs', [16, 7.4, 55]]] },
+	'bom-0-3': { size: 71, build: processingPlant, callouts: [['Process lines ×3', [-20, 18, 48]], ['Spun induction melter', [0, 19.5, 22]], ['Magnetic sorting drum', [20, 11, 6]], ['Radiators · ~1,700 m² of surface', [38, 36, 25]], ['Tailings, kept enclosed', [-10, 7.4, 60]], ['Product pallets for the tugs', [16, 7.4, 55]]] },
 	'bom-0-4': { size: 102, build: freighter, callouts: [['Product pallet · 150–300 t', [0, 4, 18.5]], ['Sealed iodine cassettes · 100–150 t', [3.6, 3.6, -1.5]], ['Arrays ~4,200 m² · 1.2–2.0 MWe at 1.3 AU EOL', [32, 0, 5]], ['Hall cluster · 20 × ~100 kW', [0, 0, -18]]] },
 	'bom-0-5': { size: 28, build: surfaceArray, callouts: [['Roll-out blanket · ~350 W/m²', [8, 7, 0]], ['Mast and azimuth drive', [0, 4, 0]], ['Ground anchors', [3.2, 0.2, 0]], ['Converter and tether outlet', [3.4, 1.6, -2]]] },
 	'bom-0-6': { size: 13, build: volatilesSkid, callouts: [['Batch retorts ×2', [-3, 3.4, 1]], ['Frost-deposition capture train', [2.8, 3.4, 0.9]], ['Radiators · 2 × 37 m², two-sided', [5, 6.8, 2]]] },
@@ -560,10 +561,10 @@ export const DESIGNS: Record<string, Design> = {
 	'bom-1-7': { size: 3.5, build: controlUnit, callouts: [['Optical ranging head (±1 m)', [0.85, 0.7, 1.6]], ['Patch antenna', [-0.95, 0.6, 1.2]], ['Rad-hard computer inside', [0, 1.1, 0]]] },
 	'bom-1-8': { size: 64, build: feedstockPlant, callouts: [['Bucket-wheel digger', [-66, 4.6, 24]], ['Haulers', [-58, 3.4, 25]], ['Press', [-47.6, 7.6, 1]], ['Sintering furnace', [-41.6, 5, 1.4]], ['Banding ring', [-31.5, 4.2, 1]], ['Loading crane to the launcher', [-22, 7, 3]]] },
 	'bom-1-9': { size: 136, build: cargoCatcher, callouts: [['Braked net · 100 m', [20, 16, -18]], ['Retrieval craft ×6', [24, 22, 26]], ['One week of cargo', [0, -64, 6]], ['Drive and power section', [0, -88, 4]]] },
-	'bom-2-1': { size: 277, build: powerCollector, callouts: [['Solar film', [70, 1, 40]], ['Laser emitter tiles on the shadow side (rq-2-36)', [-60, -4, 40]], ['Master laser at the hub', [0, -7, 0]], ['Booms', [120, 1, 68]]], detail: { label: 'Hub while the film unrolls', build: hubDetail } },
+	'bom-2-1': { size: 277, build: powerCollector, callouts: [['Solar film', [70, 1, 40]], ['Laser emitter sheet, turns to the relay · 120 m on a 50,000 m² unit (rq-2-36)', [-33, -105, 14]], ['Turning joint', [0, -85, 0]], ['Booms', [120, 1, 68]]], detail: { label: 'Hub while the film unrolls', build: hubDetail } },
 	'bom-2-2': { size: 42, build: servicer, callouts: [['Arrays · 8.5 m span', [14, 0.6, 0]], ['Swap-out arms', [4.4, -2, 5.8]], ['Ka-band antenna 0.3 m', [0, 3.4, -1.2]], ['Spare units', [1.9, -1.8, 3.6]]] },
 	'bom-2-3': { size: 213, build: foundry, callouts: [['Solar furnace', [20, 20, -54]], ['Ore intake', [0, 21, -126]], ['Rolling mill', [0, 7, -14]], ['Solar film line', [-13, 8, 36]], ['Collector assembly ring', [0, 16, 80]], ['Radiators', [70, 10, 30]]] },
-	'bom-2-4': { size: 3800, build: relayStation, callouts: [['Light receiver · 3.8 km', [900, 20, 500]], ['Radiators · ~12 km² with the receiver back', [0, -70, 1290]], ['Microwave transmitters · 10 × 1 km', [1720, -920, 0]], ['Power conversion', [160, -500, 0]]], detail: { label: 'One receiver tile', build: relayDetail } },
+	'bom-2-4': { size: 6500, build: relayStation, callouts: [['Light receiver · 6.5 km', [1500, 25, 900]], ['Radiators · ~12 km² with the receiver back', [0, -90, 1290]], ['Microwave transmitters · 10 × 1 km', [1720, -1120, 0]], ['Power conversion', [180, -640, 0]]], detail: { label: 'One receiver tile', build: relayDetail } },
 	'bom-2-5': { size: 4000, build: rectenna, callouts: [['Rectenna rows · 4 km across', [0, 40, 0]], ['Substation', [2350, 60, 0]], ['Grid connection', [3000, 90, 0]], ['Safety margin', [-1500, 20, 1750]]], detail: { label: 'Rows on posts, crops below', build: rectennaDetail } },
 	'bom-3a-1': { size: 5.2, build: computeTile, callouts: [['Solar cells on the sunward face', [0.6, 0.2, 0.6]], ['Compute modules below', [1.6, -0.2, 0.6]], ['Radiator fins', [0, -0.6, 1.2]], ['Optical edge links', [2.5, 0, 0]]] },
 	'bom-3a-2': { size: 6, build: opticalRelay, callouts: [['1 m telescope', [0, 0.6, 1.8]], ['Fine-pointing gimbal', [0.8, 0, 0.9]], ['Power wings', [2.2, 0, -0.8]]] },

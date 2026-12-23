@@ -91,17 +91,19 @@ This question carries **critical priority** because end-to-end transmission effi
 
 ### 2026-12-23: stage-by-stage estimate
 
+Updated the same day: the assumed optics stage (75–95%) is replaced by the emitter model of rq-2-36 (59 / 66 / 73%, P10/50/90, for a separate 120 m emitter sheet and a 6.5 km relay receiver). The last column gives the first estimate.
+
 `publications/scripts/power_link_model.py`; data in `publications/data/phase12-gaps/results.json`. Boundary: DC at the collector to AC on the grid.
 
-| Route | P10 | P50 | P90 | From 100,000 collectors (4.9 TW) |
-|---|---|---|---|---|
-| Laser to a relay, microwave to the ground | 10.8% | 13.1% | 15.8% | 0.64 TW |
-| Laser to a mirror relay, light to ground cells | 8.3% | 10.8% | 13.8% | 0.52 TW |
-| Laser via a collecting station in the swarm | 2.6% | 3.3% | 4.3% | 0.16 TW |
+| Route | P10 | P50 | P90 | From 100,000 collectors (4.9 TW) | First estimate (P50) |
+|---|---|---|---|---|---|
+| Laser to a relay, microwave to the ground | 8.2% | 10.1% | 12.3% | 0.49 TW | 13.1% |
+| Laser to a mirror relay, light to ground cells | 6.3% | 8.3% | 10.7% | 0.40 TW | 10.8% |
+| Laser via a collecting station in the swarm | 2.0% | 2.6% | 3.3% | 0.13 TW | 3.3% |
 
-- The dispute between 2.7–10.6% (rq-1-11) and 15–30% (rq-2-20) is mostly about how many times power is converted. One laser hop and one microwave hop gives 11–16%. The low figures match a chain with an extra conversion.
-- 1 TW needs 130,000–190,000 collectors, not 100,000.
-- The largest losses are turning electricity into light (40–65%) and light back into electricity (50–69%).
+- The dispute between 2.7–10.6% (rq-1-11) and 15–30% (rq-2-20) is mostly about how many times power is converted. One laser hop and one microwave hop gives 8–13%. The low figures match a chain with an extra conversion.
+- 1 TW needs about 160,000–250,000 collectors (median 200,000), not 100,000.
+- The largest losses are turning electricity into light (40–65%), light back into electricity (50–69%), and the collector's optics (59–73%).
 
 **How far to trust it.** The light-to-electricity range is sourced: 55% for a [1,070 nm converter](https://library.kab.ac.ug/Record/doaj-art-ad51d24be4fa4970993514cf76afaa83/Description) and a [68.9% record](https://www.ise.fraunhofer.de/content/dam/ise/en/documents/press-releases/2021/1221_ISE_e_PR_68point9-Record-Cell.pdf). Most other stages are judgement, listed in `SOURCE` in the script. EPRI's [2024 report](https://restservice.epri.com/publicdownload/000000003002030628/0/Product) uses 90% and 80% for the microwave stages, which it describes as near theoretical limits.
 

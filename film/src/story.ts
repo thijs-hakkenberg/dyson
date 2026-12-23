@@ -54,8 +54,8 @@ export const DRUM: V3 = [PLANT_X, 9.2, 8.4];
 export const MELT: V3 = [PLANT_X, 13.4, 22];
 export const minerZ = (t: number) => -12 + (t - 38) * 0.4;
 export const canisterPos = (t: number): V3 => {
-	const e = smooth(T.ride[0], T.ride[1], t), z0 = minerZ(T.ride[0]) - 0.55;
-	return [mix(0, PLANT_X, e), mix(1.77, 14.2, e), mix(z0, 2.4, e)];
+	const e = smooth(T.ride[0], T.ride[1], t), z0 = minerZ(T.ride[0]) - 0.4;
+	return [mix(0, PLANT_X, e), mix(0.33 + 1.44 * 0.733, 14.2, e), mix(z0, 2.4, e)];
 };
 // Moon site: the breech is the origin, the track runs along +x, the Sun is low on −x +z
 export const DL = 3400;
@@ -100,9 +100,9 @@ const interp = (tab: [number, number][], t: number) => {
 export const yearAt = (t: number) => interp(YEARS, t);
 export const phaseAt = (t: number) => PHASES.find((p) => yearAt(t) <= p[0])![1];
 
-/** 50,000 m² at 0.7 AU and 35% = 48.6 MW; 20.6% end to end gives the plan's 1 TW at 100,000 units */
+/** 50,000 m² at 0.7 AU and 35% = 48.6 MW; 10.3% end to end is the median of membrane_emitter_model.py (P10-P90 8-13%): 0.5 TW at 100,000 units */
 export const UNIT_W = 5e4 * (1361 / 0.49) * 0.35;
-export const END_TO_END = 0.206;
+export const END_TO_END = 0.103;
 const doubling: [number, number] = [T.copy[1], T.swarm[0]];
 export const foundries = (t: number) => (t < T.foundry[0] ? 0 : t < doubling[0] ? 5 : Math.min(FMAX, 5 * Math.pow(2, clamp((t - doubling[0]) / (doubling[1] - doubling[0])) * 6)));
 export const RINGS = 44;
@@ -138,14 +138,14 @@ export const KEYS: Key[] = [
 	{ t: 26, focus: at(EARTH), d: 2.9e7, sx: 0.12, dir: norm([-0.42, 0.24, 0.87]), up: Y },
 	{ t: 34, focus: at(ROCK), d: 950, dir: rd(-0.62, 0.42, 0.62), up: Y },
 	// dig, carry, sort, melt, cast
-	{ t: 39.5, focus: (t) => rk(0, 0.95, minerZ(t) + 0.9), d: 7.6, sx: 0.14, dir: rd(-0.62, 0.42, 0.68), up: WD },
-	{ t: 47.5, focus: (t) => rk(0, 1.1, minerZ(t) + 0.5), d: 10, sx: 0.12, dir: rd(-0.86, 0.36, 0.3), up: WD },
+	{ t: 39.5, focus: (t) => rk(0, 0.8, minerZ(t) + 0.65), d: 5.7, sx: 0.14, dir: rd(-0.62, 0.42, 0.68), up: WD },
+	{ t: 47.5, focus: (t) => rk(0, 0.9, minerZ(t) + 0.4), d: 7.6, sx: 0.12, dir: rd(-0.86, 0.36, 0.3), up: WD },
 	{ t: 52.5, focus: (t) => { const c = canisterPos(t); return rk(c[0], c[1] + 0.8, c[2]); }, d: 11.5, sx: 0.08, dir: rd(-0.86, 0.3, -0.35), up: WD },
 	{ t: 57, focus: at(rk(PLANT_X, 11, 5)), d: 12.5, sx: 0.12, dir: rd(-1, 0.1, -0.16), up: WD },
 	{ t: 61, focus: at(rk(PLANT_X, 9.6, 8.8)), d: 8.6, sx: 0.12, dir: rd(-1, 0.06, 0.08), up: WD },
 	{ t: 66.5, focus: at(rk(...MELT)), d: 18, sx: 0.14, dir: rd(-1, 0.06, -0.12), up: WD },
 	{ t: 73.5, focus: at(rk(PLANT_X, 9.2, 38)), d: 10.5, sx: 0.12, dir: rd(-0.9, 0.24, -0.4), up: WD },
-	{ t: 80, focus: at(rk(9, 15, 22)), d: 105, sx: 0.08, dir: rd(-0.82, 0.4, -0.42), up: WD },
+	{ t: 80, focus: at(rk(28, 24, 24)), d: 165, sx: 0.08, dir: rd(-0.82, 0.4, -0.42), up: WD },
 	// dig, press, pack, load, launch
 	{ t: 86.5, focus: at(mn(-78, 2.2, 26)), d: 19, sx: 0.12, dir: md(0.22, 0.24, 0.95), up: MN },
 	{ t: 92, focus: at(mn(-43.5, 3.1, 1)), d: 10.5, sx: 0.1, dir: md(0.14, 0.12, 1), up: MN },
@@ -201,7 +201,7 @@ export const CAPTIONS: Caption[] = [
 	{ a: 177, b: 183, title: 'Two, four, eight', body: ['Most of each copy is made on the spot.', 'Chips and other fine parts still come from Earth.'] },
 	{ a: 186.5, b: 196.8, title: 'A swarm', body: ['100,000 collectors at 0.7 AU, one orbit after another.', 'Side by side they would cover a square just 71 km wide.'] },
 	{ a: 199.2, b: 207, title: 'Then the power comes home', body: ['Light to relay stations above Earth.', 'Microwaves from there down, through cloud.'] },
-	{ a: 210.5, b: 217.5, title: 'One terawatt', body: ['Delivered around the clock: more than a quarter', 'of all the electricity the world used in 2024.'] },
+	{ a: 210.5, b: 217.5, title: 'Half a terawatt', body: ['Delivered around the clock: about one seventh', 'of all the electricity the world used in 2024.'] },
 	{ a: 220.5, b: 227, title: 'The same hillside, 112 years on', body: ['The swarm keeps the evening star’s company:', 'low in the west, after sunset.'] }
 ];
 /** The material's journey, shown as a line of steps */
@@ -211,8 +211,8 @@ export interface Label { a: number; b: number; at: (t: number) => V3; text: stri
 export const LABELS: Label[] = [
 	{ a: 23, b: 29.5, at: () => MOON, text: 'Moon' },
 	{ a: 28.6, b: 32.6, at: () => ROCK, text: 'Near-Earth asteroid', ring: true },
-	{ a: 41, b: 46.5, at: (t) => rk(0, 0.9, minerZ(t) + 2.4), text: 'Cutting drums' },
-	{ a: 42, b: 48.5, at: (t) => rk(0, 2.6, minerZ(t) - 0.55), text: 'Ore canister' },
+	{ a: 41, b: 46.5, at: (t) => rk(0, 0.75, minerZ(t) + 1.76), text: 'Cutting drums' },
+	{ a: 42, b: 48.5, at: (t) => rk(0, 2.0, minerZ(t) - 0.4), text: 'Ore canister' },
 	{ a: 58.6, b: 62.8, at: () => rk(PLANT_X - 1, 7.3, 12.2), text: 'Metal' },
 	{ a: 58.6, b: 62.8, at: () => rk(PLANT_X - 1, 8.4, 13.1), text: 'Rock' },
 	{ a: 77.6, b: 82, at: () => rk(PLANT_X, 13, 22), text: 'Processing plant' },
@@ -228,6 +228,6 @@ export const LABELS: Label[] = [
 	{ a: 173, b: 177.4, at: () => fl(COPY[0], COPY[1] + 60, COPY[2]), text: 'The copy' },
 	{ a: 187.5, b: 205, at: () => EARTH, text: 'Earth' },
 	{ a: 187.5, b: 203, at: () => [0, 0, 0], text: 'Sun' },
-	{ a: 207.5, b: 212, at: () => RELAY, text: 'Relay station · not yet in the parts list' },
+	{ a: 207.5, b: 212, at: () => RELAY, text: 'Relay station' },
 	{ a: 215, b: 221, at: () => RECT, text: 'Receiver field' }
 ];

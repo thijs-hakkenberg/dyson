@@ -6,6 +6,8 @@
 
 ---
 
+> **Update, 23 December 2026.** The figures below are from February. Phase 0 has been re-costed since, and two provisional items for the power link (relays and ground stations) bring Phase 2 from $375B to about $6.3T. No model panel has reviewed those two. Current figures are on the phase plan pages.
+
 ## Executive Summary
 
 Project Dyson's budget has been **fundamentally revised** following multi-model consensus on cost methodology ([rq-0-28](/questions/isru-cost-methodology-validation)). The previous $10.3 quadrillion estimate used linear unit-cost methodology inappropriate for self-replicating ISRU systems. The new **capacity cost model** reduces Phase 2-3 estimates by 10-1,350x.
