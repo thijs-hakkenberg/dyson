@@ -134,19 +134,16 @@ export const PHASE_1_SUMMARY = {
 	phaseTitle: 'Structural Closure',
 	models: ['gemini-3-pro', 'gpt-5-2'],
 	costEstimates: [
-		{ model: 'Gemini 3 Pro', estimate: 45_000_000_000, confidence: '±50%' },
-		{ model: 'GPT-5.2', estimate: 85_000_000_000, confidence: '±40%' }
+		{ model: 'Gemini 3 Pro', estimate: 94_800_000_000, confidence: '$75–150B' },
+		{ model: 'GPT-5.2', estimate: 27_000_000_000, confidence: 'point estimate' }
 	],
-	consensusCost: {
-		estimate: 65_000_000_000,
-		range: { low: 45_000_000_000, high: 125_000_000_000 }
-	},
-	consensusDuration: '15-20 years',
+	// No consensus document exists for this round. A $65B "consensus" was shown until 2026-12-23; it had no source.
+	consensusCost: null,
+	consensusDuration: null,
+	note: 'These two answers start from different places (Gemini: a Mercury factory over 15 years; GPT: ten collectors near 1 AU in about 6.5 years), so they were never merged into one figure. The phase total above comes from the later item-by-item specifications.',
 	keyAgreements: [
 		'Depends critically on Phase 0 success',
-		'Self-replicating manufacturing is essential',
-		'Modular, serviceable design required',
-		'Multiple parallel production lines needed'
+		'Robotic assembly from a small number of standard, repeated designs'
 	],
 	keyDisagreements: [
 		'Scale of initial collector production',

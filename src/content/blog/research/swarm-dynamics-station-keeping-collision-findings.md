@@ -16,6 +16,8 @@ relatedPhases:
   - "phase-1"
 ---
 
+> **Correction, 23 December 2026.** The simulator does not reproduce the tables in this post. The 2 km spacing is unsupported (see [rq-1-6](/questions/swarm-collision-probability)).
+
 # Solar Radiation Pressure: The Free Propulsion That Could Save Billions
 
 We built a Monte Carlo swarm dynamics simulator to answer three critical Phase 1 questions: **Can solar radiation pressure replace propellant for station-keeping? What spacing prevents collisions? Does our propulsion design provide adequate control authority?**

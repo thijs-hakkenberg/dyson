@@ -105,3 +105,17 @@ findings:
       Different sizes are legitimate, but quantity, unit cost and mass then belong to one named reference size.
     question: >
       Name one reference size per item for the BOM, with its count, mass, power and cost. Keep the other sizes as divergent views.
+
+  - id: P1-F07
+    kind: contradiction
+    severity: major
+    items: [bom-1-1]
+    title: 'The recommended collector is credited with more power than sunlight brings'
+    evidence:
+      - 'collector-units consensus: 100-1000 m2 units "generating ~500 kW-5 MW per unit"'
+      - 'Sunlight at 1 AU on 1,000 m2: 1.36 MW before any cell loss (CI-43)'
+      - 'BOM: $100M per unit; the three designs say $0.15M to $4.9M'
+    analysis: >
+      At 30% efficiency 1,000 units of 100-1,000 m2 give 0.04-0.41 GW, not 0.5-5 GW. The price belongs to no design.
+    question: >
+      Fix one reference collector for the BOM: area, orbit, efficiency, power, mass and unit cost that follow from each other.

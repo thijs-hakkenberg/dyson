@@ -11,6 +11,8 @@ tags:
   - "mission"
 ---
 
+> **Correction, 23 December 2026.** This post called Project Dyson a non-profit organization. It is an independent open project without funding or a legal entity.
+
 # Introducing Project Dyson
 
 Project Dyson is a non-profit organization dedicated to the ambitious goal of making a Dyson swarm a reality. While this may seem like science fiction today, we believe that with proper planning, research aggregation, and collaborative effort, humanity can achieve this monumental feat.

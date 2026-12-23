@@ -35,6 +35,8 @@ arxivReferences:
 createdDate: "2026-02-07"
 ---
 
+> **Overtaken, 2026-12-23.** Since October 2026 Phase 0 makes iron-nickel at the asteroid, and water is a pilot only if the target is C-type (D-05, proposed). A water-first Phase 0 is no longer the plan.
+
 ## Background
 
 Current Phase 0 specifications prioritize metal extraction for Dyson swarm construction materials, with propellant production listed as a secondary consideration (rq-0-14). However, recent techno-economic analyses of asteroid mining (arxiv 1810.03836) and excavation studies (arxiv 1702.00335) suggest that water/volatiles should be the primary extraction target in early operations. Water provides immediate propellant value (enabling further operations), requires simpler processing than metals, and commands high in-space value per unit mass.

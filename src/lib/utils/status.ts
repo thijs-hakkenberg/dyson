@@ -3,7 +3,6 @@
  *
  * Consolidated status color schemes used across multiple components:
  * - PhaseCard.svelte
- * - CampaignCard.svelte
  * - PhaseDAG.svelte
  * - PhaseTimeline.svelte
  *

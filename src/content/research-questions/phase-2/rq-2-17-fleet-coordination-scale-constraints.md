@@ -4,7 +4,7 @@ slug: "fleet-coordination-scale-constraints"
 title: "Fleet coordination constraints at scale"
 questionType: "simulation"
 priority: "high"
-status: "answered"
+status: "investigating"
 sourcePhase: "phase-2"
 sourceBOMItemId: "bom-2-3"
 sourceBOMItemSlug: "manufacturing-expansion"
@@ -51,7 +51,9 @@ The consensus document's Recommended Approach explicitly states: "Operations wil
 
 **Failure mode correlation**: Shared software, common suppliers for the 6-10% Earth-sourced components, and similar operational environments create correlated failure risks that coordination systems must detect and isolate.
 
-## Answer
+> **Not reproducible, 2026-12-23.** The tables below came in with one commit (df12a43, 3 February 2026) and the project's own simulator does not produce them, so treat them as unsupported. The question is open again (rerun: A-024). It rests on the same coordination runs as rq-1-24. A reduced run gives about 21% overhead for the hierarchical design, not 0.5–8%.
+
+## Answer (February 2026, unsupported)
 
 **Discrete event simulation identifies coordination overhead inflection point at approximately 50,000 manufacturing nodes. Hierarchical architecture maintains <5% overhead to 100,000+ nodes; mesh becomes prohibitive beyond 10,000 nodes.**
 

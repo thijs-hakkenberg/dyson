@@ -1,6 +1,6 @@
 <svelte:head>
 	<title>About - Project Dyson</title>
-	<meta name="description" content="Learn about Project Dyson, our mission, team structure, and how to contribute to humanity's most ambitious engineering project." />
+	<meta name="description" content="Learn about Project Dyson, what it is and is not, how it works, what this site measures, and how to contribute." />
 </svelte:head>
 
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
@@ -10,8 +10,8 @@
 			About Project Dyson
 		</h1>
 		<p class="text-xl text-star-dim">
-			A non-profit organization dedicated to realizing a Dyson swarm through detailed planning,
-			research aggregation, and multi-LLM collaboration.
+			An independent open project that plans a Dyson swarm from published research, simulations and the
+			answers of several AI models.
 		</p>
 	</div>
 
@@ -33,9 +33,8 @@
 						assessments that can guide future development.
 					</p>
 					<p>
-						We are entirely volunteer-run and non-funded, operating on the principle that the most
-						important first step is careful, collaborative planning before any physical development
-						can begin.
+						The first purpose is power for the Earth. The project has received no money and is not a
+						legal entity yet. Nobody outside it has reviewed or tested the work so far.
 					</p>
 				</div>
 			</div>
@@ -77,7 +76,7 @@
 				</div>
 				<h3 class="text-lg font-semibold text-star-white mb-2">Rigor</h3>
 				<p class="text-star-dim text-sm">
-					We base our plans on scientific research and engineering principles, validated through AI analysis and expert review.
+					We base our plans on scientific research and engineering principles, checked by several AI models and by simulation. No outside expert has reviewed it yet.
 				</p>
 			</div>
 
@@ -97,17 +96,16 @@
 
 	<!-- Structure Section -->
 	<section class="mb-16">
-		<h2 class="text-3xl font-bold text-star-white mb-8">Organization Structure</h2>
+		<h2 class="text-3xl font-bold text-star-white mb-8">How the Project Is Organised</h2>
 		<div class="card-glow p-8">
 			<p class="text-star-dim mb-6">
-				Project Dyson operates as a fully volunteer-driven, non-funded initiative. We have no paid
-				staff, no investors, and no corporate sponsors. Our organizational structure is designed
-				for maximum transparency and collaboration.
+				Project Dyson is unfunded and has no legal entity, paid staff, investors or sponsors. The plans,
+				the reasoning behind them and the open contradictions are all public.
 			</p>
 
 			<div class="grid md:grid-cols-2 gap-8">
 				<div>
-					<h3 class="text-lg font-semibold text-star-white mb-4">Volunteer Roles</h3>
+					<h3 class="text-lg font-semibold text-star-white mb-4">Where Help Is Welcome</h3>
 					<ul class="space-y-3">
 						<li class="flex items-start gap-3">
 							<svg class="w-5 h-5 text-cosmic-cyan flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -153,19 +151,19 @@
 					<ul class="space-y-3 text-star-dim">
 						<li class="flex items-start gap-3">
 							<span class="text-cosmic-cyan">1.</span>
-							<span>Open discussions on GitHub for all planning decisions</span>
+							<span>Plans, decisions and open issues kept in a public GitHub repository</span>
 						</li>
 						<li class="flex items-start gap-3">
 							<span class="text-cosmic-cyan">2.</span>
-							<span>Multi-LLM consensus analysis for technical review</span>
+							<span>Several AI models write, compare and review specifications; disagreements stay on record</span>
 						</li>
 						<li class="flex items-start gap-3">
 							<span class="text-cosmic-cyan">3.</span>
-							<span>Peer review of all BOMs and phase plans</span>
+							<span>Simulations and published sources test the claims that matter most</span>
 						</li>
 						<li class="flex items-start gap-3">
 							<span class="text-cosmic-cyan">4.</span>
-							<span>Regular community updates and blog posts</span>
+							<span>Corrections are dated and published, also when they hurt the plan</span>
 						</li>
 					</ul>
 				</div>
@@ -190,13 +188,31 @@
 			<div class="card-glow p-6">
 				<div class="text-3xl font-bold text-cosmic-cyan mb-3">03</div>
 				<h3 class="font-semibold text-star-white mb-2">Review Plans</h3>
-				<p class="text-sm text-star-dim">Provide expert review and feedback on BOMs and feasibility.</p>
+				<p class="text-sm text-star-dim">Check the BOMs and feasibility against what you know. This is what the project lacks most.</p>
 			</div>
 			<div class="card-glow p-6">
 				<div class="text-3xl font-bold text-sun-gold mb-3">04</div>
 				<h3 class="font-semibold text-star-white mb-2">Spread the Word</h3>
 				<p class="text-sm text-star-dim">Share our project with others who might be interested.</p>
 			</div>
+		</div>
+	</section>
+
+	<!-- Privacy -->
+	<section class="mb-16" id="privacy">
+		<h2 class="text-3xl font-bold text-star-white mb-6">Privacy</h2>
+		<div class="card-glow p-8 space-y-4 text-star-dim">
+			<p>
+				This site uses Mixpanel, with its EU server, to see which pages are used. It records the pages you open
+				and how long you stay, the page you came from, clicks, filters, and the settings of a simulator you run.
+				Mixpanel stores a random identifier in your browser, so visits from the same browser can be linked, and
+				receives technical details such as browser type and IP address.
+			</p>
+			<p>
+				There are no accounts, and we do not ask for your name or email. Screens are not recorded: session
+				recording was on until 23 December 2026 and is now off. A tracker blocker stops all of it without
+				breaking the site. Fonts are loaded from Google.
+			</p>
 		</div>
 	</section>
 
@@ -207,8 +223,7 @@
 				Ready to Help Build Humanity's Future?
 			</h2>
 			<p class="text-star-dim mb-8 max-w-2xl mx-auto">
-				Join our community of researchers, engineers, and dreamers working together to make
-				a Dyson swarm a reality.
+				Researchers, engineers and critics are welcome.
 			</p>
 			<div class="flex flex-wrap justify-center gap-4">
 				<a href="/plan" class="btn-primary">

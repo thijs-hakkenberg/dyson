@@ -53,6 +53,8 @@ The manufacturing location decision cascades through nearly every aspect of Phas
 
 **Orbital Location Coupling**: Gemini's 0.3 AU Mercury-orbit preference aligns with Mercury-based ISRU; Earth-Sun L1 deployment favors Earth or lunar manufacturing. The manufacturing location and operational orbit are interdependent decisions.
 
+> **Under review, 2026-12-23.** The paper's script does produce these numbers. An outside audit says the 85% falls to 54% when both routes must deliver on the same dates, and to 26% at the paper's own truss price. We have not checked that yet (A-029), so do not quote the 85% without this note.
+
 ## Answer
 
 **A rigorous NPV-based Monte Carlo analysis (10,000 runs, 20 stochastic parameters, copula correlations) finds crossover in 85% of parameter draws at r=5%, with a conditional median of ~4,300 units and Kaplan-Meier median of ~5,350 units. The result is dominated by ISRU capital cost K (63% of variance).**

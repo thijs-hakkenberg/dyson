@@ -16,6 +16,8 @@ relatedPhases:
   - "phase-2"
 ---
 
+> **Correction, 23 December 2026.** The simulator does not reproduce the tables in this post. Its own formula gives about 350,000–620,000 depots where the post says 250–400 (see [rq-2-7](/questions/depot-spacing-logistics-architecture)).
+
 # Maintaining a Billion Units: Optimal Depot Spacing for Swarm Operations
 
 When your swarm contains 10 million collectors, maintenance becomes a logistics challenge of unprecedented scale. We built a discrete event simulator to answer: **How should maintenance depots be distributed to minimize response time while controlling costs?**

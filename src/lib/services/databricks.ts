@@ -44,7 +44,7 @@ export interface QueryOptions {
 /**
  * Default system prompt for Project Dyson queries
  */
-export const DEFAULT_SYSTEM_PROMPT = `You are an expert consultant for Project Dyson, a non-profit organization planning the construction of a Dyson swarm.
+export const DEFAULT_SYSTEM_PROMPT = `You are an expert consultant for Project Dyson, an independent open project planning the construction of a Dyson swarm.
 Your role is to provide detailed, technical analysis on topics including:
 - Space engineering and megastructure construction
 - Solar energy harvesting and transmission

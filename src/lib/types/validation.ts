@@ -2,7 +2,7 @@
  * Validation Domain Model for Project Dyson
  *
  * This module defines types for tracking validation status of LLM predictions
- * and specifications against real data, experiments, or expert review.
+ * and specifications against published data, literature, simulation or review.
  */
 
 import type { BOMItemId, ResearchQuestionId } from './entities';
@@ -23,8 +23,9 @@ export type ValidationStatus =
 export type ValidationSource =
 	| 'experiment' // Physical testing or demonstration
 	| 'simulation' // Computational modeling/analysis
-	| 'expert-review' // Review by domain experts
+	| 'expert-review' // Review by a named outside expert; none recorded so far
 	| 'literature' // Published research or documentation
+	| 'deliberation' // Discussion between AI models
 	| 'mission-data'; // Data from actual space missions
 
 /**
@@ -87,6 +88,9 @@ export interface ValidatedClaim {
 	/** All validation entries for this claim */
 	validations: ValidationEntry[];
 
+	/** Dated correction shown with the claim */
+	note?: string;
+
 	/** When this claim record was last updated */
 	lastUpdated: string;
 
@@ -131,7 +135,7 @@ export function isValidationStatus(value: string): value is ValidationStatus {
 }
 
 export function isValidationSource(value: string): value is ValidationSource {
-	return ['experiment', 'simulation', 'expert-review', 'literature', 'mission-data'].includes(
+	return ['experiment', 'simulation', 'expert-review', 'literature', 'deliberation', 'mission-data'].includes(
 		value
 	);
 }
@@ -158,6 +162,7 @@ export const validationSourceLabels: Record<ValidationSource, string> = {
 	simulation: 'Simulation',
 	'expert-review': 'Expert Review',
 	literature: 'Literature',
+	deliberation: 'AI model panel',
 	'mission-data': 'Mission Data'
 };
 
@@ -166,5 +171,6 @@ export const validationSourceIcons: Record<ValidationSource, string> = {
 	simulation: 'M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z',
 	'expert-review': 'M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z',
 	literature: 'M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253',
+	deliberation: 'M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z',
 	'mission-data': 'M13 10V3L4 14h7v7l9-11h-7z'
 };

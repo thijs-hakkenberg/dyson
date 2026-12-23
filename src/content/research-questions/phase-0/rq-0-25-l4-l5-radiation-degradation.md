@@ -20,6 +20,8 @@ tags:
 createdDate: "2026-01-31"
 ---
 
+> **Overtaken, 2026-12-23.** The central station at L4/L5 was dropped in October 2026 and SEL1 is the reference delivery point (D-04, proposed). The degradation rates may still help; the station they were worked out for is gone.
+
 ## Background
 
 The Solar Power Arrays represent the primary energy generation system for Phase 0 operations, delivering 100 MW of capacity at 1 AU through modular 1-2 MW units. The consensus document specifies triple-junction III-V solar cells (InGaP/GaAs/Ge) with 32-36% efficiency at beginning of life (BOL) and a degradation target of <1.5%/year over a 15-year design life. However, this degradation rate assumption requires validation for the specific orbital environment at the L4 or L5 Lagrange points, which differ significantly from low Earth orbit (LEO) and geosynchronous orbit (GEO) environments where most solar array performance data originates.

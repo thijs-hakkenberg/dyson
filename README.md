@@ -1,6 +1,6 @@
 # Project Dyson
 
-A non-profit initiative planning the construction of a Dyson swarm - a megastructure composed of thousands to millions of orbiting solar collectors designed to capture a significant fraction of the Sun's energy output.
+An independent, unfunded open project planning the construction of a Dyson swarm - a megastructure composed of thousands to millions of orbiting solar collectors designed to capture a significant fraction of the Sun's energy output.
 
 ## Overview
 
@@ -165,7 +165,7 @@ type: "consensus"  # only for consensus.md
 
 ## License
 
-Open source - see LICENSE file for details.
+[MIT](LICENSE). The project has no funding and no legal entity yet.
 
 ## Contributing
 

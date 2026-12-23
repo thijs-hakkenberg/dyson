@@ -16,3 +16,24 @@ relay stations) and bom-2-5 (ground receiving stations) "for now".
 - **What it does not mean.** No model panel has specified them. Quantities and costs are first sizings.
 - **Ends when** the panel has assessed them: they then become normal items with the panel's numbers, or
   are removed.
+
+## D-07 · Status of the project (stated by the owner, 2026-12-23)
+
+Asked whether the project has received money and has a legal entity: "no funds and no legal entity yet".
+Asked whether anyone outside has reviewed or tested any of it: "no".
+
+- **Effect.** The site says unfunded, no legal entity, no outside review. Evidence that claimed otherwise is removed.
+- **Project note, not part of the decision.** Reviews by AI models are called that, never "peer review" or "expert review".
+
+## D-08 · Licence (decided by the owner, 2026-12-23)
+
+"rights to the work should be MIT".
+
+- **Effect.** The work is to carry the MIT licence. `LICENSE`, `CITATION.cff`, `.zenodo.json` and the package files changed on 2026-12-23. Copies already handed out under GPL-3.0 keep that licence.
+
+## D-09 · Purpose (decided by the owner, 2026-12-23)
+
+Asked what the swarm is for, if not power for Earth: "initially yes to power earth".
+
+- **Effect.** The purpose is, initially, power for Earth. Which route serves it best is not decided here: that is
+  rq-2-37, a `programme-trade` question.

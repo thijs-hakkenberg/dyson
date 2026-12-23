@@ -56,7 +56,7 @@ export function load(root = ROOT) {
 export function audit(d, today = new Date()) {
 	const errors = [], warnings = [];
 	const Q = new Map(d.questions.map((q) => [q.id, q])), A = new Map();
-	const known = new Set(['DR', ...d.issues.map((i) => i.id), ...d.findings.map((f) => f.id), ...d.decisions]);
+	const known = new Set(['DR', 'AUDIT', ...d.issues.map((i) => i.id), ...d.findings.map((f) => f.id), ...d.decisions]);
 	for (const a of d.actions) {
 		const at = `${a.id}:`;
 		if (!/^A-\d{3}$/.test(a.id ?? '')) errors.push(`${a.id}: id must look like A-001`);

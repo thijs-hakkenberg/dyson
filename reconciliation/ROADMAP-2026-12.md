@@ -1,12 +1,13 @@
 # Simulation and research roadmap (2026-12-23)
 
-Of 189 research questions, 34 are answered and 155 are open or under investigation.
+Of 190 research questions, 25 are answered and 165 are open or under investigation. Nine went back from answered
+to investigating on 2026-12-23, because their simulator does not produce their tables (CI-51).
 Order below is by what unblocks the most, and by what could end the design soonest.
 Work that answers a review finding has an entry in `REGISTER.yaml` (the A-numbers below).
 
 | Group | Questions | What settles them |
 |---|---|---|
-| A. Model can answer | 64 | simulation or analysis on this machine |
+| A. Model can answer | 74 | simulation or analysis on this machine |
 | B. Model first, then a test | 26 | a model gives the limits, a test confirms them |
 | C. Test only | 26 | laboratory, supplier or flight data |
 | D. Literature, panel or people | 39 | literature review, model panel, authorities, partners |
@@ -15,6 +16,11 @@ The grouping is a judgement from each question's title and type. It is not a pro
 settles the question alone. The full list is at the end.
 
 ## Wave 1: can the plan work at all?
+
+**First, rq-2-37: which route brings power to Earth?** An outside audit asked for a comparison the plan never made. The
+first pass says arrays in geostationary orbit beat the swarm for this purpose, by about three times per square metre of
+film (CI-44). Until its inputs are sourced and an outside engineer has checked it (A-023), do not add detail to the laser
+link beyond 1.2 below.
 
 | # | Question | Study | Done when | Stops or changes |
 |---|---|---|---|---|
@@ -61,9 +67,14 @@ back to the panel (A-007). 2.8 with rq-0-87 is A-009.
 | 3.6 | rq-2-35 ground stations | Land, grid and cost by region | 1.3 | rollout with yearly cost |
 | 3.7 | rq-2-20 power threshold | Redo with the new link and factory numbers | 1.3, 3.5, 3.6 | collectors and year for 100 GW and 1 TW |
 
+3.5 to 3.7 use the 8–13% link; with 6–10% (rq-2-37) all three grow by about 1.6 times.
+
 In the register: 3.1 is A-013, 3.2 and 3.3 are A-014, 3.4 and 3.5 are A-015, 3.6 is A-016.
 
 ## Wave 4: swarm safety and scale
+
+Before 4.1: rerun spacing, depots and station-keeping with the fixed seeding and a swarm that steers (A-024). Today no
+run supports the 2 km spacing, the number of depots or the coordinator shift length.
 
 | # | Question | Study | Done when |
 |---|---|---|---|
@@ -87,6 +98,17 @@ rq-0-4 and rq-0-8 (launch and scout mix, partly covered by 2.9), rq-0-10, rq-0-1
 rq-0-30, rq-0-31, rq-0-38, rq-0-40, rq-0-43, rq-0-47, rq-0-55, rq-1-17, rq-1-20, rq-1-29, rq-1-34,
 rq-1-49, rq-2-19, rq-2-26.
 
+## Left from the December 2026 audit, in order of importance
+
+1. A-023 sourced inputs and an outside engineer for the route comparison.
+2. A-024 rerun the nine unsupported answers. Three of them reach the plan.
+3. A-004 and A-005 the model panel, now with a physical Phase 1 collector (CI-43), beam safety, replication and
+   Earth-made factory parts.
+4. A-026 the met falsifier of D-02, and A-012 with a smaller 0A.
+5. A-029 to A-033 one check per paper. No paper goes out before its check.
+6. A-027 automatic tests, a tagged release, a second administrator. A-028 citations.
+7. A-025 one emitter layout, only if the laser route stays.
+
 ## Not models: start now because they take longest
 
 | Topic | Questions | Route |
@@ -109,7 +131,7 @@ rq-1-49, rq-2-19, rq-2-26.
 
 ## All open questions by group
 
-### A. Model can answer (64)
+### A. Model can answer (74)
 
 - rq-0-4 Dedicated launches vs rideshare opportunities
 - rq-0-8 Optimal fleet composition: homogeneous vs specialized
@@ -137,12 +159,19 @@ rq-1-49, rq-2-19, rq-2-26.
 - rq-0-86 How do the target
 - rq-0-88 What launch energy should the scouts be designed for?
 - rq-0-89 Which limit should give way: tug Δv, cycle time or number of stations?
+- rq-1-2 Station-keeping propellant budget vs solar radiation pressure
+- rq-1-6 Swarm collision probability and avoidance
 - rq-1-13 Thermal management at 0.5 AU or closer
 - rq-1-17 Dust and debris management for optical sensors
+- rq-1-19 Optimal orbital location trade analysis
 - rq-1-20 Nuclear vs solar power decision for Assembly Node
+- rq-1-24 Swarm coordination architecture at scale (millions of units)
 - rq-1-25 Orbital capture architecture definition
 - rq-1-29 Carrier/sabot reuse logistics
 - rq-1-34 Refueling concept of operations
+- rq-1-36 Standard depot orbit selection
+- rq-1-37 Propulsion/actuation authority for station-keeping
+- rq-1-39 Cluster coordinator rotation duty cycle
 - rq-1-44 Minimum Viable Photovoltaic Production Rate
 - rq-1-45 UMG Silicon Viability for Collector Cells
 - rq-1-46 In-Space Thin-Film Deposition Economics Crossover
@@ -154,7 +183,9 @@ rq-1-49, rq-2-19, rq-2-26.
 - rq-1-52 How early can Phase 1 start?
 - rq-1-53 What are the lunar mass drivers for, and when are they needed?
 - rq-1-54 Will a pressed lunar package survive launch and capture?
+- rq-2-7 Optimal depot spacing and logistics architecture
 - rq-2-9 Drone thermal management inside 1 AU
+- rq-2-17 Fleet coordination constraints at scale
 - rq-2-19 Swarm thermal signature management and detectability implications
 - rq-2-20 Swarm operational threshold for meeting humanity
 - rq-2-21 Swarm Programming Language Scalability
@@ -170,6 +201,7 @@ rq-1-49, rq-2-19, rq-2-26.
 - rq-2-34 How many factories should copy themselves, and when should copying stop?
 - rq-2-35 How should the ground receivers be built up, and who has to say yes?
 - rq-2-36 Can a collector membrane send a laser beam across 1.7 AU?
+- rq-2-37 Which route should bring space power to Earth first: swarm, geostationary arrays or ground solar?
 - rq-3a-3 Inter-layer latency and consensus protocols for light-hour scale distributed computing
 - rq-3a-5 Gas giant atmospheric mining feasibility for swarm construction
 - rq-3b-3 Thermonuclear jet helium isotope economics and fuel cycle optimization

@@ -122,27 +122,6 @@ export interface BlogPost {
 	relatedPhases?: string[];
 }
 
-// Funding Types
-export interface FundingCampaign {
-	id: string;
-	title: string;
-	description: string;
-	goal: number;
-	raised: number;
-	startDate: Date;
-	endDate?: Date;
-	status: 'active' | 'completed' | 'upcoming';
-	relatedPhases: string[];
-	rewards?: FundingReward[];
-}
-
-export interface FundingReward {
-	id: string;
-	title: string;
-	description: string;
-	minAmount: number;
-}
-
 // Navigation Types
 export interface NavItem {
 	label: string;

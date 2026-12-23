@@ -19,6 +19,8 @@ tags:
 createdDate: "2026-01-31"
 ---
 
+> **Overtaken, 2026-12-23.** Phase 0 is uncrewed since the October 2026 re-assessment, so no Phase 0 vehicle needs provisions for people. The answer below describes the March design of ten crewed-capable vehicles.
+
 ## Background
 
 Transport Vehicles are the logistical backbone of Project Dyson's initial construction phase, responsible for moving materials between the asteroid mining operations, the Processing Station, and eventual swarm element deployment zones. The consensus document specifies a fleet of 10 vehicles with 150,000-250,000 kg payload capacity, 15-year design life, and 10+ mission cycles per vehicle. While the primary mission profile focuses on autonomous cargo transport using ion propulsion systems, the consensus document explicitly identifies an open question: "Should vehicles be human-ratable for future crew transport?" The recommended approach further notes to "consider future human rating in structural design," indicating this decision has near-term design implications even if human transport is not an initial requirement.

@@ -16,6 +16,8 @@ relatedPhases:
   - "phase-1"
 ---
 
+> **Correction, 23 December 2026.** The simulator does not reproduce the velocity changes in this post (see [rq-1-19](/questions/orbital-location-trade-analysis)).
+
 # Where to Build: Multi-Objective Analysis Reveals Optimal Hub and Depot Locations
 
 Orbital location selection is one of the most consequential decisions for Dyson swarm construction. We built a multi-objective Monte Carlo trade model to compare 8 candidate locations across cost, risk, and capability dimensions.

@@ -1,0 +1,91 @@
+---
+questionId: "rq-2-37"
+slug: "earth-power-route"
+title: "Which route should bring space power to Earth first: swarm, geostationary arrays or ground solar?"
+questionType: "programme-trade"
+status: "investigating"
+priority: "critical"
+sourcePhase: "phase-2"
+sourceBOMItemId: "bom-2-1"
+sourceBOMItemSlug: "collector-satellites"
+sourceBOMItemName: "Solar Collector Satellites"
+relatedBOMItems:
+  - "bom-2-1"
+  - "bom-2-4"
+  - "bom-2-5"
+relatedResearchQuestions:
+  - "rq-2-20"
+  - "rq-2-23"
+  - "rq-2-33"
+  - "rq-2-36"
+  - "rq-1-11"
+tags:
+  - "power-beaming"
+  - "geostationary"
+  - "economics"
+  - "bet"
+createdDate: "2026-12-23"
+---
+
+## Background
+
+The purpose of the project is, initially, power for Earth (D-09). The plan does that with collectors at 0.7 AU, a laser to a relay in geostationary orbit, and microwaves down. An outside audit in December 2026 pointed out that this was never compared with two obvious rivals: solar arrays placed directly in geostationary orbit, and solar plants on the ground with storage.
+
+Sunlight at 0.7 AU is twice as strong as at Earth. The price is one extra step: electricity to laser light, across space, and back to electricity.
+
+## First results (2026-12-23)
+
+`publications/scripts/earth_power_options.py` in the dyson-research repository; 20,000 draws. All space routes get the same film, transmitter, ground stations and prices. Many inputs are assumed and marked in the script. Figures are P10 / **P50** / P90.
+
+**Short answer: for power to Earth the swarm loses to arrays in geostationary orbit in every draw.** Nor are those arrays shown to beat a good desert solar plant.
+
+| Route | To the grid, W per m² of film | Mass in space, kg per kW | Cost, $ per W delivered round the clock |
+|---|---|---|---|
+| Swarm at 0.7 AU, laser, relay | 45 / **61** / 82 | 16 / **21** / 27 | 7.4 / **10.5** / 16 |
+| Geostationary, facing Earth | 86 / **106** / 127 | 6.8 / **8.8** / 11 | 5.0 / **6.5** / 8.6 |
+| Geostationary, following the Sun | 153 / **188** / 224 | 6.4 / **8.2** / 11 | 4.8 / **6.3** / 8.4 |
+| Ground solar with storage, best desert | – | – | 5.2 / **6.1** / 6.8 |
+| Ground solar with storage, elsewhere | – | – | 9.2 / **12** / 16 |
+
+- **The laser step is too weak.** It keeps 15 / **19** / 24% of the electricity. To match arrays that follow the Sun it must keep 49% before heat and 56 / **59** / 63% with heat; against fixed arrays 27% and 33%. With every stage at the top of its assumed range it keeps 35%.
+- **Heat hurts the swarm more.** The film runs at about 361 K at 0.7 AU and 294 K in geostationary orbit. That costs the swarm 12–23% of its output.
+- **100,000 collectors deliver 0.24 / 0.32 / 0.41 TW**, not 0.4–0.6 TW, once heat and two missing stages (power conversion, transmitter losses) are counted. The whole link is 6 / **8** / 10%. 1 TW needs about 245,000–410,000 collectors.
+- **The space prices are optimistic.** They are this project's own and assume most of the mass is made in space. At three times those prices, geostationary arrays almost never beat the best desert and beat other sites about half the time. NASA's 2024 study, with launches from Earth, found $610–1,590 per MWh; our prices give about $70.
+
+## What would change the answer
+
+| Change | Effect |
+|---|---|
+| Closer to the Sun, with today's cells | none: below about 0.5 AU the film gets too hot |
+| 0.3 AU with cells that barely mind heat | 1.9 times more power per m² than geostationary arrays, still about 1.35 times the cost, because relays and emitters now set the price |
+| Lasers and relay cells at 80%, optics at 85% | level on film area, still dearer |
+| Film in geostationary orbit costing 5–15 times more than in the swarm | the swarm wins on cost |
+| More power than geostationary orbit can hold | none found: both routes put the same transmitters in the same ring, which could hold tens of TW |
+
+The swarm's sunlight is an advantage where the power is used in space: 1.6–1.8 times more per m² than at 1 AU, with no link at all. An outside check of the radiator mass this needs is open.
+
+## Options
+
+1. **Swarm first**, as in the plan: 0.7 AU, laser, relay, ground.
+2. **Geostationary arrays first**, with the same film, factories, transmitters and ground stations and no laser. The swarm follows for power used in space, and for Earth if the laser step improves.
+3. **Ground solar with storage** for the first terawatt; space only for places it serves badly.
+4. **Both space routes at once**, sharing one transmitter design.
+
+## Trade axes
+
+Cost per delivered watt; what is reused later; how much unproven technology comes first; how much each option needs factories in space; who can use the result early.
+
+## Proposed bet
+
+Option 2, with option 3 as the yardstick. The first space power station is an array in geostationary orbit that follows the Sun. It needs no laser across 1.7 AU, which is the least proven part of the plan, and it uses the same transmitters and ground stations. The swarm stays the long-term goal, and its laser link stays a research line with a pass mark: a laser step above 59% after heat, or film in geostationary orbit at least five times dearer than in the swarm.
+
+## Revisit when
+
+- a laser step above 33% after heat is shown in one chain, or solar cells keep their efficiency at 500 K;
+- sourced masses replace the assumed ones and move a ratio by more than 1.5 times;
+- a power engineer from outside has checked the comparison.
+
+## How this gets answered
+
+- **Simulation and literature**: replace the assumed areal masses, the turning joint of a Sun-following array and the ground-solar factor with sourced figures; add station-keeping and radiation in geostationary orbit, both left out here.
+- **People**: an outside review by a power engineer. No model can stand in for that.

@@ -23,6 +23,8 @@ tags:
 createdDate: "2026-12-23"
 ---
 
+> **Update, 2026-12-23.** The collector numbers here use the 8–13% link. With heat and two missing stages 1 TW needs about 245,000–410,000 collectors, not 160,000–250,000, so the factory number rises by about 1.6 times (rq-2-37, A-015).
+
 ## Background
 
 The BOM lists five self-copying factories and gives no final number. The film shows 320, a number chosen to keep them countable.

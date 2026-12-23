@@ -14,7 +14,7 @@ export function initMixpanel() {
 
 	mixpanel.init(MIXPANEL_TOKEN, {
 		autocapture: true,
-		record_sessions_percent: 100,
+		record_sessions_percent: 0, // no session recording (audit, 2026-12-23)
 		api_host: 'https://api-eu.mixpanel.com',
 		track_pageview: false // We'll handle page views manually
 	});

@@ -21,6 +21,8 @@ createdDate: "2026-01-31"
 answeredDate: "2026-02-01"
 ---
 
+> **Overtaken, 2026-12-23.** The fleet of 50 survey satellites was replaced in October 2026 by six rendezvous scouts. This answer sizes a survey the plan no longer contains.
+
 ## Background
 
 Prospecting Satellites form the reconnaissance backbone of Project Dyson's resource acquisition strategy, tasked with surveying and characterizing near-Earth asteroids (NEAs) to identify optimal mining candidates for swarm construction materials. The consensus document establishes a baseline fleet of 50 satellites, each capable of surveying 20+ asteroids per year over a 7-year design life. However, this fleet size represents a planning estimate rather than a rigorously validated minimum. The question of minimum constellation size emerges directly from the open questions identified across all three AI models: determining the smallest viable fleet that achieves acceptable survey coverage is essential for optimizing the $250M budget allocation ($5M/unit) while maintaining mission objectives.
