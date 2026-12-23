@@ -58,8 +58,11 @@ export function anchorPosition(anchor: Anchor, year: number): Vec3 {
 		case 'nea':
 			// Label sits on the last site of the group so groups don't overlap
 			return neaPosition(NEAS_BY_VALUE[anchor.count - 1], year);
-		case 'cap':
+		// The jet engine sits opposite the mirror cap. Sunlight leaves away from the cap and the exhaust
+		// away from the engine, so both must leave on the same side for their thrusts to add up.
 		case 'axis':
+			return [-THRUST_AXIS[0] * anchor.rAU, -THRUST_AXIS[1] * anchor.rAU, -THRUST_AXIS[2] * anchor.rAU];
+		case 'cap':
 			return [THRUST_AXIS[0] * anchor.rAU, THRUST_AXIS[1] * anchor.rAU, THRUST_AXIS[2] * anchor.rAU];
 		default:
 			return ORIGIN;
