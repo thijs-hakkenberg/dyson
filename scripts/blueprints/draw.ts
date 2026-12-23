@@ -8,7 +8,7 @@ import type { Callout } from '../../src/lib/explore/scene/models/designs';
 import { PHASES } from '../../src/lib/services/content';
 
 export const ids = ELEMENT_MODELS.map((m) => m.bomId);
-const ITEMS = new Map(PHASES.flatMap((p) => [...p.bom, ...(p.proposedBom ?? [])].map((b) => [b.id, { ...b, phase: p }] as const)));
+const ITEMS = new Map(PHASES.flatMap((p) => p.bom.map((b) => [b.id, { ...b, phase: p }] as const)));
 const W = 1600, H = 1120, MAX_KB = 150;
 
 // ── Geometry: welded edges with the normals on either side ──
@@ -128,7 +128,7 @@ function path(segs: number[][], min: number): string {
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const wrap = (s: string, n: number) => { const o: string[] = ['']; for (const w of s.split(' ')) { if ((o[o.length - 1] + ' ' + w).trim().length > n) o.push(w); else o[o.length - 1] = (o[o.length - 1] + ' ' + w).trim(); } return o; };
 const text = (x: number, y: number, s: string, c = 't', a = 'start') => `<text x="${x}" y="${y}" class="${c}"${a === 'start' ? '' : ` text-anchor="${a}"`}>${esc(s)}</text>`;
-const BASIS: Record<ElementModel['sizeBasis'], string> = { consensus: 'Consensus dimensions', geomean: 'No consensus size: geometric mean of the proposals', model: "One model's dimensions, no consensus size", assumed: 'Arrangement and size assumed', proposal: 'Proposed item, first sizing' };
+const BASIS: Record<ElementModel['sizeBasis'], string> = { consensus: 'Consensus dimensions', geomean: 'No consensus size: geometric mean of the proposals', model: "One model's dimensions, no consensus size", assumed: 'Arrangement and size assumed', proposal: 'Provisional item, first sizing' };
 
 function sheet(m: ElementModel, min: number): string {
 	const it = ITEMS.get(m.bomId)!, d = designOf(m.bomId), obj = buildElement(m), S = shapeOf(obj), o: string[] = [];
@@ -160,19 +160,19 @@ function sheet(m: ElementModel, min: number): string {
 	const lines = (s: string, c = 't') => { for (const l of wrap(s, 54)) { o.push(text(RX, y, l, c)); y += 17; } };
 	y -= 16; head('PARTS'); d.callouts.forEach(([l], i) => { wrap(`${i + 1}  ${l}`, 54).forEach((q, j) => { o.push(text(RX + (j ? 20 : 0), y, q)); y += 17; }); });
 	head('DIMENSIONS'); lines(m.dims); y += 4; lines(m.mass, 's'); y += 4; lines(`${BASIS[m.sizeBasis]}${m.after ? ` (${m.after})` : ''}. Drawn at ${formatLength(m.params.size)}.`, 's'); if (d.note) lines(d.note, 'w');
-	if (m.variants.length) { head(it.proposed ? 'VARIANTS' : 'WHERE THE MODELS DIFFER'); for (const v of m.variants) lines(`${v.model ? v.model + ': ' : ''}${v.label} (${formatLength(v.size)})`); }
+	if (m.variants.length) { head(it.provisional ? 'VARIANTS' : 'WHERE THE MODELS DIFFER'); for (const v of m.variants) lines(`${v.model ? v.model + ': ' : ''}${v.label} (${formatLength(v.size)})`); }
 	if (d.detail && y < H - 330) {
 		const DY = Math.max(y + 14, H - 420), DH = H - 110 - DY, v = draw(shapeOf(d.detail.build()), 'iso', RW - 40, DH - 74);
 		o.push(`<rect class="f" x="${RX}" y="${DY}" width="${RW}" height="${DH}"/>`, text(RX + 12, DY + 20, 'CLOSE-UP', 'h'), text(RX + 90, DY + 20, d.detail.label, 's'));
 		put(v, RX + (RW - v.w) / 2, DY + 34 + (DH - 74 - v.h) / 2); bar(v, RX + 14, DY + DH - 12, 110);
 	}
-	const status = it.proposed ? 'PROPOSED: no model consensus' : m.sizeBasis === 'assumed' ? 'Consensus item; layout and size assumed' : 'From the consensus specification', TY = H - 96;
+	const status = it.provisional ? 'PROVISIONAL: no model consensus' : m.sizeBasis === 'assumed' ? 'Consensus item; layout and size assumed' : 'From the consensus specification', TY = H - 96;
 	return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Blueprint of ${esc(it.name)}">
 <style>.g{fill:#0a1628}.f{fill:none;stroke:#1e3654}.o{fill:none;stroke:#8cc4ff;stroke-width:.75;stroke-linecap:round;stroke-linejoin:round}.d{fill:none;stroke:#4a9eff;stroke-width:1}.c{fill:none;stroke:#ffb25c;stroke-width:1}.b{fill:#0a1628}text{font-family:ui-monospace,Menlo,Consolas,monospace;fill:#cfe4ff;font-size:12.5px}.h{fill:#4a9eff;font-weight:700;font-size:13px}.s{fill:#8aa6c8;font-size:12px}.w{fill:#ffb25c;font-size:12px}.n{fill:#ffb25c;font-size:13px;font-weight:700}.T{font-size:26px;font-weight:700;fill:#fff}</style>
 <rect class="g" width="${W}" height="${H}"/><rect class="f" x="12" y="12" width="${W - 24}" height="${H - 24}"/><rect class="f" x="${X0}" y="${Y0}" width="${MW}" height="${MH}"/>
 ${text(X0, 54, it.name, 'T')}${text(X0, 78, `${m.bomId.toUpperCase()}  ·  ${it.phase.title}  ·  ${it.quantity.toLocaleString('en-US')} ${it.unit}`, 's')}
 ${o.join('\n')}
-<rect class="f" x="${RX}" y="${TY}" width="${RW}" height="66"/>${text(RX + 12, TY + 20, status, it.proposed ? 'w' : 't')}${text(RX + 12, TY + 38, 'Project Dyson · orthographic views and one 3D view', 's')}${text(RX + 12, TY + 55, 'Drawn from the explorer model by build-blueprints.js', 's')}
+<rect class="f" x="${RX}" y="${TY}" width="${RW}" height="66"/>${text(RX + 12, TY + 20, status, it.provisional ? 'w' : 't')}${text(RX + 12, TY + 38, 'Project Dyson · orthographic views and one 3D view', 's')}${text(RX + 12, TY + 55, 'Drawn from the explorer model by build-blueprints.js', 's')}
 </svg>
 `;
 }

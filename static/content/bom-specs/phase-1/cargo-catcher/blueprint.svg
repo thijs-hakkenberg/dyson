@@ -45,6 +45,6 @@
 <text x="1110" y="248" class="t">Net ring 100 m across, six retrieval craft, one week</text>
 <text x="1110" y="265" class="t">of cargo on board</text>
 <text x="1110" y="286" class="s">Not estimated</text>
-<text x="1110" y="307" class="s">Proposed item, first sizing. Drawn at 136 m.</text>
-<rect class="f" x="1110" y="1024" width="460" height="66"/><text x="1122" y="1044" class="w">PROPOSED: no model consensus</text><text x="1122" y="1062" class="s">Project Dyson · orthographic views and one 3D view</text><text x="1122" y="1079" class="s">Drawn from the explorer model by build-blueprints.js</text>
+<text x="1110" y="307" class="s">Provisional item, first sizing. Drawn at 136 m.</text>
+<rect class="f" x="1110" y="1024" width="460" height="66"/><text x="1122" y="1044" class="w">PROVISIONAL: no model consensus</text><text x="1122" y="1062" class="s">Project Dyson · orthographic views and one 3D view</text><text x="1122" y="1079" class="s">Drawn from the explorer model by build-blueprints.js</text>
 </svg>

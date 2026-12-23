@@ -15,13 +15,13 @@ export const load: PageLoad = async ({ params, fetch }) => {
 
 	// Only fetch specs if we have valid phase and item
 	let specs = null;
-	if (phase && itemMeta && !itemMeta.proposed) {
+	if (phase && itemMeta && !itemMeta.provisional) {
 		specs = await fetchAllBOMSpecs(params.phase, params.item);
 	}
 
-	// Proposed items have a proposal document instead of model specs
+	// Provisional items have a proposal document instead of model specs
 	let proposal: string | null = null;
-	if (itemMeta?.proposed) {
+	if (itemMeta?.provisional) {
 		const r = await fetch(`/content/bom-specs/${params.phase}/${params.item}/proposal.md`);
 		if (r.ok) proposal = (await r.text()).replace(/^---[\s\S]*?---\s*/, '');
 	}

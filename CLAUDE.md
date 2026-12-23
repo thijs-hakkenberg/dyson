@@ -120,6 +120,10 @@ node publications/scripts/run_controlled_baselines.cjs [--exp=1] [--exp=2]
 
 All LLM-calling scripts require `DATABRICKS_TOKEN` and `DATABRICKS_WORKSPACE` environment variables.
 
+## Project management
+
+`/project-manager` (`.claude/skills/project-manager/SKILL.md`) and the agent of the same name keep findings, plan, roadmap and questions consistent. Every open consensus issue and finding has an entry in `reconciliation/REGISTER.yaml`. `node scripts/pm-status.js` shows the state; `--check` fails on contradictions, and the same audit runs in Vitest on every commit. Owner decisions: `reconciliation/DECISIONS.md`. Provisional BOM items: `src/lib/services/provisional-bom.ts`.
+
 ## Content Conventions
 
 ### BOM Specs (`static/content/bom-specs/`)

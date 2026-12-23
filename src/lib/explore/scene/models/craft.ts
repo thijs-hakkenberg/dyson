@@ -13,6 +13,8 @@ export function canister(band: 'orange' | 'lampB' | 'copper' = 'orange', seg = 1
 	return k.build();
 }
 
+/** Drawn 4.5 m long; the specification says 3-3.5 m stowed, so scale the group by this. */
+export const MINER_SCALE = 3.3 / 4.5;
 /** Mining robot, 3 t: opposed cutting drums under a sealed hood, six gripping feet. Moves along +z. */
 export function miner() {
 	const g = new T.Group(), k = new Kit();

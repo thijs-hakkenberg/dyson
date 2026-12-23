@@ -1,11 +1,11 @@
 /**
- * BOM items proposed by the December 2026 review (reconciliation/PLAN-2026-12.md).
+ * BOM items accepted provisionally by the owner on 2026-12-23 (reconciliation/DECISIONS.md, D-06).
  *
- * They are NOT consensus items: no model panel has specified them. They are shown in the plan and the
- * explorer marked "proposed" and are never added to phase totals. An item moves into PHASES and
- * bom-data.ts when the panel has assessed it and the owner accepts it.
+ * They count in the phase BOM and totals. They are NOT consensus items: no model panel has specified
+ * them yet, so every view marks them "provisional". When the panel has assessed an item, move it into
+ * content.ts and bom-data.ts with the panel's numbers and drop the flag. If it is rejected, take it out here.
  *
- * Sizes come from publications/scripts/{power_link,swarm_buildup,lunar_catch}_model.py; costs are
+ * Sizes come from publications/scripts/{power_link,membrane_emitter,swarm_buildup,lunar_catch}_model.py; costs are
  * order-of-magnitude only. Each has a document at static/content/bom-specs/<phase>/<slug>/proposal.md.
  */
 import type { BOMItem } from '$lib/types';
@@ -13,7 +13,7 @@ import type { BOMItem } from '$lib/types';
 const B = 1e9,
 	T = 1e12;
 
-export const PROPOSED_BOM: Record<string, (BOMItem & { slug: string })[]> = {
+export const PROVISIONAL_BOM: Record<string, (BOMItem & { slug: string })[]> = {
 	'phase-1': [
 		{
 			id: 'bom-1-8',
@@ -30,7 +30,7 @@ export const PROPOSED_BOM: Record<string, (BOMItem & { slug: string })[]> = {
 			costMax: 50 * B,
 			costConfidence: 'low',
 			costBasis: 'Order of magnitude: 80–250 t landed per plant at $20k–100k per kg, hardware included. No model has specified it.',
-			proposed: true
+			provisional: true
 		},
 		{
 			id: 'bom-1-9',
@@ -47,7 +47,7 @@ export const PROPOSED_BOM: Record<string, (BOMItem & { slug: string })[]> = {
 			costMax: 15 * B,
 			costConfidence: 'low',
 			costBasis: 'Order of magnitude by analogy with bom-1-4 at about a third of its size. Architecture open (rq-1-25).',
-			proposed: true
+			provisional: true
 		}
 	],
 	'phase-2': [
@@ -56,17 +56,17 @@ export const PROPOSED_BOM: Record<string, (BOMItem & { slug: string })[]> = {
 			name: 'Power Relay Stations',
 			slug: 'power-relay-stations',
 			description:
-				'Stations in geostationary orbit that take laser light from the swarm, turn it into electricity and send it down at 5.8 GHz. About 100 stations of 10 GW: 3–4 km light receiver, ten 1 km transmitters, 12 km² of radiating surface, ~60 kt each.',
+				'Stations in geostationary orbit that take laser light from the swarm, turn it into electricity and send it down at 5.8 GHz. About 100 stations of 10 GW: 6.5 km light receiver, ten 1 km transmitters, 12 km² of radiating surface, ~80 kt each at assumed areal masses.',
 			quantity: 100,
 			unit: 'stations',
-			unitCost: 20 * B,
-			totalCost: 2 * T,
+			unitCost: 27 * B,
+			totalCost: 2.7 * T,
 			category: 'Power Systems',
-			costMin: 0.6 * T,
-			costMax: 6 * T,
+			costMin: 0.8 * T,
+			costMax: 8 * T,
 			costConfidence: 'low',
-			costBasis: 'Order of magnitude: ~6 Mt at $100–1,000 per kg in orbit. Only affordable if mostly made in space.',
-			proposed: true
+			costBasis: 'Order of magnitude: ~8 Mt at $100–1,000 per kg in orbit (middle ~$340). Only affordable if mostly made in space.',
+			provisional: true
 		},
 		{
 			id: 'bom-2-5',
@@ -83,10 +83,11 @@ export const PROPOSED_BOM: Record<string, (BOMItem & { slug: string })[]> = {
 			costMax: 5 * T,
 			costConfidence: 'low',
 			costBasis: 'rq-2-20 conclusion: ~1,000 stations at $2–5T in total (geometric middle shown).',
-			proposed: true
+			provisional: true
 		}
 	]
 };
 
-export const PROPOSED_ITEMS = Object.values(PROPOSED_BOM).flat();
-export const isProposed = (bomId: string) => PROPOSED_ITEMS.some((b) => b.id === bomId);
+export const PROVISIONAL_ITEMS = Object.values(PROVISIONAL_BOM).flat();
+export const isProvisional = (bomId: string) => PROVISIONAL_ITEMS.some((b) => b.id === bomId);
+export const provisionalCost = (phaseId: string) => PROVISIONAL_BOM[phaseId].reduce((s, b) => s + b.totalCost, 0);

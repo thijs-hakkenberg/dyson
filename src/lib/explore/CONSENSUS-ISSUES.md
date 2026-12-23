@@ -59,9 +59,14 @@ quantity 100 "engine units" at $4B each.
 Claude: ~2.75 PW recovered per unit, ~55 EW fleet-wide (→ ~20,000 units).
 BOM quantity is 10⁷ collector stations.
 
+**Update 2026-12-23.** Verified. Gemini also gives a number, 12,000 units; Claude gives about 19,200. The BOM
+is some 500–800 times higher than either.
+
 ### CI-08 · Assembly robot count — `bom-1-3` · open
 BOM: 50 units. Consensus: Claude 350 robots total for Phase 1; Gemini
 10,000 units/month by end of Phase 1.
+
+**Update 2026-12-23.** Put to the panel with CI-10 and CI-22 as P1-F06.
 
 ### CI-09 · Phase 3a unit costs implausibly low — `bom-3a-1`, `bom-3a-3`, `bom-3a-7` · open
 content.ts: substrate tiles $1.50 each (35–45 kg, 25–60 PFLOPS per the
@@ -98,6 +103,10 @@ No structured divergent views for: `phase-3a/computational-substrate-tiles`,
 `phase-3a/inter-layer-power-distribution-network`,
 `phase-3a/shell-construction-maintenance-swarm`,
 `phase-3b/solar-wind-collectors`. (The inspector fetch 404s for these.)
+
+**Update 2026-12-23.** All four consensus documents have a "Divergent Views" section that
+`scripts/lib/divergent-views.js` parses (six topics each), so `query-bom-specs.js --divergent-only`
+can make the missing files without a model.
 
 ### CI-13 · Items without power/throughput figures · open
 No consensus power or rate figure for: swarm control (`bom-1-7`), maintenance drones (`bom-2-2`), optical backbone
@@ -171,6 +180,9 @@ Gemini's figure is below a bare 1 µm polyimide film (~1.4 g/m²) before any PV,
 wiring or structure; Claude's is heavier than most rigid panels. The consensus
 picks GPT's class as the start point but does not comment on the mass figures.
 *Explorer:* 3D model view shows the three sizes as ghosts; the panel lists the masses.
+
+**Update 2026-12-23.** Correction: 3,800× is the ratio of the unit masses. Per area it is about 3,000×
+(850 against 0.29 g/m²). Put to the panel as P2-F06.
 
 ### CI-22 · Assembly node size differs 19× between models · open
 `phase-1/assembly-node`: Claude 340 m hexagonal 6-petal hub (40 m core, 150 m
@@ -302,7 +314,7 @@ and an import ratio of 0.66 at P50, failing the ≤0.50 limit in 97% of draws. I
 
 Arithmetic in `film/phasing-check.mjs`; summary in `film/PHASING.md`.
 
-### CI-32 · Phase 2 gross output is about twice what its inputs give — `bom-2-1` · open
+### CI-32 · Phase 2 gross output is about twice what its inputs give — `bom-2-1` · addressed (2026-12-23)
 rq-2-20 and `content.ts` give ~9.5 TW gross for 100,000 units of 50,000 m² at 0.7 AU and 35%.
 Those inputs give 48.6 MW per unit and **4.9 TW**; 9.5 TW would need 68% efficiency. The 1 TW
 delivered still fits the stated 15–30% end-to-end range (it needs 20.6%). The other two rows of
@@ -311,6 +323,9 @@ the rq-2-20 table do not match 35% either (Conservative implies 25%, Aggressive 
 
 **Update 2026-12-23.** `content.ts` now says 4.9 TW gross. Delivered power is restated in CI-36. The consensus text of rq-2-20 is unchanged; a dated note was added to the question.
 
+**Update 2026-12-23.** No specification uses the 9.5 TW figure; it remains only in the concluded rq-2-20 discussion,
+which is a record and is not rewritten.
+
 ### CI-33 · No BOM item for the link to Earth — `phase-2` · open
 Phase 2 promises 1 TW to Earth, but no item covers relay stations or ground receivers. rq-2-20
 prices ~1,000 receivers at $2–5T, 5–13× the whole Phase 2 BOM ($0.375T). The specs that put
@@ -318,7 +333,7 @@ microwave arrays on each collector do not close at 0.7 AU: 5.8 GHz over 0.3–1.
 apertures of ~75–180 km at both ends. *Film:* optical to a relay, microwave to the ground, with
 the relay labelled "not yet in the parts list".
 
-**Update 2026-12-23.** Relays and ground stations are now *proposed* items (bom-2-4, bom-2-5), outside the phase total until the panel has assessed them (`reconciliation/phase-2/findings.yaml`, P2-F02).
+**Update 2026-12-23.** Relays and ground stations are in the BOM as *provisional* items (bom-2-4, bom-2-5), accepted by the owner for now (D-06) and counted in the totals. They bring Phase 2 from $0.375T to about $6.3T. The panel still has to specify them (`reconciliation/phase-2/findings.yaml`, P2-F02).
 
 ### CI-34 · Earth delivery is in Phase 2 or in Phase 3+ — rq-1-11, rq-2-20 · open
 rq-1-11 concludes Earth delivery is "Phase 3+", at ~10,000+ units. rq-2-20 and the Phase 2
@@ -346,19 +361,28 @@ rq-2-20 uses 15–30% and rq-1-11 2.7–10.6%. One laser hop plus one microwave 
 (P10–P90), so 100,000 collectors deliver 0.5–0.8 TW and 1 TW needs 130,000–190,000. Most stage
 ranges are judgement. *BOM:* quantity left at 100,000, shortfall stated in the description.
 
+**Update 2026-12-23.** The emitter model (rq-2-36) replaces the assumed optics. The link is now 8–13%, so 100,000
+collectors deliver 0.4–0.6 TW and 1 TW needs about 160,000–250,000. The 11–16% above is the first estimate.
+
 ### CI-37 · The ±50 km catch zone does not fit a throw to Sun–Earth L1 — `bom-1-5` · open
 Claude's 2.4 km/s design aims at Sun–Earth L1; the consensus asks for a ±50 km zone. That zone
 allows 4.5 cm/s of launch-speed error for a two-day flight to Earth–Moon L2 but 0.04–1.2 cm/s to
-Sun–Earth L1. *Explorer:* the proposed catcher is shown at Earth–Moon L2 distance.
+Sun–Earth L1. *Explorer:* the provisional catcher (bom-1-9) is shown at Earth–Moon L2 distance.
 
 ### CI-38 · The mass drivers have no cargo in Phase 1 — `bom-1-5`, `bom-1-1` · open
 All 1,000 Phase 1 collectors weigh 0.07–1.9 kt at the models' unit masses and are made on Earth.
 One driver throws 8.8–31.5 kt a year. See rq-1-53.
 
+**Update 2026-12-23.** Exception: 5,000 PV blankets (bom-1-2) weigh 225 kt at Claude's 1 km² size (3.5–4.3 kt at the
+other two). They are cargo only if made in space from lunar material. In Phase 2 the relays may need about 8 Mt.
+
 ### CI-39 · Factory count is not stated, and wear sets a floor — `bom-2-3` · open
 Five factories copy themselves; no spec says how many there should be in the end. With collectors
 lasting 10–25 years, about 530 factories are needed just to keep 1 TW running. `film/PHASING.md`
 said factory growth was probably not the limit; it left out wear and is corrected. See rq-2-34.
+
+**Update 2026-12-23.** With the 8–13% link the floor is about 700 factories (470–1,070), and the emitter sheet each
+collector needs is not in that number. The proposed bet in rq-2-34 goes from 1,300 to 2,600.
 
 ### CI-40 · Coordinator spacecraft are specified but in no parts list — `bom-1-7`, `bom-2-1` · open
 The collector consensus has "Shepherd" craft for every 1,000–5,000 collectors (20–100 for Phase 2).
@@ -369,3 +393,12 @@ The consensus separates collecting from transmitting. Cables cannot bridge 10–
 collecting station in the swarm drops the link to about 3%. The remaining option, the collector as a
 240 m wide laser emitter, is unproven. See rq-2-6 and rq-2-36. *Explorer and film:* light leaves the
 collector directly.
+
+**Update 2026-12-23.** First answer in rq-2-36: lasers on the flexing film fail, stiff tiles with a pilot beam work. The
+emitter should be a separate sheet (CI-42).
+
+### CI-42 · A Sun-facing collector cannot see Earth from its shaded side most of the time — `bom-2-1` · open
+At 0.7 AU Earth lies on the shaded side 25% of the time. Lasers fixed to the back of the sheet give a
+median link of 4.7%; a separate emitter sheet that turns on its own gives 10.3%, or 10.0% at the
+lighter 120 m size, about 17 t per collector. No specification has such a part. See rq-2-36. *Explorer and film:* still show the lasers
+on the back of the collector.

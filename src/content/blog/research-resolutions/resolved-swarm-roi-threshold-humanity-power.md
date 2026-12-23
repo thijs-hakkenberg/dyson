@@ -29,7 +29,7 @@ The discussion's central finding: **the unit architecture decision spans three o
 | Reference | 50,000 m² | 0.7 AU | 9.5 TW | ~1 TW |
 | Aggressive | 1 km² | 0.5 AU | 272 TW | ~40 TW |
 
-> **Correction, 23 December 2026.** The Reference inputs (50,000 m², 0.7 AU, 35%) give 4.9 TW for 100,000 units, not 9.5 TW. A stage-by-stage model of the power link gives 11–16% end to end, so about 0.5–0.8 TW reaches the grid. The table shows the discussion's original figures. See [rq-2-20](/questions/swarm-roi-threshold-humanity-power-needs).
+> **Correction, 23 December 2026.** The Reference inputs (50,000 m², 0.7 AU, 35%) give 4.9 TW for 100,000 units, not 9.5 TW. A stage-by-stage model of the power link gives 8–13% end to end, so about 0.4–0.6 TW reaches the grid, and 1 TW needs about 160,000–250,000 units. The table shows the discussion's original figures. See [rq-2-20](/questions/swarm-roi-threshold-humanity-power-needs).
 
 This isn't a minor design parameter—it's the difference between Phase 2 being an interesting demonstration and Phase 2 being a civilization-altering infrastructure milestone. The discussion decisively rejected conservative architectures as inadequate for project justification.
 

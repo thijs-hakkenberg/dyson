@@ -29,23 +29,28 @@ The BOM lists five self-copying factories and gives no final number. The film sh
 
 ## First results (2026-12-23)
 
-`publications/scripts/swarm_buildup_model.py`, 1,500 draws, 13% link, stations started 20 years early.
+`publications/scripts/swarm_buildup_model.py`, 1,500 draws, link of 8–12% (P10–P90, median 10%, rq-2-23), stations started 20 years early. Rerun the same day after rq-2-36 lowered the link from 13%.
 
 | Factories when copying stops | 100 GW reached (median year of Phase 2) | 1 TW reached (median) | Never reaches 1 TW in 150 years |
 |---|---|---|---|
-| 160 | 16 | – | 100% |
-| 320 | 13 | – | 98% |
-| 640 | 13 | 59 | 41% |
-| 1,280 | 14 | 30 | 1% |
-| 2,560 | 15 | 28 | 0% |
+| 160 | 20 | – | 100% |
+| 320 | 15 | – | 100% |
+| 640 | 14 | – | 73% |
+| 1,280 | 14 | 34 | 7% |
+| 2,560 | 15 | 29 | 0% |
+| 5,120 | 16 | 28 | 0% |
 
-**Why a small fleet fails.** Collectors last 10–25 years. At 1 TW some 158,000 must be replaced continuously, which alone keeps about 530 factories busy. This corrects `film/PHASING.md`, which said factory growth was probably not the limit; that arithmetic left out wear.
+**Why a small fleet fails.** Collectors last 10–25 years. Holding 1 TW takes about 200,000 of them, and replacing the worn ones alone keeps about 700 factories busy (470–1,070, P10–P90). At a 13% link this was 530. This corrects `film/PHASING.md`, which said factory growth was probably not the limit; that arithmetic left out wear.
+
+**The emitter sheet is not counted above.** Each collector needs a second sheet of about 11,000 m² (rq-2-36). If factories made it as fast as film, 1,280 factories would reach 1 TW in year 40 (median) and fail in 19% of draws; 2,560 still take 29 years. Laser tiles are probably slower to make than film, so this is the hopeful case.
 
 A larger fleet delays the first 100 GW a little, because factories spend their first years on copies.
 
 ## Proposed bet
 
-Plan for about 1,300 factories (eight doublings from five), and decide at the 100 GW milestone whether to stop.
+Plan for about 2,600 factories (nine doublings from five), and decide at the 100 GW milestone whether to stop at 1,300. The ninth doubling delays the first 100 GW by about a year and takes away most of the risk of never reaching 1 TW.
+
+This replaces the first bet of 1,300, made when the link was put at 13%.
 
 ## Revisit when
 
@@ -53,6 +58,7 @@ Collector life is measured (rq-2-2), film output per factory is demonstrated, or
 
 ## Next
 
-1. Add imported parts (6–10% of factory mass) and their launch traffic.
-2. Copying errors across generations (rq-0-45).
-3. Factory life and repair.
+1. Production rate of the emitter sheet: about 4 million laser tiles per collector (rq-2-36).
+2. Add imported parts (6–10% of factory mass) and their launch traffic.
+3. Copying errors across generations (rq-0-45).
+4. Factory life and repair.

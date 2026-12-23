@@ -32,7 +32,7 @@
 		model: 'Follows one model’s spec (no consensus size)',
 		geomean: 'No consensus size — geometric mean of the proposals',
 		assumed: 'Arrangement and size assumed; the specs give no dimensions',
-		proposal: 'Proposed item — first sizing, no model consensus'
+		proposal: 'Provisional item — first sizing, no model consensus'
 	};
 	const note = $derived(em ? DESIGNS[em.bomId]?.note : undefined);
 	const proseOnly = $derived(!!layout?.forks.length && !wb.data?.spec?.divergentViewsData);

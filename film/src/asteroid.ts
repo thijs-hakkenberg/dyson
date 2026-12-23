@@ -1,9 +1,10 @@
 /** The asteroid chapter: dig, sort, melt, cast. Local metres; +y is out of the ground, the Sun comes from −x. */
 import * as T from 'three';
 import { patch, rng, noise, fbm, asteroid } from './build';
-import { canister, miner, scout, tug } from '$explore/scene/models/craft';
+import { MINER_SCALE as MS, canister, miner, scout } from '$explore/scene/models/craft';
 import { Bits, Kit, Limb, M, Strut, glowMat, heat, skin } from '$explore/scene/models/kit';
-import { melterRotor, oreDrum, plantHall } from '$explore/scene/models/stations';
+import { melterRotor, oreDrum, plantHall, plantYard } from '$explore/scene/models/stations';
+import { DESIGNS } from '$explore/scene/models/designs';
 import { clamp, mix, smooth, type V3 } from './camera';
 import * as S from './story';
 import type { Stage } from './stage';
@@ -22,7 +23,7 @@ export function asteroidScene(st: Stage) {
 	ground.material = skin(new T.MeshStandardMaterial({ color: '#c9c2b6', roughness: 1, vertexColors: true }), 'rock', 0.8, (s) => {
 		Object.assign(s.uniforms, uT);
 		s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>\nuniform vec3 tr[3];varying float vCut;
-float cut(vec2 p){float h=0.;for(int i=0;i<3;i++){float x=abs(p.x-tr[i].x),l=smoothstep(tr[i].z-.6,tr[i].z+.6,p.y)*(1.-smoothstep(tr[i].y-.25,tr[i].y+.3,p.y));h+=l*(-.62*(1.-smoothstep(.98,1.22,x))+.13*exp(-pow((x-1.45)/.22,2.)));}return h;}`)
+float cut(vec2 p){float h=0.;for(int i=0;i<3;i++){float x=abs(p.x-tr[i].x)/.733,l=smoothstep(tr[i].z-.6,tr[i].z+.6,p.y)*(1.-smoothstep(tr[i].y-.25,tr[i].y+.3,p.y));h+=l*(-.62*(1.-smoothstep(.98,1.22,x))+.13*exp(-pow((x-1.45)/.22,2.)));}return h;}`)
 			.replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>\n{float c0=cut(position.xz);objectNormal=normalize(objectNormal-vec3(cut(position.xz+vec2(.12,0.))-c0,0.,cut(position.xz+vec2(0.,.12))-c0)/.12);vCut=c0;}')
 			.replace('#include <begin_vertex>', '#include <begin_vertex>\ntransformed.y+=cut(position.xz);');
 		s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vCut;').replace('#include <roughnessmap_fragment>', 'diffuseColor.rgb*=1.-.45*smoothstep(0.,.5,-vCut);float ck=abs(fract(vO.z*2.2)-.5);diffuseColor.rgb*=1.-.3*smoothstep(.4,.6,-vCut)*smoothstep(.1,.4,ck);\n#include <roughnessmap_fragment>');
@@ -36,7 +37,7 @@ float cut(vec2 p){float h=0.;for(int i=0;i<3;i++){float x=abs(p.x-tr[i].x),l=smo
 	}
 
 	// ── Miners, anchors, cables ──
-	const bots = [0, 1, 2].map((i) => { const m = miner(), o = m.g; site.add(o); const can = canister(); can.position.set(...m.dock); o.add(can);
+	const bots = [0, 1, 2].map((i) => { const m = miner(), o = m.g; o.scale.setScalar(MS); site.add(o); const can = canister(); can.position.set(...m.dock); o.add(can);
 		const an = [[-5.2, -9], [5.2, -9], [-5.2, 13], [5.2, 13]].map(([x, z]) => { const k = new Kit(); k.cyl('steel', 0.09, 1.3, [0, 0.35, 0]); k.cyl('orange', 0.26, 0.1, [0, 0.12, 0]); k.cyl('graphite', 0.34, 0.06, [0, 0.05, 0]); k.ring('steel', 0.12, 0.03, [0, 0.95, 0], 'z'); for (let j = 0; j < 3; j++) { const a = j * 2.09; k.rod('steel', [0, 0.5, 0], [Math.cos(a) * 0.5, 0, Math.sin(a) * 0.5], 0.025); } const g = k.build(), wx = TR[i][0] + x, wz = z + (i ? -4 : 0); g.position.set(wx, gh(wx, wz), wz); site.add(g); const s = new Strut('steel', 0.018); site.add(s.o); return { p: g.position.clone().add(new T.Vector3(0, 0.95, 0)), s, x: Math.sign(x), z: z < 0 ? -1.55 : 0.95 }; });
 		return { m, o, can, an }; });
 	// ── Power field and tethers ──
@@ -46,13 +47,15 @@ float cut(vec2 p){float h=0.;for(int i=0;i<3;i++){float x=abs(p.x-tr[i].x),l=smo
 	// ── The plant, cut open towards the Sun ──
 	const PX = S.PLANT_X, k = new Kit();
 	const Y0 = 6, RC = S.MELT;
-	plantHall(k, PX, gh, RC);
+	plantHall(k, PX, gh, RC); plantYard(k, PX + 20);
 	site.add(k.build());
 
 	// moving parts
 	const dg = oreDrum(); dg.position.set(...S.DRUM); site.add(dg);
 	const spin = new T.Group(); spin.position.set(...RC); spin.position.x = PX; site.add(spin);
 	spin.add(melterRotor());
+	// two more lines behind the one we look into
+	const more = [20, 40].map((dx) => { const q = new Kit(0.6); plantHall(q, PX + dx, gh, [PX + dx, RC[1], RC[2]]); const d = dg.clone(), r = spin.clone(); d.position.x = r.position.x = PX + dx; site.add(q.build(), d, r); return [d, r]; });
 	const grain = new T.IcosahedronGeometry(1, 0), grains = new Bits(grain, glowMat(0.35, 0.6), 1400); site.add(grains.o);
 	const ingots = new Bits(new T.BoxGeometry(1, 1, 1), glowMat(0.8, 0.45), 40); site.add(ingots.o);
 	const arm = new Limb(site, 5.2, 0.16, 'orange', 'white'); { const b = new Kit(); b.cyl('white', 0.5, 0.7, [PX + 1.7, 7.0, 45.2]); b.cyl('orange', 0.34, 0.5, [PX + 1.7, 7.5, 45.2]); site.add(b.build()); }
@@ -60,20 +63,20 @@ float cut(vec2 p){float h=0.;for(int i=0;i<3;i++){float x=abs(p.x-tr[i].x),l=smo
 	// canister on its way from the robot to the plant, on a guide line
 	const flyer = canister(); { const j = new Kit(); j.box('white', 0.9, 0.3, 0.9, [0, 1.75, 0]); for (const x of [-1, 1]) for (const z of [-1, 1]) { j.box('grey', 0.18, 0.18, 0.18, [x * 0.5, 1.75, z * 0.5]); } j.ball('lampA', 0.07, [0, 1.95, 0]); for (const s of [-1, 1]) j.ring('steel', 0.13, 0.03, [s * 0.25, 2.05, 0], 'x'); flyer.add(j.build()); } site.add(flyer);
 	const line = new Strut('steel', 0.022); site.add(line.o);
-	const ship = tug(); site.add(ship); const sc = scout(); site.add(sc);
+	const ship = DESIGNS['bom-0-4'].build(); site.add(ship); const sc = scout(); site.add(sc);
 	const lights = [st.light('#ff9a58'), st.light('#fff0dc')];
 
 	return { update(t: number) {
 		const [t0] = S.T.rock, dig = S.minerZ(t);
-		TR[0][1] = dig + 1.75;
-		bots.forEach((b, i) => { const z = i === 0 ? dig : dig * 0.8 - 3 - i * 2, x = TR[i][0]; uT.tr.value[i].set(x, z + 1.75, TR[i][2]); b.o.position.set(x, 0.33, z); b.m.update(z + 30 + i, t + i, (lx, lz) => gh(x + lx, z + lz) - 0.33); b.can.visible = i > 0 || t < S.T.ride[0]; b.an.forEach((a) => a.s.set(new T.Vector3(x + a.x * 1.1, 1.31, z + a.z), a.p)); });
+		TR[0][1] = dig + 1.75 * MS;
+		bots.forEach((b, i) => { const z = i === 0 ? dig : dig * 0.8 - 3 - i * 2, x = TR[i][0]; uT.tr.value[i].set(x, z + 1.75 * MS, TR[i][2]); b.o.position.set(x, 0.33, z); b.m.update((z + 30 + i) / MS, t + i, (lx, lz) => (gh(x + lx * MS, z + lz * MS) - 0.33) / MS); b.can.visible = i > 0 || t < S.T.ride[0]; b.an.forEach((a) => a.s.set(new T.Vector3(x + a.x * 1.1 * MS, 0.33 + 0.98 * MS, z + a.z * MS), a.p)); });
 		// canister
-		const cp = S.canisterPos(t); flyer.visible = t >= S.T.ride[0] && t < S.T.ride[1] + 0.05; flyer.position.set(...cp); line.o.visible = t > S.T.ride[0] - 1.5 && t < S.T.ride[1] + 1.5; line.set(new T.Vector3(0.0, 3.8, S.minerZ(S.T.ride[0]) - 0.55), new T.Vector3(PX, 16.25, 2.4));
+		const cp = S.canisterPos(t); flyer.visible = t >= S.T.ride[0] && t < S.T.ride[1] + 0.05; flyer.position.set(...cp); flyer.scale.setScalar(MS); line.o.visible = t > S.T.ride[0] - 1.5 && t < S.T.ride[1] + 1.5; line.set(new T.Vector3(0.0, 3.1, S.minerZ(S.T.ride[0]) - 0.55 * MS), new T.Vector3(PX, 16.25, 2.4));
 		// drums, melter
-		dg.rotation.x = t * 1.1; spin.rotation.x = t * 0.75;
+		dg.rotation.x = t * 1.1; spin.rotation.x = t * 0.75; more.forEach(([d, r], i) => { d.rotation.x = t * 1.1 + i; r.rotation.x = t * 0.75 + 0.6 * (i + 1); });
 		grains.begin(); const hs = (i: number, s: number) => { const q = Math.sin(i * 127.1 + s * 311.7) * 43758.5453; return q - Math.floor(q); };
 		// grit whirling inside the mining hood
-		for (let i = 0; i < 130; i++) { const u = (t * (0.5 + 0.5 * hs(i, 1)) + hs(i, 2)) % 1, side = i % 2 ? 1 : -1, a = u * 2.6, r = 0.45 + 0.25 * hs(i, 3); grains.put((hs(i, 4) - 0.5) * 2, 0.33 + 0.36 + Math.sin(a) * r * 0.9 - 0.25 + u * 0.1, dig + 1.97 + side * (Math.cos(a) * r * 0.75), 0.018 + 0.045 * hs(i, 5), i, t * 3 + i, 0, 0.2, 0.18, 0.15); }
+		for (let i = 0; i < 130; i++) { const u = (t * (0.5 + 0.5 * hs(i, 1)) + hs(i, 2)) % 1, side = i % 2 ? 1 : -1, a = u * 2.6, r = 0.45 + 0.25 * hs(i, 3); grains.put((hs(i, 4) - 0.5) * 2 * MS, 0.33 + (0.11 + Math.sin(a) * r * 0.9 + u * 0.1) * MS, dig + (1.97 + side * (Math.cos(a) * r * 0.75)) * MS, 0.014 + 0.045 * hs(i, 5), i, t * 3 + i, 0, 0.2, 0.18, 0.15); }
 		// magnetic drum: metal sticks and is carried round, rock flies on into the bin
 		const [dx, dy, dz] = S.DRUM, R = 1.78, w = 1.1;
 		for (let i = 0; i < 1050; i++) { const metal = i % 5 === 0, T1 = 7.5, u = ((t + hs(i, 1) * T1) % T1) , x = dx + (hs(i, 2) - 0.5) * 2.1, s = (metal ? 0.05 : 0.06) + 0.05 * hs(i, 3); let y, z; const tr = 2.6;
@@ -85,7 +88,7 @@ float cut(vec2 p){float h=0.;for(int i=0;i<3;i++){float x=abs(p.x-tr[i].x),l=smo
 		// ingots cool as they travel
 		ingots.begin(); const sp = 1.15, v = 0.85; for (let i = 0; i < 12; i++) { const z = 32.2 + (((t * v) / sp + i) % 12) * sp; if (z > 45) continue; const h = Math.exp(-(z - 32.2) / 4.6), c = heat(h), g = 0.05 + 0.95 * smooth(32.2, 33.2, z); ingots.put(PX, 8.95, z, [1.0 * g, 0.34 * g, 0.62 * g], 0, 0, 0, ...c); } 
 		const cy = ((t * v) / sp) % 1, pick = new T.Vector3(PX, 9.35, 45 - 0.3), drop = new T.Vector3(PX - 0.6, 9.4, 48.6), f = cy < 0.5 ? smooth(0, 0.42, cy) : 1 - smooth(0.55, 0.98, cy), h = pick.clone().lerp(drop, f); h.y += Math.sin(f * Math.PI) * 1.4; arm.set(new T.Vector3(PX + 1.7, 7.7, 45.2), h, new T.Vector3(0.3, 1, 0).normalize()); if (cy < 0.5) ingots.put(h.x, h.y - 0.3, h.z, [1.0, 0.34, 0.62], 0, 0, 0, ...heat(0.05)); ingots.end();
-		const go = Math.max(0, t - S.T.cast[1] + 2.5); ship.position.set(PX - 3, 27 + go * go * 0.5, 40 + go * go * 1.6); ship.rotation.set(-0.12 - 0.05 * smooth(0, 4, go), 0.16, 0.1); sc.position.set(-60 + (t - t0) * 2.6, 46, 70 - (t - t0) * 2); sc.rotation.set(0.3, 0.5 + t * 0.03, 0.1);
+		const go = Math.max(0, t - S.T.cast[1] + 2.5); ship.position.set(PX + 14, 58 + go * go * 0.5, 40 + go * go * 1.6); ship.rotation.set(-0.12 - 0.05 * smooth(0, 4, go), 0.16, 0.1); sc.position.set(-60 + (t - t0) * 2.6, 46, 70 - (t - t0) * 2); sc.rotation.set(0.3, 0.5 + t * 0.03, 0.1);
 		const glow = 0.9 + 0.1 * noise(t * 5, 1, 1); lights[0].set(S.rk(PX - (t < S.T.melt[1] ? 5 : 3.4), t < S.T.melt[1] ? RC[1] : 10, t < S.T.melt[1] ? RC[2] : 34), 42 * glow * smooth(S.T.drum[1] - 3, S.T.melt[0] + 1, t)); lights[1].set(S.rk(PX - 4.5, 11.4, 6), 20);
 		void clamp; void M; void t0;
 	} };
