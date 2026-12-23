@@ -1,27 +1,11 @@
 /** The Moon chapter: dig, press, pack, load, launch. Local metres; the breech is the origin and the track runs along +x. */
 import * as T from 'three';
 import { fbm, noise, patch, rng } from './build';
-import { Bits, Kit, Limb, M, glowMat, heat, skin } from './kit';
+import { Bits, Kit, Limb, M, glowMat, heat, skin } from '$explore/scene/models/kit';
+import { TY, breech, carrier, digger, hallMasts, hauler, packHall } from '$explore/scene/models/stations';
 import { mix, smooth, type V3 } from './camera';
 import * as S from './story';
 import type { Stage } from './stage';
-
-const TY = 2.7; // height of the bore above the ground
-/** Reusable carrier: an open magnetic sled around a 100 kg package. Bore axis is x. */
-function carrier() {
-	const k = new Kit();
-	for (const x of [-0.75, 0, 0.75]) { k.ring('copper', 0.56, 0.075, [x, 0, 0], 'x', 40); k.ring('white', 0.65, 0.045, [x, 0, 0], 'x', 40); }
-	for (let i = 0; i < 6; i++) { const a = (i * Math.PI) / 3 + 0.52; if (Math.abs(a - Math.PI / 2 - 0) < 0.2) continue; k.box('steel', 1.9, 0.07, 0.07, [0, Math.cos(a) * 0.6, Math.sin(a) * 0.6]); }
-	k.lathe('white', [[0, 0], [0.4, 0], [0.62, 0.1], [0.62, 0.2], [0, 0.2]], [-1.1, 0, 0], [0, 0, -Math.PI / 2]); k.ring('orange', 0.62, 0.05, [-0.95, 0, 0], 'x', 40);
-	for (const s of [-1, 1]) { k.box('dark', 1.5, 0.14, 0.2, [0, -0.62, s * 0.36]); k.ball('lampG', 0.035, [0.85, 0.3, s * 0.58]); }
-	return k.build();
-}
-function wheelRover(bodyL: number) {
-	const g = new T.Group(), k = new Kit(); k.box('grey', bodyL, 0.5, 2.1, [0, 1.15, 0]); k.box('steel', bodyL * 0.9, 0.18, 2.6, [0, 0.85, 0]);
-	g.add(k.build()); const wk = new Kit(); wk.cyl('graphite', 0.62, 0.5, [0, 0, 0], 'z'); for (let i = 0; i < 16; i++) { const a = i * 0.3927; wk.box('steel', 0.06, 0.1, 0.52, [Math.cos(a) * 0.63, Math.sin(a) * 0.63, 0], [0, 0, a], 0); } wk.cyl('orange', 0.2, 0.54, [0, 0, 0], 'z'); const w0 = wk.build();
-	const ws: T.Object3D[] = []; for (const x of [-0.38, 0, 0.38]) for (const s of [-1, 1]) { const w = w0.clone(); w.position.set(x * bodyL, 0.62, s * 1.45); g.add(w); ws.push(w); }
-	return { g, roll: (d: number) => ws.forEach((w) => (w.rotation.z = -d / 0.62)) };
-}
 
 export function moonScene(st: Stage) {
 	const root = st.group(S.mn(0, 0, 0), S.MOONQ, S.T.moon[0], S.T.moon[1]);
@@ -33,33 +17,11 @@ export function moonScene(st: Stage) {
 	{ const r = rng(14), g = new T.IcosahedronGeometry(1, 1), b = new Bits(g, skin(new T.MeshStandardMaterial({ color: '#77736d', roughness: 1 }), 'rock', 0.4), 700); b.begin(); for (let i = 0; i < 700; i++) { const x = GX + (r() - 0.5) * 190, z = (r() - 0.5) * 160, s = 0.06 * Math.pow(r() + 0.006, -0.6); if (Math.abs(z) < 11 || (Math.abs(z - 27) < 12 && s > 0.2)) continue; b.put(x, H(x, z) + s * 0.2, z, [s, s * 0.7, s], r() * 6, r() * 6, 0); } b.end(); root.add(b.o); }
 
 	// ── Digger and hauler ──
-	const dig = wheelRover(5); { const k = new Kit(); k.box('white', 2.6, 1.3, 1.9, [-1, 2, 0]); k.box('orange', 2.62, 0.16, 1.92, [-1, 2.45, 0]); k.box('graphite', 0.1, 0.5, 1.3, [0.31, 2.2, 0]); k.cyl('steel', 0.05, 1.6, [-2, 3.2, 0.6]); k.box('white', 0.4, 0.22, 0.3, [-2, 4.05, 0.6]); k.box('pv', 2.4, 0.05, 1.9, [-1, 2.75, 0], [0, 0, 0.12], 0); for (const s of [-1, 1]) { k.box('white', 4.2, 0.3, 0.16, [2.9, 1.75, s * 0.95], [0, 0, 0.12]); k.box('lampW', 0.1, 0.18, 0.3, [0.35, 2.7, s * 0.7], undefined, 0); } k.box('steel', 5.2, 0.12, 0.9, [-3.6, 2.6, -0.2], [0, 0, -0.42]); for (const s of [-1, 1]) k.box('grey', 5.2, 0.3, 0.06, [-3.6, 2.72, -0.2 + s * 0.45], [0, 0, -0.42]); dig.g.add(k.build()); }
-	const wheel = new T.Group(); { const k = new Kit(); k.cyl('steel', 0.95, 1.5, [0, 0, 0], 'z'); for (const s of [-1, 1]) { k.ring('orange', 1.05, 0.06, [0, 0, s * 0.8], 'z', 40); } for (let i = 0; i < 10; i++) { const a = i * 0.6283; k.box('grey', 0.5, 0.1, 1.5, [Math.cos(a) * 1.15, Math.sin(a) * 1.15, 0], [0, 0, a + 0.5], 0.02); k.box('steel', 0.1, 0.42, 1.5, [Math.cos(a) * 1.3, Math.sin(a) * 1.3, 0], [0, 0, a + 0.1], 0.02); } wheel.add(k.build()); } wheel.position.set(4.9, 1.35, 0); dig.g.add(wheel); root.add(dig.g);
-	const haul = [0, 1].map(() => { const h = wheelRover(4.6), k = new Kit(); k.box('white', 1, 1, 2, [2.3, 1.9, 0]); k.box('lampW', 0.06, 0.12, 1.4, [2.82, 1.8, 0], undefined, 0); for (const s of [-1, 1]) k.box('orange', 3.6, 1, 0.12, [-0.4, 1.95, s * 1.2], [s * 0.2, 0, 0]); k.box('orange', 0.12, 1, 2.3, [1.35, 1.95, 0]); k.box('orange', 0.12, 1, 2.3, [-2.2, 1.95, 0]); h.g.add(k.build()); const heap = new T.Mesh(new T.SphereGeometry(1, 24, 12).scale(1.75, 0.55, 1.15), skin(new T.MeshStandardMaterial({ color: '#4b4844', roughness: 1 }), 'rock', 0.3)); heap.position.set(-0.4, 2.1, 0); heap.castShadow = true; h.g.add(heap); root.add(h.g); return h; });
+	const dig = digger(), wheel = dig.wheel; root.add(dig.g);
+	const haul = [0, 1].map(() => { const h = hauler(); root.add(h.g); return h; });
 
 	// ── The packing hall: open side towards the camera ──
-	const k = new Kit(), x0 = -57, x1 = -15, L = x1 - x0, cx = (x0 + x1) / 2;
-	k.box('grey', L, 0.5, 13, [cx, 0.55, -0.5]); k.box('haz', L, 0.12, 0.3, [cx, 0.82, 5.8], undefined, 0.01); k.box('white', L, 8, 0.3, [cx, 4.8, -6.6]);
-	for (let x = x0; x <= x1 + 0.1; x += 7) { k.box('white', 0.45, 8.2, 0.7, [x, 4.8, -6.1]); k.box('white', 0.4, 0.7, 12.6, [x, 8.9, -0.5]); if (x < x0 + 1 || x > x1 - 1 || Math.abs(x + 36) < 1) { k.box('white', 0.32, 8.2, 0.32, [x, 4.8, 5.6]); k.box('orange', 0.36, 0.5, 0.36, [x, 1.6, 5.6]); } }
-	for (let z = -5.6; z <= 5.8; z += 1.9) k.box('steel', L, 0.16, 0.2, [cx, 9.15, z]);
-	k.box('white', L, 0.18, 6, [cx, 9.4, -3.5]); // regolith-covered roof over the back half
-	for (let x = x0 + 3.5; x < x1; x += 7) for (const z of [-4, 1.5]) k.box('lampW', 2.6, 0.08, 0.22, [x, 8.45, z], undefined, 0);
-	for (let x = x0 + 2; x < x1; x += 3.4) { k.box(x % 2 > 1 ? 'grey' : 'dark', 2.2, 2.4 + (x % 3), 1.2, [x, 2.2, -5.4]); k.box('lampG', 0.3, 0.06, 0.03, [x, 2.6, -4.78], undefined, 0); } k.pipe('copper', [[x0 + 1, 7.4, -5.9], [cx, 7.3, -5.9], [x1 - 1, 7.4, -5.9]], 0.14); k.pipe('steel', [[x0 + 1, 6.9, -5.9], [cx, 7, -5.9], [x1 - 1, 6.9, -5.9]], 0.2);
-	// hopper, press, furnace
-	k.add('white', new T.CylinderGeometry(2.4, 0.9, 3.2, 4, 1, true).rotateY(Math.PI / 4), [-53, 6.2, 1]); k.box('grey', 2.4, 1.8, 2.4, [-53, 3.8, 1]); for (const a of [-1, 1]) for (const b of [-1, 1]) k.box('steel', 0.2, 4.6, 0.2, [-53 + a * 1.5, 2.9, 1 + b * 1.5]); k.cyl('steel', 0.34, 4, [-50.4, 3.4, 1], 'x');
-	for (const s of [-1, 1]) k.cyl('steel', 0.24, 5.4, [-47.6 + s * 1.2, 3.4, 1]); k.box('white', 3.6, 1.1, 2.2, [-47.6, 6.5, 1]); k.box('dark', 3.4, 0.9, 2.2, [-47.6, 1.3, 1]); k.box('orange', 3.62, 0.18, 2.22, [-47.6, 6.2, 1]);
-	k.box('white', 5, 0.5, 2.6, [-41.6, 4.3, 0.9]); k.box('dark', 5, 2.8, 0.4, [-41.6, 2.8, -0.4]); k.box('dark', 5, 0.4, 2.4, [-41.6, 1.6, 0.9]); k.box('hot', 4.7, 0.05, 1.1, [-41.6, 4.0, 1], undefined, 0); for (let i = 0; i < 9; i++) k.box('hot', 0.08, 1.7, 0.05, [-43.7 + i * 0.52, 3, -0.16], undefined, 0); for (const s of [-1, 1]) k.box('white', 0.24, 2.8, 2.6, [-41.6 + s * 2.55, 2.9, 0.9].map((v, i) => (i === 1 ? 4.05 : v)) as V3, undefined, 0.04);
-	k.box('steel', 21, 0.12, 1.1, [-36.5, 2.2, 1]); for (const s of [-1, 1]) k.box('grey', 21, 0.26, 0.08, [-36.5, 2.3, 1 + s * 0.6]); for (let x = -46.6; x < -26; x += 0.42) k.cyl('graphite', 0.08, 1.06, [x, 2.25, 1], 'z'); for (let x = -46; x < -26; x += 3.8) k.box('grey', 0.2, 1.4, 1, [x, 1.4, 1]);
-	// banding station
-	k.ring('white', 1.0, 0.16, [S.BAND_X, 2.75, 1], 'x', 48); k.ring('orange', 1.0, 0.17, [S.BAND_X, 2.75, 1], 'x', 6); k.box('grey', 0.8, 1.2, 1.4, [S.BAND_X, 1.3, 1]);
-	// loading: gantry over the rail, spare carriers
-	for (const x of [-28.9, -18.6]) for (const z of [-1.6, 3]) k.box('white', 0.24, 5.2, 0.24, [x, 3.4, z]); for (const z of [-1.6, 3]) { k.box('orange', 10.6, 0.3, 0.26, [-23.75, 6.1, z]); }
-	k.box('steel', 26, 0.14, 0.2, [-11, TY - 0.86, 0.36]); k.box('steel', 26, 0.14, 0.2, [-11, TY - 0.86, -0.36]); for (let x = -23.6; x < 1; x += 1.6) { k.box('grey', 0.24, 0.16, 1.5, [x, TY - 1, 0]); k.box('grey', 0.3, TY - 1.1, 0.4, [x, (TY - 1.1) / 2 + 0.05, 0]); }
-	k.box('grey', 1.6, 0.16, 6, [S.LOAD_X, TY - 0.9, -2.8]); k.box('lampA', 0.3, 0.3, 0.3, [-14.6, 9.9, 5.6]); 
-	// breech house and power banks beside the track
-	k.box('white', 3.4, 1.1, 4.4, [3, 4.9, 0]); k.box('white', 3.4, 4.4, 0.9, [3, 2.5, -1.9]); k.box('grey', 3.4, 2.4, 0.9, [3, 1.3, 1.9]); k.box('orange', 3.44, 0.24, 4.44, [3, 5.2, 0]); k.box('haz', 0.14, 1.1, 4.4, [1.25, 4.9, 0], undefined, 0.01);
-	for (let i = 0; i < 6; i++) { const x = 14 + i * 14; k.box('white', 8, 2.6, 3, [x, 1.5, -7]); k.box('orange', 8.04, 0.2, 3.04, [x, 2.4, -7]); for (let j = 0; j < 5; j++) k.cyl('steel', 0.42, 1.2, [x - 3 + j * 1.5, 3.3, -7]); k.pipe('rubber', [[x, 1, -5.5], [x, 0.4, -3], [x, 1.2, -1.2]], 0.14); k.box('radBig', 6, 3.6, 0.1, [x, 4.9, -9.5], undefined, 0.01); }
-	for (let i = 0; i < 7; i++) { const x = -60 + i * 13, z = -24 - (i % 2) * 8, y = H(x, z); k.cyl('steel', 0.2, 12, [x, y + 6, z]); k.wing('pv', [x, y + 12, z], norm3(0.62, 0, 0.78), [0, 1, 0], 10, 8, 4); }
+	const k = new Kit(); packHall(k, S.BAND_X, S.LOAD_X); breech(k); hallMasts(k, H);
 	root.add(k.build());
 	const ram = new Kit(); ram.cyl('steel', 0.42, 2.6, [0, 1.3, 0]); ram.cyl('copper', 0.5, 0.2, [0, 0.1, 0]); const rg = ram.build(); rg.position.set(-47.6, 3.4, 1); root.add(rg);
 	const crane = new T.Group(); { const c = new Kit(); c.box('orange', 0.7, 0.36, 5.2, [0, 6.35, 0.7]); c.box('white', 0.9, 0.6, 0.9, [0, 6.1, 0]); crane.add(c.build()); } root.add(crane); const hook = new T.Group(); { const c = new Kit(); c.cyl('steel', 0.09, 4, [0, 2.4, 0]); c.box('white', 0.8, 0.22, 0.5, [0, 0.52, 0]); for (const s of [-1, 1]) for (const z of [-1, 1]) c.box('orange', 0.08, 0.6, 0.06, [s * 0.32, 0.22, z * 0.34], [z * -0.15, 0, 0]); hook.add(c.build()); } root.add(hook);

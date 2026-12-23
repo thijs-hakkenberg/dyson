@@ -94,6 +94,8 @@ node scripts/query-bom-specs.js --phase=phase-0 --item=item-slug --consensus-onl
 node scripts/query-bom-specs.js --phase=phase-0 --divergent-only   # rebuild divergent-views.yaml from consensus.md (no API)
 node scripts/build-bom-data.js [--check]                           # Phase 0 BOM JSON from bom-structure + bom-numbers
 
+node scripts/build-blueprints.js [--only=bom-0-4] [--check]          # Blueprint SVGs from the explorer's 3D designs
+
 # Run multi-model deliberation
 node scripts/run-discussion.js --question=<slug> --auto [--hidden-winner]
 

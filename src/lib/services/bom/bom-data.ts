@@ -7,6 +7,7 @@
 
 import type { CostConfidenceLevel } from '$lib/types';
 import { phase0BomMeta } from '../phase-0-bom';
+import { PROPOSED_ITEMS } from '../proposed-bom';
 
 /**
  * Material alternative research reference
@@ -33,6 +34,8 @@ export interface BOMItemMeta {
 	costConfidence?: CostConfidenceLevel;
 	costBasis?: string;
 	materialAlternatives?: MaterialAlternativeMeta[];
+	/** Proposed by a review; no consensus spec yet */
+	proposed?: boolean;
 }
 
 /**
@@ -65,6 +68,7 @@ export const BOM_ITEM_SLUGS: Record<string, string> = {
 	'bom-1-5': 'mass-drivers',
 	'bom-1-6': 'orbital-tugs',
 	'bom-1-7': 'swarm-control-system',
+	...Object.fromEntries(PROPOSED_ITEMS.map((i) => [i.id, i.slug])),
 	// Phase 2
 	'bom-2-1': 'collector-satellites',
 	'bom-2-2': 'maintenance-drones',
@@ -584,6 +588,22 @@ export type LLMModelId = keyof typeof LLM_MODELS;
 /**
  * Get BOM item by slug
  */
+const usd = (v: number) => (v >= 1e12 ? `$${+(v / 1e12).toPrecision(2)}T` : `$${+(v / 1e9).toPrecision(3)}B`);
+/** Proposed items in display form. Kept out of getAllBOMItemsForPhase, which feeds totals and cost analysis. */
+export const PROPOSED_BOM_ITEMS: BOMItemMeta[] = PROPOSED_ITEMS.map((i) => ({
+	bomId: i.id,
+	slug: i.slug,
+	name: i.name,
+	quantity: `${i.quantity.toLocaleString('en-US')} ${i.unit}`,
+	cost: usd(i.totalCost),
+	category: i.category,
+	costMin: usd(i.costMin!),
+	costMax: usd(i.costMax!),
+	costConfidence: i.costConfidence,
+	costBasis: i.costBasis,
+	proposed: true
+}));
+
 export function getBOMItemBySlug(slug: string, phaseId?: string): BOMItemMeta | undefined {
 	if (phaseId) {
 		const items = getAllBOMItemsForPhase(phaseId);
@@ -595,7 +615,8 @@ export function getBOMItemBySlug(slug: string, phaseId?: string): BOMItemMeta | 
 		PHASE_1_BOM_ITEMS.find((item) => item.slug === slug) ||
 		PHASE_2_BOM_ITEMS.find((item) => item.slug === slug) ||
 		PHASE_3A_BOM_ITEMS.find((item) => item.slug === slug) ||
-		PHASE_3B_BOM_ITEMS.find((item) => item.slug === slug)
+		PHASE_3B_BOM_ITEMS.find((item) => item.slug === slug) ||
+		PROPOSED_BOM_ITEMS.find((item) => item.slug === slug)
 	);
 }
 

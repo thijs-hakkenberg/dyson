@@ -62,6 +62,8 @@ export interface BOMItem {
 	costConfidence?: CostConfidenceLevel;
 	costBasis?: string;
 	materialAlternatives?: MaterialAlternative[];
+	/** Proposed by a review, not part of the consensus BOM; never counted in totals */
+	proposed?: boolean;
 }
 
 export interface Phase {
@@ -72,6 +74,8 @@ export interface Phase {
 	status: 'planned' | 'in-progress' | 'completed';
 	objectives: string[];
 	bom: BOMItem[];
+	/** Items a review proposes to add; shown separately, not in totalCost */
+	proposedBom?: BOMItem[];
 	totalCost: number;
 	estimatedDuration: string;
 	dependencies: string[];

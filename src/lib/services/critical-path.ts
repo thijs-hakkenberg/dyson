@@ -1,7 +1,7 @@
 /**
  * Critical Path Analysis for Phase 0 Research Questions
  *
- * Maps the 63 Phase 0 research questions into technology threads,
+ * Maps the Phase 0 research questions into technology threads,
  * defines dependency relationships, and identifies critical-path blockers
  * that must be resolved before Phase 0 → Phase 1 transition.
  */
@@ -41,7 +41,7 @@ export interface QuestionDependency {
 }
 
 /**
- * Technology threads grouping the 63 Phase 0 research questions
+ * Technology threads grouping the Phase 0 research questions
  * into coherent engineering areas.
  */
 export const TECHNOLOGY_THREADS: TechnologyThread[] = [
@@ -166,14 +166,14 @@ export const TECHNOLOGY_THREADS: TechnologyThread[] = [
 			'How does it all fit together? Covers multi-century governance, cost methodology, the TRL re-baseline and decision gates, and the owner rulings that set the gate thresholds.',
 		color: '#6366f1', // indigo
 		icon: '🏛',
-		questionIds: ['rq-0-29', 'rq-0-46', 'rq-0-57', 'rq-0-58', 'rq-0-61', 'rq-0-62', 'rq-0-63', 'rq-0-64', 'rq-0-65', 'rq-0-66', 'rq-0-67', 'rq-0-68', 'rq-0-69', 'rq-0-70', 'rq-0-71', 'rq-0-72', 'rq-0-73', 'rq-0-74', 'rq-0-75', 'rq-0-76', 'rq-0-77', 'rq-0-78', 'rq-0-81', 'rq-0-82', 'rq-0-83', 'rq-0-84', 'rq-0-87'],
+		questionIds: ['rq-0-29', 'rq-0-46', 'rq-0-57', 'rq-0-58', 'rq-0-61', 'rq-0-62', 'rq-0-63', 'rq-0-64', 'rq-0-65', 'rq-0-66', 'rq-0-67', 'rq-0-68', 'rq-0-69', 'rq-0-70', 'rq-0-71', 'rq-0-72', 'rq-0-73', 'rq-0-74', 'rq-0-75', 'rq-0-76', 'rq-0-77', 'rq-0-78', 'rq-0-81', 'rq-0-82', 'rq-0-83', 'rq-0-84', 'rq-0-87', 'rq-0-88', 'rq-0-89'],
 		rationale:
 			'A multi-century, volunteer-driven, global project requires governance structures that do not yet exist. Cost methodology must account for ISRU economics that break traditional space program models.'
 	}
 ];
 
 /**
- * Complete dependency map for all 83 Phase 0 research questions.
+ * Complete dependency map for all Phase 0 research questions.
  *
  * Dependencies encode "must be resolved before" relationships:
  * - parentQuestionId relationships from frontmatter
@@ -391,7 +391,7 @@ export const QUESTION_DEPENDENCIES: QuestionDependency[] = [
 		questionId: 'rq-0-11',
 		slug: 'microgravity-metallurgy-scaling',
 		title: 'Scaling microgravity metallurgy to industrial production',
-		status: 'answered',
+		status: 'investigating',
 		priority: 'critical',
 		threadId: 'isru-materials',
 		dependsOn: [],
@@ -647,7 +647,7 @@ export const QUESTION_DEPENDENCIES: QuestionDependency[] = [
 		questionId: 'rq-0-34',
 		slug: 'storable-propellant-alternatives',
 		title: 'Storable propellant alternatives from asteroid organics',
-		status: 'answered',
+		status: 'open',
 		priority: 'low',
 		threadId: 'propulsion-transport',
 		dependsOn: ['rq-0-14'],
@@ -715,7 +715,7 @@ export const QUESTION_DEPENDENCIES: QuestionDependency[] = [
 		questionId: 'rq-0-30',
 		slug: 'cryogenic-boiloff-management',
 		title: 'Cryogenic boiloff management at L4/L5 thermal environment',
-		status: 'answered',
+		status: 'investigating',
 		priority: 'high',
 		threadId: 'cryogenic-storage',
 		dependsOn: ['rq-0-14'],
@@ -730,7 +730,7 @@ export const QUESTION_DEPENDENCIES: QuestionDependency[] = [
 		questionId: 'rq-0-47',
 		slug: 'sunshield-deployment-architecture',
 		title: 'Sunshield deployment architecture for L4/L5 cryogenic storage',
-		status: 'answered',
+		status: 'investigating',
 		priority: 'high',
 		threadId: 'cryogenic-storage',
 		dependsOn: ['rq-0-30'],
@@ -743,7 +743,7 @@ export const QUESTION_DEPENDENCIES: QuestionDependency[] = [
 		questionId: 'rq-0-48',
 		slug: 'mli-long-duration-degradation',
 		title: 'MLI long-duration performance and degradation at L4/L5',
-		status: 'answered',
+		status: 'investigating',
 		priority: 'high',
 		threadId: 'cryogenic-storage',
 		dependsOn: ['rq-0-30'],
@@ -825,7 +825,7 @@ export const QUESTION_DEPENDENCIES: QuestionDependency[] = [
 		questionId: 'rq-0-29',
 		slug: 'multi-century-governance-structure',
 		title: 'Multi-century governance structure',
-		status: 'answered',
+		status: 'investigating',
 		priority: 'critical',
 		threadId: 'governance-integration',
 		dependsOn: [],
@@ -1365,6 +1365,34 @@ export const QUESTION_DEPENDENCIES: QuestionDependency[] = [
 		hasLiteratureReview: false,
 		hasConclusion: false,
 		gateDescription: 'Spin and illumination thresholds for the target gate'
+	},
+	{
+		questionId: 'rq-0-88',
+		slug: 'scout-launch-energy-bet',
+		title: 'What launch energy should the scouts be designed for?',
+		status: 'investigating',
+		priority: 'high',
+		threadId: 'governance-integration',
+		dependsOn: ['rq-0-52'],
+		blocks: [],
+		criticalPath: false,
+		hasLiteratureReview: false,
+		hasConclusion: false,
+		gateDescription: 'Scout mass and launch contract for bom-0-1 and bom-0-8'
+	},
+	{
+		questionId: 'rq-0-89',
+		slug: 'tug-cycle-station-bet',
+		title: 'Which limit should give way: tug Δv, cycle time or number of stations?',
+		status: 'investigating',
+		priority: 'critical',
+		threadId: 'governance-integration',
+		dependsOn: ['rq-0-52', 'rq-0-61'],
+		blocks: [],
+		criticalPath: false,
+		hasLiteratureReview: false,
+		hasConclusion: false,
+		gateDescription: 'Tug sizing, fleet and station count'
 	},
 	{
 		questionId: 'rq-0-87',

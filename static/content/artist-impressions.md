@@ -329,7 +329,7 @@ The satellites fly in vast formations, maintaining 10-50 km separation using boi
 - 10-50 km spacing between units
 - Microwave phased array patterns for power transmission
 
-**Reference Architecture:** 50,000 m² per unit, operating at 0.7 AU, 35% efficiency, generating ~9.5 TW gross at 100k units
+**Reference Architecture:** 50,000 m² per unit, operating at 0.7 AU, 35% efficiency, generating ~4.9 TW gross at 100k units (corrected 2026-12-23)
 
 **Environment:** Heliocentric orbit at 0.5-0.8 AU; intense solar flux; vast swarm formations
 

@@ -1,8 +1,9 @@
 /** The workshop at Sun–Earth L1: a truss grows bay by bay, a kit becomes a collector, a thousand fly in formation. Sun comes from −x. */
 import * as T from 'three';
 import { instanced, rng } from './build';
-import { collector, collectorLite, spider, tug, canister } from './craft';
-import { Bits, Kit, Limb, M, glowMat } from './kit';
+import { collector, collectorLite, spider, tug, canister } from '$explore/scene/models/craft';
+import { Bits, Kit, Limb, M, glowMat } from '$explore/scene/models/kit';
+import { pallet, trussBay } from '$explore/scene/models/stations';
 import { clamp, mix, smooth, type V3 } from './camera';
 import * as S from './story';
 import type { Stage } from './stage';
@@ -12,19 +13,11 @@ export function nodeScene(st: Stage) {
 	const BAY = 8, W = 6, NB = 12, zOf = (i: number) => (i % 2 ? 1 : -1) * (Math.floor(i / 2) + 0.5) * BAY; // from the middle outwards
 	const settle = (t: number, t0: number, d = 1.5) => smooth(0, 1, clamp((t - t0) / d));
 	// truss bays
-	const bk = new Kit(); { const r = 0.13, h = W / 2, q = BAY / 2; for (const x of [-h, h]) for (const y of [-h, h]) { bk.rod('white', [x, y, -q], [x, y, q], r, 10); for (const z of [-q, q]) bk.ball('grey', 0.26, [x, y, z]); bk.box('orange', 0.34, 0.34, 0.5, [x, y, q]); }
-		for (const z of [-q, 0]) { for (const x of [-h, h]) bk.rod('steel', [x, -h, z], [x, h, z], 0.09, 8); for (const y of [-h, h]) bk.rod('steel', [-h, y, z], [h, y, z], 0.09, 8); } for (const [z0, z1] of [[-q, 0], [0, q]]) { for (const x of [-h, h]) bk.rod('steel', [x, -h, z0], [x, h, z1], 0.06, 6); for (const y of [-h, h]) bk.rod('steel', [-h, y, z0], [h, y, z1], 0.06, 6); } bk.pipe('copper', [[1.5, -h + 0.3, -q], [1.5, -h + 0.35, 0], [1.5, -h + 0.3, q]], 0.1); }
-	const bayG = bk.build(), bays = Array.from({ length: NB }, () => { const g = bayG.clone(); root.add(g); return g; });
+	const bayG = trussBay(), bays = Array.from({ length: NB }, () => { const g = bayG.clone(); root.add(g); return g; });
 	const latch = new Bits(new T.SphereGeometry(0.12, 12, 8), new T.MeshBasicMaterial(), NB * 8); root.add(latch.o);
 	const bayT = (i: number) => a + 1 + i * 0.95;
 	// pallets that plug into the truss
 	const pal: { g: T.Group; z: number; y: number; x: number; t: number }[] = [];
-	const pallet = (kind: number) => { const k = new Kit(); k.box('dark', 7, 0.5, 6.4, [0, 0, 0]); k.box('haz', 7.04, 0.14, 0.4, [0, 0.2, 3.1], undefined, 0.01);
-		if (kind === 0) { k.cyl('white', 2.4, 6, [0, 2.7, 0], 'z'); for (const z of [-3, 3]) k.ball('white', 2.4, [0, 2.7, z], [1, 1, 0.35]); k.cyl('orange', 2.44, 0.4, [0, 2.7, 1.4], 'z'); k.cyl('grey', 1.1, 0.5, [0, 2.7, 3.9], 'z'); for (const x of [-1, 1]) k.box('lampW', 0.5, 0.3, 0.06, [x * 1.2, 3.6, 3.3], undefined, 0); }
-		if (kind === 1) { for (const x of [-1.9, 1.9]) for (const z of [-1.7, 1.7]) k.ball('foil', 1.55, [x, 1.9, z]); k.pipe('steel', [[-1.9, 0.6, 0], [0, 0.9, 0.4], [1.9, 0.6, 0]], 0.12); }
-		if (kind === 2) { for (let i = 0; i < 3; i++) { k.cyl('pv', 1.05, 5.2, [-2.2 + i * 2.2, 1.6, 0], 'z'); for (const z of [-2.7, 2.7]) k.cyl('steel', 1.2, 0.14, [-2.2 + i * 2.2, 1.6, z], 'z'); } }
-		if (kind === 3) { for (let i = 0; i < 4; i++) k.box(i % 2 ? 'white' : 'grey', 1.5, 2.2, 5.4, [-2.5 + i * 1.7, 1.4, 0]); k.lathe('white', [[0.1, 0], [1.2, 0.3], [2.1, 1], [1.2, 0.2], [0.1, -0.1]], [0, 3.4, 0], [0.4, 0, 0.5]); }
-		return k.build(); };
 	for (let i = 0; i < 12; i++) { const g = pallet([0, 2, 1, 3][i % 4]); const s = i % 2 ? -1 : 1; if (s < 0) g.rotation.z = Math.PI; root.add(g); pal.push({ g, x: 0.4, y: s * (W / 2 + 0.5), z: zOf(Math.floor(i / 2) + (i > 5 ? 2 : 0) + 2) * 1, t: a + 7 + i * 0.7 }); }
 	// wings unfold from the ends; radiators stand edge on to the Sun
 	const wings = [-1, 1].flatMap((s) => [-1, 1].map((y) => { const g = new T.Group(); for (let i = 0; i < 6; i++) { const k = new Kit(); k.wing('pvBig', [0, 0, 0], [0, 1, 0], [0, 0, 1], 9.4, 17, 2); const p = k.build(); g.add(p); } const m = new Kit(); m.cyl('white', 0.8, 2, [0, 0, 0]); m.rod('steel', [0, 0, 0], [0, 1, 0], 0.16, 10); g.add(m.build()); g.position.set(0, y * 3.4, s * 57); root.add(g); return { g, y }; }));

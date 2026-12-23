@@ -29,7 +29,7 @@
 	// svelte-ignore state_referenced_locally — the host keys this component on the model
 	const e = getEntity(model.bomId)!;
 	// svelte-ignore state_referenced_locally
-	const onSurface = e.placement?.anchor?.kind === 'body';
+	const onSurface = e.placement?.anchor?.kind === 'body' && !e.placement.anchor.altKm;
 
 	// svelte-ignore state_referenced_locally
 	const obj = buildElement(model);

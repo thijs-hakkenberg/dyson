@@ -79,7 +79,8 @@
 		{ value: 'simulation', label: 'Simulation' },
 		{ value: 'engineering-decision', label: 'Decision' },
 		{ value: 'discussion', label: 'Discussion' },
-		{ value: 'analysis', label: 'Analysis' }
+		{ value: 'analysis', label: 'Analysis' },
+		{ value: 'programme-trade', label: 'Programme trade' }
 	];
 
 	const statuses = [
