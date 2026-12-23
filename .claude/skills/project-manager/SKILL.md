@@ -47,6 +47,12 @@ A model panel runs on the owner's other machine. Prepare the findings file (`ite
 findings), build the prompts with `node scripts/run-reassessment.js --phase=phase-N --dry-run` (no token,
 no panel flag), set the action to `waiting` with `waits_on: panel`, and go on.
 
+## Who does what
+
+`.claude/ROLES.md` lists the roles. Do small things yourself. For a study, literature review, paper, film or post, use
+the skill of that role, or name the role in the action's next step. Starting other agents needs the owner's word.
+A result that the plan will lean on, or that goes outside, is checked by the reviewer first, never by its maker.
+
 ## Procedures
 
 **Status.** Run the script. Report in this order: what changed, what can be worked on now, what waits and
@@ -81,6 +87,6 @@ month's plan is a new file; the old one stays as a record.
 
 ## Checks before handing over
 
-Run these side by side: `node scripts/pm-status.js --check`, `npm run check`, `npx vitest run`, and
+Run these side by side: `node scripts/pm-status.js --check`, `node scripts/check-content.js`, `npm run check`, `npx vitest run`, and
 `pytest -n auto -m "not slow"` in `../dyson-research/publications/scripts`. If a model or BOM item changed, also
 `node scripts/build-blueprints.js --check`. Report failures with their output.

@@ -137,6 +137,12 @@ All LLM-calling scripts require `DATABRICKS_TOKEN` and `DATABRICKS_WORKSPACE` en
 
 `/project-manager` (`.claude/skills/project-manager/SKILL.md`) and the agent of the same name keep findings, plan, roadmap and questions consistent. Every open consensus issue and finding has an entry in `reconciliation/REGISTER.yaml`. `node scripts/pm-status.js` shows the state; `--check` fails on contradictions, and the same audit runs in Vitest on every commit. Owner decisions: `reconciliation/DECISIONS.md`. Provisional BOM items: `src/lib/services/provisional-bom.ts`.
 
+## Roles
+
+Agents and skills for the project's recurring work are in `.claude/`; [`.claude/ROLES.md`](.claude/ROLES.md) says who does what
+and how work passes between them. One rule holds for all: whoever makes a result does not approve it. `node scripts/check-content.js`
+finds broken links, missing references and roles that point at missing files; it also runs in the tests.
+
 ## Content Conventions
 
 ### BOM Specs (`static/content/bom-specs/`)

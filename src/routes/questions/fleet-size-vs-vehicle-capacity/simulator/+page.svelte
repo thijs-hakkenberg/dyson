@@ -55,10 +55,10 @@
 			</a>
 		</p>
 		<a
-			href="/plan/phase-0/bom/bulk-transport-vehicles"
+			href="/plan/phase-0/bom/transport-vehicles"
 			class="text-sm text-star-faint hover:text-cosmic-cyan transition-colors"
 		>
-			View Bulk Transport Vehicles BOM Item
+			View Transport Vehicles BOM Item
 		</a>
 	</div>
 </div>
