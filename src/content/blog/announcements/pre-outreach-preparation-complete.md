@@ -14,6 +14,8 @@ tags:
   - "milestone"
 ---
 
+> **Correction, 23 December 2026.** The "AI peer reviews" counted here are reviews by AI models. No person outside the project has reviewed the papers, and no outside organization has been contacted.
+
 > **Update, 20 October 2026.** Gate 1 and the other numbered gates were retired under decision D-02 in October 2026. See the [decision gates](/analysis/decision-gates).
 
 # Pre-Outreach Preparation Complete

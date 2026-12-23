@@ -14,6 +14,20 @@ describe('SeededRandom', () => {
 		});
 	});
 
+	describe('consecutive seeds', () => {
+		// Monte Carlo loops use seed + i, so the runs must not start from nearly the same draw
+		it.each([1, 12345, 1_000_000, 1_700_000_000_000])('spreads the first draws from seed %i on', (base) => {
+			const first = Array.from({ length: 200 }, (_, i) => new SeededRandom(base + i).next());
+			expect(Math.max(...first) - Math.min(...first)).toBeGreaterThan(0.9);
+			const mean = first.reduce((a, b) => a + b, 0) / first.length;
+			expect(Math.abs(mean - 0.5)).toBeLessThan(0.08); // 4 standard errors
+		});
+
+		it('keeps the seed it was given', () => {
+			expect(new SeededRandom(42).getSeed()).toBe(42);
+		});
+	});
+
 	describe('next', () => {
 		it('should return values between 0 and 1', () => {
 			const rng = new SeededRandom(42);

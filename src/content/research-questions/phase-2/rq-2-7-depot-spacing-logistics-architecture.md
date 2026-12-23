@@ -4,7 +4,7 @@ slug: "depot-spacing-logistics-architecture"
 title: "Optimal depot spacing and logistics architecture"
 questionType: "simulation"
 priority: "critical"
-status: "answered"
+status: "investigating"
 sourcePhase: "phase-2"
 sourceBOMItemId: "bom-2-2"
 sourceBOMItemSlug: "maintenance-drones"
@@ -51,7 +51,9 @@ Fleet sizing estimates vary dramatically based on depot assumptions: Claude's 50
 
 **Thermal constraints**: Operations inside 1 AU impose thermal management challenges. Depot placement must account for whether drones can safely loiter at certain heliocentric distances during refueling.
 
-## Answer
+> **Not reproducible, 2026-12-23.** The tables below came in with one commit (df12a43, 3 February 2026) and the project's own simulator does not produce them, so treat them as unsupported. The question is open again (rerun: A-024). The simulator's depot formula gives about 620,000 depots at 150,000 km spacing and 348,000 at 200,000 km, where the page says 400 and 250. The recommended spacing, fleet and repair time have no run behind them.
+
+## Answer (February 2026, unsupported)
 
 **Discrete event simulation identifies 150,000-200,000 km depot spacing as optimal for billion-unit maintenance operations, achieving <7 day mean time to repair with 85%+ fleet utilization.**
 

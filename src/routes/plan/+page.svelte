@@ -1,5 +1,6 @@
 <script lang="ts">
-	import { getPhases, formatCurrency, getTotalProjectCost } from '$lib/services/content';
+	import { getPhases } from '$lib/services/content';
+	import { PHASE_0_TOTALS, moneyRange } from '$lib/services/phase-0-bom';
 	import PhaseTimeline from '$lib/components/phases/PhaseTimeline.svelte';
 	import PhaseCard from '$lib/components/phases/PhaseCard.svelte';
 	import MilestoneDAG from '$lib/components/phases/MilestoneDAG.svelte';
@@ -7,7 +8,8 @@
 	import type { ProjectMilestone } from '$lib/services/content';
 
 	const phases = getPhases();
-	const totalCost = getTotalProjectCost();
+	const phase0A = moneyRange(PHASE_0_TOTALS.a);
+	const phase0All = moneyRange(PHASE_0_TOTALS.all);
 
 	function handleMilestoneClick(milestone: ProjectMilestone) {
 		goto(`/plan/${milestone.phase}`);
@@ -32,8 +34,9 @@
 		</p>
 		<div class="inline-flex items-center gap-4 px-6 py-3 card-glow">
 			<div>
-				<p class="text-sm text-star-faint">Total Estimated Cost</p>
-				<p class="text-2xl font-bold text-sun-gold">{formatCurrency(totalCost)}</p>
+				<p class="text-sm text-star-faint">Phase 0A, with contingency</p>
+				<p class="text-2xl font-bold text-sun-gold">{phase0A}</p>
+				<p class="text-xs text-star-faint">{phase0All} with the 0B option. Later phases are not estimated yet; their pages show rough placeholders.</p>
 			</div>
 			<div class="w-px h-12 bg-space-500"></div>
 			<div>
@@ -44,7 +47,7 @@
 	</div>
 
 	<!-- Project Overview Stats -->
-	<div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-12">
+	<div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-12">
 		<div class="card-glow p-5">
 			<p class="text-sm text-star-faint mb-1">Current Phase</p>
 			<p class="text-xl font-semibold text-cosmic-cyan">Phase 0</p>
@@ -52,18 +55,8 @@
 		</div>
 		<div class="card-glow p-5">
 			<p class="text-sm text-star-faint mb-1">Next Milestone</p>
-			<p class="text-xl font-semibold text-star-white">Mining Ops</p>
-			<p class="text-sm text-star-dim">First asteroid extraction</p>
-		</div>
-		<div class="card-glow p-5">
-			<p class="text-sm text-star-faint mb-1">Research Papers</p>
-			<p class="text-xl font-semibold text-star-white">150+</p>
-			<p class="text-sm text-star-dim">Linked to phases</p>
-		</div>
-		<div class="card-glow p-5">
-			<p class="text-sm text-star-faint mb-1">LLM Analyses</p>
-			<p class="text-xl font-semibold text-star-white">45+</p>
-			<p class="text-sm text-star-dim">Council opinions</p>
+			<p class="text-xl font-semibold text-star-white">Phase 0A</p>
+			<p class="text-sm text-star-dim">Research, scouts and a pathfinder, once funded</p>
 		</div>
 	</div>
 

@@ -12,6 +12,8 @@ tags:
   - "analysis"
 ---
 
+> **Correction, 23 December 2026.** The sentence under Limitations that domain experts review all output was not true. No outside expert has reviewed any of it. The models review each other, and the project owner decides.
+
 # How We Use AI for Engineering Decisions
 
 Project Dyson employs a unique approach to engineering analysis: querying multiple large language models and having them cross-review each other's analyses to build consensus on complex challenges.

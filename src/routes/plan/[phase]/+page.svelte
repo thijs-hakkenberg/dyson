@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { page } from '$app/stores';
 	import { goto } from '$app/navigation';
-	import { getPhaseById, formatCurrency, getPhaseTimeline } from '$lib/services/content';
+	import { getPhaseById, formatCurrency, getPhaseTimeline, costCaveat, isSpeculative } from '$lib/services/content';
 	import BOMTable from '$lib/components/phases/BOMTable.svelte';
 	import LLMConsensus from '$lib/components/phases/LLMConsensus.svelte';
 	import PhaseDAG from '$lib/components/phases/PhaseDAG.svelte';
@@ -82,11 +82,20 @@
 				</div>
 			</div>
 
+			{#if isSpeculative(phase.id)}
+				<p class="mb-6 p-4 rounded-lg bg-amber-500/10 border border-amber-500/30 text-star-dim">
+					<strong class="text-amber-300">Speculative.</strong> This phase is an idea to think with, not a plan. Known
+					errors are still open: the published acceleration of the stellar engine is several hundred times too high for
+					its thrust, and the costs do not follow from quantities and unit prices. Nothing in Phases 0 to 2 depends on it.
+				</p>
+			{/if}
+
 			<!-- Stats -->
 			<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
 				<div class="card-glow p-5">
-					<p class="text-sm text-star-faint mb-1">Total Cost</p>
+					<p class="text-sm text-star-faint mb-1">{phase.id === 'phase-0' ? 'Total Cost' : 'Cost, placeholder'}</p>
 					<p class="text-2xl font-bold text-sun-gold">{formatCurrency(phase.totalCost)}</p>
+					<p class="text-xs text-star-faint mt-1">{costCaveat(phase.id)}</p>
 					{#if hasCostRangeData}
 						<div class="mt-2">
 							<CostRangeBar

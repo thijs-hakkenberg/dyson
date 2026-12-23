@@ -321,7 +321,7 @@ function generateBOMProposalPrompt(priorConsensus) {
     `### ${doc.phase} - ${doc.item}\n${doc.content}`
   ).join('\n\n---\n\n');
 
-  return `You are an expert space systems engineer for Project Dyson, a non-profit planning the construction of a Dyson swarm through phased development.
+  return `You are an expert space systems engineer for Project Dyson, an independent open project planning the construction of a Dyson swarm through phased development.
 
 ## Prior Phases - Consensus Specifications
 

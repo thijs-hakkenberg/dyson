@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { Phase } from '$lib/types';
-	import { formatCurrency } from '$lib/services/content';
+	import { formatCurrency, costCaveat, isSpeculative } from '$lib/services/content';
 
 	interface Props {
 		phases: Phase[];
@@ -86,6 +86,7 @@
 											<h3 class="text-lg font-semibold text-star-white">
 												{phase.title}
 												<span class="text-cosmic-cyan text-sm ml-1">({phase.number}{phase.suffix})</span>
+												{#if isSpeculative(phase.id)}<span class="text-xs text-amber-300 ml-1">speculative</span>{/if}
 											</h3>
 											<p class="text-sm text-star-dim mt-1">{phase.description.slice(0, 100)}...</p>
 										</div>
@@ -93,7 +94,7 @@
 
 									<div class="flex items-center justify-between mt-2">
 										<div class="text-right">
-											<p class="text-sun-gold font-semibold text-sm">{formatCurrency(phase.totalCost)}</p>
+											<p class="text-sun-gold font-semibold text-sm" title={costCaveat(phase.id)}>{formatCurrency(phase.totalCost)}{phase.id === 'phase-0' ? '' : ' (placeholder)'}</p>
 											<p class="text-xs text-star-faint">{phase.estimatedDuration}</p>
 										</div>
 										<a
@@ -138,7 +139,7 @@
 								<p class="text-sm text-star-dim mt-1">{phase.description.slice(0, 120)}...</p>
 							</div>
 							<div class="text-right flex-shrink-0">
-								<p class="text-sun-gold font-semibold">{formatCurrency(phase.totalCost)}</p>
+								<p class="text-sun-gold font-semibold" title={costCaveat(phase.id)}>{formatCurrency(phase.totalCost)}{phase.id === 'phase-0' ? '' : ' (placeholder)'}</p>
 								<p class="text-xs text-star-faint">{phase.estimatedDuration}</p>
 							</div>
 						</div>

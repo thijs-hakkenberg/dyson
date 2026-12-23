@@ -27,16 +27,10 @@ externalReferences:
   - "PMC-2022-perovskite-space-advances"
   - "iScience-2018-perovskite-radiation-tolerance"
 createdDate: "2026-02-01"
-resolutionStatus: "partially-resolved"
-resolutionDate: "2026-02-05"
-resolutionSource: "experiment"
-resolutionSummary: "Proton irradiation testing of CsFAPbI3 formulations shows 12% efficiency loss at 5-year equivalent fluence - within 15% degradation budget. Thermal cycling endurance tests ongoing. All-inorganic CsPbI2Br shows better stability but lower initial efficiency."
-implications:
-  - "Dual-track development continues with CsFAPbI3 as primary and CdTe as backup"
-  - "Encapsulation stack optimized to 8 g/m2 additional mass for UV/thermal protection"
-  - "Target areal mass density revised to 43-48 g/m2 (from 35 g/m2) to accommodate encapsulation"
-  - "Flight demonstration cubesat mission prioritized for 2026 Q4 launch opportunity"
+resolutionStatus: "open"
 ---
+
+> **Correction, 2026-12-23.** This question carried a partial answer from an "experiment". It said that proton irradiation testing gave a 12% loss at five-year fluence, and drew an areal mass of 43–48 g/m² from that. The project ran no such test and recorded no source, so both numbers are open again.
 
 ## Background
 

@@ -23,6 +23,8 @@ tags:
 createdDate: "2026-12-23"
 ---
 
+> **Update, 2026-12-23.** The brief on beam safety must also cover the laser side: the whole swarm aimed at one place on Earth, by fault or on purpose, would put some 40–280 kW/m² on a spot 4–6.5 km wide (CI-47), and arms-control law has to be read.
+
 ## Background
 
 1 TW needs about 1,000 stations of 1 GW, each 4 km across: 12,500 km² of rectenna before safety margins. rq-2-20 prices them at $2–5T, five to thirteen times the whole Phase 2 BOM, and says the work must begin in Phase 1.

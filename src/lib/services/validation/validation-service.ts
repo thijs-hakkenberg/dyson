@@ -221,6 +221,7 @@ export function computeValidationStats(validations: ValidatedClaim[]): Validatio
 			simulation: 0,
 			'expert-review': 0,
 			literature: 0,
+			deliberation: 0,
 			'mission-data': 0
 		},
 		averageConfidence: 0,

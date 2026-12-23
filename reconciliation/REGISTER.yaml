@@ -42,7 +42,7 @@ actions:
   # ── Model panel ──
   - id: A-004
     title: 'Phase 1 re-assessed: provisional items specified, one reference size per item, coordinators assigned'
-    sources: [P1-F01, P1-F02, P1-F03, P1-F04, P1-F05, P1-F06, CI-08, CI-10, CI-13, CI-22, CI-35, CI-37, CI-38, CI-40]
+    sources: [P1-F01, P1-F02, P1-F03, P1-F04, P1-F05, P1-F06, CI-08, CI-10, CI-13, CI-22, CI-35, CI-37, CI-38, CI-40, P1-F07, CI-43]
     route: panel
     state: waiting
     waits_on: panel
@@ -51,7 +51,7 @@ actions:
     updated: '2026-12-23'
   - id: A-005
     title: 'Phase 2 re-assessed: provisional items specified, one power table, transmitter and factory number settled'
-    sources: [P2-F01, P2-F02, P2-F03, P2-F04, P2-F05, P2-F06, CI-13, CI-21, CI-33, CI-34, CI-36, CI-39, CI-41, CI-42]
+    sources: [P2-F01, P2-F02, P2-F03, P2-F04, P2-F05, P2-F06, CI-13, CI-21, CI-33, CI-34, CI-36, CI-39, CI-41, CI-42, P2-F07, P2-F08, CI-44, CI-46, CI-48, CI-49]
     route: panel
     state: waiting
     waits_on: panel
@@ -60,7 +60,7 @@ actions:
     updated: '2026-12-23'
   - id: A-006
     title: 'Phase 3a and 3b re-assessed: thrust, power balance, unit counts, costs and sizes agree'
-    sources: [CI-01, CI-02, CI-03, CI-04, CI-05, CI-06, CI-07, CI-09, CI-11, CI-13, CI-14, CI-23, CI-24, CI-25]
+    sources: [CI-01, CI-02, CI-03, CI-04, CI-05, CI-06, CI-07, CI-09, CI-11, CI-13, CI-14, CI-23, CI-24, CI-25, CI-52]
     route: panel
     state: todo
     next: 'Write reconciliation/phase-3a/findings.yaml and phase-3b/findings.yaml from these issues; run after phases 1 and 2'
@@ -78,11 +78,11 @@ actions:
   # ── Simulation and analysis, this machine ──
   - id: A-008
     title: 'Target count known with full Moon gravity, for the five-year, one-station bet'
-    sources: [CI-30, CI-31]
+    sources: [CI-30, CI-31, AUDIT]
     route: simulation
     state: doing
     rq: [rq-0-52, rq-0-89, rq-0-88]
-    next: 'Finish the from-scratch legs and halo waiting on branch research/rq-0-52-scratch-and-loiter'
+    next: 'Finish the from-scratch legs and halo waiting on branch research/rq-0-52-scratch-and-loiter; count the falsifier of 20 for metal-plausible targets only, with the unclassified ones apart'
     updated: '2026-12-23'
   - id: A-009
     title: '0A length and cost stated on one basis, at 80% confidence, against assumption A4'
@@ -104,20 +104,20 @@ actions:
     updated: '2026-12-23'
   - id: A-011
     title: 'Relay mass, relay size and every link stage rest on cited inputs'
-    sources: [P2-F01, P2-F02, CI-33, CI-36]
+    sources: [P2-F01, P2-F02, CI-33, CI-36, CI-45]
     route: literature
     state: todo
     rq: [rq-2-33, rq-2-23]
     items: [bom-2-4]
-    next: 'Collect published kg/m2 for light receivers, radiators and microwave panels; replace the assumed 1, 3 and 6 in power_link_model.py'
+    next: 'Collect published kg/m2 for light receivers, radiators and microwave panels; replace the assumed 1, 3 and 6 in power_link_model.py and earth_power_options.py; add the two missing stages and heat to the former'
     updated: '2026-12-23'
   - id: A-012
     title: 'Start date of Phase 1 and calendar start of Phase 0, with yearly spend'
-    sources: [P1-F04, CI-35, CI-15]
+    sources: [P1-F04, CI-35, CI-15, CI-53]
     route: simulation
     state: todo
     rq: [rq-1-52, rq-0-63]
-    next: 'Build a schedule network of the Phase 0 gates and Phase 1 work; report peak yearly spend for the three start options'
+    next: 'Build a schedule network of the Phase 0 gates and Phase 1 work; report peak yearly spend for the three start options, and for a smaller 0A in which the pathfinder and qualification wait for the desk studies'
     updated: '2026-12-23'
   - id: A-013
     title: 'Number and date of lunar drivers follow from material demand'
@@ -140,7 +140,7 @@ actions:
     updated: '2026-12-23'
   - id: A-015
     title: 'Factory number includes the emitter sheet, imported parts and factory life'
-    sources: [P2-F03, CI-39]
+    sources: [P2-F03, CI-39, CI-49]
     route: simulation
     state: todo
     rq: [rq-2-34, rq-1-44, rq-0-45]
@@ -151,12 +151,12 @@ actions:
   # ── Others ──
   - id: A-016
     title: 'Ground pilot prepared: beam limit, spectrum and siting known for a 10-100 MW station'
-    sources: [P2-F02, CI-33]
+    sources: [P2-F02, CI-33, CI-47]
     route: external
     state: todo
     rq: [rq-2-35]
     items: [bom-2-5]
-    next: 'Draft a two-page brief on beam limit, spectrum and site needs, for the owner to send to authorities or partners'
+    next: 'Draft a two-page brief on beam limit, spectrum, site needs and misuse of the lasers, for the owner to send to authorities or partners'
     updated: '2026-12-23'
   - id: A-017
     title: 'Collector life measured, because it sets the factory number'
@@ -192,4 +192,105 @@ actions:
     waits_on: A-005
     items: [bom-2-1]
     next: 'Once the panel has settled the transmitter: use powerCollector in the film and render the parts with collectors again'
+    updated: '2026-12-23'
+
+  # ── Audit of December 2026 (AUDIT-2026-12-RESPONSE.md) ──
+  - id: A-021
+    title: 'The public site claims no money, people, reviews, experiments or partners that do not exist'
+    sources: [AUDIT, D-07]
+    route: edit
+    state: done
+    evidence: [reconciliation/AUDIT-2026-12-RESPONSE.md, src/content/validations/index.yaml, src/content/validation-roadmap/experiments.yaml, src/routes/about/+page.svelte]
+    updated: '2026-12-23'
+  - id: A-022
+    title: 'Swarm, geostationary arrays and ground solar compared on equal terms, first pass'
+    sources: [AUDIT, D-09, CI-44, CI-45]
+    route: simulation
+    state: done
+    rq: [rq-2-37]
+    items: [bom-2-1, bom-2-4]
+    evidence: [src/content/research-questions/phase-2/rq-2-37-earth-power-route.md, reconciliation/PLAN-2026-12.md]
+    updated: '2026-12-23'
+  - id: A-023
+    title: 'The comparison of routes rests on sourced inputs and an outside power engineer has checked it'
+    sources: [AUDIT, CI-44]
+    route: literature
+    state: todo
+    rq: [rq-2-37]
+    items: [bom-2-1, bom-2-4]
+    next: 'Source the turning joint, transmitter and receiver kg/m2 and the ground-solar factor outside deserts; then a two-page brief for an outside power engineer'
+    updated: '2026-12-23'
+  - id: A-024
+    title: 'The nine answers without support are rerun with the fixed seeding, or withdrawn'
+    sources: [AUDIT, CI-51]
+    route: simulation
+    state: todo
+    rq: [rq-2-7, rq-1-6, rq-1-2, rq-1-37, rq-1-39, rq-1-24, rq-2-17, rq-1-19, rq-1-36]
+    next: 'Rerun depots, spacing and station-keeping first, with a steering swarm; store the output with the question. Correct the L4/L5 value in the orbit simulator'
+    updated: '2026-12-23'
+  - id: A-025
+    title: 'One emitter layout: beside the collector, tiles that steer, heat and all loss stages in one model'
+    sources: [AUDIT, CI-45, CI-46]
+    route: simulation
+    state: waiting
+    waits_on: A-010
+    rq: [rq-2-36]
+    items: [bom-2-1]
+    next: 'After the motion study: tile steering range of 12 mrad or more, mounting beside the film, laser temperature; then compare with the pass mark in rq-2-37'
+    updated: '2026-12-23'
+  - id: A-026
+    title: 'It is written down whether the met falsifier of D-02 changes anything'
+    sources: [AUDIT, CI-50]
+    route: edit
+    state: todo
+    next: 'Add a dated note under D-02 with the technologies that meet it and what the present gates already do about them; propose the wording to the owner'
+    updated: '2026-12-23'
+  - id: A-027
+    title: 'Automatic tests run on the server, there is a tagged release and a second administrator'
+    sources: [AUDIT]
+    route: edit
+    state: todo
+    next: 'Add a workflow that runs svelte-check, vitest, build and pm-status on each pull request; tag a release. A second administrator is for the owner to find'
+    updated: '2026-12-23'
+  - id: A-028
+    title: 'Citations on the site support their sentences'
+    sources: [AUDIT]
+    route: edit
+    state: todo
+    next: 'Get the audit folder with the list of failing citations (about one in eight); without it, sample 50 and correct what fails'
+    updated: '2026-12-23'
+  - id: A-029
+    title: 'Paper 01: crossover rate known with equal delivery dates and one truss price'
+    sources: [AUDIT]
+    route: edit
+    state: todo
+    next: 'Rerun isru_mc.py with the same delivery schedule on both routes; the audit says 85% becomes 54%'
+    updated: '2026-12-23'
+  - id: A-030
+    title: 'Paper 02: the curve labelled NS-3 is a real run or is gone'
+    sources: [AUDIT]
+    route: edit
+    state: todo
+    next: 'Run NS-3 for 24, 30 and 35 kbps, or relabel the curve as computed; no output exists today'
+    updated: '2026-12-23'
+  - id: A-031
+    title: 'Paper 03: voting figures match the archive'
+    sources: [AUDIT]
+    route: edit
+    state: todo
+    next: 'Recount the votes from the stored rounds; the audit finds 162 votes with 13 rejects where the paper prints 207 with none'
+    updated: '2026-12-23'
+  - id: A-032
+    title: 'Paper 04: every source found and correct'
+    sources: [AUDIT]
+    route: edit
+    state: todo
+    next: 'Look up all references; the audit could not find two and found four with wrong details'
+    updated: '2026-12-23'
+  - id: A-033
+    title: 'Paper 05: result holds with the printed inputs'
+    sources: [AUDIT]
+    route: edit
+    state: todo
+    next: 'Rerun water_extraction_mc.py with the printed equation and inputs; the audit says 90.4% becomes 62% and 28%'
     updated: '2026-12-23'

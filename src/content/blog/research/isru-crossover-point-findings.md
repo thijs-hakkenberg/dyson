@@ -17,6 +17,8 @@ relatedPhases:
   - "phase-2"
 ---
 
+> **Correction, 23 December 2026.** The paper mentioned below was reviewed by AI models only; it is not peer-reviewed in the usual sense.
+
 # The $50 Billion Question: When Does Space Manufacturing Beat Earth Launch?
 
 The most consequential economic question for Dyson swarm construction: **At what scale does in-situ resource utilization (ISRU) become cheaper than manufacturing on Earth and launching to space?**

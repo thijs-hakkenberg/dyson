@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Project Dyson is a non-profit Dyson swarm construction planning platform using a **multi-model consensus approach**: independent LLM proposals (Claude, Gemini, GPT) are synthesized into engineering specifications, with disagreements preserved as machine-readable divergent views.
+Project Dyson is an independent, unfunded Dyson swarm construction planning platform using a **multi-model consensus approach**: independent LLM proposals (Claude, Gemini, GPT) are synthesized into engineering specifications, with disagreements preserved as machine-readable divergent views.
 
 ## Build & Test Commands
 

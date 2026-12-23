@@ -4,7 +4,7 @@ slug: "propulsion-actuation-authority"
 title: "Propulsion/actuation authority for station-keeping"
 questionType: "simulation"
 priority: "critical"
-status: "answered"
+status: "investigating"
 sourcePhase: "phase-1"
 sourceBOMItemId: "bom-1-7"
 sourceBOMItemSlug: "swarm-control-system"
@@ -44,7 +44,9 @@ This question also gates the recommended approach to "start with 1,000–3,000 n
 
 **Orbital regime differences**: At 0.5 AU (Claude's proposal), SRP is 4× stronger than at 1 AU (GPT's proposal), significantly affecting the viability of SRP-only control.
 
-## Answer
+> **Not reproducible, 2026-12-23.** The tables below came in with one commit (df12a43, 3 February 2026) and the project's own simulator does not produce them, so treat them as unsupported. The question is open again (rerun: A-024). It rests on the same station-keeping runs as rq-1-2. The simulator finds light pressure sufficient at every distance from 0.3 to 1 AU, where the page calls it insufficient at 1 AU.
+
+## Answer (February 2026, unsupported)
 
 **Monte Carlo simulation validates that hybrid SRP + ion propulsion provides adequate control authority for collision avoidance at <10⁻⁶ probability per node-year, with SRP alone sufficient at orbital distances ≤0.5 AU.**
 

@@ -4,7 +4,7 @@ slug: "standard-orbit-depot-selection"
 title: "Standard depot orbit selection"
 questionType: "simulation"
 priority: "critical"
-status: "answered"
+status: "investigating"
 sourcePhase: "phase-1"
 sourceBOMItemId: "bom-1-6"
 sourceBOMItemSlug: "orbital-tugs"
@@ -54,7 +54,9 @@ Depot orbit selection is a critical path decision that locks in operational para
 
 5. **Propellant resupply**: Ground-launched xenon must reach the depot. NRHO offers lower Earth-departure Δv than heliocentric options, reducing tanker mission costs.
 
-## Answer
+> **Not reproducible, 2026-12-23.** The tables below came in with one commit (df12a43, 3 February 2026) and the project's own simulator does not produce them, so treat them as unsupported. The question is open again (rerun: A-024). It rests on the same orbit runs as rq-1-19, whose table the simulator does not produce.
+
+## Answer (February 2026, unsupported)
 
 **Monte Carlo trade analysis recommends a two-tier depot architecture: NRHO for cislunar staging and Sun-Earth L4/L5 for heliocentric operations. This hybrid approach minimizes delta-V costs while maintaining thermal feasibility.**
 

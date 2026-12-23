@@ -21,6 +21,8 @@ createdDate: "2026-01-31"
 answeredDate: "2026-02-02"
 ---
 
+> **Overtaken, 2026-12-23.** The $2B fleet this answer divides up no longer exists. Since the October 2026 re-assessment Phase 0 plans on a few megawatt-class tugs, sized in rq-0-52 and rq-0-54.
+
 ## Background
 
 Transport Vehicles constitute a critical logistics element of the Dyson swarm construction infrastructure, responsible for moving processed materials between the asteroid Processing Station and the solar collector manufacturing and deployment zones. The consensus document specifies an initial fleet of 10 vehicles with payload capacities ranging from 150,000 to 250,000 kg per vehicle, ion propulsion systems capable of 6-10 km/s delta-V, and a 15-year design life supporting 10+ mission cycles per vehicle.

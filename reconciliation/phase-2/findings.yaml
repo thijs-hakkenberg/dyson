@@ -103,3 +103,32 @@ findings:
       Mass sets the feedstock demand, the factory output and the share of the emitter sheet in the total.
     question: >
       Give a mass budget per m2 for the 50,000 m2 reference collector, layer by layer, with the emitter sheet separate.
+
+  - id: P2-F07
+    kind: contradiction
+    severity: major
+    items: [bom-2-1, bom-2-4]
+    title: 'For power to Earth, arrays in geostationary orbit beat the swarm; the link also leaves out heat and two stages'
+    evidence:
+      - 'publications/scripts/earth_power_options.py (rq-2-37): swarm 45-82 W to the grid per m2 of film, arrays that follow the Sun 153-224'
+      - 'Cost per delivered watt: swarm $7.4-16, geostationary $4.8-8.4, best desert solar with storage $5.2-6.8 (CI-44)'
+      - 'NASA OTPS 2024 chain: DC-DC conversion 90%, antenna 90%; neither is in our link (CI-45)'
+    analysis: >
+      The laser step keeps 15-24% of the electricity and would have to keep 56-63% after heat to tie. Most masses are assumed.
+    question: >
+      Check the comparison and its inputs. Would you build geostationary arrays first (the proposed bet in rq-2-37), and what is the swarm then for?
+
+  - id: P2-F08
+    kind: gap
+    severity: major
+    items: [bom-2-1, bom-2-3]
+    title: 'Emitter mounting, beam safety, first replication and Earth-made factory parts are in no specification'
+    evidence:
+      - 'An emitter sheet 87 m behind the film is hidden from Earth 49% of the time (CI-46)'
+      - 'All lasers on one spot at Earth: some 40-280 kW/m2 (CI-47)'
+      - 'Copying factories are needed from the first years of Phase 2; the first replication milestone is in Phase 3a (CI-48)'
+      - '1,300 factories of 2,500 t at 94% closure need ~195,000 t of parts from Earth (CI-49)'
+    analysis: >
+      Each of these can stop Phase 2, and none has an owner among the items.
+    question: >
+      Say for each which item carries it, what it costs, and what has to be shown before Phase 2 starts.

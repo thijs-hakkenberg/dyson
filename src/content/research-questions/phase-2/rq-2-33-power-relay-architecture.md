@@ -26,6 +26,8 @@ tags:
 createdDate: "2026-12-23"
 ---
 
+> **Update, 2026-12-23.** Arrays placed directly in geostationary orbit need the same transmitters but no laser receiver, and deliver about three times more per square metre of film (rq-2-37). The relay is needed only if the swarm route is chosen.
+
 ## Background
 
 Phase 2 promises power on Earth but no BOM item carries it there (CI-33). rq-1-11 concluded that relays are needed and left their design open.

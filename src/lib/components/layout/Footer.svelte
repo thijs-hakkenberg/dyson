@@ -1,5 +1,5 @@
 <footer>
-	<p>Project Dyson &mdash; A volunteer-led nonprofit. All plans and research are publicly available.</p>
+	<p>Project Dyson &mdash; An independent, unfunded open project. All plans and research are publicly available.</p>
 </footer>
 
 <style>

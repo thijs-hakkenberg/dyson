@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { getPhases, formatCurrency, getTotalProjectCost } from '$lib/services/content';
+	import { getPhases } from '$lib/services/content';
 	import { trackCTA } from '$lib/services/mixpanel';
 	import HeroSun from '$lib/components/home/HeroSun.svelte';
 	import { PHASE_0_TOTALS, moneyRange } from '$lib/services/phase-0-bom';
@@ -9,7 +9,7 @@
 
 	const phases = getPhases();
 	const recentPosts = $derived(data.recentPosts);
-	const totalCost = getTotalProjectCost();
+	const counts = $derived(data.questionCounts);
 	// Phase 0 is shown as envelopes: 0A is committed, 0B is a gated option (D-01)
 	const phase0A = moneyRange(PHASE_0_TOTALS.a);
 	const phase0All = moneyRange(PHASE_0_TOTALS.all);
@@ -99,7 +99,7 @@
 
 <svelte:head>
 	<title>Project Dyson — Engineering the Largest Structure Ever Conceived</title>
-	<meta name="description" content="A volunteer-led nonprofit planning the construction of a Dyson swarm. One research question at a time." />
+	<meta name="description" content="An independent, unfunded open project that plans a Dyson swarm, one research question at a time." />
 </svelte:head>
 
 <!-- Scroll Progress -->
@@ -187,7 +187,7 @@
 	<div class="section-inner">
 		<div class="section-label reveal">The Plan</div>
 		<h2 class="section-title reveal reveal-delay-1">
-			{phases.length} phases. Centuries.<br>{formatCurrency(totalCost)}.
+			{phases.length} phases. Centuries.<br>One of them costed in detail.
 		</h2>
 		<p class="section-desc reveal reveal-delay-2">
 			Phase 0 is split in two. Phase 0A&mdash;research, rendezvous scouts and a pathfinder&mdash;proves what can be done. Phase 0B, production at an asteroid, is an option we exercise only at a gate, once the technology, a target, demand, cost and a licence all check out.
@@ -209,7 +209,7 @@
 							{#if phase.id === 'phase-0'}
 								<span class="cost" title="Consensus envelopes with contingency. 0A is committed; 0B production is a gated option decided at KDP-0B.">0A {phase0A} · with 0B {phase0All}</span>
 							{:else}
-								<span class="cost">{formatCurrency(phase.totalCost)}</span>
+								<span class="cost" title="Rough placeholder from the early model rounds. See the phase page.">rough placeholder, see the <a href="/plan/{phase.id}">phase page</a></span>
 							{/if}
 							<span>{phase.estimatedDuration}</span>
 						</div>
@@ -226,8 +226,8 @@
 	<div class="section-inner">
 		<div class="section-label reveal">Right Now</div>
 		<div class="now-quote reveal reveal-delay-1">
-			We're answering the 51 hardest questions<br>
-			before spending a single dollar.
+			{counts.total} research questions.<br>
+			{counts.answered} answered so far.
 		</div>
 		<div class="activity-list">
 			{#each recentPosts as post, i}
@@ -252,24 +252,20 @@
 <!-- ═══ Stats Bar ═══ -->
 <div class="stats-bar reveal">
 	<div class="stat">
-		<div class="stat-value">51</div>
+		<div class="stat-value">{counts.total}</div>
 		<div class="stat-label">Questions</div>
 	</div>
 	<div class="stat">
-		<div class="stat-value">5</div>
-		<div class="stat-label">Resolved</div>
+		<div class="stat-value">{counts.answered}</div>
+		<div class="stat-label">Answered</div>
 	</div>
 	<div class="stat">
-		<div class="stat-value">150+</div>
-		<div class="stat-label">Papers Cited</div>
+		<div class="stat-value">{counts.investigating}</div>
+		<div class="stat-label">Investigating</div>
 	</div>
 	<div class="stat">
-		<div class="stat-value">23</div>
-		<div class="stat-label">Contributors</div>
-	</div>
-	<div class="stat">
-		<div class="stat-value">7</div>
-		<div class="stat-label">Tech Threads</div>
+		<div class="stat-value">{phases.length}</div>
+		<div class="stat-label">Phases</div>
 	</div>
 </div>
 
@@ -280,11 +276,11 @@
 			<span>Join the Effort</span>
 		</div>
 		<h2 class="section-title reveal reveal-delay-1">
-			23 volunteers. Zero investors.<br>
+			No funding. No outside review yet.<br>
 			Everything is public.
 		</h2>
 		<p class="section-desc reveal reveal-delay-2">
-			Every plan is open. Every paper is cited. Every decision is documented.
+			Plans, sources and decisions are open to check, and the work so far is reviewed by AI models only.
 			We need researchers, engineers, writers, and developers.
 		</p>
 		<div class="join-roles reveal reveal-delay-3">

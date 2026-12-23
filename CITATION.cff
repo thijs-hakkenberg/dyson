@@ -8,7 +8,7 @@ authors:
     # orcid: "https://orcid.org/0000-0000-0000-0000"  # FILL
 version: "<FILL: release tag, e.g. v0.1.0-wave-a>"
 date-released: "<FILL: YYYY-MM-DD of the tagged release>"
-license: GPL-3.0-or-later
+license: MIT
 repository-code: "https://github.com/thijs-hakkenberg/dyson"
 url: "https://project-dyson.pages.dev/"
 keywords:

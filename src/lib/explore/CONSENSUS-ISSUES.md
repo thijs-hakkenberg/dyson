@@ -402,3 +402,54 @@ At 0.7 AU Earth lies on the shaded side 25% of the time. Lasers fixed to the bac
 median link of 4.7%; a separate emitter sheet that turns on its own gives 10.3%, or 10.0% at the
 lighter 120 m size, about 17 t per collector. No specification has such a part. See rq-2-36. *Explorer and film:* still show the lasers
 on the back of the collector.
+
+### CI-43 · The recommended Phase 1 collector is credited with more power than sunlight brings — `bom-1-1` · open
+The consensus recommends tiles of 100–1,000 m² "generating ~500 kW–5 MW per unit". At 1 AU 1,000 m² receives
+1.36 MW of sunlight, so 5 MW is 3.7 times too much before any cell loss. 1,000 such units at 30% give 0.04–0.41 GW,
+not 0.5–5 GW. The $100M unit price was set before a design existed; the designs say $0.15–4.9M (CI-10). Found by the
+December 2026 audit. *Explorer:* base is the mid of 0.5–5 MW, so it is too high.
+
+### CI-44 · For power to Earth, arrays in geostationary orbit beat the swarm — `bom-2-1`, `bom-2-4` · open
+The plan never compared them. With the same film, prices and transmitters, arrays that follow the Sun deliver 2.4–3.9
+times more per m² and cost less per watt in every draw. See rq-2-37, which proposes to build them first.
+
+### CI-45 · The power link leaves out heat and two loss stages — `bom-2-1`, `bom-2-4` · open
+Power conversion in space (~90%) and transmitter losses (~90%) are in NASA's 2024 chain and not in ours, and cells at
+0.7 AU run at ~361 K. The link is 6–10%, not 8–13%; 100,000 collectors give 0.2–0.4 TW, not 0.4–0.6. See rq-2-37.
+
+### CI-46 · As drawn, the collector hides its own emitter half the time — `bom-2-1` · open
+A 120 m sheet 87 m behind the film loses 49% of its view of Earth over an orbit. Beside the film it loses none. Each
+tile must also steer over several milliradians, which no design has. See rq-2-36. *Explorer, blueprint and film:* show
+the sheet behind the film.
+
+### CI-47 · Beam safety and misuse are not among the Phase 2 risks — `bom-2-1`, `bom-2-4` · open
+Whether by fault or on purpose, the lasers of 100,000 collectors aimed at one place on Earth would put roughly 40–280
+kW/m² on a spot 4–6.5 km wide, 30–200 times sunlight. No Phase 2 text lists this, nor arms-control law. The 230 W/m²
+limit covers only the microwave beam.
+
+### CI-48 · Phase 2 needs factories that copy themselves, and no work develops that — `bom-2-3` · open
+The build-up model never reaches 100 GW without copying, and copying starts in the first years of Phase 2. The first
+replication milestone in the timeline is in Phase 3a. No question or Phase 1 item demonstrates it earlier.
+
+### CI-49 · Earth-made parts for 1,300 to 2,600 factories are in no cost — `bom-2-3` · open
+At 94% closure a 2,500 t factory still needs ~150 t from Earth. For 1,300 factories that is ~195,000 t, or $0.2–2T at
+$1,000–10,000 per kg, against $0.15T for the whole item.
+
+### CI-50 · The falsifier of D-02 is met and nobody has ruled on it — `phase-0` · open
+A2 in D-02 says: TRL ≤ 3 with AD² ≥ 4 for any project-ending technology turns the gate into a research-only programme.
+In the readiness baseline four project-ending technologies have no model above TRL 3: excavation (T04), particle
+containment (T08), site power (T15) and bulk-solids handling (T19). Six to seven on AD² (T15: five to six). The gating
+since adopted may already be the right answer, but it is not written down.
+
+### CI-51 · Nine answers show tables that their simulator does not produce — `phase-1`, `phase-2` · open
+rq-1-2, 1-6, 1-19, 1-24, 1-36, 1-37, 1-39, 2-7 and 2-17 came in with one commit (df12a43). Spacing, depot count and
+duty cycle rest on them. They carry a notice and are open again. The simulators also seeded their runs with consecutive
+numbers, so first draws covered 4% of the range; that is fixed (2026-12-23), and older browser results predate it.
+
+### CI-52 · Self-copying was simulated with 50 t factories; the design says 50,000 t — `bom-3a-4` · open
+`self-replication/monte-carlo.ts` uses 50,000 kg; the foundry consensus says ~50,000 t. The parts from Earth in rq-3a-2
+(91,000 t) are therefore about a thousand times too low for the design.
+
+### CI-53 · Costly 0A work does not wait for the cheap studies that could stop it — `bom-0-11`, `bom-0-12` · open
+The project expects 0B iron to cost several times Earth supply. No gate makes qualification and the pathfinder wait for
+the desk studies on demand, cost and targets, and no smaller 0A was compared.

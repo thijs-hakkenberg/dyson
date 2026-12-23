@@ -622,7 +622,7 @@ domains:
           - "environmental-impact"
       - id: "project-organization"
         name: "Project Organization"
-        description: "Non-profit structure, volunteer management, and outreach"
+        description: "Organisation form, contributors, and outreach"
         legacyTags:
           - "non-profit"
           - "volunteer"

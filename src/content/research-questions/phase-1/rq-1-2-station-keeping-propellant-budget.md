@@ -4,7 +4,7 @@ slug: "station-keeping-propellant-budget"
 title: "Station-keeping propellant budget vs solar radiation pressure"
 questionType: "simulation"
 priority: "high"
-status: "answered"
+status: "investigating"
 sourcePhase: "phase-1"
 sourceBOMItemId: "bom-1-1"
 sourceBOMItemSlug: "collector-units"
@@ -46,7 +46,9 @@ The answer determines:
 
 **Formation Coherence Requirements**: With 1,000+ units maintaining phased-array transmission coherence, inter-unit spacing tolerances and autonomous avoidance capabilities must be quantified against achievable control precision.
 
-## Answer
+> **Not reproducible, 2026-12-23.** The tables below came in with one commit (df12a43, 3 February 2026) and the project's own simulator does not produce them, so treat them as unsupported. The question is open again (rerun: A-024). The simulator finds light pressure more than strong enough at every distance from 0.3 to 1 AU, and a yearly need that falls outward (27 m/s at 0.3 AU, 2.4 m/s at 1 AU). The page says the opposite on both.
+
+## Answer (February 2026, unsupported)
 
 **Monte Carlo simulation confirms that solar radiation pressure provides sufficient station-keeping authority for 10,000 m² collectors at distances ≤0.7 AU, with hybrid propulsion recommended for operations at 1.0 AU.**
 

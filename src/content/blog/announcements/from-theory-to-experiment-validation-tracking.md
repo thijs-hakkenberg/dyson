@@ -15,6 +15,8 @@ relatedPhases:
   - "phase-1"
 ---
 
+> **Correction, 23 December 2026.** Twelve entries in the tracker described here were sample data: they cited reviews, experiments, simulations and telemetry that this project has no record of. They have been removed. No outside expert has reviewed a claim; "expert review" below means AI models.
+
 # From Theory to Experiment: Introducing Validation Tracking
 
 Multi-LLM consensus gives us engineering specifications. Monte Carlo simulations test parameter sensitivities. But how do we know these theoretical claims match reality?

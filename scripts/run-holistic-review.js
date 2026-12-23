@@ -58,7 +58,7 @@ const PROJECT_DOCS = [
 ];
 
 const SYSTEM_PROMPT =
-  'You are a senior interdisciplinary reviewer evaluating Project Dyson, a non-profit, ' +
+  'You are a senior interdisciplinary reviewer evaluating Project Dyson, an independent, ' +
   'multi-model AI-assisted initiative planning a phased Dyson swarm. You hold standards ' +
   'equivalent to a top journal editor across aerospace engineering, space economics, ' +
   'distributed systems, materials science, and research methodology. Be candid, specific, ' +

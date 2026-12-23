@@ -32,6 +32,8 @@ externalReferences:
   - "SciDirect-2024-thin-film-ssps-wpt-analysis"
 ---
 
+> **Update, 2026-12-23.** The 8–13% link leaves out two stages, power conversion in space (about 90%) and transmitter losses (about 90%), and the heat in the cells. With them the link is about 8% (6–10%) and 100,000 collectors deliver about 0.3 TW (0.2–0.4). See rq-2-37.
+
 ## Background
 
 The fundamental value proposition of a Dyson swarm depends on efficiently transmitting collected solar power to Earth or other destinations. Microwave power transmission (MPT) represents the leading technology for space-to-Earth power delivery at scale, but achievable end-to-end efficiency at gigawatt power levels remains uncertain.

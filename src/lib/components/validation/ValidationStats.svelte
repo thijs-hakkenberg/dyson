@@ -21,6 +21,7 @@
 		simulation: 'text-cosmic-cyan',
 		'expert-review': 'text-blue-400',
 		literature: 'text-green-400',
+		deliberation: 'text-blue-400',
 		'mission-data': 'text-sun-gold'
 	};
 

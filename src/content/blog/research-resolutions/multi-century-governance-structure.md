@@ -15,6 +15,8 @@ tags:
   - "sortition"
 ---
 
+> **Correction, 23 December 2026.** The project is described here as a non-profit with volunteers. It has no legal entity yet; the structure is a proposal.
+
 # Governing a 500-Year Project: Swiss Verein, Sortition, and Deliberate Incompleteness
 
 How do you build an organization that can outlast empires? Project Dyson's timeline spans centuries—longer than most corporations, governments, or institutions have survived. After structured deliberation between Claude Opus 4.6, Gemini 3 Pro, and GPT-5.2 ([full discussion](/questions/multi-century-governance-structure)), we've converged on a governance architecture designed for radical longevity.

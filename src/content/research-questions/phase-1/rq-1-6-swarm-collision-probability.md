@@ -4,7 +4,7 @@ slug: "swarm-collision-probability"
 title: "Swarm collision probability and avoidance"
 questionType: "simulation"
 priority: "critical"
-status: "answered"
+status: "investigating"
 sourcePhase: "phase-1"
 sourceBOMItemId: "bom-1-1"
 sourceBOMItemSlug: "collector-units"
@@ -51,7 +51,9 @@ This question directly gates the swarm coordination subsystem design and influen
 
 **Debris Environment**: Operations at 0.3-1.0 AU expose the swarm to both natural micrometeoroid flux and any self-generated debris from deployment failures or component shedding.
 
-## Answer
+> **Not reproducible, 2026-12-23.** The tables below came in with one commit (df12a43, 3 February 2026) and the project's own simulator does not produce them, so treat them as unsupported. The question is open again (rerun: A-024). For a 10,000 m² collector the simulator gives a collision probability of 6–10% a year at 1 km and 0.05–0.2% at 5 km, not 0.03% and 0.00002%, and puts the spacing for one in a million at 80–130 km, not 2 km. It models a swarm that does not steer, so this does not show that 2 km is unsafe; it shows that 2 km is unsupported.
+
+## Answer (February 2026, unsupported)
 
 **Monte Carlo simulation establishes safe spacing thresholds to achieve <10⁻⁶ collision probability per unit-year. For 10,000 m² collectors, minimum safe spacing ranges from 1.5 km (inner system) to 3 km (1 AU operations).**
 

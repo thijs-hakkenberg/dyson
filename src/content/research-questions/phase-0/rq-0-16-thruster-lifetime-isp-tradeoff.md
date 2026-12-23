@@ -17,15 +17,10 @@ tags:
   - "thrusters"
   - "mission-design"
 createdDate: "2026-01-31"
-resolutionStatus: "partially-resolved"
-resolutionDate: "2026-02-04"
-resolutionSource: "experiment"
-resolutionSummary: "Hall-effect thruster testing shows 30,000+ hour lifetimes achievable at 2,000s Isp with magnetic shielding. Grid erosion in ion engines remains limiting factor for higher-Isp designs. Hybrid architecture (Hall for bulk thrust, ion for precision) under evaluation."
-implications:
-  - "Baseline thruster selection converging on magnetically-shielded Hall-effect at 2,000-2,500s Isp"
-  - "Module replacement strategy still needed for 15-year vehicle lifetime"
-  - "Hybrid propulsion architecture requires additional mass budget validation"
+resolutionStatus: "open"
 ---
+
+> **Correction, 2026-12-23.** This question carried a partial answer from an "experiment". It said that Hall-effect thruster testing shows 30,000+ hour lifetimes at 2,000 s. The project ran no such test and recorded no source. The best Hall wear evidence on record here is about 3,570 h (HERMeS, val-006).
 
 ## Background
 

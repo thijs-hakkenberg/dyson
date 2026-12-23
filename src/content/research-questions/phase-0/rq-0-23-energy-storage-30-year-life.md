@@ -19,6 +19,8 @@ tags:
 createdDate: "2026-01-31"
 ---
 
+> **Overtaken, 2026-12-23.** The central station at L4/L5, for which this answer picks a battery, was dropped in October 2026. Processing now happens at the asteroid.
+
 ## Background
 
 The Solar Power Arrays for Project Dyson's Phase 0 operations require 100 MW of generation capacity paired with substantial energy storage to ensure continuous operations during eclipse periods and load transients. The consensus document specifies a 15-year design life for the solar arrays themselves, but the Processing Station has a 30-year operational requirement—creating a fundamental mismatch between array lifespan and station lifespan that must be addressed through either replacement cycles or more durable storage solutions.
