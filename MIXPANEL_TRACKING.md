@@ -6,7 +6,7 @@ This document outlines the comprehensive Mixpanel tracking implementation for Pr
 
 **Mixpanel Token:** `ee3a4e61711c373677e15366886acf9e`
 **API Host:** `https://api-eu.mixpanel.com`
-**Session Recording:** 100% of sessions
+**Session Recording:** off (`record_sessions_percent: 0`) since 2026-12-23; before that 100% of sessions
 **Autocapture:** Enabled
 
 ## Implementation Files
@@ -324,9 +324,11 @@ function handleFilterChange(filterType: string, value: string) {
 
 ## Privacy & Compliance
 
-- No personally identifiable information (PII) is tracked
-- Session recording captures user interactions for UX improvements
-- All tracking is anonymous
+- No names, email addresses or accounts are collected
+- Session recording is off. It was on for all sessions until 2026-12-23
+- Tracking is pseudonymous, not anonymous: Mixpanel keeps a random device identifier and receives browser details and the IP address
+- Autocapture records clicks and form interactions
+- The About page tells visitors what is collected (`/about#privacy`); keep it in step with `mixpanel.ts`
 - Token is client-side visible (standard for Mixpanel web implementation)
 
 ## Future Enhancements

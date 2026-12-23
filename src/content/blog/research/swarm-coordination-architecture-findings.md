@@ -17,6 +17,8 @@ relatedPhases:
   - "phase-2"
 ---
 
+> **Correction, 23 December 2026.** The simulator does not reproduce the overhead figures in this post (see [rq-1-24](/questions/swarm-coordination-architecture-scale)). The paper mentioned below was reviewed by AI models only, and its "NS-3 validation" is withdrawn: no simulator output exists.
+
 # Scaling to a Million Units: Why Hierarchical Coordination Wins
 
 **Update (March 2026):** This post describes results from a discrete event simulator with simplified bandwidth modeling. A peer-reviewed paper with closed-form design equations, TDMA slot-level analysis, and independent NS-3 validation has since been completed. The paper finds architecture-specific overhead of 5.6%, recommends a 35 kbps PHY rate for the coordinator link, and introduces a two-test feasibility framework (byte budget + TDMA schedulability). The "2-8% overhead" reported below aligns with the paper's 5.6% architecture-specific component. See [the full publication analysis](/blog/swarm-coordination-scaling-paper) for the definitive results.

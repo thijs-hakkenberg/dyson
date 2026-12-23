@@ -5,13 +5,32 @@
  * Uses a linear congruential generator (LCG) algorithm.
  */
 
+/**
+ * Spread a seed over the full 32-bit state (murmur3 finaliser on both halves).
+ *
+ * Monte Carlo loops seed run i with `seed + i`. Fed raw into the LCG, 100 such seeds gave first draws that all fell
+ * in a band 4% wide, so the first input of every run was nearly the same number. Results published before
+ * 2026-12-23 predate this fix.
+ */
+export function hashSeed(seed: number): number {
+	const mix = (h: number) => {
+		h = Math.imul(h ^ (h >>> 16), 0x85ebca6b);
+		h = Math.imul(h ^ (h >>> 13), 0xc2b2ae35);
+		return (h ^ (h >>> 16)) >>> 0;
+	};
+	const whole = Math.floor(Math.abs(seed));
+	const low = whole % 4294967296;
+	const high = Math.floor(whole / 4294967296);
+	return mix((mix(low + 0x9e3779b9) ^ high) >>> 0);
+}
+
 export class SeededRandom {
 	private state: number;
 	private readonly initialSeed: number;
 
 	constructor(seed: number = Date.now()) {
 		this.initialSeed = seed;
-		this.state = seed;
+		this.state = hashSeed(seed);
 	}
 
 	/**

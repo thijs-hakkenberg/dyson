@@ -79,10 +79,10 @@
 			</div>
 		</div>
 
-		<!-- BOM Items Validated -->
+		<!-- BOM Items Covered -->
 		<div class="pt-4 border-t border-space-500">
 			<div class="flex justify-between text-sm">
-				<span class="text-star-dim">BOM Items Validated</span>
+				<span class="text-star-dim">BOM Items Covered</span>
 				<span class="text-green-400">{stats.bomItemsValidated}</span>
 			</div>
 		</div>

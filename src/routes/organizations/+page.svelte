@@ -33,7 +33,7 @@
 	<title>External Organizations - Project Dyson</title>
 	<meta
 		name="description"
-		content="External organizations and partners for validating Project Dyson specifications."
+		content="Organizations whose data could test Project Dyson specifications. None has been contacted yet."
 	/>
 </svelte:head>
 
@@ -42,8 +42,9 @@
 	<div class="mb-8">
 		<h1 class="text-3xl md:text-4xl font-bold text-star-white mb-4">External Organizations</h1>
 		<p class="text-star-dim text-lg max-w-3xl">
-			Space agencies, research labs, and industry partners for validating LLM-generated
-			specifications. Track outreach questions and responses.
+			Space agencies, research labs and companies whose data could test our specifications, with
+			the questions we would ask them. They are not partners, and none has been contacted yet:
+			every question is a draft.
 		</p>
 	</div>
 

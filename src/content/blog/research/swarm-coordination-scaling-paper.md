@@ -1,7 +1,7 @@
 ---
 slug: "swarm-coordination-scaling-paper"
 title: "120 Versions, 3 AI Reviewers: Sizing the Coordination Link for 100,000 Spacecraft"
-description: "Our swarm coordination paper derives closed-form design equations for per-cluster TDMA sizing. Two tests -- byte budget and airtime schedulability -- yield a 35 kbps recommended PHY rate. An independent NS-3 simulation confirms the feasibility boundary within 3-8%."
+description: "Our swarm coordination paper derives closed-form design equations for per-cluster TDMA sizing. Two tests -- byte budget and airtime schedulability -- yield a 35 kbps recommended PHY rate. The NS-3 check it cited has been withdrawn: no simulator output exists."
 author: "Thijs Hakkenberg"
 date: "2026-03-07"
 category: "Research"
@@ -16,6 +16,8 @@ relatedPhases:
   - "phase-1"
   - "phase-2"
 ---
+
+> **Correction, 23 December 2026.** The reviews this post describes were written by AI models. No person outside the project has reviewed the paper, and there is no record of a journal submission. The "NS-3 simulation" is not one: the script computes that curve from a formula plus an assumed spread, and no NS-3 output exists. Read the confirmation "within 3-8%" as withdrawn.
 
 # 120 Versions, 3 AI Reviewers: Sizing the Coordination Link for 100,000 Spacecraft
 

@@ -39,6 +39,7 @@
 				{/each}
 
 				<!-- Consensus -->
+				{#if summary.consensusCost}
 				<div class="bg-gradient-to-br from-cosmic-blue/20 to-cosmic-purple/20 rounded-lg p-4 border border-cosmic-cyan/30">
 					<div class="flex items-center gap-2 mb-2">
 						<svg class="w-6 h-6 text-cosmic-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -51,14 +52,18 @@
 						Range: {formatCostEstimate(summary.consensusCost.range.low)} - {formatCostEstimate(summary.consensusCost.range.high)}
 					</p>
 				</div>
+				{/if}
 			</div>
 
+			{#if 'note' in summary}<p class="text-sm text-star-dim">{summary.note}</p>{/if}
+			{#if summary.consensusDuration}
 			<div class="flex items-center gap-2 text-sm text-star-faint">
 				<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 					<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
 				</svg>
 				<span>Consensus Duration: <strong class="text-star-white">{summary.consensusDuration}</strong></span>
 			</div>
+			{/if}
 		</div>
 
 		<!-- Agreements & Disagreements -->

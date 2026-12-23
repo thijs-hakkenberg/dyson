@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { Phase } from '$lib/types';
-	import { formatCurrency } from '$lib/services/content';
+	import { formatCurrency, costCaveat, isSpeculative } from '$lib/services/content';
 	import { IconBadge } from '$lib/components/ui';
 
 	interface Props {
@@ -34,6 +34,7 @@
 				<span class="text-xs px-2 py-0.5 rounded {statusColors[phase.status]}">
 					{statusLabels[phase.status]}
 				</span>
+				{#if isSpeculative(phase.id)}<span class="text-xs px-2 py-0.5 rounded bg-amber-500/20 text-amber-300">Speculative</span>{/if}
 			</div>
 		</div>
 	</div>
@@ -60,8 +61,9 @@
 
 	<div class="grid grid-cols-2 gap-4 pt-4 border-t border-space-500 mt-auto">
 		<div>
-			<p class="text-xs text-star-faint mb-1">Estimated Cost</p>
+			<p class="text-xs text-star-faint mb-1">{phase.id === 'phase-0' ? 'Cost, expected' : 'Cost, placeholder'}</p>
 			<p class="text-lg font-semibold text-sun-gold">{formatCurrency(phase.totalCost)}</p>
+			<p class="text-xs text-star-faint mt-1">{costCaveat(phase.id)}</p>
 		</div>
 		<div>
 			<p class="text-xs text-star-faint mb-1">Duration</p>

@@ -44,7 +44,7 @@
 	<title>Validation Tracking - Project Dyson</title>
 	<meta
 		name="description"
-		content="Track validation status of LLM predictions and specifications against real data, experiments, and expert review."
+		content="Track validation status of LLM predictions and specifications against published data, literature, simulation and AI model review."
 	/>
 </svelte:head>
 
@@ -53,9 +53,9 @@
 	<div class="mb-8">
 		<h1 class="text-3xl md:text-4xl font-bold text-star-white mb-4">Validation Tracking</h1>
 		<p class="text-star-dim text-lg max-w-3xl">
-			Tracking validation status of LLM predictions and specifications against real data,
-			experiments, and expert review. Claims are validated, refuted, or marked as needing
-			further investigation based on evidence.
+			Tracking validation status of LLM predictions and specifications against published
+			data, literature, simulation and AI model review. Nobody outside the project has reviewed or tested
+			a claim yet. On 23 December 2026 we removed twelve entries that were sample data without a source.
 		</p>
 	</div>
 

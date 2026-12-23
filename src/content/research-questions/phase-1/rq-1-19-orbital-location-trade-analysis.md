@@ -4,7 +4,7 @@ slug: "orbital-location-trade-analysis"
 title: "Optimal orbital location trade analysis"
 questionType: "simulation"
 priority: "critical"
-status: "answered"
+status: "investigating"
 sourcePhase: "phase-1"
 sourceBOMItemId: "bom-1-4"
 sourceBOMItemSlug: "assembly-node"
@@ -53,7 +53,9 @@ The simulation must parametrically evaluate:
 
 The recommended approach specifies 1 AU baseline for Phase 1 to "minimize thermal management complexity" and "reduce development risk," but this must be validated against lifecycle cost and schedule impacts of deferring inner-system migration.
 
-## Answer
+> **Not reproducible, 2026-12-23.** The tables below came in with one commit (df12a43, 3 February 2026) and the project's own simulator does not produce them, so treat them as unsupported. The question is open again (rerun: A-024). The simulator gives other velocity changes from Earth than the page: 0.9 km/s to L4/L5 (page: 4.5), 9.5 to Mercury L1 (12), 5.1 to 0.7 AU (6). Its low L4/L5 value looks wrong too, so neither table should be used.
+
+## Answer (February 2026, unsupported)
 
 **Multi-objective Monte Carlo analysis recommends Sun-Earth L1/L4 or heliocentric 1.0 AU for Phase 1 Assembly Hub, balancing thermal feasibility, delta-V costs, and communication latency. Mercury orbit (0.39 AU) offers superior power but requires significant thermal management investment.**
 

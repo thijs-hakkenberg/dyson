@@ -30,7 +30,7 @@
 	<div class="mb-12">
 		<h1 class="text-4xl font-bold text-star-white mb-4">Publications</h1>
 		<p class="text-lg text-star-dim max-w-3xl">
-			Manuscripts from the Project Dyson research program, with target venue, review status, and
+			Manuscripts from the Project Dyson research program, all still drafts. The reviews behind them were written by AI models, not by people. Each is listed with its target venue, status, and
 			citable DOI once minted. Manuscript sources are maintained in the
 			<a
 				href="https://github.com/thijs-hakkenberg/dyson-research"

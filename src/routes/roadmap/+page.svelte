@@ -36,7 +36,7 @@
 	<title>Validation Roadmap - Project Dyson</title>
 	<meta
 		name="description"
-		content="Experiments and missions that validate Project Dyson specifications and resolve open research questions."
+		content="Proposed experiments that would test Project Dyson specifications. None is funded or running."
 	/>
 </svelte:head>
 
@@ -45,8 +45,9 @@
 	<div class="mb-8">
 		<h1 class="text-3xl md:text-4xl font-bold text-star-white mb-4">Validation Roadmap</h1>
 		<p class="text-star-dim text-lg max-w-3xl">
-			Experiments and missions mapped to open research questions and BOM specifications.
-			Track validation activities that will de-risk Project Dyson engineering decisions.
+			Experiments that would answer open research questions. All are proposals: none is funded or
+			running, the organizations named are examples that have not been asked, and costs and dates
+			are our own rough guesses.
 		</p>
 	</div>
 

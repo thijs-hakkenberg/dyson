@@ -4,7 +4,7 @@ slug: "swarm-coordination-architecture-scale"
 title: "Swarm coordination architecture at scale (millions of units)"
 questionType: "simulation"
 priority: "high"
-status: "answered"
+status: "investigating"
 sourcePhase: "phase-1"
 sourceBOMItemId: "bom-1-4"
 sourceBOMItemSlug: "assembly-node"
@@ -51,7 +51,9 @@ Swarm coordination architecture is a critical path dependency for the entire Dys
 
 **Heterogeneous unit types**: Phase 1 may deploy uniform collector units, but later phases will include relay stations, maintenance vehicles, and upgraded collector designs. The architecture must accommodate heterogeneous participants with different capabilities and requirements.
 
-## Answer
+> **Not reproducible, 2026-12-23.** The tables below came in with one commit (df12a43, 3 February 2026) and the project's own simulator does not produce them, so treat them as unsupported. The question is open again (rerun: A-024). A reduced run (100 and 1,000 nodes) gives about 21% overhead for the hierarchical design and 5–7% for the mesh, where the page says 0.5–8% and 8–25%. The simulator was also changed on 7 March 2026, after this page was written. The later design equations are in the coordination paper, which has its own open points.
+
+## Answer (February 2026, unsupported)
 
 **Discrete event simulation demonstrates that hierarchical coordination architecture scales to 1 million+ units, while centralized architecture hits bottlenecks at ~10,000 nodes. Mesh topology provides best resilience but highest overhead.**
 

@@ -168,7 +168,7 @@ export const TECHNOLOGY_THREADS: TechnologyThread[] = [
 		icon: '🏛',
 		questionIds: ['rq-0-29', 'rq-0-46', 'rq-0-57', 'rq-0-58', 'rq-0-61', 'rq-0-62', 'rq-0-63', 'rq-0-64', 'rq-0-65', 'rq-0-66', 'rq-0-67', 'rq-0-68', 'rq-0-69', 'rq-0-70', 'rq-0-71', 'rq-0-72', 'rq-0-73', 'rq-0-74', 'rq-0-75', 'rq-0-76', 'rq-0-77', 'rq-0-78', 'rq-0-81', 'rq-0-82', 'rq-0-83', 'rq-0-84', 'rq-0-87', 'rq-0-88', 'rq-0-89'],
 		rationale:
-			'A multi-century, volunteer-driven, global project requires governance structures that do not yet exist. Cost methodology must account for ISRU economics that break traditional space program models.'
+			'A multi-century, global project requires governance structures that do not yet exist. Cost methodology must account for ISRU economics that break traditional space program models.'
 	}
 ];
 

@@ -82,6 +82,9 @@
 			<!-- Validation History -->
 			<div class="card-glow p-6 md:p-8">
 				<h2 class="text-lg font-bold text-star-white mb-6">Validation History</h2>
+				{#if claim.note}
+					<p class="mb-6 p-4 rounded-lg bg-space-700 border-l-4 border-sun-gold text-star-dim text-sm">{claim.note}</p>
+				{/if}
 				<ValidationHistory validations={claim.validations} showAll={true} />
 			</div>
 		</div>

@@ -41,7 +41,7 @@ const PHASES = {
 };
 
 function getPromptTemplate(phase) {
-	return `You are an expert space engineering consultant for Project Dyson, a non-profit planning the construction of a Dyson swarm.
+	return `You are an expert space engineering consultant for Project Dyson, an independent open project planning the construction of a Dyson swarm.
 
 Provide a DETAILED Phase ${phase} plan (${PHASES[phase].title}: ${PHASES[phase].description}) including:
 

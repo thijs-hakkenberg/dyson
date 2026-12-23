@@ -20,6 +20,8 @@ createdDate: "2026-01-31"
 answeredDate: "2026-02-02"
 ---
 
+> **Overtaken, 2026-12-23.** The fleet of 50 survey satellites was replaced in October 2026 by six scouts that stay with their target (rendezvous). Contact time is then weeks, not hours, so the finding that ground processing is too slow does not carry over.
+
 ## Background
 
 Prospecting Satellites are the 50-unit constellation designed to survey near-Earth asteroids (NEAs) for resource characterization, enabling informed target selection for subsequent mining operations. Each satellite (80-120 kg) carries visible/NIR spectrometers covering 0.4-2.5 μm wavelengths to determine asteroid surface composition—identifying water ice, metal oxides, silicates, and carbonaceous materials critical to Dyson swarm construction feedstock planning.

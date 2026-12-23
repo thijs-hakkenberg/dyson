@@ -6,13 +6,14 @@
  */
 
 import type { NEA, NEAType, OrbitalElements } from './simulation-types';
+import { hashSeed } from '$lib/services/simulation-core/seeded-random';
 
 // Random number generator with seed support for reproducibility
 class SeededRandom {
 	private seed: number;
 
 	constructor(seed: number = Date.now()) {
-		this.seed = seed;
+		this.seed = hashSeed(seed);
 	}
 
 	// Linear congruential generator

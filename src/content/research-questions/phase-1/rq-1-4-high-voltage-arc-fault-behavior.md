@@ -19,16 +19,10 @@ tags:
   - "plasma"
   - "fault-protection"
 createdDate: "2026-02-01"
-resolutionStatus: "partially-resolved"
-resolutionDate: "2026-02-04"
-resolutionSource: "experiment"
-resolutionSummary: "Plasma chamber testing at 1.0 AU equivalent conditions shows breakdown voltage thresholds of 450-600V for exposed conductors. Initial FDIR design achieves 0.5ms detection latency. Testing at 0.3 AU conditions ongoing."
-implications:
-  - "Operating voltage reduced from 1200V to 800V maximum for initial deployment"
-  - "Conductor spacing requirements established at 2mm minimum for 800V operation"
-  - "FDIR subsystem mass budget increased to accommodate faster solid-state disconnects"
-  - "Deployment at 1.0 AU confirmed as safer starting point vs 0.3 AU"
+resolutionStatus: "open"
 ---
+
+> **Correction, 2026-12-23.** This question carried a partial answer from an "experiment". It said that plasma chamber testing gave breakdown thresholds of 450–600 V, and drew an 800 V limit from that. The project ran no such test and recorded no source, so the voltage limit is open again.
 
 ## Background
 

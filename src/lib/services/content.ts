@@ -51,7 +51,7 @@ export const PHASES: Phase[] = [
 			{
 				id: 'bom-1-1',
 				name: 'Solar Collector Units',
-				description: 'Individual swarm elements with thin-film PV on tensioned membrane structure. 2 km minimum spacing for <10^-6 collision probability. Hybrid SRP + ion propulsion (SRP primary at <=0.7 AU)',
+				description: 'Individual swarm elements with thin-film PV on tensioned membrane structure. Spacing is open: the 2 km figure once given here is not supported by our simulator (rq-1-6). Hybrid SRP + ion propulsion (SRP primary at <=0.7 AU)',
 				quantity: 1000,
 				unit: 'units',
 				unitCost: 100000000,
@@ -225,7 +225,7 @@ export const PHASES: Phase[] = [
 		number: 2,
 		title: 'Swarm Expansion',
 		description:
-			'Scale up satellite production and deployment to achieve grid-significant power delivery (goal ~1 TW to Earth; the December 2026 review puts 100,000 units at ~0.5 TW). CAPACITY COST MODEL: Self-replicating ISRU foundries produce 100,000 units; cost represents seed investment, bootstrap operations, and "vitamin" imports rather than unit-count multiplication.',
+			'Scale up satellite production and deployment to achieve grid-significant power delivery (goal ~1 TW to Earth; the December 2026 review puts 100,000 units at ~0.3 TW, and finds that solar arrays in geostationary orbit would deliver more per square metre, rq-2-37). CAPACITY COST MODEL: Self-replicating ISRU foundries produce 100,000 units; cost represents seed investment, bootstrap operations, and "vitamin" imports rather than unit-count multiplication.',
 		status: 'planned',
 		objectives: [
 			'Achieve self-sustaining production capacity via self-replicating foundries',
@@ -233,14 +233,14 @@ export const PHASES: Phase[] = [
 			'Reach Tier 1 threshold: 100 GW delivered to Earth (political sustainability milestone)',
 			'Reach Tier 2 threshold: 1 TW delivered to Earth (grid significance, irreversibility)',
 			'Deploy ~1,000 ground receiver stations',
-			'Establish redundant power transmission grid (15-30% end-to-end assumed; stage-by-stage estimate 8-13%, rq-2-23)',
+			'Establish redundant power transmission grid (15-30% end-to-end assumed; stage-by-stage estimate 6-10%, rq-2-37)',
 			'Develop autonomous maintenance systems'
 		],
 		bom: [
 			{
 				id: 'bom-2-1',
 				name: 'Solar Collector Satellites',
-				description: 'ISRU-manufactured swarm elements using Reference architecture (50,000 m², 0.7 AU, 35% efficiency). Cost represents seed foundries + bootstrap + vitamin imports, not unit-count multiplication. At 100k units: ~4.9 TW gross; at an estimated 8–13% link efficiency that delivers ~0.4–0.6 TW to Earth, so 1 TW needs ~160,000–250,000 units (rq-2-23). Sending the power needs a separate laser sheet per collector that no specification has yet (rq-2-36).',
+				description: 'ISRU-manufactured swarm elements using Reference architecture (50,000 m², 0.7 AU, 35% efficiency). Cost represents seed foundries + bootstrap + vitamin imports, not unit-count multiplication. At 100k units: ~4.9 TW gross before heat; at an estimated 6–10% link efficiency that delivers ~0.2–0.4 TW to Earth, so 1 TW needs ~245,000–410,000 units (rq-2-37). Sending the power needs a separate laser sheet per collector that no specification has yet (rq-2-36).',
 				quantity: 100000,
 				unit: 'units',
 				unitCost: 2000000,
@@ -281,7 +281,7 @@ export const PHASES: Phase[] = [
 			{
 				id: 'bom-2-2',
 				name: 'Maintenance Drones',
-				description: 'ISRU-manufactured autonomous repair robots. Cost represents seed drone fleet + depot infrastructure + coordination software. ~400 depots at 150,000-200,000 km spacing. Fleet: ~20,000 inspectors + ~2,000 servicers. <7 day MTTR',
+				description: 'ISRU-manufactured autonomous repair robots. Cost represents seed drone fleet + depot infrastructure + coordination software. The number of depots, their spacing and the repair time are open: the ~400 depots once given here are not supported by our simulator (rq-2-7).',
 				quantity: 5000,
 				unit: 'units',
 				unitCost: 5000000,
@@ -651,11 +651,18 @@ export function formatCurrency(amount: number): string {
 }
 
 /**
- * Calculate total project cost
+ * What a reader must know next to a phase's cost. There is no all-phase total on purpose: most of it
+ * had no quantity-times-price basis (audit, 2026-12-23).
  */
-export function getTotalProjectCost(): number {
-	return PHASES.reduce((total, phase) => total + phase.totalCost, 0);
+export function costCaveat(phaseId: string): string {
+	if (phaseId === 'phase-0') return 'Consensus with a range. Only 0A is committed; 0B is an option decided at a gate.';
+	if (phaseId.startsWith('phase-3')) return 'Speculative. A placeholder, not an estimate: it does not follow from quantities and unit prices.';
+	const provisional = PROVISIONAL_BOM[phaseId] ? provisionalCost(phaseId) : 0;
+	return `Rough placeholder, not an estimate.${provisional ? ` Includes ${formatCurrency(provisional)} of provisional items that no model has specified.` : ''}`;
 }
+
+/** Phase 3 is speculation: it is shown apart and without a claim that it can be built */
+export const isSpeculative = (phaseId: string) => phaseId.startsWith('phase-3');
 
 /**
  * Group BOM items by category
@@ -1080,7 +1087,7 @@ export const PHASE_2_TIMELINE: PhaseDependencyGraph = {
 		},
 		{
 			id: 'full-depot-network',
-			name: 'Full Depot Network (400 depots)',
+			name: 'Full Depot Network',
 			type: 'milestone',
 			startMonth: 360,
 			endMonth: 420,
