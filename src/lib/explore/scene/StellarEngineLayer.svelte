@@ -42,7 +42,8 @@
 	});
 
 	const axisEnd: [number, number, number] = [THRUST_AXIS[0] * 2, THRUST_AXIS[1] * 2, THRUST_AXIS[2] * 2];
-	const jetFrom: [number, number, number] = [0, rEngine, 0];
+	// Opposite the cap: exhaust leaves south, like the reflected sunlight, so both push the Sun north
+	const jetFrom: [number, number, number] = [0, -rEngine, 0];
 
 	const axisLine = new Line(
 		new BufferGeometry().setFromPoints([new Vector3(0, 0, 0), new Vector3(...axisEnd)]),
@@ -72,7 +73,7 @@
 	<BomMarker bomId="bom-3b-2" at={() => jetFrom} />
 	<T.Group position={jetFrom}>
 		<!-- Schematic jet -->
-		<T.Mesh position={[0, 1.5, 0]}>
+		<T.Mesh position={[0, -1.5, 0]}>
 			<T.CylinderGeometry args={[0.004, 0.03, 3, 24, 1, true]} />
 			<T.MeshBasicMaterial
 				color="#93c5fd"

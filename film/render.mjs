@@ -1,6 +1,7 @@
 /**
  * Render the film, frame by frame, with the locally installed Chrome (no extra dependencies).
  *   node film/render.mjs --stills=2,14,60           JPEG stills in film/out/stills
+ *   --film=swarm|matrioshka|engine                  which film (default swarm)
  *   node film/render.mjs [--from=0 --to=138] [--w=1920] [--audio=film/out/score.wav]
  */
 import { spawn } from 'node:child_process';
@@ -59,7 +60,7 @@ const { result: { sessionId } } = await send('Target.attachToTarget', { targetId
 await send('Runtime.enable', {}, sessionId);
 await send('Network.enable', {}, sessionId);
 const ev = async (expression) => { const r = await send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true }, sessionId); if (r.result?.exceptionDetails) throw new Error(r.result.exceptionDetails.exception?.description ?? 'eval failed'); return r.result?.result?.value; };
-await send('Page.navigate', { url: `http://localhost:${Number(arg.port ?? 5199)}/?render&w=${W}` }, sessionId);
+await send('Page.navigate', { url: `http://localhost:${Number(arg.port ?? 5199)}/?render&w=${W}&film=${arg.film ?? 'swarm'}` }, sessionId);
 const t1 = Date.now();
 while (!(await ev('!!window.film').catch(() => false))) { if (Date.now() - t1 > 45000) throw new Error('film did not load'); await new Promise((r) => setTimeout(r, 300)); }
 console.log(`loaded in ${((Date.now() - t1) / 1000).toFixed(1)} s`);

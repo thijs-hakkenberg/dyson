@@ -41,8 +41,8 @@ export function moonScene(st: Stage) {
 
 	return { update(t: number) {
 		// digging
-		const dx = -84 + (t - S.T.moon[0]) * 0.42, dz = 27; dig.g.position.set(dx, H(dx, dz) + 0.05, dz); dig.roll(dx); wheel.rotation.z = -t * 1.9;
-		haul.forEach((h, i) => { const u = (t * 0.055 + i * 0.5 + 0.1) % 1, w = u < 0.5 ? smooth(0.08, 0.5, u) : 1 - smooth(0.58, 1, u), x = mix(dx - 7.5, -53, w), z = mix(28.2, 8.6, w); const back = u >= 0.54; h.g.position.set(x, H(x, z) + 0.05, z); h.g.rotation.y = back ? Math.PI + 0.55 : 0.55 * Math.sin(w * Math.PI) + 0.1; h.roll(x); h.g.children[h.g.children.length - 1].visible = !back; });
+		const dx = S.diggerX(t), dz = 27; dig.g.position.set(dx, H(dx, dz) + 0.05, dz); dig.roll(dx); wheel.rotation.z = -t * 1.9;
+		haul.forEach((h, i) => { const [u, w, x, z] = S.cartAt(t, i); const back = u >= 0.54; h.g.position.set(x, H(x, z) + 0.05, z); h.g.rotation.y = back ? Math.PI + 0.55 : 0.55 * Math.sin(w * Math.PI) + 0.1; h.roll(x); h.g.children[h.g.children.length - 1].visible = !back; });
 		dust.begin(); for (let i = 0; i < 260; i++) { const T1 = 1.5, u = (t + hs(i, 1) * T1) % T1, a = 1.5 + 0.9 * hs(i, 2), V = 1.3 + 1.1 * hs(i, 3), x = dx + 5.6 - Math.cos(a) * -0.6 + Math.cos(a) * V * u, y0 = 1.6 + hs(i, 4) * 0.6, y = dig.g.position.y + y0 + Math.sin(a) * V * u - 0.81 * u * u, c = 0.3 + 0.14 * hs(i, 6); if (y < H(x, dz) + 0.05) continue; dust.put(x, y, dz + (hs(i, 5) - 0.5) * 1.5, 0.015 + 0.05 * hs(i, 7) ** 2, i, t * 4, 0, c * 0.6, c * 0.58, c * 0.55); }
 		for (let i = 0; i < 240; i++) { const u = (t * 0.55 + hs(i, 1)) % 1; if (u < 0.75) { const f = u / 0.75, x = dx - 1.3 - f * 4.7, y = dig.g.position.y + 1.72 + f * 2.05; dust.put(x, y, dz - 0.2 + (hs(i, 5) - 0.5) * 0.7, 0.05 + 0.07 * hs(i, 7), i, i, 0, 0.36, 0.35, 0.33); } else { const f = (u - 0.75) / 0.25, x = dx - 6 - f * 0.9; dust.put(x, dig.g.position.y + 3.77 - f * f * 1.4, dz - 0.2 + (hs(i, 5) - 0.5) * 0.7, 0.05 + 0.07 * hs(i, 7), i, i + t, 0, 0.36, 0.35, 0.33); } } dust.end();
 		// press: one package per cycle

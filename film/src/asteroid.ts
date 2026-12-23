@@ -72,7 +72,12 @@ float cut(vec2 p){float h=0.;for(int i=0;i<3;i++){float x=abs(p.x-tr[i].x)/.733,
 	const hand = new T.Group(), jaws: T.Group[] = []; { const k = new Kit(); k.cyl('white', 0.3, 0.7, [0, 1.35, 0]); k.cyl('orange', 0.32, 0.14, [0, 1.15, 0]); k.cyl('graphite', 0.24, 0.2, [0, 1.75, 0], 'x'); k.cyl('steel', 0.52, 0.16, [0, 0.92, 0]); k.ring('orange', 0.53, 0.04, [0, 0.92, 0]); for (const q of [-1, 1]) { k.box('white', 0.16, 0.16, 0.26, [q * 0.36, 1.2, 0.2]); k.cyl('graphite', 0.055, 0.06, [q * 0.36, 1.1, 0.26]); } k.box('lampW', 0.12, 0.03, 0.12, [0, 0.83, 0.4], undefined, 0); hand.add(k.build());
 		for (let i = 0; i < 3; i++) { const j = new T.Group(), q = new Kit(); q.box('steel', 0.1, 0.72, 0.2, [0, -0.32, 0]); q.box('orange', 0.18, 0.12, 0.24, [-0.04, -0.66, 0]); q.cyl('graphite', 0.07, 0.26, [0, 0, 0], 'z'); j.add(q.build()); const a = (i * 2 * Math.PI) / 3 + 0.5, p = new T.Group(); p.rotation.y = -a; j.position.set(0.47, 0.86, 0); p.add(j); hand.add(p); jaws.push(j); } } site.add(hand);
 	const REST = new T.Vector3(PX - 7, 18.5, -4), tip = new T.Vector3(), wristAt = new T.Vector3(), along = new T.Vector3(), bend = new T.Vector3(-0.35, 1, -0.25).normalize(), up3 = new T.Vector3(0, 1, 0);
-	const ship = DESIGNS['bom-0-4'].build(); site.add(ship); const sc = scout(); site.add(sc);
+	const ship = DESIGNS['bom-0-4'].build(); site.add(ship);
+	// four ion plumes, faint blue, and three canisters that fly themselves up from the rack
+	const plume = new T.MeshBasicMaterial({ color: '#7fb2ff', transparent: true, opacity: 0, blending: T.AdditiveBlending, depthWrite: false }), pg = new T.ConeGeometry(0.95, 22, 24, 8, true); { const p = pg.attributes.position, c = new Float32Array(p.count * 3); for (let i = 0; i < p.count; i++) c.fill(((p.getY(i) + 11) / 22) < 0.999 ? Math.pow(1 - (p.getY(i) + 11) / 22, 1.7) : 0, i * 3, i * 3 + 3); pg.setAttribute('color', new T.BufferAttribute(c, 3)); plume.vertexColors = true; }
+	for (const x of [-1.6, 1.6]) for (const y of [-1.6, 1.6]) { const c = new T.Mesh(pg, plume); c.position.set(x, y, -29.6); c.rotation.x = -Math.PI / 2; ship.add(c); }
+	const lift = [0, 1, 2].map(() => { const o = canister('copper'), k = new Kit(); k.cyl('orange', 0.62, 0.16, [0, 0.1, 0]); for (const q of [0, 1, 2, 3]) k.box('white', 0.2, 0.3, 0.2, [Math.cos(q * 1.571) * 0.72, 0.1, Math.sin(q * 1.571) * 0.72]); k.ball('lampA', 0.07, [0, 1.75, 0]); o.add(k.build()); site.add(o); return o; });
+	const sc = scout(); site.add(sc);
 	const lights = [st.light('#ff9a58'), st.light('#fff0dc')];
 
 	return { update(t: number) {
@@ -102,7 +107,8 @@ float cut(vec2 p){float h=0.;for(int i=0;i<3;i++){float x=abs(p.x-tr[i].x)/.733,
 		// ingots cool as they travel
 		ingots.begin(); const sp = 1.15, v = 0.85; for (let i = 0; i < 12; i++) { const z = 32.2 + (((t * v) / sp + i) % 12) * sp; if (z > 45) continue; const h = Math.exp(-(z - 32.2) / 4.6), c = heat(h), g = 0.05 + 0.95 * smooth(32.2, 33.2, z); ingots.put(PX, 8.95, z, [1.0 * g, 0.34 * g, 0.62 * g], 0, 0, 0, ...c); } 
 		const cy = ((t * v) / sp) % 1, pick = new T.Vector3(PX, 9.35, 45 - 0.3), drop = new T.Vector3(PX - 0.6, 9.4, 48.6), f = cy < 0.5 ? smooth(0, 0.42, cy) : 1 - smooth(0.55, 0.98, cy), h = pick.clone().lerp(drop, f); h.y += Math.sin(f * Math.PI) * 1.4; arm.set(new T.Vector3(PX + 1.7, 7.7, 45.2), h, new T.Vector3(0.3, 1, 0).normalize()); if (cy < 0.5) ingots.put(h.x, h.y - 0.3, h.z, [1.0, 0.34, 0.62], 0, 0, 0, ...heat(0.05)); ingots.end();
-		const go = Math.max(0, t - S.T.cast[1] + 2.5); ship.position.set(PX + 14, 58 + go * go * 0.5, 40 + go * go * 1.6); ship.rotation.set(-0.12 - 0.05 * smooth(0, 4, go), 0.16, 0.1); sc.position.set(-60 + (t - t0) * 2.6, 46, 70 - (t - t0) * 2); sc.rotation.set(0.3, 0.5 + t * 0.03, 0.1);
+		ship.position.set(...S.tugPos(t)); ship.rotation.set(-0.12 - 0.05 * smooth(S.TUG_GO, S.TUG_GO + 4, t), 0.1, 0.1); plume.opacity = 0.75 * smooth(S.TUG_GO - 0.6, S.TUG_GO + 0.8, t);
+		lift.forEach((o, i) => { const u = smooth(75 + i * 0.8, 78.6 + i * 0.7, t), [x, y, z] = S.tugPos(t); o.visible = u > 0.01 && u < 0.999; o.position.set(mix(PX - 1.5 + i * 1.3, x - 1.5 + i * 1.5, u), mix(8.2, y - 4.5, u), mix(49.2, z + 18.5, u)); o.rotation.set(0.5 * u, u * 2.5 + i, 0); }); sc.position.set(-60 + (t - t0) * 2.6, 46, 70 - (t - t0) * 2); sc.rotation.set(0.3, 0.5 + t * 0.03, 0.1);
 		const glow = 0.9 + 0.1 * noise(t * 5, 1, 1); lights[0].set(S.rk(PX - (t < S.T.melt[1] ? 5 : 3.4), t < S.T.melt[1] ? RC[1] : 10, t < S.T.melt[1] ? RC[2] : 34), 42 * glow * smooth(S.T.drum[1] - 3, S.T.melt[0] + 1, t)); lights[1].set(S.rk(PX - 4.5, 11.4, 6), 20);
 		void clamp; void M; void t0;
 	} };
