@@ -165,12 +165,8 @@ type: "consensus"  # only for consensus.md
 
 ## License
 
-Open source - see LICENSE file for details.
+[MIT](LICENSE). The project has no funding and no legal entity yet.
 
 ## Contributing
 
 This is a research project exploring the technical feasibility of megastructure construction. Contributions to specifications, cost analysis, and technical review are welcome.
-
-## Licence
-
-[MIT](LICENSE). Project Dyson has no funding and no legal entity yet.
