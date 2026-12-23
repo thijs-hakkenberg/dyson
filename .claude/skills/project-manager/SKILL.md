@@ -10,6 +10,9 @@ Every finding has an action, every action has a next step, and nothing is called
 
 ## Where things live
 
+`reconciliation/` and `publications/` are in the dyson-research repository (`../dyson-research`); the rest is here.
+Work that touches both needs a branch and a pull request in each.
+
 | What | File |
 |---|---|
 | Actions | `reconciliation/REGISTER.yaml` (its header explains the fields) |
@@ -71,7 +74,7 @@ on whom, what could overturn the plan. Give numbers with their range and say whi
    derived from it (mass, cost, counts). Blog posts get a dated correction, not a rewrite.
    Models that take the old value as input are rerun, and what depends on them is updated too.
 3. If it breaks a bet, update that question and the plan in the same change.
-4. Copy simulators, tests, data and literature to the dyson-research repository.
+4. Simulators, tests, data and literature are written in the dyson-research repository from the start.
 
 **Replan.** Order work by what could end the design soonest, then by how much it unblocks. A new
 month's plan is a new file; the old one stays as a record.
@@ -79,5 +82,5 @@ month's plan is a new file; the old one stays as a record.
 ## Checks before handing over
 
 Run these side by side: `node scripts/pm-status.js --check`, `npm run check`, `npx vitest run`, and
-`pytest -n auto -m "not slow"` in `publications/scripts`. If a model or BOM item changed, also
+`pytest -n auto -m "not slow"` in `../dyson-research/publications/scripts`. If a model or BOM item changed, also
 `node scripts/build-blueprints.js --check`. Report failures with their output.

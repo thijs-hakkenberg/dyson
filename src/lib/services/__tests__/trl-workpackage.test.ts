@@ -2,13 +2,15 @@
 import { describe, expect, it } from 'vitest';
 import yaml from 'js-yaml';
 import { spawnSync } from 'child_process';
+import { readFileSync } from 'fs';
+import { at, hasResearch } from '../../../../scripts/lib/research.js';
 import { TRL_ASSESSMENTS, LEGACY_TRL_ASSESSMENTS } from '$lib/services/trl-assessment';
 import { DECISION_GATES, RETIRED_GATES, GATE_RULINGS, PHASE_0_DECISIONS } from '$lib/services/decision-gates';
 import { buildBaseline, bullets, lastYaml, applyRulings } from '../../../../scripts/run-trl-assessment.js';
 
-const BRIEF = Object.values(
-	import.meta.glob('/reconciliation/phase-0/trl/brief.yaml', { query: '?raw', import: 'default', eager: true })
-)[0] as string;
+// The brief is in the dyson-research repository; without a checkout the tests that need it are skipped
+const BRIEF = hasResearch() ? readFileSync(at('reconciliation/phase-0/trl/brief.yaml'), 'utf8') : '{}';
+const withResearch = it.skipIf(!hasResearch());
 
 describe('TRL work package', () => {
 	const B = yaml.load(BRIEF) as {
@@ -17,7 +19,7 @@ describe('TRL work package', () => {
 		trl_scale: { levels: Record<string, unknown> };
 	};
 
-	it('accounts for every March 2026 TRL row (replaced, split or deferred)', () => {
+	withResearch('accounts for every March 2026 TRL row (replaced, split or deferred)', () => {
 		const covered = new Set([
 			...B.candidates.map((c) => c.legacy?.replace(/\s*\(.*\)$/, '')).filter(Boolean),
 			...B.deferred.map((d) => d.legacy)
@@ -70,13 +72,13 @@ describe('TRL work package', () => {
 		}
 	});
 
-	it('the generated readiness data is up to date with the reconciliation files', () => {
+	withResearch('the generated readiness data is up to date with the reconciliation files', () => {
 		const r = spawnSync(process.execPath, ['scripts/build-readiness-data.js', '--check'], { encoding: 'utf8' });
 		expect(r.stderr).toBe('');
 		expect(r.status).toBe(0);
 	});
 
-	it('every rating rule is a string (an unquoted "x: y" parses as a mapping → [object Object])', () => {
+	withResearch('every rating rule is a string (an unquoted "x: y" parses as a mapping → [object Object])', () => {
 		const rules = (yaml.load(BRIEF) as { rating_rules: unknown[] }).rating_rules;
 		for (const r of rules) expect(typeof r, JSON.stringify(r)).toBe('string');
 	});
@@ -115,7 +117,7 @@ describe('TRL work package', () => {
 		expect(lastYaml(block('a: [unclosed'))).toBeNull();
 	});
 
-	it('defines all nine TRL levels and unique candidate ids', () => {
+	withResearch('defines all nine TRL levels and unique candidate ids', () => {
 		expect(Object.keys(B.trl_scale.levels)).toHaveLength(9);
 		expect(new Set(B.candidates.map((c) => c.id)).size).toBe(B.candidates.length);
 	});

@@ -13,6 +13,7 @@ import { execFileSync } from 'child_process';
 import { createHash } from 'crypto';
 import fs from 'fs/promises';
 import path from 'path';
+import { shortPath } from './research.js';
 
 const sha256 = (s) => createHash('sha256').update(s).digest('hex');
 
@@ -65,7 +66,7 @@ export async function buildProvenance({ root, rawDir, outputs = [], method = {},
 		const s = (sent[r.model] ??= {});
 		for (const k of SAMPLING) if (k in body) (s[k] ??= []).includes(body[k]) || s[k].push(body[k]);
 		exchanges.push({
-			file: path.relative(root, f),
+			file: shortPath(f, root),
 			sha256: sha256(text),
 			request_sha256: sha256(JSON.stringify(r.request)),
 			model: r.model,
@@ -93,7 +94,7 @@ export async function buildProvenance({ root, rawDir, outputs = [], method = {},
 		system_prompts: systemPrompts,
 		exchanges,
 		outputs: await Promise.all(
-			outputs.map(async (f) => ({ file: path.relative(root, f), sha256: sha256(await fs.readFile(f, 'utf8')) }))
+			outputs.map(async (f) => ({ file: shortPath(f, root), sha256: sha256(await fs.readFile(f, 'utf8')) }))
 		)
 	};
 }

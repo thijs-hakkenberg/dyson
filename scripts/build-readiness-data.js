@@ -25,6 +25,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import yaml from 'js-yaml';
 import { lastYaml } from './lib/yaml-block.js';
+import { at } from './lib/research.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const TRL = 'reconciliation/phase-0/trl';
@@ -61,7 +62,7 @@ const PLACEMENT = {
 	T26: ['governance-integration', ['bom-0-7']]
 };
 
-const read = (p) => fs.readFile(path.join(ROOT, p), 'utf8');
+const read = (p) => fs.readFile(at(p), 'utf8');
 const readYaml = async (p) => yaml.load(await read(p));
 const uniq = (xs) => [...new Set(xs.filter(Boolean))];
 const range = (xs) => (xs.length ? { min: Math.min(...xs), max: Math.max(...xs) } : null);

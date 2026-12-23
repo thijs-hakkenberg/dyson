@@ -42,6 +42,7 @@ import { MODELS, PANELS, archiveRaw, familyOf, handleInfoFlags, panelArgs, query
 import { SCAFFOLD, loadFramework } from './lib/critique.js';
 import { buildProvenance } from './lib/provenance.js';
 import { lastYaml } from './lib/yaml-block.js';
+import { at } from './lib/research.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -51,7 +52,7 @@ const PROJECT_ROOT = path.resolve(__dirname, '..');
 // so existing discussions continue with the models that started them.
 let DISCUSSION_MODELS = [...PANELS.feb];
 let SYNTHESIZER = 'claude-opus-4-6';
-let RAW_DIR = path.join(PROJECT_ROOT, 'data/raw-exchanges/discussions');
+let RAW_DIR;
 
 /** Set the panel (used by main() and by tests). */
 export function setPanel(models) {
@@ -916,7 +917,7 @@ async function main() {
 	DISCUSSION_MODELS = await resolvePanel(flags);
 	const synth = args.find((a) => a.startsWith('--synthesizer='))?.split('=')[1];
 	SYNTHESIZER = synth ? (await resolvePanel({ models: synth }))[0] : DISCUSSION_MODELS.find((m) => MODELS[m].family === 'claude') ?? DISCUSSION_MODELS[0];
-	RAW_DIR = path.join(PROJECT_ROOT, 'data/raw-exchanges/discussions', questionSlug);
+	RAW_DIR = at(`data/raw-exchanges/discussions/${questionSlug}`);
 	console.log(`Panel: ${DISCUSSION_MODELS.map((m) => MODELS[m].name).join(', ')} · synthesizer: ${MODELS[SYNTHESIZER].name}`);
 
 	console.log('='.repeat(60));

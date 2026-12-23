@@ -1,0 +1,31 @@
+#!/bin/bash
+# Pre-commit hook for Project Dyson. Install: cp scripts/hooks/pre-commit "$(git rev-parse --git-common-dir)/hooks/"
+# TypeScript tests here; fast Python tests wherever the research code is: this checkout on branches from
+# before December 2026, the dyson-research repository after that.
+set -e
+TOP=$(git rev-parse --show-toplevel); MAIN=$(cd "$(git rev-parse --git-common-dir)/.." && pwd)
+# Git sets these for the hook; they would point git calls in the tests at the wrong repository
+unset GIT_DIR GIT_INDEX_FILE GIT_WORK_TREE
+
+echo "Running pre-commit checks..."
+if ! npm run test:run; then
+    echo "❌ TypeScript tests failed. Commit blocked."
+    echo "Fix the failing tests or use 'git commit --no-verify' to skip this check."
+    exit 1
+fi
+
+if [ -d "$TOP/publications/scripts/tests" ]; then CODE="$TOP/publications/scripts"
+else CODE="${DYSON_RESEARCH_DIR:-$MAIN/../dyson-research}/publications/scripts"; fi
+PY=""
+for v in "$CODE/.venv" "$MAIN/publications/scripts/.venv"; do [ -x "$v/bin/python" ] && PY="$v/bin/python" && break; done
+if [ -d "$CODE/tests" ] && [ -n "$PY" ]; then
+    echo "Running Python tests (fast) in $CODE"
+    if ! (cd "$CODE" && "$PY" -m pytest -m "not slow" --tb=short -q -x -n auto); then
+        echo "❌ Python tests failed. Commit blocked."
+        echo "Fix the failing tests or use 'git commit --no-verify' to skip this check."
+        exit 1
+    fi
+else
+    echo "⚠️  Skipping Python tests: no research code or no virtual environment for it"
+fi
+echo "✅ All pre-commit checks passed!"

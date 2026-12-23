@@ -1,12 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import { audit, load } from '../../../../scripts/pm-status.js';
+import { hasResearch } from '../../../../scripts/lib/research.js';
 
-const d = load();
+// The register is in the dyson-research repository; skipped without a checkout
+const d = hasResearch() ? load() : ({ actions: [], findings: [] } as unknown as ReturnType<typeof load>);
 const base = { id: 'A-900', title: 'x', sources: ['CI-01'], route: 'edit', state: 'todo', next: 'y', updated: '2026-12-23' };
 const errorsWith = (extra: object, change: object = {}) =>
 	audit({ ...d, actions: [...d.actions, { ...base, ...extra }], ...change }, new Date('2026-12-24')).errors.filter((e: string) => e.includes('A-900'));
 
-describe('project status audit', () => {
+describe.skipIf(!hasResearch())('project status audit', () => {
 	it('finds the sources it needs', () => {
 		expect(d.questions.length).toBeGreaterThan(180);
 		expect(d.issues.length).toBeGreaterThan(40);

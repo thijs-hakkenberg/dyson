@@ -48,6 +48,7 @@ import { fileURLToPath } from 'url';
 import yaml from 'js-yaml';
 import { divergentViewsYaml, parseDivergentViews } from './lib/divergent-views.js';
 import { MODELS, PANELS, archiveRaw, familyOf, handleInfoFlags, panelArgs, queryModel, registerEndpoint, resolvePanel } from './lib/llm.js';
+import { at } from './lib/research.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -58,7 +59,7 @@ const PROJECT_ROOT = path.resolve(__dirname, '..');
 let DEFAULT_SPEC_MODELS = [...PANELS.feb];
 let SYNTHESIZER = 'claude-opus-4-6';
 const DRY_RUN = process.argv.includes('--dry-run');
-const DRY_RUN_DIR = (phaseId) => path.join(PROJECT_ROOT, 'reconciliation', phaseId, 'bom-specs', 'prompts');
+const DRY_RUN_DIR = (phaseId) => at(`reconciliation/${phaseId}/bom-specs/prompts`);
 
 /** --dry-run: write a prompt where it can be read (git-ignored) instead of calling a model. */
 async function writeDryRunPrompt(phaseId, name, prompt) {
@@ -66,7 +67,7 @@ async function writeDryRunPrompt(phaseId, name, prompt) {
   await fs.writeFile(path.join(DRY_RUN_DIR(phaseId), name), prompt, 'utf-8');
   console.log(`    dry run: ${path.relative(PROJECT_ROOT, path.join(DRY_RUN_DIR(phaseId), name))} (~${Math.round(prompt.length / 4)} tokens)`);
 }
-const RAW_DIR = path.join(PROJECT_ROOT, 'data/raw-exchanges/bom-specs');
+const RAW_DIR = at('data/raw-exchanges/bom-specs');
 
 // All Claude models (for generating 4.6 alongside existing 4.5)
 const CLAUDE_MODELS = ['claude-opus-4-5', 'claude-opus-4-6'];
@@ -74,7 +75,7 @@ const CLAUDE_MODELS = ['claude-opus-4-5', 'claude-opus-4-6'];
 // Phase 0 items follow the accepted post-re-assessment structure (owner decision 2026-10-20):
 // reconciliation/phase-0/bom-structure.yaml. Numbers are left to the models.
 const PHASE_0_STRUCTURE = yaml.load(
-  await fs.readFile(path.join(PROJECT_ROOT, 'reconciliation/phase-0/bom-structure.yaml'), 'utf-8')
+  await fs.readFile(at('reconciliation/phase-0/bom-structure.yaml'), 'utf-8')
 );
 const PHASE_0_BOM_ITEMS = PHASE_0_STRUCTURE.items.map(({ bomId, slug, name, category }) => ({ bomId, slug, name, category }));
 
@@ -233,7 +234,7 @@ async function phase0Context(item, { brief = false } = {}) {
   let recon = '';
   if (!brief) {
     recon = await fs
-      .readFile(path.join(PROJECT_ROOT, `reconciliation/phase-0/round-2/reconciliation/${item.bomId}.md`), 'utf-8')
+      .readFile(at(`reconciliation/phase-0/round-2/reconciliation/${item.bomId}.md`), 'utf-8')
       .then((t) => t.replace(/^---[\s\S]*?---\n*/, ''))
       .catch(() => '');
   }

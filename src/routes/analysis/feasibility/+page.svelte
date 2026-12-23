@@ -456,7 +456,7 @@
 				</table>
 				<p class="text-xs text-star-faint mt-4">
 					Sources: <code>reconciliation/phase-0/decisions.md</code>, the
-					<a href="https://github.com/thijs-hakkenberg/dyson/blob/main/reconciliation/phase-0/open-questions.md" class="text-cosmic-cyan hover:underline">open-question register</a>,
+					<a href="https://github.com/thijs-hakkenberg/dyson-research/blob/main/reconciliation/phase-0/open-questions.md" class="text-cosmic-cyan hover:underline">open-question register</a>,
 					and the TRL re-baseline ({assessed}).
 					{#if slugs.get('rq-0-62')}See also <a href="/questions/{slugs.get('rq-0-62')}" class="text-cosmic-cyan hover:underline">rq-0-62</a> ({rq('rq-0-62')?.title}).{/if}
 				</p>

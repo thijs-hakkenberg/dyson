@@ -8,9 +8,10 @@
 import { writeFileSync, readFileSync, existsSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
+import { RESEARCH_DIR } from './lib/research.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const OUTPUT_DIR = join(__dirname, '../static/content/llm-opinions');
+const OUTPUT_DIR = join(RESEARCH_DIR, 'research/early-model-opinions');
 
 // Configuration
 const DATABRICKS_TOKEN = process.env.DATABRICKS_TOKEN;

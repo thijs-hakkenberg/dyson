@@ -2,25 +2,23 @@
 import { describe, expect, it } from 'vitest';
 import yaml from 'js-yaml';
 import { spawnSync } from 'child_process';
-import { existsSync } from 'fs';
+import { existsSync, readFileSync } from 'fs';
+import { at, hasResearch } from '../../../../scripts/lib/research.js';
 import { PHASE_0_BOM, PHASE_0_TOTALS, moneyRange, phase0BomItems } from '../phase-0-bom';
 import { PHASE_0_BOM_ITEMS, BOM_ITEM_SLUGS } from '../bom/bom-data';
 import { PHASES } from '../content';
 
-const STRUCTURE = Object.values(
-	import.meta.glob('/reconciliation/phase-0/bom-structure.yaml', { query: '?raw', import: 'default', eager: true })
-)[0] as string;
 
 describe('Phase 0 BOM (regenerated consensus)', () => {
-	const structure = yaml.load(STRUCTURE) as { items: { bomId: string; slug: string }[] };
-
-	it('the generated BOM data is up to date with the reconciliation files', () => {
+	// The sources are in the dyson-research repository; without a checkout these two are skipped
+	it.skipIf(!hasResearch())('the generated BOM data is up to date with the reconciliation files', () => {
 		const r = spawnSync(process.execPath, ['scripts/build-bom-data.js', '--check'], { encoding: 'utf8' });
 		expect(r.stderr).toBe('');
 		expect(r.status).toBe(0);
 	});
 
-	it('follows the accepted structure, in order, with stable ids and slugs', () => {
+	it.skipIf(!hasResearch())('follows the accepted structure, in order, with stable ids and slugs', () => {
+		const structure = yaml.load(readFileSync(at('reconciliation/phase-0/bom-structure.yaml'), 'utf8')) as { items: { bomId: string; slug: string }[] };
 		expect(PHASE_0_BOM.items.map((i) => [i.bomId, i.slug])).toEqual(structure.items.map((s) => [s.bomId, s.slug]));
 		for (const s of structure.items) expect(BOM_ITEM_SLUGS[s.bomId]).toBe(s.slug);
 	});

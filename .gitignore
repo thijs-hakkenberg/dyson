@@ -36,6 +36,7 @@ texput.log
 # Python coverage
 .coverage
 
+# Left behind in older checkouts when research moved to dyson-research (2026-12)
 # Research PDFs (large binary files)
 research/*.pdf
 

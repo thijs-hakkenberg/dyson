@@ -33,6 +33,7 @@ import { fileURLToPath } from 'url';
 import yaml from 'js-yaml';
 import { MODELS, archiveRaw, handleInfoFlags, panelArgs, queryModel, resolvePanel } from './lib/llm.js';
 import { lastYaml } from './lib/yaml-block.js';
+import { at } from './lib/research.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -46,7 +47,7 @@ const SYSTEM = [
 ].join(' ');
 
 // ── IO helpers ─────────────────────────────────────────────────────────────
-const read = (p) => fs.readFile(path.join(ROOT, p), 'utf8').catch(() => null);
+const read = (p) => fs.readFile(at(p), 'utf8').catch(() => null);
 const strip = (s) => s?.replace(/^---[\s\S]*?---\n/, '') ?? '';
 
 /** Markdown bullet list; throws on non-strings so a mis-parsed YAML item never reaches a prompt as [object Object]. */
@@ -393,7 +394,7 @@ async function main() {
 	const step = get('step');
 	if (!['inventory', 'assess', 'gates'].includes(step)) throw new Error('--step=inventory|assess|gates is required');
 	const round = Number(get('round', '1'));
-	const trlDir = path.join(ROOT, `reconciliation/${phaseId}/trl`);
+	const trlDir = at(`reconciliation/${phaseId}/trl`);
 	const base = path.join(trlDir, `round-${round}`);
 	const B = yaml.load(await read(`reconciliation/${phaseId}/trl/brief.yaml`));
 	const force = argv.includes('--force');

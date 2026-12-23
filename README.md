@@ -36,6 +36,10 @@ project_dyson/
 └── terraform/              # Cloudflare deployment config
 ```
 
+## Research
+
+Papers, simulation code, data, model rounds, plan and roadmap are in [dyson-research](https://github.com/thijs-hakkenberg/dyson-research). Clone it next to this repository to use the scripts that need it; the site builds without it.
+
 ## BOM Specification Workflow
 
 The project uses a multi-model consensus approach for technical specifications:
