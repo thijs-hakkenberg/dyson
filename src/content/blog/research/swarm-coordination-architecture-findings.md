@@ -17,7 +17,7 @@ relatedPhases:
   - "phase-2"
 ---
 
-> **Correction, 23 December 2026.** The simulator does not reproduce the overhead figures in this post (see [rq-1-24](/questions/swarm-coordination-architecture-scale)). The paper mentioned below was reviewed by AI models only, and its "NS-3 validation" is withdrawn: no simulator output exists.
+> **Correction, 23 December 2026.** The simulator does not reproduce the overhead figures in this post (see [rq-1-24](/questions/swarm-coordination-architecture-scale)). The paper mentioned below was reviewed by AI models only, and the "NS-3 validation" it then had was withdrawn, because no simulator output existed. [Real runs](/blog/swarm-coordination-scaling-paper) followed on 24 December 2026.
 
 # Scaling to a Million Units: Why Hierarchical Coordination Wins
 

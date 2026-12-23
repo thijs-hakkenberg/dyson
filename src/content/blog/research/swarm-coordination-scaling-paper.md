@@ -1,7 +1,7 @@
 ---
 slug: "swarm-coordination-scaling-paper"
 title: "120 Versions, 3 AI Reviewers: Sizing the Coordination Link for 100,000 Spacecraft"
-description: "Our swarm coordination paper derives closed-form design equations for per-cluster TDMA sizing. Two tests -- byte budget and airtime schedulability -- yield a 35 kbps recommended PHY rate. The NS-3 check it cited has been withdrawn: no simulator output exists."
+description: "Our swarm coordination paper derives closed-form design equations for per-cluster TDMA sizing. Two tests -- byte budget and airtime schedulability -- yield a 35 kbps recommended PHY rate. The NS-3 check it first cited did not exist; a real one, run in December 2026, supports 35 kbps but not 30 kbps."
 author: "Thijs Hakkenberg"
 date: "2026-03-07"
 category: "Research"
@@ -18,6 +18,8 @@ relatedPhases:
 ---
 
 > **Correction, 23 December 2026.** The reviews this post describes were written by AI models. No person outside the project has reviewed the paper, and there is no record of a journal submission. The "NS-3 simulation" is not one: the script computes that curve from a formula plus an assumed spread, and no NS-3 output exists. Read the confirmation "within 3-8%" as withdrawn.
+>
+> **Update, 24 December 2026.** We have now run the cluster in ns-3 with real frames. See [the ns-3 section](#ns-3-validation).
 
 # 120 Versions, 3 AI Reviewers: Sizing the Coordination Link for 100,000 Spacecraft
 
@@ -74,13 +76,20 @@ The recommended default is d = 0.10 (reconfiguration campaign). Even at the theo
 
 ## NS-3 Validation
 
-An analytical model is only as trustworthy as its assumptions. To test ours, we implemented an independent packet-level TDMA simulation in NS-3 -- the standard network simulator used in telecommunications research. The NS-3 scenario shares no code with our Python model. It uses NS-3's native PointToPointNetDevice, BurstErrorModel, and FlowMonitor.
+*Rewritten on 24 December 2026. The first version of this section reported results that no simulator had produced.*
 
-Both models agree on the feasibility boundary: 24 kbps is infeasible (>50% deadline miss rate) and 35 kbps is feasible (<1% miss rate). That agreement from two codebases that share no implementation is the main validation outcome.
+We ran one cluster of 100 spacecraft in ns-3, a standard network simulator. Members send real frames over simulated links, with travel time, clock errors, random antenna acquisition and random losses.
 
-Gamma values from NS-3 are systematically 3-8% lower than analytical predictions. We decomposed this discrepancy into three components: a 16-bit framing difference (NS-3 uses 88-bit framing vs. our 104-bit CCSDS model, accounting for 1.8%), stochastic acquisition jitter in NS-3 (1.5-4.2% -- NS-3 draws acquisition time from a log-normal distribution rather than using a fixed 5 ms), and residual scheduling granularity (<1%). Under matched assumptions, the discrepancy narrows to <2%.
+| Question | Result |
+|---|---|
+| Does 24 kbps work? | No. Every cycle misses its 10-second deadline |
+| Does 35 kbps work with one round of retries? | Yes. No miss in 5,000 cycles |
+| Does 30 kbps work with one round of retries? | No. 68% of cycles miss. The earlier paper table said 12% |
+| What is the lowest rate with under 1% misses? | 33 kbps, with one round of retries |
+| Do two rounds of retries fit at 35 kbps? | No. 8.9% of cycles miss |
+| Is slot efficiency as the formula says? | Within 0.1-1.4%. The earlier "3-8% lower" is withdrawn |
 
-The NS-3 scenario itself uses idealized assumptions (star topology, no Doppler, no orbital dynamics). It validates the MAC-level timing accounting, not the full physical environment. Flight-hardware validation remains future work.
+This checks our arithmetic. It does not check our inputs: acquisition time, guard time and link losses are still assumptions until someone measures them on hardware.
 
 ## What Changed From the Preliminary Results
 
@@ -92,7 +101,7 @@ The [earlier blog post](/blog/swarm-coordination-architecture-findings) reported
 | TDMA analysis | None | Slot-level with gamma, superframe timing, ARQ |
 | Command traffic | Fixed | Campaign duty factor d parameterizes mission phases |
 | Coordinator bottleneck | Not identified | 20.2 kbps info-rate; 35 kbps recommended PHY |
-| Validation | DES self-consistency | Independent NS-3 packet-level simulation |
+| Validation | DES self-consistency | None beyond that; ns-3 runs were added in version DR |
 | Overhead number | "2-8%" | 5.6% architecture-specific; 20.5% baseline telemetry |
 | Channel model | None | Gilbert-Elliott with ARQ; inter-cycle recovery |
 
@@ -120,9 +129,9 @@ At 5.6%, the hierarchical coordination architecture adds modest overhead. Comman
 
 The simulation code (Python, MIT license) is open source:
 - `packet_level_tdma.py` -- TDMA slot-level model with gamma decomposition
-- `generate_ns3_validation_fig.py` -- NS-3 comparison figures
+- `run_ns3_tdma_study.py` and `analyse_ns3_tdma_study.py` -- ns-3 runs and comparison
 
-The NS-3 scenario is in `publications/ns3-validation/`. All results use deterministic seeds for reproducibility.
+The ns-3 scenario is in `publications/ns3-validation/packet-level/` of the [dyson-research repository](https://github.com/thijs-hakkenberg/dyson-research). All results use deterministic seeds for reproducibility.
 
 ---
 

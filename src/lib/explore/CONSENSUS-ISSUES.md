@@ -137,7 +137,7 @@ flip means no aggregate can be computed.
 
 ## Missing data
 
-### CI-12 · Missing `divergent-views.yaml` · open
+### CI-12 · Missing `divergent-views.yaml` · resolved
 No structured divergent views for: `phase-3a/computational-substrate-tiles`,
 `phase-3a/inter-layer-power-distribution-network`,
 `phase-3a/shell-construction-maintenance-swarm`,
@@ -146,6 +146,11 @@ No structured divergent views for: `phase-3a/computational-substrate-tiles`,
 **Update 2026-12-23.** All four consensus documents have a "Divergent Views" section that
 `scripts/lib/divergent-views.js` parses (six topics each), so `query-bom-specs.js --divergent-only`
 can make the missing files without a model.
+
+**Resolved 2026-12-24.** The four files exist, made from the consensus texts with the owner's go-ahead. The parser
+first credited "Gemini wants X; GPT wants Y" to Gemini alone and read "no Claude specification was provided" as a
+view of Claude; both are fixed. There is no Claude view for three of the four items' topics because no Claude
+specification went into those syntheses.
 
 ### CI-13 · Items without power/throughput figures · open
 No consensus power or rate figure for: swarm control (`bom-1-7`), maintenance drones (`bom-2-2`), optical backbone

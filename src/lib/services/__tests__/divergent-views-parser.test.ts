@@ -25,6 +25,24 @@ describe('parseDivergentViews', () => {
 		expect(t.positions[0].statement).toBe('Claude recommends a $9.3B P50 at C3 −0.7. It covers propellant.');
 	});
 
+	it('credits each model when a semicolon joins their views, and drops remarks about missing specs', () => {
+		const md = `## Divergent Views
+
+- **Topology:** Gemini uses direct beams; accepts large optics; GPT prefers relays. (Note: Claude's specification was not provided for this synthesis.)
+- **Tile area:** Gemini wants 16.2 m²; GPT wants 10 m². No third model (Claude) specification was provided for arbitration, leaving 10–16 m².
+`;
+		expect(parseDivergentViews(md).map((t) => t.positions)).toEqual([
+			[
+				{ statement: 'Gemini uses direct beams; accepts large optics', models: ['Gemini'] },
+				{ statement: 'GPT prefers relays.', models: ['GPT'] }
+			],
+			[
+				{ statement: 'Gemini wants 16.2 m²', models: ['Gemini'] },
+				{ statement: 'GPT wants 10 m².', models: ['GPT'] }
+			]
+		]);
+	});
+
 	it('reads the nested and heading-only forms, and continues deeper lines', () => {
 		const md = `## Divergent Views
 

@@ -1,0 +1,62 @@
+# Divergent Views for computational-substrate-tiles
+# Auto-generated from consensus document
+
+bomId: "bom-3a-1"
+itemSlug: "computational-substrate-tiles"
+generated: "2026-02-07"
+
+topics:
+  - id: "tile-area-form-factor"
+    topic: "Tile Area / Form Factor"
+    positions:
+      - statement: "Gemini specifies a ~16.2 m² hexagon (2.5 m side length) as the single standard"
+        models:
+          - "Gemini"
+      - statement: "GPT proposes a family approach with a 10 m² baseline (CST-10) and a 50 m² scaling option (CST-50), arguing that lifecycle economics and deployment logistics should determine optimal size."
+        models:
+          - "GPT"
+  - id: "tile-mass-mid-layer-baseline"
+    topic: "Tile Mass (Mid-Layer Baseline)"
+    positions:
+      - statement: "Gemini specifies 45 kg for its ~16 m² tile (~2.8 kg/m²)"
+        models:
+          - "Gemini"
+      - statement: "GPT specifies 35 kg for its 10 m² tile (~3.5 kg/m²), reflecting different assumptions about structural mass fraction and compute cartridge density. The areal density disagreement (2.8 vs. 3.5 kg/m²) implies different structural and packaging philosophies."
+        models:
+          - "GPT"
+  - id: "compute-performance-per-tile-mid-layer"
+    topic: "Compute Performance per Tile (Mid-Layer)"
+    positions:
+      - statement: "Gemini specifies 25 PFLOPS FP16 for a ~16 m² tile at ~4.5 kW input"
+        models:
+          - "Gemini"
+      - statement: "GPT specifies 60 PFLOPS FP16-equivalent for a 10 m² tile at ~14.4 kW input. This divergence stems from different assumptions about incident flux density (Gemini: 280 W/m² GPT: 8 kW/m²), TPV efficiency targets (Gemini: 45% monochromatic GPT: 18% broadband system), and resulting available electrical power. GPT's higher flux assumption implies a tighter inner-shell spacing or hotter Layer 1 radiators."
+        models:
+          - "GPT"
+  - id: "modularity-philosophy-cartridge-vs-monolithic"
+    topic: "Modularity Philosophy (Cartridge vs. Monolithic)"
+    positions:
+      - statement: "GPT strongly advocates a replaceable \"Compute Cartridge\" model bonded to a standardized Thermal Backbone Plane, enabling in-situ technology upgrades and robotic swap-outs."
+        models:
+          - "GPT"
+      - statement: "Gemini designs the tile as a monolithic sandwich structure with integrated 3D-stacked logic, treating the entire tile as the replaceable unit. This is a fundamental architectural divergence affecting maintenance strategy, manufacturing complexity, and upgrade cadence."
+        models:
+          - "Gemini"
+  - id: "cold-layer-power-strategy"
+    topic: "Cold-Layer Power Strategy"
+    positions:
+      - statement: "Gemini assumes HgCdTe TPV harvesting of far-IR radiation is viable for Class III tiles"
+        models:
+          - "Gemini"
+      - statement: "GPT explicitly flags that TPV at low source temperatures (<120 K) is impractical and recommends a hybrid approach combining trickle TPV with beamed power delivery (from BOM-3-7). GPT assigns this a TRL of 2–4 and considers it a major program risk, while Gemini lists it as a baseline technology without flagging feasibility concerns."
+        models:
+          - "GPT"
+  - id: "reversible-logic-dependency"
+    topic: "Reversible Logic Dependency"
+    positions:
+      - statement: "Gemini makes adiabatic/reversible CMOS the baseline compute architecture for the mid-layer tile (citing the Landauer limit as the driving rationale), with standard CMOS reserved only for the control plane."
+        models:
+          - "Gemini"
+      - statement: "GPT treats reversible logic as an aspirational upgrade path (TRL 2–3) and explicitly recommends that the IOC tile must function with conventional ASIC accelerators, with the cartridge modularity enabling a later transition. This represents a significant difference in technology risk posture."
+        models:
+          - "GPT"
