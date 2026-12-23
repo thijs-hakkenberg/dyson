@@ -48,6 +48,45 @@ Consensus "1.5–3 PW across the full constellation"; Claude's spec is quoted as
 500 plants). The stated consensus range doesn't contain the Claude figure.
 *Explorer:* base 1.5–3 PW / 500 plants, max = Gemini.
 
+## Found while making the Phase 3 concept films (2026-12-23)
+
+Arithmetic: `node film/concept-check.mjs`.
+
+### CI-54 · No shell temperature in the specification is possible at its distance — `phase-3a` · open
+Extends CI-03. Five black shells at 0.5, 1, 2.5, 8 and 25 AU settle at about 594, 410, 255, 143
+and 79 K. The specified 800–1200 K needs 0.11–0.24 AU; 40–80 K needs 24–97 AU; 10–20 K needs
+390–1,550 AU. Shifting the list by one row does not repair it.
+*Film:* shows the calculated temperatures.
+
+### CI-55 · The tile count covers one part in four billion of shell 1 — `bom-3a-1`, `bom-3a-2` · open
+10¹² tiles of 16.2 m² against a sphere at 0.5 AU. Covering it takes 32 further doublings and, at
+the tile's mass per area, 1.7×10²³ kg: half of Mercury. Shells 2 to 5 would take about 0.1, 0.7, 7
+and 73 Earth masses. Either the brain is a sparse swarm or the parts list is a first batch.
+*Film:* says so on screen.
+
+### CI-56 · Shell 2 at 1 AU sits on Earth's orbit — `phase-3a` · open
+Closed shells at 0.5 AU and 1 AU also end daylight on Earth. No specification mentions it.
+*Film:* listed as an open question.
+
+### CI-57 · Jet thrust assumes all lifted gas is exhaust — `bom-3b-2`, `bom-3b-5` · open
+3×10¹⁸ N is 10¹² kg/s at 0.01 c. The design returns the hydrogen and expels only helium, a quarter
+of the mass: about 7.5×10¹⁷ N, close to the most a half-Sun mirror could give (6.4×10¹⁷ N). By the
+Gliese 710 flyby in 1.3 million years the Sun would have moved about 2,100 AU instead of 8,500 AU.
+*Film:* uses the specified thrust and states this in the footnote.
+
+### CI-58 · The mirrors are too heavy to hover — `bom-3b-1` · open
+A perfect flat reflector hovers against solar gravity only below 1.53 g/m², at any distance. The
+specifications give 0.5–5 and 6 g/m². Heavier mirrors have to orbit, so they cannot hold a cap.
+*Film:* 1.5 g/m².
+
+### CI-59 · The explorer had mirror and jet pushing against each other — `bom-3b-1`, `bom-3b-2` · resolved
+Both sat north of the Sun. The mirror sends light south and pushes the Sun north; a jet leaving
+northward pushes it south. *Explorer:* the engine now sits south of the Sun and fires south.
+
+### CI-60 · Literature note on Caplan gives an acceleration 2,000× too high — `phase-3b` · open
+`stellar-engines-caplan-2019.md` pairs 10¹⁸ N with 10⁻⁹ m/s² (see CI-01); it is 5×10⁻¹³ m/s². Its
+values have not been checked against the paper itself.
+
 ## BOM ↔ consensus mismatches (quantity / sizing)
 
 ### CI-06 · Jet engine module count — `bom-3b-2` · open
