@@ -297,3 +297,33 @@ and an import ratio of 0.66 at P50, failing the ≤0.50 limit in 97% of draws. I
 3,000–3,500 s, the bom-0-16 trade range, brings it to about 0.48.
 
 **Update 2026-11-12 (second pass, rq-0-61).** With the optimised legs of rq-0-52 and a lunar flyby at each end, propellant falls to about 420 t/yr and the import ratio to 0.41–0.43 inside the 5 km/s leg cap, so the ≤0.50 limit is met. Without flybys it is 0.58. The specs do not plan on lunar flybys and the flyby gain is unsourced. Still open.
+
+## Found while making the film (2026-12-23)
+
+Arithmetic in `film/phasing-check.mjs`; summary in `film/PHASING.md`.
+
+### CI-32 · Phase 2 gross output is about twice what its inputs give — `bom-2-1` · open
+rq-2-20 and `content.ts` give ~9.5 TW gross for 100,000 units of 50,000 m² at 0.7 AU and 35%.
+Those inputs give 48.6 MW per unit and **4.9 TW**; 9.5 TW would need 68% efficiency. The 1 TW
+delivered still fits the stated 15–30% end-to-end range (it needs 20.6%). The other two rows of
+the rq-2-20 table do not match 35% either (Conservative implies 25%, Aggressive 50%).
+*Film:* uses 4.9 TW gross and 1 TW delivered.
+
+### CI-33 · No BOM item for the link to Earth — `phase-2` · open
+Phase 2 promises 1 TW to Earth, but no item covers relay stations or ground receivers. rq-2-20
+prices ~1,000 receivers at $2–5T, 5–13× the whole Phase 2 BOM ($0.375T). The specs that put
+microwave arrays on each collector do not close at 0.7 AU: 5.8 GHz over 0.3–1.7 AU needs
+apertures of ~75–180 km at both ends. *Film:* optical to a relay, microwave to the ground, with
+the relay labelled "not yet in the parts list".
+
+### CI-34 · Earth delivery is in Phase 2 or in Phase 3+ — rq-1-11, rq-2-20 · open
+rq-1-11 concludes Earth delivery is "Phase 3+", at ~10,000+ units. rq-2-20 and the Phase 2
+objectives put 100 GW at ~10,000 units and 1 TW at 100,000, both inside Phase 2. The unit counts
+agree; the phase labels do not. *Film:* follows rq-2-20.
+
+### CI-35 · Phase 1 waits for all of Phase 0 without needing its product — `phase-1` · open
+`content.ts` makes Phase 1 depend on Phase 0, so the timeline starts it when 0B ends. The
+assembly-node consensus uses Earth-made feedstock in Phase 1, the first 1,000–2,000 collectors are
+Earth-made, and 0B is a gated option producing Fe-Ni only (D-01). An overlap looks possible; how
+much, and what Phase 1 does need from 0A, is an open question. *Explorer and film:* keep the
+sequential nominal dates.
