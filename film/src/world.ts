@@ -8,6 +8,7 @@ import { asteroidScene } from './asteroid';
 import { foundryScene } from './foundry';
 import { Kit, M, skin } from '$explore/scene/models/kit';
 import { moonScene } from './moon';
+import { relayReceiver, relayTransmitter } from '$explore/scene/models/designs';
 import { nodeScene } from './node';
 import type { Glow, Stage } from './stage';
 import { NOISE, earthMaterial, haloMaterial, orbitJS, pointMaterial, skyMaterial, swarmMaterial } from './shaders';
@@ -132,7 +133,7 @@ float fr=.06+.94*pow(1.-max(dot(-v,n),0.),4.);if(fract(52.9829189*fract(dot(gl_F
 	local(wrap(person(1.2, '#9a6428', '#1c1512')), 0.03, 0.01, -0.27, 100 + S.LATE);
 
 	// ── 2030: the pad ──
-	const ship = rocket(); ship.quaternion.copy(siteQ); place(ship, S.rocketPos, -1, 30);
+	const ship = rocket(); place(ship, S.rocketPos, -1, 30); const zAxis = new T.Vector3(0, 0, 1), tiltQ = new T.Quaternion();
 	const base = local(tower(), S.PAD_W - 17, S.PLAIN, S.PAD_S, -1, 40); void base;
 	const smoke = new Particles(900, false), fire = new Particles(400, true);
 	smoke.pts.quaternion.copy(siteQ); fire.pts.quaternion.copy(siteQ);
@@ -202,12 +203,11 @@ c=mix(c,vec3(.30,.16,.13),clamp(1.-exp(-vZ*fogK),0.,.55));gl_FragColor=vec4(c,1.
 float head=clamp(f*1.6-vB.y*.6,0.,1.);float on=step(vB.x,head)*step(.001,head);float p=pow(.5+.5*sin(6.2832*(vB.x*3.-time*.55+vB.y*7.)),10.);gl_FragColor=vec4(vec3(1.,.78,.42)*(.35+p*1.6)*k,on*(.16+.5*p));}` }));
 	beams.frustumCulled = false; beams.renderOrder = 3; scene.add(beams);
 	const down = v3(norm(sub(S.RECT, S.RELAY)));
-	const relay = (() => { // 2 km transmitting disc of tiles facing Earth, on a ring truss
-		const k = new Kit(0.7), tile = skin(new T.MeshStandardMaterial({ color: '#8f98a6', metalness: 0.5, roughness: 0.4, side: T.DoubleSide }), 'panel', 70); k.add(tile, new T.CylinderGeometry(990, 990, 6, 90), [0, 0, 0]); k.ring('steel', 1000, 16, [0, 4, 0], 'y', 140); k.ring('orange', 1000, 17, [0, 4, 0], 'y', 12); k.ring('steel', 560, 9, [0, 14, 0], 'y', 100);
-		for (let i = 0; i < 12; i++) { const a = (i * Math.PI) / 6, c = Math.cos(a), q = Math.sin(a); k.truss('steel', [c * 60, 24, q * 60], [c * 990, 12, q * 990], 30, 2.2, 60); k.box('lampA', 14, 14, 14, [c * 1012, 12, q * 1012], undefined, 0); }
-		k.cyl('white', 70, 90, [0, 60, 0]); k.cyl('orange', 72, 12, [0, 80, 0]); k.truss('steel', [0, 100, 0], [0, 640, 0], 46, 3, 60); const g = k.build(); g.quaternion.setFromUnitVectors(new T.Vector3(0, -1, 0), down); return place(g, S.RELAY, 100 + S.LATE); })(); void relay;
-	const catcher = (() => { const k = new Kit(0.7); k.add('pvBig', new T.CylinderGeometry(350, 350, 5, 6)); k.ring('steel', 352, 7, [0, 0, 0], 'y', 6 / 0.7); for (let i = 0; i < 6; i++) { const a = (i * Math.PI) / 3; k.rod('steel', [0, -60, 0], [Math.sin(a) * 340, -4, Math.cos(a) * 340], 4, 6); } k.cyl('white', 40, 60, [0, -40, 0]); const g = k.build(); g.quaternion.copy(new T.Quaternion().setFromUnitVectors(new T.Vector3(0, 1, 0), v3(S.toSun))); return place(g, add(S.RELAY, mul([down.x, down.y, down.z], -900)), 100 + S.LATE); })(); void catcher;
-	const cone = new T.Mesh(new T.CylinderGeometry(1000, 1130, 1, 96, 1, true), new T.ShaderMaterial({ uniforms: { k: { value: 0 }, eye: { value: new T.Vector3() }, time: { value: 0 } }, transparent: true, depthWrite: false, side: T.DoubleSide, blending: T.AdditiveBlending,
+	// the relay: a 6.5 km sheet of laser cells faces the swarm, ten 1 km discs on a turning joint face Earth
+	const Y1 = new T.Vector3(0, 1, 0), JOINT = 420, sunDir = v3(S.toSun), rx = relayReceiver(true), tx = relayTransmitter(true);
+	rx.quaternion.setFromUnitVectors(Y1, sunDir); tx.quaternion.setFromUnitVectors(Y1, down.clone().negate());
+	place(rx, S.RELAY, 100 + S.LATE); place(tx, add(S.RELAY, mul([sunDir.x, sunDir.y, sunDir.z], -JOINT)), 100 + S.LATE);
+	const cone = new T.Mesh(new T.CylinderGeometry(2200, 1130, 1, 96, 1, true), new T.ShaderMaterial({ uniforms: { k: { value: 0 }, eye: { value: new T.Vector3() }, time: { value: 0 } }, transparent: true, depthWrite: false, side: T.DoubleSide, blending: T.AdditiveBlending,
 		vertexShader: `#include <common>\n#include <logdepthbuf_pars_vertex>\nvarying vec3 vN,vP;varying float vY;void main(){vY=position.y;vN=normalize(mat3(modelMatrix)*vec3(normal.x,0.,normal.z));vec4 w=modelMatrix*vec4(position,1.);vP=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;\n#include <logdepthbuf_vertex>\n}`,
 		fragmentShader: `#include <common>\n#include <logdepthbuf_pars_fragment>\nuniform float k;varying vec3 vN,vP;varying float vY;void main(){
 #include <logdepthbuf_fragment>
@@ -253,18 +253,19 @@ float a=abs(dot(normalize(vN),normalize(vP)));gl_FragColor=vec4(vec3(.42,.72,1.)
 		const px = pxPerRad;
 		for (const p of [smoke, fire, lamps, slugs]) (p.pts.material as T.ShaderMaterial).uniforms.px.value = px;
 		if (t < 30) {
+			ship.quaternion.copy(siteQ).multiply(tiltQ.setFromAxisAngle(zAxis, -S.rocketTilt(t)));
 			const r = rng(99), ign = 8.6; smoke.begin(); fire.begin();
 			for (let i = 0; i < 760; i++) {
 				const tb = ign + i * 0.014, age = t - tb, a = r() * 6.283, k = r(), q = r(); if (age <= 0) continue;
 				const h0 = S.rocketAlt(tb), low = h0 < 160, p = sub(S.rocketPos(tb), S.SITE), lx = dot(p, S.WEST), ly = dot(p, S.N), lz = dot(p, S.SOUTH);
 				const sp2 = low ? (55 + 200 * k) * (1 - Math.exp(-age * 0.45)) * 1.6 : 9 * age * k + h0 * 0.0012, s = low ? 34 + 60 * (1 - Math.exp(-age * 0.4)) * (0.6 + q) : Math.max(16 + age * 15 + h0 * 0.0025, (S.rocketAlt(tb + 0.014) - h0) * 5);
-				const y = low ? S.PLAIN + 8 + q * 46 * (1 - Math.exp(-age * 0.4)) : ly - 20 - q * 30;
+				const back = low ? 0 : 20 + q * 30, ax = S.rocketAxis(tb), y = low ? S.PLAIN + 8 + q * 46 * (1 - Math.exp(-age * 0.4)) : ly - back * ax[1];
 				const hot = Math.exp(-age * 1.5), al = (low ? 0.34 : 0.28) * smooth(0, 0.3, age) * Math.exp(-age / 9);
-				smoke.put(lx + Math.cos(a) * sp2, y, lz + Math.sin(a) * sp2, s, 0.23 + hot * 1.8, 0.16 + hot * 0.85, 0.17 + hot * 0.3, al);
+				smoke.put(lx - back * ax[0] + Math.cos(a) * sp2, y, lz + Math.sin(a) * sp2, s, 0.23 + hot * 1.8, 0.16 + hot * 0.85, 0.17 + hot * 0.3, al);
 			}
-			const p = sub(S.rocketPos(t), S.SITE), lx = dot(p, S.WEST), ly = dot(p, S.N), lz = dot(p, S.SOUTH), burn = smooth(ign, ign + 0.5, t);
-			if (burn > 0) for (let i = 0; i < 70; i++) { const f2 = i / 70, fl = 0.8 + 0.4 * noise(i, t * 20, 1); fire.put(lx + (r() - 0.5) * 3 * (1 + f2 * 2), ly - 3 - f2 * 150 * fl, lz + (r() - 0.5) * 3 * (1 + f2 * 2), (13 + 26 * f2) * fl, 2.8, 1.55 - f2 * 0.75, 0.7 - f2 * 0.5, 0.42 * burn * (1 - f2)); }
-			if (burn > 0) fire.put(lx, ly - 25, lz, 420, 1.2, 0.5, 0.16, 0.3 * burn);
+			const p = sub(S.rocketPos(t), S.SITE), lx = dot(p, S.WEST), ly = dot(p, S.N), lz = dot(p, S.SOUTH), burn = smooth(ign, ign + 0.5, t), ax = S.rocketAxis(t);
+			if (burn > 0) for (let i = 0; i < 70; i++) { const f2 = i / 70, fl = 0.8 + 0.4 * noise(i, t * 20, 1), e = 3 + f2 * 150 * fl; fire.put(lx - e * ax[0] + (r() - 0.5) * 3 * (1 + f2 * 2), ly - e * ax[1], lz + (r() - 0.5) * 3 * (1 + f2 * 2), (13 + 26 * f2) * fl, 2.8, 1.55 - f2 * 0.75, 0.7 - f2 * 0.5, 0.42 * burn * (1 - f2)); }
+			if (burn > 0) fire.put(lx - 25 * ax[0], ly - 25 * ax[1], lz, 420, 1.2, 0.5, 0.16, 0.3 * burn);
 			for (let i = 0; i < 14; i++) fire.put(S.PAD_W - 60 + (i % 7) * 26, S.PLAIN + 14 + (i > 6 ? 118 : 0), S.PAD_S + (i % 2 ? 34 : -34), i > 6 ? 7 : 15, 1.2, 1, 0.72, i > 6 && i % 3 ? 0 : 0.7 * (1 - smooth(16, 20, t)));
 			smoke.end(); fire.end(); flame.position.copy(rel(add(S.rocketPos(t), mul(S.N, -40)))); flame.intensity = (burn * 2.4e5) / (D * D);
 		} else flame.intensity = 0;
@@ -288,7 +289,7 @@ float a=abs(dot(normalize(vN),normalize(vP)));gl_FragColor=vec4(vec3(.42,.72,1.)
 		const bf = smooth(S.T.beam[0], S.T.beam[1], t); beams.visible = bf > 0 && air < 0.5; cone.visible = t > 106 + S.LATE;
 		if (beams.visible) {
 			const e = rel(S.RELAY);
-			for (let b = 0; b < NB; b++) { const i = b * 611, q = orbitJS([orb[i * 4], orb[i * 4 + 1], orb[i * 4 + 2], orb[i * 4 + 3]], S.swarmClock(t)), p = rel([q[0] * S.AU, q[1] * S.AU, q[2] * S.AU]); for (let s = 0; s < SEG; s++) for (let k = 0; k < 2; k++) { const h = 1 - Math.pow(1 - (s + k) / SEG, 2.2), o = ((b * SEG + s) * 2 + k) * 3; bp[o] = mix(p.x, e.x, h); bp[o + 1] = mix(p.y, e.y, h); bp[o + 2] = mix(p.z, e.z, h); } }
+			for (let b = 0; b < NB; b++) { const i = b * 611, q = orbitJS([orb[i * 4], orb[i * 4 + 1], orb[i * 4 + 2], orb[i * 4 + 3]], S.swarmClock(t)), p = rel([q[0] * S.AU, q[1] * S.AU, q[2] * S.AU]), hr = 2500 * Math.sqrt((b * 0.618) % 1) / D, ha = b * 2.4, ey = e.y + hr * Math.cos(ha), ez = e.z + hr * Math.sin(ha); for (let s = 0; s < SEG; s++) for (let k = 0; k < 2; k++) { const h = 1 - Math.pow(1 - (s + k) / SEG, 2.2), o = ((b * SEG + s) * 2 + k) * 3; bp[o] = mix(p.x, e.x, h); bp[o + 1] = mix(p.y, ey, h); bp[o + 2] = mix(p.z, ez, h); } }
 			beamG.attributes.position.needsUpdate = true; const bu2 = (beams.material as T.ShaderMaterial).uniforms; bu2.f.value = bf; bu2.time.value = t; bu2.k.value = mix(0.22, 0.4, smooth(204, 209, t)) * (1 - air);
 		}
 		if (cone.visible) { cone.position.copy(rel(coneMid)); cone.scale.set(1 / D, coneLen / D, 1 / D); (cone.material as T.ShaderMaterial).uniforms.k.value = 0.13 * smooth(204, 208, t) * mix(1, 0.3, air); }

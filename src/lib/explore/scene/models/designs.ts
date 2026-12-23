@@ -403,15 +403,41 @@ const foundry = () => {
 	g.add(kit((k) => { k.cyl('pv', 2.6, 20.4, [0, -2.4, 67], 'x'); for (const x of [-10.6, 10.6]) k.cyl('steel', 3.3, 0.5, [x, -2.4, 67], 'x'); k.box('pv', 20.5, 0.1, 58, [0, 0, 37], undefined, 0); }));
 	return g;
 };
-const relayStation = () => {
-	const k = new Kit(0.8); // metres
-	sheet(k, 'pvBig', 3250, 30, 6, 0); k.cyl('dark', 140, 80, [0, 40, 0]); hexFrame(k, 'steel', 3250, 14, -26);
-	ringOf(6, (a) => k.truss('steel', polar(3230, a + PI / 6, -26), polar(3230, a + PI / 2, -26), 60, 3, 100));
+/** Upper half of the relay, metres: 6.5 km of laser cells facing +y. `fine` adds the parts a camera can see up close. */
+export const relayReceiver = (fine = false) => {
+	const k = new Kit(0.8), R = 3250;
+	if (!fine) sheet(k, 'pvBig', R, 30, 6, 0);
+	else { // hexagonal tiles, each trimmed a little differently towards the swarm
+		const s = 66, P: number[][] = [[], [], []], q = new T.Quaternion(), e = new T.Euler(), hash = (i: number, j: number) => { const h = Math.sin(i * 127.1 + j * 311.7) * 43758.5453; return h - Math.floor(h); };
+		for (let i = -60; i <= 60; i++) for (let j = -60; j <= 60; j++) { const x = s * 1.5 * i, z = s * Math.sqrt(3) * (j + (i & 1) / 2), a = Math.atan2(z, x), edge = (R * Math.cos(PI / 6)) / Math.cos((((a + PI / 6 + 4 * PI) % (PI / 3)) + PI / 3) % (PI / 3) - PI / 6), r = Math.hypot(x, z); if (r > edge - s || r < 190) continue;
+			q.setFromEuler(e.set((hash(i, j) - 0.5) * 0.05, 0, (hash(j, i) - 0.5) * 0.05)); const v = Array.from({ length: 6 }, (_, n) => new T.Vector3(Math.cos((n * PI) / 3) * s * 0.95, 0, Math.sin((n * PI) / 3) * s * 0.95).applyQuaternion(q).add(new T.Vector3(x, 0, z))), out = P[Math.floor(hash(i + 3, j + 9) * 3)]; for (let n = 1; n < 5; n++) for (const u of [v[0], v[n + 1], v[n]]) out.push(u.x, u.y, u.z); }
+		P.forEach((p, i) => { const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(p, 3)); g.computeVertexNormals(); k.add(new T.MeshStandardMaterial({ color: ['#16224d', '#1a2a5e', '#131c40'][i], metalness: 0.6, roughness: 0.34, side: T.DoubleSide }), g); });
+		for (const f of [0.34, 0.67]) ringOf(6, (a) => k.truss('steel', polar(R * f, a + PI / 6, -40), polar(R * f, a + PI / 2, -40), 44, 2.4, 88));
+		ringOf(6, (a) => { const p = polar(R - 20, a + PI / 6, -20); k.box('white', 90, 60, 90, p, [0, -a, 0]); k.box('lampA', 16, 16, 16, [p[0], 24, p[2]], undefined, 0); k.rod('steel', [0, 620, 0], polar(R - 60, a + PI / 6, 0), 4, 5); k.box('orange', 60, 24, 60, polar(R * 0.67, a + PI / 6, -40), [0, -a, 0]); });
+		k.cyl('white', 40, 640, [0, 320, 0]); k.ring('orange', 44, 8, [0, 600, 0]); k.ball('lampB', 26, [0, 652, 0]); // stay mast with the pilot beacon the collectors aim at
+	}
+	k.cyl('dark', 140, 80, [0, 40, 0]); hexFrame(k, 'steel', R, 14, -26);
+	ringOf(6, (a) => { k.truss('steel', polar(3230, a + PI / 6, -26), polar(3230, a + PI / 2, -26), 60, 3, 100); if (fine) k.truss('steel', polar(120, a + PI / 6, -40), polar(3220, a + PI / 6, -40), 56, 3, 100); });
 	k.add('radBig', new T.CylinderGeometry(1500, 1500, 6, 6), [0, -80, 0]);
-	k.truss('white', [0, -80, 0], [0, -960, 0], 110, 6, 120); k.cyl('white', 170, 220, [0, -640, 0]); k.cyl('orange', 174, 26, [0, -580, 0]);
-	ringOf(10, (a) => { const c = polar(1720, a, -1100); k.cyl('grey', 500, 16, c); k.cyl('copper', 486, 6, [c[0], c[1] - 12, c[2]]); k.ring('orange', 500, 9, c); k.truss('steel', [0, -900, 0], [c[0], c[1] + 10, c[2]], 34, 3, 60); });
+	if (fine) ringOf(6, (a) => { for (let j = 1; j < 8; j++) { const c = polar(180 * j, a, -86), t = polar(1, a + PI / 2), w = 100 * j; k.rod('copper', [c[0] - t[0] * w, c[1], c[2] - t[2] * w], [c[0] + t[0] * w, c[1], c[2] + t[2] * w], 6, 5); } });
+	k.truss('white', [0, -80, 0], [0, -420, 0], 110, 6, 120);
 	return k.build();
 };
+/** Lower half: ten 1 km microwave discs facing -y, hung from the turning joint at the origin. */
+export const relayTransmitter = (fine = false) => {
+	const k = new Kit(0.8);
+	k.ball('grey', 130, [0, 0, 0]); k.ring('orange', 150, 14, [0, 0, 0]); k.truss('white', [0, -90, 0], [0, -540, 0], 110, 6, 120); k.cyl('white', 170, 220, [0, -220, 0]); k.cyl('orange', 174, 26, [0, -160, 0]);
+	if (fine) { ringOf(8, (a) => { k.box('radBig', 420, 5, 150, polar(400, a, -300), [0, -a, 0], 0.5); k.box('white', 70, 90, 70, polar(190, a, -380), [0, -a, 0]); k.box('lampW', 8, 14, 40, polar(232, a, -380), [0, -a, 0], 0); }); for (let i = 0; i < 3; i++) { k.cyl('white', 26, 110, polar(300, i * 2.1, -505), 'y'); k.box('orange', 40, 12, 40, polar(300, i * 2.1, -440)); k.rod('steel', polar(110, i * 2.1, -480), polar(280, i * 2.1, -480), 8); } }
+	ringOf(10, (a) => {
+		const c = polar(1720, a, -680); k.cyl('grey', 500, 16, c); k.cyl('copper', 486, 6, [c[0], c[1] - 12, c[2]]); k.ring('orange', 500, 9, c); k.truss('steel', [0, -480, 0], [c[0], c[1] + 10, c[2]], 34, 3, 60);
+		if (!fine) return;
+		k.truss('steel', polar(1720, a, -660), polar(1720, a + PI / 5, -660), 30, 2.4, 60); for (const f of [0.35, 0.68]) k.ring('steel', 500 * f, 7, [c[0], c[1] + 14, c[2]]); // back frame, gimbal, and the element rows on the face
+		for (let j = 0; j < 8; j++) { const b = (j * PI) / 4; k.rod('steel', [c[0], c[1] + 70, c[2]], [c[0] + Math.cos(b) * 490, c[1] + 10, c[2] + Math.sin(b) * 490], 5, 5); } k.ball('white', 52, [c[0], c[1] + 60, c[2]]); k.ring('steel', 66, 9, [c[0], c[1] + 60, c[2]], 'x');
+		for (let j = -9; j <= 9; j++) { const z = j * 50, w = Math.sqrt(Math.max(0, 470 * 470 - z * z)); k.box(j % 3 ? 'steel' : 'dark', 2 * w, 5, 26, [c[0], c[1] - 17, c[2] + z], undefined, 0); } k.box('lampA', 12, 12, 12, polar(2225, a, -668), undefined, 0);
+	});
+	return k.build();
+};
+const relayStation = () => grp(relayReceiver(), at(relayTransmitter(), [0, -420, 0]));
 const relayDetail = () => kit((k) => {
 	sheet(k, 'pv', 60, 9, 6, 0, 0.05); hexFrame(k, 'steel', 60, 0.5, -1.5);
 	ringOf(6, (a) => { k.truss('steel', polar(60, a + PI / 6, -4), polar(60, a + PI / 2, -4), 3.4, 0.14); k.rod('steel', polar(60, a + PI / 6, -4), [0, -20, 0], 0.3); k.box('orange', 3, 2, 3, polar(61, a + PI / 6, -1)); });
@@ -564,7 +590,7 @@ export const DESIGNS: Record<string, Design> = {
 	'bom-2-1': { size: 277, build: powerCollector, callouts: [['Solar film', [70, 1, 40]], ['Laser emitter sheet, turns to the relay · 120 m on a 50,000 m² unit (rq-2-36)', [-33, -105, 14]], ['Turning joint', [0, -85, 0]], ['Booms', [120, 1, 68]]], detail: { label: 'Hub while the film unrolls', build: hubDetail } },
 	'bom-2-2': { size: 42, build: servicer, callouts: [['Arrays · 8.5 m span', [14, 0.6, 0]], ['Swap-out arms', [4.4, -2, 5.8]], ['Ka-band antenna 0.3 m', [0, 3.4, -1.2]], ['Spare units', [1.9, -1.8, 3.6]]] },
 	'bom-2-3': { size: 213, build: foundry, callouts: [['Solar furnace', [20, 20, -54]], ['Ore intake', [0, 21, -126]], ['Rolling mill', [0, 7, -14]], ['Solar film line', [-13, 8, 36]], ['Collector assembly ring', [0, 16, 80]], ['Radiators', [70, 10, 30]]] },
-	'bom-2-4': { size: 6500, build: relayStation, callouts: [['Light receiver · 6.5 km', [1500, 25, 900]], ['Radiators · ~12 km² with the receiver back', [0, -90, 1290]], ['Microwave transmitters · 10 × 1 km', [1720, -1120, 0]], ['Power conversion', [180, -640, 0]]], detail: { label: 'One receiver tile', build: relayDetail } },
+	'bom-2-4': { size: 6500, build: relayStation, callouts: [['Light receiver · 6.5 km', [1500, 25, 900]], ['Radiators · ~12 km² with the receiver back', [0, -90, 1290]], ['Microwave transmitters · 10 × 1 km', [1720, -1120, 0]], ['Turning joint: cells to the swarm, discs to Earth', [150, -420, 0]], ['Power conversion', [180, -640, 0]]], detail: { label: 'One receiver tile', build: relayDetail } },
 	'bom-2-5': { size: 4000, build: rectenna, callouts: [['Rectenna rows · 4 km across', [0, 40, 0]], ['Substation', [2350, 60, 0]], ['Grid connection', [3000, 90, 0]], ['Safety margin', [-1500, 20, 1750]]], detail: { label: 'Rows on posts, crops below', build: rectennaDetail } },
 	'bom-3a-1': { size: 5.2, build: computeTile, callouts: [['Solar cells on the sunward face', [0.6, 0.2, 0.6]], ['Compute modules below', [1.6, -0.2, 0.6]], ['Radiator fins', [0, -0.6, 1.2]], ['Optical edge links', [2.5, 0, 0]]] },
 	'bom-3a-2': { size: 6, build: opticalRelay, callouts: [['1 m telescope', [0, 0.6, 1.8]], ['Fine-pointing gimbal', [0.8, 0, 0.9]], ['Power wings', [2.2, 0, -0.8]]] },
