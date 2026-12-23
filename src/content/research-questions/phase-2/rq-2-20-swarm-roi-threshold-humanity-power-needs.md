@@ -92,4 +92,4 @@ Each definition implies a different threshold.
 
 ## Results so far
 
-2026-12-23: 100,000 reference collectors make 4.9 TW, not 9.5 (CI-32). At the 11–16% link of rq-2-23 they deliver 0.5–0.8 TW, so Tier 2 (1 TW) needs 130,000–190,000. Tier 1 (100 GW) needs 13,000–19,000 rather than about 10,000. With Tier 1 in Phase 2, this question's answer stands on when Earth gets power, and the "Phase 3+" label in rq-1-11 refers to the same unit count.
+2026-12-23: 100,000 reference collectors make 4.9 TW, not 9.5 (CI-32). At the 8–13% link of rq-2-23 and rq-2-36 they deliver 0.4–0.6 TW, so Tier 2 (1 TW) needs about 160,000–250,000. Tier 1 (100 GW) needs 16,000–25,000 rather than about 10,000. (The first estimate that day, with assumed optics, was 11–16%, 130,000–190,000 and 13,000–19,000.) With Tier 1 in Phase 2, this question's answer stands on when Earth gets power, and the "Phase 3+" label in rq-1-11 refers to the same unit count.

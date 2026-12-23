@@ -147,14 +147,14 @@ function buildEntities(): Entity[] {
 			focusDistance: phase.id === 'phase-3a' ? 60 : phase.id === 'phase-3b' ? 3 : 3,
 			keywords: phase.relatedResearch.join(' ')
 		});
-		for (const bom of [...phase.bom, ...(phase.proposedBom ?? [])]) {
+		for (const bom of phase.bom) {
 			const placement = PLACEMENTS.find((p) => p.bomId === bom.id);
 			const anchor = placement?.anchor;
 			out.push({
 				id: bom.id,
 				kind: 'bom',
 				name: bom.name,
-				subtitle: `${bom.id} · ${phaseLabel(phase)} · ${bom.category}${bom.proposed ? ' · proposed' : ''}`,
+				subtitle: `${bom.id} · ${phaseLabel(phase)} · ${bom.category}${bom.provisional ? ' · provisional' : ''}`,
 				phaseId: phase.id,
 				bom,
 				phase,

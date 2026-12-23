@@ -32,12 +32,12 @@ Phase 2 promises power on Earth but no BOM item carries it there (CI-33). rq-1-1
 
 ## First results (2026-12-23)
 
-`publications/scripts/power_link_model.py`; screening level, areal masses assumed.
+`publications/scripts/power_link_model.py`; screening level, areal masses assumed. Rerun the same day with the 120 m emitter of rq-2-36.
 
 - **Orbit.** At 5.8 GHz a 1 GW ground station is 4 km across, set by the 230 W/m² beam limit, and pairs with a 1 km transmitter in geostationary orbit. From Sun–Earth L1 both ends would be about 14 km. Geostationary orbit is the working choice.
-- **Light receiver.** The swarm is 0.3–1.7 AU away. Light from a 240 m wide emitter spreads to 2.8 km at 1.7 AU, 3.8 km with 1 nanoradian of pointing jitter. A 100 m emitter needs 6.6–7.6 km; a 10 m one about 66 km.
-- **Fewer, larger relays.** The receiver has the same size whatever the power, so 1 GW relays are wasteful: about 16 Mt for 1 TW, against 6–7 Mt with 5–20 GW relays.
-- **Mass.** Even 6 Mt is several times the collectors' own mass (0.4–2.5 Mt for 100,000 units at 85–500 g/m²). The relays, not the swarm, may set how much material Phase 2 needs.
+- **Light receiver.** The swarm is 0.3–1.7 AU away. Light from a 120 m wide emitter spreads to 5.5 km at 1.7 AU, 6.5 km with 1 nanoradian of pointing jitter. A 240 m emitter would need 3.8 km, the figure used at first, but weighs more in total (rq-2-36). A 10 m one needs about 66 km.
+- **Fewer, larger relays.** The receiver has the same size whatever the power, so small relays are wasteful. For 1 TW: 38 Mt with 1 GW relays, 11 Mt with 5 GW, 8.0 Mt with 10 GW, 6.3 Mt with 20 GW, 6.0 Mt with 30 GW. With the 3.8 km receiver 10 GW was the lightest (6 Mt); now 20–30 GW is. The plan keeps 100 of 10 GW until the mass figures are sourced, because losing one costs less.
+- **Mass.** At 8 Mt the relays outweigh the 200,000 collectors that feed them (0.9–5 Mt at 85–500 g/m²). The collectors' emitter sheets add about 3.5 Mt. The power link, not the collecting area, may set how much material Phase 2 needs.
 - **Heat.** A 10 GW relay rejects about 20 GW: 12 km² of two-sided radiator at 360 K.
 - **No middle station in the swarm.** Collecting light at an aggregator and sending it on costs a second conversion and drops the link to about 3%.
 

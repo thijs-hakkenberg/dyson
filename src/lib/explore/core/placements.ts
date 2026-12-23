@@ -342,7 +342,7 @@ export const PLACEMENTS: Placement[] = [
 		phaseId: 'phase-1',
 		anchor: { kind: 'body', body: 'moon' },
 		baselineModels: [],
-		note: 'Proposed, no model consensus. At the breech of each lunar mass driver.',
+		note: 'Provisional, no model consensus. At the breech of each lunar mass driver.',
 		alternatives: [],
 		visual: 'marker'
 	},
@@ -352,7 +352,7 @@ export const PLACEMENTS: Placement[] = [
 		phaseId: 'phase-1',
 		anchor: { kind: 'body', body: 'moon', altKm: 64_500 },
 		baselineModels: [],
-		note: 'Proposed, no model consensus. Shown at the distance of Earth–Moon L2, ~64,500 km from the Moon (direction not to scale). A catch straight at Sun–Earth L1 needs roughly ten times better launch accuracy.',
+		note: 'Provisional, no model consensus. Shown at the distance of Earth–Moon L2, ~64,500 km from the Moon (direction not to scale). A catch straight at Sun–Earth L1 needs roughly ten times better launch accuracy.',
 		alternatives: [],
 		visual: 'marker'
 	},
@@ -407,7 +407,7 @@ export const PLACEMENTS: Placement[] = [
 		phaseId: 'phase-2',
 		anchor: { kind: 'body', body: 'earth', altKm: 35_786 },
 		baselineModels: [],
-		note: 'Proposed, no model consensus. Geostationary altitude; rq-1-11 also names Sun–Earth L1, where a 5.8 GHz link to the ground would need antennas of ~14 km at both ends.',
+		note: 'Provisional, no model consensus. Geostationary altitude; rq-1-11 also names Sun–Earth L1, where a 5.8 GHz link to the ground would need antennas of ~14 km at both ends.',
 		alternatives: [],
 		visual: 'marker'
 	},
@@ -417,7 +417,7 @@ export const PLACEMENTS: Placement[] = [
 		phaseId: 'phase-2',
 		anchor: { kind: 'body', body: 'earth' },
 		baselineModels: [],
-		note: 'Proposed, no model consensus. ~1,000 sites worldwide; one marker stands for all.',
+		note: 'Provisional, no model consensus. ~1,000 sites worldwide; one marker stands for all.',
 		alternatives: [],
 		visual: 'marker'
 	},

@@ -36,6 +36,13 @@ export function plantHall(k: Kit, PX: number, gh: Ground, RC: V3) {
 	k.box('white', 4, 4, 4, [PX + 1, 8.6, 27.6].map((v, i) => (i === 0 ? v + 4 : v)) as V3); k.lathe('white', [[0.1, 0], [1.2, 0.3], [2, 0.9], [1.2, 0.2], [0.1, -0.1]], [PX + 2, 13.4, 49], [0, 0, 0.4]);
 	k.truss('steel', [PX, Y0 + 0.6, 50], [PX, 17, 50], 1.1, 0.05); k.ball('lampA', 0.14, [PX, 17.3, 50]);
 }
+/** What three plant lines share, centred on x = cx: a row of radiators behind them, product pallets, tailings tanks. */
+export function plantYard(q: Kit, cx: number) {
+	const X = cx + 38; for (let i = 0; i < 10; i++) q.box('radBig', 0.14, 23, 7.2, [X, 24, -9.2 + i * 7.6], [0, 0, 0], 0.02);
+	q.truss('steel', [X, 12, -13], [X, 12, 63], 1, 0.06, 2); for (const z of [-6, 25, 56]) { q.rod('white', [X, 12, z], [X + 3, 0, z], 0.3); q.rod('white', [X, 12, z], [X - 3, 0, z], 0.3); } q.rod('steel', [cx + 24, 12, 25], [X, 12, 25], 0.25);
+	q.box('dark', 46, 0.3, 5, [cx, 5.4, 54]); for (let i = 0; i < 9; i++) q.box('steel', 3.6, 0.8 + (i % 3) * 0.5, 3.4, [cx - 20 + i * 5, 6, 54.2]);
+	q.cyl('white', 2.6, 9, [cx - 10, 4.2, 58], 'x'); q.cyl('orange', 2.64, 0.6, [cx - 7, 4.2, 58], 'x'); q.cyl('white', 2.6, 9, [cx + 8, 4.2, 58], 'x');
+}
 /** Drum that sorts crushed ore by magnet, axis x. */
 export function oreDrum() {
 	const drum = new Kit(); drum.cyl('steel', 1.7, 2.5, [0, 0, 0], 'x'); for (const s of [-1, 1]) { drum.ring('copper', 1.62, 0.1, [s * 1.27, 0, 0], 'x'); for (let i = 0; i < 10; i++) { const a = i * 0.628; drum.box('copper', 0.08, 0.28, 0.5, [s * 1.27, Math.cos(a) * 1.15, Math.sin(a) * 1.15], [a, 0, 0]); drum.box(i % 2 ? 'dark' : 'orange', 0.07, 0.5, 0.18, [s * 1.26, Math.cos(a) * 0.65, Math.sin(a) * 0.65], [a, 0, 0]); } } drum.cyl('graphite', 0.3, 3.4, [0, 0, 0], 'x');

@@ -279,6 +279,32 @@ export const ITEM_METRICS: ItemMetrics[] = [
 		throughput: { perHour: perDay(span(10, 25)), unit: 't refined metal' },
 		source: '20–50 MWe per node (Gemini 1.2 GW for a larger facility); 10–25 t/day refined metals'
 	},
+	// ── Provisional items (services/provisional-bom.ts): first sizing, no model consensus ──
+	{
+		bomId: 'bom-1-8',
+		group: 'Facilities',
+		countable: true,
+		throughput: { perHour: { base: 2, min: 1, max: 3 }, unit: 't packed regolith' },
+		source: 'Provisional: 100 kg packages at 10–30 launches an hour. Power not estimated (rq-1-54)'
+	},
+	{
+		bomId: 'bom-1-9',
+		group: 'Facilities',
+		countable: true,
+		source: 'Provisional: sizing in lunar_catch_model.py. Power not estimated (rq-1-25)'
+	},
+	{
+		bomId: 'bom-2-4',
+		group: 'Facilities',
+		countable: true,
+		source: 'Provisional: passes on 10 GW to the grid and makes none itself, so nothing is added to output (rq-2-33)'
+	},
+	{
+		bomId: 'bom-2-5',
+		group: 'Facilities',
+		countable: true,
+		source: 'Provisional: receives 1 GW and makes none itself, so nothing is added to output (rq-2-35)'
+	},
 
 	// ── Phase 3a: Matrioshka brain ─────────────────────────────────────
 	{

@@ -1,7 +1,8 @@
 /** The workshop at Sun–Earth L1: a truss grows bay by bay, a kit becomes a collector, a thousand fly in formation. Sun comes from −x. */
 import * as T from 'three';
 import { instanced, rng } from './build';
-import { collector, collectorLite, spider, tug, canister } from '$explore/scene/models/craft';
+import { DESIGNS } from '$explore/scene/models/designs';
+import { collector, collectorLite, spider, canister } from '$explore/scene/models/craft';
 import { Bits, Kit, Limb, M, glowMat } from '$explore/scene/models/kit';
 import { pallet, trussBay } from '$explore/scene/models/stations';
 import { clamp, mix, smooth, type V3 } from './camera';
@@ -32,7 +33,7 @@ export function nodeScene(st: Stage) {
 	const sp = Array.from({ length: 9 }, (_, i) => { const s = spider(); root.add(s.g); return { s, i }; });
 	const strutM = new Kit(); strutM.rod('white', [-1.9, 0, 0], [1.9, 0, 0], 0.13, 12); for (const x of [-1.9, 1.9]) strutM.box('orange', 0.3, 0.32, 0.32, [x, 0, 0]); const held = strutM.build(); sp[0].s.g.add(held);
 	// supply tug alongside, with film rolls and canisters
-	const ship = tug(); root.add(ship); { const k = new Kit(); for (let i = 0; i < 3; i++) { k.cyl('pv', 1.1, 5.2, [0, -3.4, 2 + i * 0 + (i - 1) * 2.6], 'x'); for (const x of [-2.7, 2.7]) k.cyl('steel', 1.25, 0.14, [x, -3.4, 2 + (i - 1) * 2.6], 'x'); } ship.add(k.build()); }
+	const ship = DESIGNS['bom-1-6'].build(); root.add(ship); { const k = new Kit(); for (let i = 0; i < 3; i++) { k.cyl('pv', 1.1, 5.2, [0, -3.4, 2 + i * 0 + (i - 1) * 2.6], 'x'); for (const x of [-2.7, 2.7]) k.cyl('steel', 1.25, 0.14, [x, -3.4, 2 + (i - 1) * 2.6], 'x'); } ship.add(k.build()); }
 	// pods carrying parts from the tug to the truss
 	const pods = Array.from({ length: 6 }, () => { const g = new T.Group(), c = canister('copper'); c.scale.setScalar(1.3); const k = new Kit(); k.box('white', 1, 0.5, 1, [0, 2.3, 0]); for (const x of [-1, 1]) k.cyl('graphite', 0.13, 0.2, [x * 0.5, 2.3, 0.5]); k.ball('lampA', 0.09, [0, 2.6, 0]); g.add(c, k.build()); root.add(g); return g; });
 

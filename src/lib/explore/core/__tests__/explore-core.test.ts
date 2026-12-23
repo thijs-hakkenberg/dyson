@@ -160,8 +160,8 @@ describe('timeline', () => {
 });
 
 describe('placements', () => {
-	const bomIds = new Set(PHASES.flatMap((p) => [...p.bom, ...(p.proposedBom ?? [])].map((b) => b.id)));
-	const slugs = new Map(PHASES.flatMap((p) => [...p.bom, ...(p.proposedBom ?? [])].map((b) => [b.id, b.slug] as const)));
+	const bomIds = new Set(PHASES.flatMap((p) => p.bom.map((b) => b.id)));
+	const slugs = new Map(PHASES.flatMap((p) => p.bom.map((b) => [b.id, b.slug] as const)));
 
 	it('covers every BOM item exactly once', () => {
 		expect(new Set(PLACEMENTS.map((p) => p.bomId))).toEqual(bomIds);

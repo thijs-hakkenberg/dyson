@@ -7,7 +7,7 @@
 
 import type { CostConfidenceLevel } from '$lib/types';
 import { phase0BomMeta } from '../phase-0-bom';
-import { PROPOSED_ITEMS } from '../proposed-bom';
+import { PROVISIONAL_BOM, PROVISIONAL_ITEMS } from '../provisional-bom';
 
 /**
  * Material alternative research reference
@@ -34,8 +34,8 @@ export interface BOMItemMeta {
 	costConfidence?: CostConfidenceLevel;
 	costBasis?: string;
 	materialAlternatives?: MaterialAlternativeMeta[];
-	/** Proposed by a review; no consensus spec yet */
-	proposed?: boolean;
+	/** Accepted by the owner for now; no consensus spec yet */
+	provisional?: boolean;
 }
 
 /**
@@ -68,7 +68,7 @@ export const BOM_ITEM_SLUGS: Record<string, string> = {
 	'bom-1-5': 'mass-drivers',
 	'bom-1-6': 'orbital-tugs',
 	'bom-1-7': 'swarm-control-system',
-	...Object.fromEntries(PROPOSED_ITEMS.map((i) => [i.id, i.slug])),
+	...Object.fromEntries(PROVISIONAL_ITEMS.map((i) => [i.id, i.slug])),
 	// Phase 2
 	'bom-2-1': 'collector-satellites',
 	'bom-2-2': 'maintenance-drones',
@@ -589,8 +589,8 @@ export type LLMModelId = keyof typeof LLM_MODELS;
  * Get BOM item by slug
  */
 const usd = (v: number) => (v >= 1e12 ? `$${+(v / 1e12).toPrecision(2)}T` : `$${+(v / 1e9).toPrecision(3)}B`);
-/** Proposed items in display form. Kept out of getAllBOMItemsForPhase, which feeds totals and cost analysis. */
-export const PROPOSED_BOM_ITEMS: BOMItemMeta[] = PROPOSED_ITEMS.map((i) => ({
+/** Provisional items of one phase in display form */
+const provisional = (phaseId: string): BOMItemMeta[] => PROVISIONAL_BOM[phaseId].map((i) => ({
 	bomId: i.id,
 	slug: i.slug,
 	name: i.name,
@@ -601,7 +601,7 @@ export const PROPOSED_BOM_ITEMS: BOMItemMeta[] = PROPOSED_ITEMS.map((i) => ({
 	costMax: usd(i.costMax!),
 	costConfidence: i.costConfidence,
 	costBasis: i.costBasis,
-	proposed: true
+	provisional: true
 }));
 
 export function getBOMItemBySlug(slug: string, phaseId?: string): BOMItemMeta | undefined {
@@ -612,11 +612,10 @@ export function getBOMItemBySlug(slug: string, phaseId?: string): BOMItemMeta | 
 	// Search all phases
 	return (
 		PHASE_0_BOM_ITEMS.find((item) => item.slug === slug) ||
-		PHASE_1_BOM_ITEMS.find((item) => item.slug === slug) ||
-		PHASE_2_BOM_ITEMS.find((item) => item.slug === slug) ||
+		getAllBOMItemsForPhase('phase-1').find((item) => item.slug === slug) ||
+		getAllBOMItemsForPhase('phase-2').find((item) => item.slug === slug) ||
 		PHASE_3A_BOM_ITEMS.find((item) => item.slug === slug) ||
-		PHASE_3B_BOM_ITEMS.find((item) => item.slug === slug) ||
-		PROPOSED_BOM_ITEMS.find((item) => item.slug === slug)
+		PHASE_3B_BOM_ITEMS.find((item) => item.slug === slug)
 	);
 }
 
@@ -628,9 +627,9 @@ export function getAllBOMItemsForPhase(phaseId: string): BOMItemMeta[] {
 		case 'phase-0':
 			return PHASE_0_BOM_ITEMS;
 		case 'phase-1':
-			return PHASE_1_BOM_ITEMS;
+			return [...PHASE_1_BOM_ITEMS, ...provisional('phase-1')];
 		case 'phase-2':
-			return PHASE_2_BOM_ITEMS;
+			return [...PHASE_2_BOM_ITEMS, ...provisional('phase-2')];
 		case 'phase-3a':
 			return PHASE_3A_BOM_ITEMS;
 		case 'phase-3b':
