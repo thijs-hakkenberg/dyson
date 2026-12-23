@@ -137,7 +137,18 @@ async function bomRows(phaseId) {
 		const g = (k) => b.match(new RegExp(`${k}:\\s*'?([^,'\\n]+)'?`))?.[1]?.trim() ?? '';
 		rows.push({ id: m[1], name: g('name'), slug: g('slug'), quantity: g('quantity'), unit: g('unit'), unitCost: g('unitCost'), totalCost: g('totalCost'), confidence: g('costConfidence'), description: b.match(/description:\s*'([^']*)'/)?.[1] ?? '' });
 	}
-	return rows;
+	return [...rows, ...(await provisionalRows(phaseId))];
+}
+
+/** Provisional items (services/provisional-bom.ts): accepted by the owner, not yet specified by any panel. */
+async function provisionalRows(phaseId) {
+	const s = (await read('src/lib/services/provisional-bom.ts')) ?? '';
+	const blk = s.match(new RegExp(`\n\t'${phaseId}': \\[([\\s\\S]*?)\n\t\\]`))?.[1] ?? '';
+	const money = (e) => e.split('*').reduce((m, x) => m * ({ B: 1e9, T: 1e12 }[x.trim()] ?? Number(x)), 1);
+	return [...blk.matchAll(/id: '(bom-[\w-]+)'([\s\S]*?)provisional: true/g)].map(([, id, b]) => {
+		const g = (k) => b.match(new RegExp(`\\b${k}:\\s*'?([^,'\n]+)'?`))?.[1]?.trim() ?? '';
+		return { id, name: `${g('name')} (provisional)`, slug: g('slug'), quantity: g('quantity'), unit: g('unit'), unitCost: money(g('unitCost')), totalCost: money(g('totalCost')), confidence: g('costConfidence'), description: b.match(/description:\s*'([^']*)'/)?.[1] ?? '' };
+	});
 }
 
 function bomTable(rows) {
@@ -154,6 +165,8 @@ async function itemContext(phaseId, slug, includeSpecs) {
 	const parts = [];
 	const consensus = await read(`${dir}/consensus.md`);
 	parts.push(consensus ? `### Current consensus (${dir}/consensus.md)\n\n${consensus}` : `### Current consensus\n\n(No specification exists for this item.)`);
+	const proposal = await read(`${dir}/proposal.md`);
+	if (proposal) parts.push(`### First sizing by the project, not by a model panel (${dir}/proposal.md)\n\n${proposal}`);
 	const dv = await read(`${dir}/divergent-views.yaml`);
 	if (dv) parts.push(`### Divergent views (${dir}/divergent-views.yaml)\n\n\`\`\`yaml\n${dv}\n\`\`\``);
 	if (includeSpecs) {
@@ -219,12 +232,12 @@ async function buildPrompt({ phaseId, key, F, rows, includeSpecs, priorRound, fr
 		header,
 		`## The phase BOM as it stands\n\n${bomTable(rows)}\n\nSpecification generation: ${F.spec_generation}.`,
 		key === 'phase'
-			? (await Promise.all(rows.map(async (r) => `## ${r.id} ${r.name}\n\n${(await read(`static/content/bom-specs/${phaseId}/${r.slug}/consensus.md`))?.replace(/^---[\s\S]*?---\n/, '') ?? '(no specification)'}`))).join('\n\n')
+			? (await Promise.all(rows.map(async (r) => `## ${r.id} ${r.name}\n\n${((await read(`static/content/bom-specs/${phaseId}/${r.slug}/consensus.md`)) ?? (await read(`static/content/bom-specs/${phaseId}/${r.slug}/proposal.md`)))?.replace(/^---[\s\S]*?---\n/, '') ?? '(no specification)'}`))).join('\n\n')
 			: `## This item\n\n${await itemContext(phaseId, F.items[key] ?? row?.slug, includeSpecs)}`,
 		await rqContext(phaseId, key),
 		key === 'phase' ? await readinessContext() : '',
 		`## Findings to assess\n\n\`\`\`yaml\n${findingsFor(F, key)}\`\`\``,
-		key === 'phase' ? `## Phase-level asks\n\n${F.phase_asks.map((a) => `- ${a}`).join('\n')}` : '',
+		key === 'phase' && F.phase_asks ? `## Phase-level asks\n\n${(F.phase_asks ?? []).map((a) => `- ${a}`).join('\n')}` : '',
 		await priorReconciliation(phaseId, priorRound, key, framework),
 		priorRound ? withCritiqueOutput(OUTPUT_SPEC) : OUTPUT_SPEC
 	];

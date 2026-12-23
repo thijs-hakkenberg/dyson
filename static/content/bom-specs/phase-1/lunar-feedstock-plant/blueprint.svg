@@ -51,6 +51,6 @@
 <text x="1110" y="282" class="t">Hall 42 × 13 × 9 m plus digger, haulers and solar</text>
 <text x="1110" y="299" class="t">masts</text>
 <text x="1110" y="320" class="s">80–250 t landed (estimate)</text>
-<text x="1110" y="341" class="s">Proposed item, first sizing. Drawn at 64 m.</text>
-<rect class="f" x="1110" y="1024" width="460" height="66"/><text x="1122" y="1044" class="w">PROPOSED: no model consensus</text><text x="1122" y="1062" class="s">Project Dyson · orthographic views and one 3D view</text><text x="1122" y="1079" class="s">Drawn from the explorer model by build-blueprints.js</text>
+<text x="1110" y="341" class="s">Provisional item, first sizing. Drawn at 64 m.</text>
+<rect class="f" x="1110" y="1024" width="460" height="66"/><text x="1122" y="1044" class="w">PROVISIONAL: no model consensus</text><text x="1122" y="1062" class="s">Project Dyson · orthographic views and one 3D view</text><text x="1122" y="1079" class="s">Drawn from the explorer model by build-blueprints.js</text>
 </svg>

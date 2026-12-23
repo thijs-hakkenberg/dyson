@@ -117,7 +117,7 @@ export const ELEMENT_MODELS: ElementModel[] = [
 		params: { size: 18 },
 		sizeBasis: 'consensus',
 		mass: 'Programme delivery ~960–1,220 t',
-		dims: 'Launch cargo in a fairing up to 8 × 18 m: Earth departure carrier with two sealed iodine cartridges',
+		dims: 'Fairing up to 8 × 18 m (Gemini) with an Earth departure carrier and two sealed iodine cartridges (Claude)',
 		variants: [],
 		source: SRC('phase-0/launch-delivery')
 	},
@@ -321,10 +321,10 @@ export const ELEMENT_MODELS: ElementModel[] = [
 	// ── Phase 3a ────────────────────────────────────────────────────────────
 	{
 		bomId: 'bom-2-4',
-		params: { size: 3800 },
+		params: { size: 6500 },
 		sizeBasis: 'proposal',
-		mass: '~60 kt at assumed areal masses',
-		dims: '3.8 km light receiver, ten 1 km transmitters, 10 GW to the grid',
+		mass: '~80 kt with a 6.5 km receiver, at assumed areal masses',
+		dims: '6.5 km light receiver (rq-2-36), ten 1 km transmitters, 10 GW to the grid',
 		variants: [],
 		source: 'bom-specs/phase-2/power-relay-stations/proposal.md'
 	},

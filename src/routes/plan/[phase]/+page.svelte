@@ -149,13 +149,11 @@
 		<section class="mb-12">
 			<h2 class="text-2xl font-bold text-star-white mb-6">Bill of Materials</h2>
 			<BOMTable items={phase.bom} phaseId={phase.id} />
-			{#if phase.proposedBom?.length}
-				<h3 class="text-xl font-bold text-star-white mt-10 mb-2">Proposed additions</h3>
-				<p class="text-sm text-star-dim mb-4">
-					Gaps found in the December 2026 review. These have no model consensus yet, their costs are order-of-magnitude, and they are not
-					in the phase total above.
+			{#if phase.bom.some((b) => b.provisional)}
+				<p class="mt-4 text-sm text-star-dim">
+					Provisional, before any model review, with order-of-magnitude costs:
+					{phase.bom.filter((b) => b.provisional).map((b) => b.name).join(', ')}.
 				</p>
-				<BOMTable items={phase.proposedBom} phaseId={phase.id} />
 			{/if}
 		</section>
 

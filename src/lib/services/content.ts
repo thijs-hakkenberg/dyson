@@ -1,6 +1,6 @@
 import type { Phase, BlogPost, BOMItem, TimelineNode, PhaseDependencyGraph } from '$lib/types';
 import { DECISION_GATES } from './decision-gates';
-import { PROPOSED_BOM } from './proposed-bom';
+import { PROVISIONAL_BOM, provisionalCost } from './provisional-bom';
 import { PHASE_0_TOTALS, phase0BomItems } from './phase-0-bom';
 
 /**
@@ -45,7 +45,7 @@ export const PHASES: Phase[] = [
 			'Deploy mass drivers for lunar material transport',
 			'Begin power transmission tests',
 			'Initiate ground receiver site selection (10-20 stations) for Phase 2 power delivery',
-			'Fly a relay pilot: laser in, microwave down, one pilot receiving station (proposed)'
+			'Fly a relay pilot: laser in, microwave down, one pilot receiving station (provisional)'
 		],
 		bom: [
 			{
@@ -212,10 +212,10 @@ export const PHASES: Phase[] = [
 						tradeoff: 'Efficiency varies with power density; requires optimization for distance'
 					}
 				]
-			}
+			},
+			...PROVISIONAL_BOM['phase-1']
 		],
-		proposedBom: PROPOSED_BOM['phase-1'],
-		totalCost: 158000000000,
+		totalCost: 158000000000 + provisionalCost('phase-1'),
 		estimatedDuration: '20-30 years',
 		dependencies: ['phase-0'],
 		relatedResearch: ['solar sail', 'space-based solar power', 'wireless power transmission', 'electromagnetic launch']
@@ -225,7 +225,7 @@ export const PHASES: Phase[] = [
 		number: 2,
 		title: 'Swarm Expansion',
 		description:
-			'Scale up satellite production and deployment to achieve grid-significant power delivery (goal ~1 TW to Earth; the December 2026 review puts 100,000 units at ~0.6 TW). CAPACITY COST MODEL: Self-replicating ISRU foundries produce 100,000 units; cost represents seed investment, bootstrap operations, and "vitamin" imports rather than unit-count multiplication.',
+			'Scale up satellite production and deployment to achieve grid-significant power delivery (goal ~1 TW to Earth; the December 2026 review puts 100,000 units at ~0.5 TW). CAPACITY COST MODEL: Self-replicating ISRU foundries produce 100,000 units; cost represents seed investment, bootstrap operations, and "vitamin" imports rather than unit-count multiplication.',
 		status: 'planned',
 		objectives: [
 			'Achieve self-sustaining production capacity via self-replicating foundries',
@@ -233,14 +233,14 @@ export const PHASES: Phase[] = [
 			'Reach Tier 1 threshold: 100 GW delivered to Earth (political sustainability milestone)',
 			'Reach Tier 2 threshold: 1 TW delivered to Earth (grid significance, irreversibility)',
 			'Deploy ~1,000 ground receiver stations',
-			'Establish redundant power transmission grid (15-30% end-to-end assumed; stage-by-stage estimate 11-16%, rq-2-23)',
+			'Establish redundant power transmission grid (15-30% end-to-end assumed; stage-by-stage estimate 8-13%, rq-2-23)',
 			'Develop autonomous maintenance systems'
 		],
 		bom: [
 			{
 				id: 'bom-2-1',
 				name: 'Solar Collector Satellites',
-				description: 'ISRU-manufactured swarm elements using Reference architecture (50,000 m², 0.7 AU, 35% efficiency). Cost represents seed foundries + bootstrap + vitamin imports, not unit-count multiplication. At 100k units: ~4.9 TW gross; at an estimated 11–16% link efficiency that delivers ~0.5–0.8 TW to Earth, so 1 TW needs ~130,000–190,000 units (rq-2-23).',
+				description: 'ISRU-manufactured swarm elements using Reference architecture (50,000 m², 0.7 AU, 35% efficiency). Cost represents seed foundries + bootstrap + vitamin imports, not unit-count multiplication. At 100k units: ~4.9 TW gross; at an estimated 8–13% link efficiency that delivers ~0.4–0.6 TW to Earth, so 1 TW needs ~160,000–250,000 units (rq-2-23). Sending the power needs a separate laser sheet per collector that no specification has yet (rq-2-36).',
 				quantity: 100000,
 				unit: 'units',
 				unitCost: 2000000,
@@ -307,10 +307,10 @@ export const PHASES: Phase[] = [
 				costMax: 250000000000,
 				costConfidence: 'medium',
 				costBasis: 'CAPACITY MODEL: PRIMARY COST DRIVER. Seed foundry development + first-generation replication validation + quality assurance systems. Self-replicating foundries with 12-month cycle produce all subsequent capacity.'
-			}
+			},
+			...PROVISIONAL_BOM['phase-2']
 		],
-		proposedBom: PROPOSED_BOM['phase-2'],
-		totalCost: 375000000000,
+		totalCost: 375000000000 + provisionalCost('phase-2'),
 		estimatedDuration: '50-100 years',
 		dependencies: ['phase-1'],
 		relatedResearch: ['megastructure', 'orbital mechanics', 'autonomous systems', 'self-replicating systems']
@@ -844,7 +844,7 @@ export const PHASE_1_TIMELINE: PhaseDependencyGraph = {
 		},
 		{
 			id: 'lunar-plant-dev',
-			name: 'Lunar Feedstock Plant (proposed)',
+			name: 'Lunar Feedstock Plant (provisional)',
 			type: 'activity',
 			startMonth: 24,
 			endMonth: 96,
@@ -855,7 +855,7 @@ export const PHASE_1_TIMELINE: PhaseDependencyGraph = {
 		},
 		{
 			id: 'catcher-pilot',
-			name: 'Cargo Catcher Pilot (proposed)',
+			name: 'Cargo Catcher Pilot (provisional)',
 			type: 'milestone',
 			startMonth: 72,
 			endMonth: 120,
@@ -866,7 +866,7 @@ export const PHASE_1_TIMELINE: PhaseDependencyGraph = {
 		},
 		{
 			id: 'relay-pilot',
-			name: 'Relay Pilot: Laser In, Microwave Down (proposed)',
+			name: 'Relay Pilot: Laser In, Microwave Down (provisional)',
 			type: 'milestone',
 			startMonth: 132,
 			endMonth: 180,
@@ -877,7 +877,7 @@ export const PHASE_1_TIMELINE: PhaseDependencyGraph = {
 		},
 		{
 			id: 'receiver-sites',
-			name: 'Receiver Sites and Pilot Station (proposed)',
+			name: 'Receiver Sites and Pilot Station (provisional)',
 			type: 'activity',
 			startMonth: 60,
 			endMonth: 300,
@@ -1016,7 +1016,7 @@ export const PHASE_2_TIMELINE: PhaseDependencyGraph = {
 		},
 		{
 			id: 'tier-1-milestone',
-			name: 'Tier 1: 10k Units (100 GW)',
+			name: 'Tier 1: 100 GW Delivered',
 			type: 'milestone',
 			startMonth: 180,
 			endMonth: 192,
@@ -1037,7 +1037,7 @@ export const PHASE_2_TIMELINE: PhaseDependencyGraph = {
 		},
 		{
 			id: 'relay-production',
-			name: 'Relay Station Production (proposed)',
+			name: 'Relay Station Production (provisional)',
 			type: 'activity',
 			startMonth: 60,
 			endMonth: 480,
@@ -1069,7 +1069,7 @@ export const PHASE_2_TIMELINE: PhaseDependencyGraph = {
 		},
 		{
 			id: 'tier-2-milestone',
-			name: 'Tier 2: 100k Units (1 TW)',
+			name: 'Tier 2: 1 TW Delivered',
 			type: 'milestone',
 			startMonth: 480,
 			endMonth: 540,

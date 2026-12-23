@@ -23,7 +23,7 @@ let chrome, profile;
 const quit = (code, why) => { if (why) console.error(why); chrome?.kill(); try { rmSync(profile, { recursive: true, force: true, maxRetries: 3 }); } catch {} process.exit(code); };
 process.on('uncaughtException', (e) => quit(1, e)).on('unhandledRejection', (e) => quit(1, e)).on('SIGTERM', () => quit(1)).on('SIGINT', () => quit(1));
 
-const vite = await createServer({ ...config, server: { ...config.server, port: Number(arg.port ?? 5199) } });
+const vite = await createServer({ ...config, cacheDir: join(out, '.vite', String(arg.port ?? 5199)), server: { ...config.server, port: Number(arg.port ?? 5199) } });
 await vite.listen();
 let ff = null, next = 0;
 const sink = http((req, res) => {
