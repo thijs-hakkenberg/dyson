@@ -1,4 +1,14 @@
-# Film: from one hillside
+# Films
+
+| Film | Length | Command | Output in `film/out/` |
+|------|--------|---------|--------|
+| From one hillside: the swarm | 3:54 | `film/full.sh` | `dyson-swarm.mp4` |
+| The Matrioshka brain (Phase 3a, concept) | 2:28 | `FILM=matrioshka film/full.sh` | `matrioshka-brain.mp4` |
+| The stellar engine (Phase 3b, concept) | 2:26 | `FILM=engine film/full.sh` | `stellar-engine.mp4` |
+
+The concept films live in `src/concept/`. Their figures come from `node film/concept-check.mjs`, and [PHASING.md](PHASING.md#concept-films) lists what was invented. `film/look.sh` takes `FILM=` too. Make the sound first: `score.py`, or `score_concept.py matrioshka|engine`.
+
+## From one hillside
 
 A 3 min 54 s film of the swarm's construction, as one continuous camera move with a live scale bar. It starts on a person watching a launch in 2030, follows the material from the ground of an asteroid and the Moon through every step to a finished collector, pulls out to the whole swarm (about 2 AU across the frame), then follows the power back to the same hillside in 2142.
 
@@ -7,7 +17,7 @@ The ending rests on geometry: at 0.7 AU the collectors stay within 44° of the S
 | Time | Scene | Plan |
 |------|-------|------|
 | 0:00 | Hillside, launch, Earth | Phase 0 |
-| 0:32 | Asteroid: dig, seal and carry, sort, melt, cast | bom-0 robots, processing plant, tug |
+| 0:32 | Asteroid: dig, seal and carry, sort, melt, cast, haul | bom-0 robots, processing plant, tug |
 | 1:23 | Moon: dig, press and pack, load, launch | bom-1-5 |
 | 1:58 | Workshop built bay by bay; one collector assembled | bom-1-4, bom-1-1 |
 | 2:18 | Collector one opens; one thousand in formation | Phase 1 complete |
@@ -21,7 +31,7 @@ Machines are at true size, built in `src/craft.ts`, `asteroid.ts`, `moon.ts`, `n
 ```bash
 npx svelte-kit sync                                          # once per checkout
 film/look.sh sheet.jpg 45 66 98                              # contact sheet of any moments
-publications/scripts/.venv/bin/python film/score.py          # soundtrack, film/out/score.wav
+python3 film/score.py                                        # needs numpy and scipy; soundtrack, film/out/score.wav
 film/full.sh                                                 # film/out/dyson-swarm.mp4 (needs Chrome, ffmpeg)
 npx vite film --config film/vite.config.mjs                  # preview: space plays, arrows step
 ```
