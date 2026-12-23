@@ -89,8 +89,8 @@ export function anchorExtent(anchor: Anchor): number {
  * centre, so its near-field model sits on the ground with local up ≈ ecliptic
  * north. The lunar consensus site is polar; obliquity is ignored here.
  */
-function surfacePoint(body: PlanetId | 'moon'): (year: number) => Vec3 {
-	const r = kmToAU(body === 'moon' ? 1737.4 : BODY_RADIUS_KM[body]);
+function surfacePoint(body: PlanetId | 'moon', altKm = 0): (year: number) => Vec3 {
+	const r = kmToAU((body === 'moon' ? 1737.4 : BODY_RADIUS_KM[body]) + altKm);
 	return (y) => {
 		const c = body === 'moon' ? moonPosition(y) : planetPosition(body, y);
 		return [c[0], c[1] + r, c[2]];
@@ -147,19 +147,19 @@ function buildEntities(): Entity[] {
 			focusDistance: phase.id === 'phase-3a' ? 60 : phase.id === 'phase-3b' ? 3 : 3,
 			keywords: phase.relatedResearch.join(' ')
 		});
-		for (const bom of phase.bom) {
+		for (const bom of [...phase.bom, ...(phase.proposedBom ?? [])]) {
 			const placement = PLACEMENTS.find((p) => p.bomId === bom.id);
 			const anchor = placement?.anchor;
 			out.push({
 				id: bom.id,
 				kind: 'bom',
 				name: bom.name,
-				subtitle: `${bom.id} · ${phaseLabel(phase)} · ${bom.category}`,
+				subtitle: `${bom.id} · ${phaseLabel(phase)} · ${bom.category}${bom.proposed ? ' · proposed' : ''}`,
 				phaseId: phase.id,
 				bom,
 				phase,
 				placement,
-				position: anchor ? (anchor.kind === 'body' ? surfacePoint(anchor.body) : (y) => anchorPosition(anchor, y)) : () => ORIGIN,
+				position: anchor ? (anchor.kind === 'body' ? surfacePoint(anchor.body, anchor.altKm) : (y) => anchorPosition(anchor, y)) : () => ORIGIN,
 				focusDistance: anchor ? anchorExtent(anchor) * 2.5 : 3,
 				keywords: `${bom.slug} ${bom.description}`
 			});

@@ -8,6 +8,7 @@
 	import { PRIORITY_ORDER } from '../core/workbench';
 	import { phaseLabel } from '../core/timeline';
 	import { elementModel, formatLength, NON_PHYSICAL } from '../core/models';
+	import { DESIGNS } from '../scene/models/designs';
 
 	const e = $derived(getEntity(explorer.workbenchId));
 	const b = $derived(e?.bom);
@@ -29,8 +30,11 @@
 	const BASIS: Record<string, string> = {
 		consensus: 'Consensus dimensions',
 		model: 'Follows one model’s spec (no consensus size)',
-		geomean: 'No consensus size — geometric mean of the proposals'
+		geomean: 'No consensus size — geometric mean of the proposals',
+		assumed: 'Arrangement and size assumed; the specs give no dimensions',
+		proposal: 'Proposed item — first sizing, no model consensus'
 	};
+	const note = $derived(em ? DESIGNS[em.bomId]?.note : undefined);
 	const proseOnly = $derived(!!layout?.forks.length && !wb.data?.spec?.divergentViewsData);
 </script>
 
@@ -78,6 +82,7 @@
 				<p class="basis" class:flag={em.sizeBasis !== 'consensus'}>
 					{BASIS[em.sizeBasis]}{em.after ? ` · shape after ${em.after}` : ''}
 				</p>
+				{#if note}<p class="basis flag">{note}</p>{/if}
 				{#if em.variants.length}
 					<div class="eyebrow sec">Divergent sizes · ghosts</div>
 					<ul class="variants">

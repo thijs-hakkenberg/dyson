@@ -4,7 +4,7 @@ slug: "gw-scale-power-transmission-efficiency"
 title: "GW-Scale Space-to-Earth Power Transmission Efficiency"
 questionType: "analysis"
 priority: "critical"
-status: "open"
+status: "investigating"
 sourcePhase: "phase-2"
 sourceBOMItemId: "bom-2-6"
 sourceBOMItemSlug: "power-transmission-array"
@@ -85,3 +85,24 @@ This question carries **critical priority** because end-to-end transmission effi
 5. **Rectenna Technology Development**: Advance rectenna technology to improve conversion efficiency and understand efficiency behavior at high power densities expected from GW-class beams.
 
 6. **Integrated System Modeling**: Develop end-to-end system models that capture interactions between transmission chain elements and predict efficiency under realistic operational scenarios.
+
+
+## Results so far
+
+### 2026-12-23: stage-by-stage estimate
+
+`publications/scripts/power_link_model.py`; data in `publications/data/phase12-gaps/results.json`. Boundary: DC at the collector to AC on the grid.
+
+| Route | P10 | P50 | P90 | From 100,000 collectors (4.9 TW) |
+|---|---|---|---|---|
+| Laser to a relay, microwave to the ground | 10.8% | 13.1% | 15.8% | 0.64 TW |
+| Laser to a mirror relay, light to ground cells | 8.3% | 10.8% | 13.8% | 0.52 TW |
+| Laser via a collecting station in the swarm | 2.6% | 3.3% | 4.3% | 0.16 TW |
+
+- The dispute between 2.7–10.6% (rq-1-11) and 15–30% (rq-2-20) is mostly about how many times power is converted. One laser hop and one microwave hop gives 11–16%. The low figures match a chain with an extra conversion.
+- 1 TW needs 130,000–190,000 collectors, not 100,000.
+- The largest losses are turning electricity into light (40–65%) and light back into electricity (50–69%).
+
+**How far to trust it.** The light-to-electricity range is sourced: 55% for a [1,070 nm converter](https://library.kab.ac.ug/Record/doaj-art-ad51d24be4fa4970993514cf76afaa83/Description) and a [68.9% record](https://www.ise.fraunhofer.de/content/dam/ise/en/documents/press-releases/2021/1221_ISE_e_PR_68point9-Record-Cell.pdf). Most other stages are judgement, listed in `SOURCE` in the script. EPRI's [2024 report](https://restservice.epri.com/publicdownload/000000003002030628/0/Product) uses 90% and 80% for the microwave stages, which it describes as near theoretical limits.
+
+**Next:** sourced ranges for every stage; feed the result back into rq-2-20's thresholds.

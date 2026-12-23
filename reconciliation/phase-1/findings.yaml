@@ -1,0 +1,83 @@
+# Initial Swarm Deployment: completeness and closure findings, input to the model re-assessment.
+#
+# Produced 2026-12-23 while planning the construction film and following up its gaps
+# (film/PHASING.md, CI-32 to CI-41 in src/lib/explore/CONSENSUS-ISSUES.md).
+# Findings are claims for the models to test, not decisions. Same format as reconciliation/phase-0/findings.yaml.
+
+phase: phase-1
+title: Initial Swarm Deployment
+spec_generation: 'Consensus documents dated 2026-02, synthesised from Claude Opus 4.x, Gemini 3 Pro and GPT-5.2'
+items:
+  bom-1-1: collector-units
+  bom-1-4: assembly-node
+  bom-1-5: mass-drivers
+  bom-1-6: orbital-tugs
+  bom-1-7: swarm-control-system
+
+findings:
+  - id: P1-F01
+    kind: gap
+    severity: major
+    items: [bom-1-5]
+    title: 'No item makes the packages the mass drivers launch'
+    evidence:
+      - 'mass-drivers consensus: 100 kg payload class, 10-30 launches/hour (GPT); spec starts at the breech'
+    analysis: >
+      Digging, pressing, sintering, banding and loading at 2 t/h per driver is a plant of its own. Proposed as bom-1-8 (80-250 t landed, estimate).
+    question: >
+      Should this be a separate item or scope added to bom-1-5? Size it: machines, mass, power, energy per tonne.
+
+  - id: P1-F02
+    kind: gap
+    severity: blocking
+    items: [bom-1-5, bom-1-6]
+    title: 'No item catches the cargo, and the stated catch zone only works at Earth-Moon L2'
+    evidence:
+      - 'mass-drivers consensus: "oversized capture envelope (±50 km)"; Claude targets Earth-Sun L1 at 2.4 km/s'
+      - 'publications/scripts/lunar_catch_model.py: 11 km miss per 1 cm/s after 2 days to EML2; 42-1,200 km per 1 cm/s after 30-50 days to SEL1'
+    analysis: >
+      A ±50 km zone allows 4.5 cm/s of launch-speed error at EML2 and 0.04-1.2 cm/s at SEL1. Planar model, equatorial site.
+    question: >
+      Choose the catch point and architecture. Is a steerable reusable carrier credible at 10-30 launches/hour? Proposed as bom-1-9.
+
+  - id: P1-F03
+    kind: closure
+    severity: major
+    items: [bom-1-5, bom-1-1, bom-1-4]
+    title: 'The mass drivers have almost nothing to carry in Phase 1'
+    evidence:
+      - 'collector-units consensus masses: Claude 1,850 kg, Gemini 85 kg, GPT 69 kg; 1,000 units = 0.07-1.9 kt'
+      - 'assembly-node: 120-450 t dry, Earth-made feedstock in Phase 1'
+      - 'mass-drivers: 8,760-31,536 t/yr per driver'
+    analysis: >
+      All Phase 1 collectors together weigh less than a tenth or so of one driver-year. PV blankets (bom-1-2) add 3.5-4.3 kt at Gemini/GPT masses, 225 kt at Claude 1 km2 size.
+    question: >
+      What does Phase 1 launch from the Moon? Should full-size drivers move to Phase 2, leaving the 300-500 m pilot in Phase 1?
+
+  - id: P1-F04
+    kind: contradiction
+    severity: major
+    items: [bom-1-4, bom-1-1]
+    title: 'Phase 1 waits for a product it does not use'
+    evidence:
+      - 'content.ts: phase-1 dependencies [phase-0]'
+      - 'assembly-node: Earth feedstock in Phase 1; first 1,000-2,000 collectors Earth-made'
+      - 'D-01: 0B is a gated option producing Fe-Ni only'
+    analysis: >
+      Starting at KDP-0B instead of the end of Phase 0 moves Phase 1 about 3 years earlier (median); starting design work at year 4 about 9 years.
+    question: >
+      Name what Phase 1 truly needs from 0A, item by item.
+
+  - id: P1-F05
+    kind: gap
+    severity: minor
+    items: [bom-1-7]
+    title: 'Coordinator spacecraft are specified but not counted'
+    evidence:
+      - 'collector-satellites consensus: "dedicated Shepherd coordinator spacecraft managing clusters of 1,000-5,000 Flock units"'
+      - 'swarm-control-system: unit is a 0.45-2.1 kg box per satellite'
+    analysis: >
+      100,000 collectors need 20-100 Shepherds; rq-1-24 uses clusters of 50-100. No BOM line has either.
+    question: >
+      Which item owns the coordinators, how many are there and what is one?
+

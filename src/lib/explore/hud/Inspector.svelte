@@ -113,6 +113,9 @@
 					{#each e.phase.bom as b (b.id)}
 						<li><button type="button" onclick={() => explorer.select(b.id)}>{b.name}</button> <span>{formatUSD(b.totalCost)}</span></li>
 					{/each}
+					{#each e.phase.proposedBom ?? [] as b (b.id)}
+						<li><button type="button" onclick={() => explorer.select(b.id)}>{b.name}</button> <span>proposed</span></li>
+					{/each}
 				</ul>
 				<a href="/plan/{e.id}">Open phase plan →</a>
 			{/if}
@@ -122,6 +125,7 @@
 				{@const prog = itemProgress(e.id, e.phaseId!, explorer.year)}
 				{@const m = metricsFor(e.id)}
 				<p>{b.description}</p>
+				{#if b.proposed}<p class="src warn">Proposed in the December 2026 review. No model consensus yet; not counted in totals or telemetry.</p>{/if}
 				<dl>
 					<dt>Quantity</dt><dd>{formatCount(b.quantity)} {b.unit}</dd>
 					<dt>Unit cost</dt><dd>{formatUSD(b.unitCost)}</dd>
@@ -239,7 +243,7 @@
 				<button type="button" class="wb-open alt" onclick={() => explorer.setLens('knowledge')}>
 					Trace research in nebula <kbd>K</kbd>
 				</button>
-				<p><a href="/plan/{e.phaseId}/bom/{b.slug}">Full specs, consensus &amp; blueprint →</a></p>
+				<p><a href="/plan/{e.phaseId}/bom/{b.slug}">Full specs, {b.proposed ? 'proposal' : 'consensus'} &amp; blueprint →</a></p>
 			{/if}
 		</div>
 	</aside>

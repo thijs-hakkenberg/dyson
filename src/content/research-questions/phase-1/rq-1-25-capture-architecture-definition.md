@@ -4,7 +4,7 @@ slug: "capture-architecture-definition"
 title: "Orbital capture architecture definition"
 questionType: "engineering-decision"
 priority: "critical"
-status: "open"
+status: "investigating"
 sourcePhase: "phase-1"
 sourceBOMItemId: "bom-1-5"
 sourceBOMItemSlug: "mass-drivers"
@@ -64,3 +64,26 @@ Without a defined capture architecture, the entire mass driver investment—esti
 4. **Prototype magnetic braking at subscale**: Test eddy-current or superconducting magnetic deceleration using representative carrier geometries at 100-500 m/s to validate scaling laws before committing to full-velocity design.
 
 5. **Establish capture-driver interface specification**: Define the contractual boundary between mass driver and capture system—arrival velocity tolerance, positional uncertainty, payload tumble rate limits, and carrier configuration requirements—to enable parallel development.
+
+
+## Results so far
+
+### 2026-12-23: how accurate a throw has to be
+
+`publications/scripts/lunar_catch_model.py`: Earth, Moon and Sun as point masses, planar, launch from the lunar equator. Polar sites are not covered.
+
+| Catcher at | Flight | Arrives at | Miss per 1 cm/s of launch-speed error | Error allowed for a ±50 km zone |
+|---|---|---|---|---|
+| Earth–Moon L2 | 2 days | 240–330 m/s | 11 km | 4.5 cm/s |
+| Earth–Moon L2 | 3 days | 150–300 m/s | 22–26 km | 2 cm/s |
+| Earth–Moon L2 | 8 days | 200–430 m/s | 80–97 km | 0.5–0.6 cm/s |
+| Sun–Earth L1 | 30–50 days | 170–450 m/s | 42–1,200 km | 0.04–1.2 cm/s |
+
+- The ±50 km zone in the mass-driver consensus works at Earth–Moon L2 if launch speed is held to about 0.002%. It does not work for a throw straight to Sun–Earth L1, which Claude's 2.4 km/s design aims for.
+- A fixed net 100 m across would need speed control to 0.1 mm/s. So either the packages steer or retrieval craft fetch them.
+- Stopping 17,500 t a year pushes the catcher with about 86 N on average. Holding station costs propellant worth about 0.8% of the cargo at an Isp of 2,000 s.
+- The published L2 catcher concept has packages [arriving at about 200 m/s](https://nss.org/settlement/nasa/spaceres/III-3.html), in line with this.
+
+**Proposed position:** catch at Earth–Moon L2 with short flights, small thrusters on reusable carriers, and tugs from there to Sun–Earth L1.
+
+**Next:** a polar launch site; the thruster and propellant per package; what happens to packages that miss.

@@ -6,7 +6,7 @@ import * as S from './story';
 import { fbm, noise, patch, person, rng, rocket, tower } from './build';
 import { asteroidScene } from './asteroid';
 import { foundryScene } from './foundry';
-import { Kit, M, skin } from './kit';
+import { Kit, M, skin } from '$explore/scene/models/kit';
 import { moonScene } from './moon';
 import { nodeScene } from './node';
 import type { Glow, Stage } from './stage';

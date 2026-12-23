@@ -104,8 +104,8 @@
 				float b = asin(clamp(g.z, -1.0, 1.0));
 				vec2 uv = vec2(fract(0.5 - l / 6.28318530718), 0.5 + b / 3.14159265359);
 				vec3 sharp = texture2D(map, uv).rgb;
-				vec3 smooth = band(uv);
-				vec3 col = smooth + max(sharp - smooth, 0.0) * starGain;
+				vec3 band0 = band(uv);
+				vec3 col = band0 + max(sharp - band0, 0.0) * starGain;
 				col = pow(max(col - blackPoint, 0.0) / (1.0 - blackPoint), vec3(contrast));
 				float lum = dot(col, LUM);
 				col = mix(vec3(lum), col, saturation);

@@ -39,7 +39,7 @@
 	// Loading state is now handled by SvelteKit
 	const loading = $derived(!data.phase || !data.itemMeta);
 	const error = $derived(
-		data.phase && data.itemMeta && (!specs || specs.specs.length === 0)
+		data.phase && data.itemMeta && !data.itemMeta.proposed && (!specs || specs.specs.length === 0)
 			? 'No specifications found for this item.'
 			: null
 	);
@@ -168,7 +168,7 @@
 						</span>
 					</div>
 					<p class="text-star-dim">
-						Detailed technical specifications from multiple AI perspectives for Phase {phase.number}
+						{itemMeta?.proposed ? 'First sizing of a proposed item, before any model review, for' : 'Detailed technical specifications from multiple AI perspectives for'} Phase {phase.number}
 						- {phase.title}
 					</p>
 				</div>
@@ -221,6 +221,20 @@
 		<div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
 			<!-- Main Content: Tabbed Specs -->
 			<div class="lg:col-span-3">
+				{#if itemMeta?.proposed}
+					<div class="card-glow p-6 md:p-8">
+						<p class="mb-6 rounded border border-pink-500/40 bg-pink-500/10 p-4 text-sm text-star-dim">
+							<strong class="text-pink-300">Proposed item.</strong> Found missing in the December 2026 review. No model has specified it, there
+							is no consensus, and it is not in the phase total.
+						</p>
+						{#if blueprintExists}
+							<button type="button" class="mb-6 block w-full" onclick={openBlueprint}>
+								<img src={blueprintUrl} alt="Technical blueprint for {itemMeta.name}" class="w-full rounded border border-space-600" />
+							</button>
+						{/if}
+						<div class="prose prose-invert max-w-none">{@html renderMarkdown(data.proposal ?? '')}</div>
+					</div>
+				{:else}
 				<!-- Tab Navigation -->
 				<div class="flex flex-wrap gap-2 mb-6">
 					{#each modelOrder as modelId}
@@ -323,12 +337,13 @@
 						{/each}
 					{/if}
 				</div>
+				{/if}
 			</div>
 
 			<!-- Sidebar: Consensus Summary -->
 			<div class="lg:col-span-1">
 				<div class="card-glow p-6 sticky top-24">
-					<h3 class="text-lg font-bold text-star-white mb-4">Consensus Summary</h3>
+					<h3 class="text-lg font-bold text-star-white mb-4">{itemMeta?.proposed ? 'Status: proposed' : 'Consensus Summary'}</h3>
 
 					{#if specs?.consensus && specs.consensus.keySpecs.length > 0}
 						<!-- Key Specifications -->
@@ -411,7 +426,7 @@
 						{/if}
 					{:else}
 						<p class="text-sm text-star-faint">
-							Consensus analysis will be available once all model specifications are generated.
+							{itemMeta?.proposed ? 'No consensus yet. The item is queued for the next model panel.' : 'Consensus analysis will be available once all model specifications are generated.'}
 						</p>
 					{/if}
 

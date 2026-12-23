@@ -9,14 +9,21 @@ import { getPhaseById } from '$lib/services/content';
 import { getBOMItemBySlug, fetchAllBOMSpecs } from '$lib/services/bom';
 import { fetchQuestionsForBOMItemSlug } from '$lib/services/questions';
 
-export const load: PageLoad = async ({ params }) => {
+export const load: PageLoad = async ({ params, fetch }) => {
 	const phase = getPhaseById(params.phase);
 	const itemMeta = getBOMItemBySlug(params.item);
 
 	// Only fetch specs if we have valid phase and item
 	let specs = null;
-	if (phase && itemMeta) {
+	if (phase && itemMeta && !itemMeta.proposed) {
 		specs = await fetchAllBOMSpecs(params.phase, params.item);
+	}
+
+	// Proposed items have a proposal document instead of model specs
+	let proposal: string | null = null;
+	if (itemMeta?.proposed) {
+		const r = await fetch(`/content/bom-specs/${params.phase}/${params.item}/proposal.md`);
+		if (r.ok) proposal = (await r.text()).replace(/^---[\s\S]*?---\s*/, '');
 	}
 
 	// Get related research questions
@@ -26,6 +33,7 @@ export const load: PageLoad = async ({ params }) => {
 		phase,
 		itemMeta,
 		specs,
+		proposal,
 		relatedQuestions,
 		phaseId: params.phase,
 		itemSlug: params.item

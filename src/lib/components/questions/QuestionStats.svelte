@@ -26,7 +26,9 @@
 		experimentation: 'Experiment',
 		simulation: 'Simulation',
 		'engineering-decision': 'Decision',
-		discussion: 'Discussion'
+		discussion: 'Discussion',
+		analysis: 'Analysis',
+		'programme-trade': 'Programme trade'
 	};
 </script>
 
