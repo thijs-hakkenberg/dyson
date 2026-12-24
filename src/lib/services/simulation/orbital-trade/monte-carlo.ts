@@ -77,12 +77,14 @@ function calculateDeltaVScore(
 ): number {
 	const data = ORBITAL_LOCATIONS[location];
 
-	// Base delta-V from Earth
-	let totalDeltaV = data.deltaVFromEarth;
+	// Hardware comes from Earth once
+	let totalDeltaV = data.deltaVFromEarth * (1 + rng.nextGaussian(0, 0.1)); // 10% uncertainty
 
-	// Add delta-V to feedstock with some uncertainty
-	const deltaVToFeedstock = calculateDeltaVToFeedstock(location, config.feedstockSource);
-	totalDeltaV += deltaVToFeedstock * (1 + rng.nextGaussian(0, 0.1)); // 10% uncertainty
+	// The trip for feedstock comes on top, unless Earth is the source: then it is the same trip
+	if (config.feedstockSource !== 'earth') {
+		const deltaVToFeedstock = calculateDeltaVToFeedstock(location, config.feedstockSource);
+		totalDeltaV += deltaVToFeedstock * (1 + rng.nextGaussian(0, 0.1));
+	}
 
 	// Add station-keeping
 	const stationKeeping = calculateStationKeepingDeltaV(location) / 1000; // Convert to km/s

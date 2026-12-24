@@ -54,7 +54,7 @@ describe('Delta-V Calculator', () => {
 		it('should have valid delta-V from Earth values', () => {
 			for (const loc of getAllLocations()) {
 				expect(loc.deltaVFromEarth).toBeGreaterThan(0);
-				expect(loc.deltaVFromEarth).toBeLessThan(15);
+				expect(loc.deltaVFromEarth).toBeLessThan(16);
 			}
 		});
 	});
@@ -181,6 +181,43 @@ describe('Thermal Model', () => {
 	});
 });
 
+describe('Corrections of 2026-12-24 (A-024, A-039)', () => {
+	// Escape from a 300 km orbit into a Hohmann transfer to a circular orbit at r AU, both burns, km/s
+	const fromLeo = (r: number) => {
+		const v0 = 29.785;
+		const a = (1 + r) / 2;
+		const vInf = Math.abs(v0 * (Math.sqrt(2 - 1 / a) - 1));
+		const arrive = Math.abs(v0 * (Math.sqrt(2 / r - 1 / a) - Math.sqrt(1 / r)));
+		const mu = 398600;
+		const rLeo = 6678;
+		return Math.sqrt(vInf ** 2 + (2 * mu) / rLeo) - Math.sqrt(mu / rLeo) + arrive;
+	};
+
+	it('counts every velocity change from low Earth orbit', () => {
+		expect(ORBITAL_LOCATIONS.helio_1au.deltaVFromEarth).toBeCloseTo(fromLeo(1), 1);
+		expect(Math.abs(ORBITAL_LOCATIONS.helio_0p7au.deltaVFromEarth - fromLeo(0.7))).toBeLessThan(0.15);
+		expect(Math.abs(ORBITAL_LOCATIONS.helio_0p5au.deltaVFromEarth - fromLeo(0.5))).toBeLessThan(0.15);
+		expect(Math.abs(ORBITAL_LOCATIONS.sun_mercury_l1.deltaVFromEarth - fromLeo(0.39))).toBeLessThan(0.25);
+		expect(ORBITAL_LOCATIONS.sun_earth_l4.deltaVFromEarth).toBeGreaterThan(fromLeo(1));
+	});
+
+	it('counts the trip from Earth once', async () => {
+		// 0.7 AU costs 6.6 km/s. Within a budget of 8 it scores 1 - 0.3 * 6.6 / 8 = 0.75; counted twice, 0.36.
+		const out = await runOrbitalTradeMonteCarlo(
+			{
+				...DEFAULT_ORBITAL_TRADE_CONFIG,
+				candidateLocations: ['helio_0p7au'],
+				objectiveWeights: { cost: 1, risk: 0, capability: 0 },
+				seed: 7
+			},
+			200
+		);
+		const access = Math.exp(-6.6 / 5);
+		expect(out.locationStats[0].meanScore).toBeCloseTo(0.6 * 0.75 + 0.4 * access, 1);
+		expect(out.locationStats[0].meanScore).toBeGreaterThan(0.5);
+	});
+});
+
 describe('Communication Latency Model', () => {
 	describe('calculateOneWayDelay', () => {
 		it('should return delays in seconds', () => {
@@ -200,17 +237,16 @@ describe('Communication Latency Model', () => {
 	});
 
 	describe('calculateCommLatencyScore', () => {
-		it('should score NRHO highest', () => {
+		it('should score places near Earth above places 1 AU away', () => {
 			const nrhoScore = calculateCommLatencyScore('nrho');
-			const l1Score = calculateCommLatencyScore('sun_earth_l1');
-			expect(nrhoScore).toBeGreaterThan(l1Score);
+			const l4Score = calculateCommLatencyScore('sun_earth_l4');
+			expect(nrhoScore).toBeGreaterThan(l4Score);
+			expect(calculateOneWayDelay('sun_earth_l1')).toBeCloseTo(1.5e6 / 299792.458, 0);
 		});
 	});
 
 	describe('determineOperationalMode', () => {
 		it('should assign supervised or real-time mode to NRHO', () => {
-			// NRHO has ~1.3 min one-way latency (~2.6+ min round-trip)
-			// May be real_time or supervised depending on threshold
 			const mode = determineOperationalMode('nrho');
 			expect(['real_time', 'supervised']).toContain(mode);
 		});

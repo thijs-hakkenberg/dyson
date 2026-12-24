@@ -17,6 +17,8 @@ relatedPhases:
   - "phase-2"
 ---
 
+> **Update, 24 December 2026.** This result is about bowing by heat, and only for collecting light. It does not hold for a sheet that sends power. At 0.5 N/m such a sheet wrinkles, its tiles lean by about 24 milliradians, and only about 5% (0–20) of a laser beam arrives. It would need at least 3 N/m, and steerable tiles (see [rq-1-47](/questions/membrane-flutter-fea-validation) and [rq-2-36](/questions/membrane-as-emitter)). Screening model.
+
 # Thermal Warping: A Solved Problem for Large Space Membranes
 
 Thermal warping of thin-film membranes was flagged as a key concern for Phase 2 megastructure design. Solar Collector Satellites at 0.5 AU face intense solar flux and steep thermal gradients -- could these warp kilometer-scale membranes beyond the 5 mm phased array tolerance? We built a Monte Carlo simulation to find out, and the answer is decisively reassuring.

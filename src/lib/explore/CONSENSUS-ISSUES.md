@@ -520,11 +520,11 @@ correct sideways. A unit whose laser stops leaves its place although it still st
 
 ### CI-63 · The orbit simulator has wrong speed changes and counts the trip from Earth twice — `phase-1` · open
 L4/L5 is 0.9 km/s "from low Earth orbit"; right is about 4.0–4.1. 0.7 AU is 5.1 (6.6), 0.5 AU 8.7 (11.0). With the right values its
-first choice is no longer L4/L5. *Site:* the simulator still runs with the old table (A-039).
+first choice is no longer L4/L5. *Site:* simulator repaired 2026-12-24.
 
 ### CI-64 · The coordination simulator stops after minutes of a five-day run — `bom-1-7` · open
 It reaches an event limit after 390 seconds, before any handover, so all shift lengths look the same. Overhead and node limits
-are formulas, not results. *Site:* unchanged so far (A-039).
+are formulas, not results. *Site:* a notice stands on the simulator pages; replacement is in `SITE-UPDATES.md` (A-039).
 
 ### CI-65 · A sequential plan cannot pass its own demand gate — `phase-0`, `phase-1` · open
 KDP-0B needs signed, financially backed Phase 1 demand (rulings G-1.1, G-1.2). If Phase 1 starts only after Phase 0, nobody can sign

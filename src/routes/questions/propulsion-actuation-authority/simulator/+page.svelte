@@ -1,4 +1,5 @@
 <script lang="ts">
+	import SimulatorNotice from '$lib/components/simulators/SimulatorNotice.svelte';
 	import SwarmDynamicsSimulator from '$lib/components/simulators/swarm-dynamics/SwarmDynamicsSimulator.svelte';
 
 	let { data } = $props();
@@ -42,6 +43,10 @@
 			Back to Research Question
 		</a>
 	</div>
+
+	<SimulatorNotice questionSlug={data.questionSlug}>
+		It treats collectors as gas drifting at random: they do not steer and none breaks down. Its collision and station-keeping figures are therefore wrong in both directions.
+	</SimulatorNotice>
 
 	<!-- Simulator -->
 	<SwarmDynamicsSimulator />

@@ -57,6 +57,8 @@ The recommended approach specifies 1 AU baseline for Phase 1 to "minimize therma
 
 > **New result, 2026-12-24.** Reaching L4 or L5 from low Earth orbit takes about 4 km/s and two years, or about 5 km/s and one year. The simulator used 0.9 km/s, which leaves out getting away from Earth. With the right values L4 and L5 win 2% of its runs instead of all, and its scoring counts the trip twice. **The orbit itself is in question too:** the ring at 0.7 AU lies 3.5 million km inside Venus's orbit. Units there wander by about a million km in 50 years, so no fixed place can be held; at 0.65 AU the wander is at least ten times smaller. *Screening model, `publications/data/steering-swarm/` in the dyson-research repository.*
 
+> **Simulator repaired, 2026-12-24.** It now counts every velocity change from low Earth orbit, counts the trip from Earth once, and uses the right signal delays. With its default settings the lunar halo orbit leads in 54% of 2,000 runs and a 1 AU solar orbit in 32%; L4 and L5 together have 13%. The scores lie within 2% of each other and rest on chosen weights, so this is no choice of orbit.
+
 ## Answer (February 2026, unsupported)
 
 **Multi-objective Monte Carlo analysis recommends Sun-Earth L1/L4 or heliocentric 1.0 AU for Phase 1 Assembly Hub, balancing thermal feasibility, delta-V costs, and communication latency. Mercury orbit (0.39 AU) offers superior power but requires significant thermal management investment.**

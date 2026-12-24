@@ -19,7 +19,11 @@ import type {
 
 /**
  * Orbital location reference data
- * Values based on astrodynamics calculations and mission design heritage
+ *
+ * deltaVFromEarth: from low Earth orbit up to and including arrival, impulsive. Corrected 2026-12-24
+ * with the A-024 study (dyson-research, publications/data/steering-swarm): the old table mixed
+ * "from low Earth orbit" with "after leaving Earth" (L4/L5 0.9, 0.7 AU 5.1, 0.5 AU 8.7, Mercury 9.5).
+ * commLatencyMinutes: one way. Where the distance changes, the mean over all phase angles.
  */
 export const ORBITAL_LOCATIONS: Record<OrbitalLocation, OrbitalLocationData> = {
 	nrho: {
@@ -28,7 +32,7 @@ export const ORBITAL_LOCATIONS: Record<OrbitalLocation, OrbitalLocationData> = {
 		distanceAU: 1.0, // Effectively at Earth
 		deltaVFromEarth: 3.5, // From LEO to NRHO
 		solarFluxMultiplier: 1.0,
-		commLatencyMinutes: 1.3, // ~400,000 km average
+		commLatencyMinutes: 0.02, // ~400,000 km
 		thermalLoadFactor: 1.0,
 		stabilityClass: 'quasi_stable'
 	},
@@ -38,7 +42,7 @@ export const ORBITAL_LOCATIONS: Record<OrbitalLocation, OrbitalLocationData> = {
 		distanceAU: 0.99, // ~1.5 million km sunward of Earth
 		deltaVFromEarth: 3.2, // From LEO to L1
 		solarFluxMultiplier: 1.02, // Slightly closer to Sun
-		commLatencyMinutes: 8.3, // ~1.5 million km
+		commLatencyMinutes: 0.08, // ~1.5 million km = 5 s
 		thermalLoadFactor: 1.02,
 		stabilityClass: 'unstable'
 	},
@@ -46,9 +50,9 @@ export const ORBITAL_LOCATIONS: Record<OrbitalLocation, OrbitalLocationData> = {
 		id: 'sun_earth_l4',
 		name: 'Sun-Earth L4 (Leading)',
 		distanceAU: 1.0, // Same as Earth orbit, 60 deg ahead
-		deltaVFromEarth: 0.9, // Low delta-V from Earth-Moon system
+		deltaVFromEarth: 4.05, // Phasing orbit of about two years; about 5.4 in one year
 		solarFluxMultiplier: 1.0,
-		commLatencyMinutes: 8.3, // 60 deg = ~1.5 million km at 1 AU
+		commLatencyMinutes: 8.3, // 60 deg along the orbit = 1 AU
 		thermalLoadFactor: 1.0,
 		stabilityClass: 'dynamically_stable'
 	},
@@ -56,9 +60,9 @@ export const ORBITAL_LOCATIONS: Record<OrbitalLocation, OrbitalLocationData> = {
 		id: 'sun_earth_l5',
 		name: 'Sun-Earth L5 (Trailing)',
 		distanceAU: 1.0, // Same as Earth orbit, 60 deg behind
-		deltaVFromEarth: 0.9, // Low delta-V from Earth-Moon system
+		deltaVFromEarth: 4.05, // Phasing orbit of about two years; about 5.4 in one year
 		solarFluxMultiplier: 1.0,
-		commLatencyMinutes: 8.3, // 60 deg = ~1.5 million km at 1 AU
+		commLatencyMinutes: 8.3, // 60 deg along the orbit = 1 AU
 		thermalLoadFactor: 1.0,
 		stabilityClass: 'dynamically_stable'
 	},
@@ -66,9 +70,9 @@ export const ORBITAL_LOCATIONS: Record<OrbitalLocation, OrbitalLocationData> = {
 		id: 'helio_1au',
 		name: 'Heliocentric 1 AU',
 		distanceAU: 1.0,
-		deltaVFromEarth: 3.0, // Earth escape velocity
+		deltaVFromEarth: 3.2, // Earth escape from LEO
 		solarFluxMultiplier: 1.0,
-		commLatencyMinutes: 0, // Variable, use average
+		commLatencyMinutes: 10.6, // Mean over all phase angles
 		thermalLoadFactor: 1.0,
 		stabilityClass: 'dynamically_stable'
 	},
@@ -76,9 +80,9 @@ export const ORBITAL_LOCATIONS: Record<OrbitalLocation, OrbitalLocationData> = {
 		id: 'helio_0p7au',
 		name: 'Heliocentric 0.7 AU',
 		distanceAU: 0.7,
-		deltaVFromEarth: 5.1, // Hohmann to 0.7 AU
+		deltaVFromEarth: 6.6, // Escape and Hohmann transfer from LEO
 		solarFluxMultiplier: 2.04, // 1/0.7^2
-		commLatencyMinutes: 3.5, // Average at 0.3 AU distance
+		commLatencyMinutes: 9.4, // Mean over all phase angles
 		thermalLoadFactor: 2.04,
 		stabilityClass: 'dynamically_stable'
 	},
@@ -86,9 +90,9 @@ export const ORBITAL_LOCATIONS: Record<OrbitalLocation, OrbitalLocationData> = {
 		id: 'helio_0p5au',
 		name: 'Heliocentric 0.5 AU',
 		distanceAU: 0.5,
-		deltaVFromEarth: 8.7, // Hohmann to 0.5 AU
+		deltaVFromEarth: 11.0, // Escape and Hohmann transfer from LEO
 		solarFluxMultiplier: 4.0, // 1/0.5^2
-		commLatencyMinutes: 4.2, // Average at 0.5 AU distance
+		commLatencyMinutes: 8.8, // Mean over all phase angles
 		thermalLoadFactor: 4.0,
 		stabilityClass: 'dynamically_stable'
 	},
@@ -96,9 +100,9 @@ export const ORBITAL_LOCATIONS: Record<OrbitalLocation, OrbitalLocationData> = {
 		id: 'sun_mercury_l1',
 		name: 'Sun-Mercury L1',
 		distanceAU: 0.39, // Mercury's orbit
-		deltaVFromEarth: 9.5, // Hohmann to Mercury + L1 insertion
+		deltaVFromEarth: 15.2, // Escape and Hohmann transfer from LEO
 		solarFluxMultiplier: 6.57, // 1/0.39^2
-		commLatencyMinutes: 5.0, // ~0.6 AU average distance
+		commLatencyMinutes: 8.6, // Mean over all phase angles
 		thermalLoadFactor: 6.57,
 		stabilityClass: 'unstable'
 	}
