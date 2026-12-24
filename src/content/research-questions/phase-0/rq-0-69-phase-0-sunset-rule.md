@@ -51,6 +51,19 @@ Sources: `reconciliation/phase-0/trl/round-1/gates/synthesis/gates.md`, `gates-p
 
 ---
 
+## Evidence on the number (2026-12-24)
+
+The ruling that the stop is automatic (G-1.6) stands. This is evidence for the month only.
+
+| Automatic stop at month | 156 | 180 | 192 | 216 | 240 |
+|---|---|---|---|---|---|
+| Kept of the cases in which 0B would pass | 34% | 68% | 77% | 85% | 93% |
+| The same with a smaller 0A | 8% | 48% | 65% | 81% | 88% |
+| Extra 0A cost on average | –$0.7B | 0 | $0.2B | $0.5B | $0.7B |
+
+A second pathfinder never fits before month 180, although the gate table allows one. The rule "last pathfinder launched by month 180" keeps 86% and caps spending better than a later month. *Screening model, `publications/data/node-launch-evidence/` in the dyson-research repository.*
+
+
 ## Why This Matters
 
 An automatic sunset (Claude) is a pre-commitment that caps 0A spend and prevents drift; GPT says M180 is 'a planning boundary, not authority for an automatic fifteen-year commitment' and should be set via rq-0-63 (integrated schedule). The rule bounds every slip the failure outcomes allow.

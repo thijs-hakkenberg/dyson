@@ -35,7 +35,7 @@ The coordinator rotation duty cycle directly impacts three critical system prope
 
 **State Transfer Overhead**: Each rotation requires synchronizing ephemeris data, conjunction screening queues, and communication routing tables across the cluster. With 512 MB–4 GB nonvolatile storage per node and optical ISL links at 1–100 Gbps, transfer time is non-trivial. Frequent rotations consume bandwidth that could otherwise support science data or navigation updates.
 
-Incorrect duty cycle selection could cascade into collision avoidance failures if coordinator handoffs coincide with conjunction events, potentially violating the <10⁻⁶ collision probability per node-year requirement.
+Incorrect duty cycle selection could cascade into collision avoidance failures if coordinator handoffs coincide with conjunction events, potentially violating the <10⁻⁶ collision probability per node-year requirement (the specification; 10⁻⁴ is now proposed, rq-1-6).
 
 ## Key Considerations
 

@@ -90,7 +90,7 @@
 			</p>
 			<div class="mt-2 space-y-1 text-xs text-star-dim">
 				<div class="flex justify-between"><span>Ingress</span><span>{feasibility.ingressTimeMs.toFixed(0)} ms</span></div>
-				<div class="flex justify-between"><span>ARQ (P95)</span><span>{feasibility.arqTimeMs.toFixed(0)} ms</span></div>
+				<div class="flex justify-between"><span>One round of retries (99% of cycles)</span><span>{feasibility.arqTimeMs.toFixed(0)} ms</span></div>
 				<div class="flex justify-between"><span>Egress</span><span>{feasibility.egressTimeMs.toFixed(0)} ms</span></div>
 				<div class="flex justify-between border-t border-space-600 pt-1 {feasibility.marginMs >= 0 ? 'text-green-400' : 'text-sun-red'} font-semibold"><span>Margin</span><span>{feasibility.marginMs.toFixed(0)} ms</span></div>
 			</div>
@@ -105,7 +105,7 @@
 				<span class="text-star-white ml-1">{feasibility.coordInfoRateKbps.toFixed(1)} kbps</span>
 			</div>
 			<div>
-				<span class="text-star-faint">Min PHY:</span>
+				<span class="text-star-faint">Lowest rate, with retries:</span>
 				<span class="text-star-white ml-1">{feasibility.minPhyRateKbps.toFixed(1)} kbps</span>
 			</div>
 			<div>

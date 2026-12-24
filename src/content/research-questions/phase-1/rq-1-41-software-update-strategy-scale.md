@@ -18,6 +18,8 @@ tags:
 createdDate: "2026-02-01"
 ---
 
+> **First numbers, 2026-12-24.** A bad update that leaves a whole cluster without control at 2 km spacing leads to hits on about 1 unit in 100 within a day and 3 to 7 in three days. Updating 1 to 5% of a cluster at a time removes nearly all of this risk. Solar storms and lost time signals remain. *Screening model, `publications/data/swarm-debris/` in the dyson-research repository.*
+
 ## Background
 
 The Swarm Control System governs autonomous operation of thousands of satellites in heliocentric orbit, each running formally verified software (seL4 or equivalent) on radiation-hardened processors with 512 MB–4 GB nonvolatile storage. The consensus document specifies that nodes must survive 7–30+ days without ground contact and operate with <2.5 kg control subsystem mass and <20 W average power consumption. Given these constraints, the question of how to safely deploy software updates across 1,000–10,000+ distributed nodes becomes critical. Unlike terrestrial systems with reliable connectivity and easy rollback, a faulty patch deployed to heliocentric satellites could render nodes permanently inoperable—with no physical recovery option.

@@ -36,6 +36,8 @@ arxivReferences:
 createdDate: "2026-02-13"
 ---
 
+> **Note, 2026-12-24.** Paper 05 does not answer the water part of this question: paper and code disagree, and the model supports no choice between asteroid and Moon. The round-trip time of a tug and the grade of the ore have to come first.
+
 ## Background
 
 Project Dyson's feedstock strategy has evolved around asteroid ISRU as the primary material source, with alternative sources (Mercury, Moon, gas giants) acknowledged but not systematically compared. As the project scales from Phase 1 demonstration (1,000 collector units) to Phase 2 mass production (100,000+ units), the economics of material acquisition become the dominant cost driver—potentially exceeding manufacturing costs by an order of magnitude.

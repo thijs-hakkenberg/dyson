@@ -59,6 +59,10 @@ The recommended approach specifies 1 AU baseline for Phase 1 to "minimize therma
 
 > **Simulator repaired, 2026-12-24.** It now counts every velocity change from low Earth orbit, counts the trip from Earth once, and uses the right signal delays. With its default settings the lunar halo orbit leads in 54% of 2,000 runs and a 1 AU solar orbit in 32%; L4 and L5 together have 13%. The scores lie within 2% of each other and rest on chosen weights, so this is no choice of orbit.
 
+> **Swarm orbit compared, 2026-12-24. Proposed bet: about 0.81 AU, not 0.70 and not 0.65.** Between 0.68 and 0.79 AU Venus scatters the ring: units that start 6,580 km apart end up tens of millions of km apart within a century. At 0.65 and 0.81 AU they stay within about 7,000 km. (An earlier note here said the wander at 0.65 is ten times smaller. That leaves out the recoil of the laser, which moves every ring by about 0.8 million km, neighbours together.) Building the swarm costs nearly the same at every distance, so film life decides. In our wear model film lasts 1.8 times as long at 0.81 AU, and power costs 9% less (4–16%), with 17% more collectors in service but a third fewer built each year.
+>
+> **The weak spot:** how wear depends on heat and light is mostly assumed. If distance did not matter for film life, 0.81 AU would be 3% dearer. A film test at 345, 375 and 395 K would settle it (rq-1-1). *Screening model, `publications/data/swarm-orbit/` in the dyson-research repository.*
+
 ## Answer (February 2026, unsupported)
 
 **Multi-objective Monte Carlo analysis recommends Sun-Earth L1/L4 or heliocentric 1.0 AU for Phase 1 Assembly Hub, balancing thermal feasibility, delta-V costs, and communication latency. Mercury orbit (0.39 AU) offers superior power but requires significant thermal management investment.**

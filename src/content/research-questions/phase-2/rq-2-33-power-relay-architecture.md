@@ -30,6 +30,8 @@ createdDate: "2026-12-23"
 
 > **Update, 2026-12-24.** The guesses of 1, 3 and 6 kg/m² for receiver, radiator and transmitter are now ranges from published designs: 0.25–2, 2.4–10 and 1.5–17. A 10 GW relay weighs 119 kt (82–173) and rejects about 50 GW of heat. 10 GW is now the lightest size per watt, because larger relays need large radiators. Relays for 1 TW weigh 12 Mt (8–17). The receiver figure comes from solar arrays; no laser receiver of this size has been designed.
 
+> **Update, 2026-12-24 (prices and orbit).** At Earth-made prices neither the swarm nor arrays in geostationary orbit beat solar plants on the ground (rq-2-37). If the swarm moves to 0.81 AU, as now proposed (rq-1-19), it is 0.19–1.81 AU away and the light receiver grows from 6.5 to 6.9 km.
+
 ## Background
 
 Phase 2 promises power on Earth but no BOM item carries it there (CI-33). rq-1-11 concluded that relays are needed and left their design open.

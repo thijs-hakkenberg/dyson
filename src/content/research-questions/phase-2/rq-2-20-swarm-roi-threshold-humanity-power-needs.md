@@ -29,6 +29,8 @@ relatedResearchQuestions:
 createdDate: "2026-02-07"
 ---
 
+> **Notice, 2026-12-24.** The conclusion below is a record of an earlier discussion. Two of its inputs moved: the orbit of 0.7 AU is under review (rq-1-19), and power from the swarm costs $0.13–0.38 per kWh at this project's own prices, against $0.05–0.18 for firm solar and wind on the ground in 2035 (rq-2-37).
+
 ## Background
 
 The Dyson swarm project represents an investment measured in tens of trillions of dollars across multiple phases and centuries of construction. A fundamental question for project justification is: at what point does the swarm begin delivering meaningful return on investment by meeting a significant fraction of humanity's energy needs? This question defines the economic threshold at which the project transitions from speculative infrastructure investment to functioning energy source.

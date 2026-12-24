@@ -37,6 +37,8 @@ Phase II takes one demanding case, a reusable Mars vehicle of the 2,000-tonne cl
 
 The first result is the one we recognise. Our [ISRU crossover study](/blog/isru-economic-crossover-paper) asked when making collectors from space materials becomes cheaper than launching them from Earth. The answer was also "not at first": the median crossover came at about 4,300 units, and in 15% of runs it never came at all.
 
+> **Correction, 24 December 2026.** Our own figure does not hold on equal terms: the crossover never comes in 46% of runs with equal delivery dates, and in 96% if a truss is also priced as a truss.
+
 The two studies measure different things. Theirs compares ways of building vehicles, and ours compares sources of material. But they point the same way. **Start on Earth, and move work into space when scale demands it.** That is why the first thousand collectors in our plan are assembled in space from parts made on Earth.
 
 ## Three questions we should borrow

@@ -58,6 +58,8 @@ Decision D-02 replaces the five numbered gates. Its rule: **stringency follows r
 
 Gates now have decision windows rather than fixed months. KDP-0B falls between month 72 and month 180 of Phase 0. Month 180 is a sunset: if KDP-0B has not passed by then, the plan falls back automatically to "0A only, Earth supply".
 
+> **Update, 24 December 2026.** A schedule model finds month 180 tight: a third of the simulated programmes reach it, and a second pathfinder never fits before it. See [rq-0-69](/questions/phase-0-sunset-rule).
+
 ## What is still open
 
 The panel deliberated eleven open gate rules. On a strict test, where both independent syntheses had to agree and the original responses had to bear it out, eight points had converged, and the owner confirmed them. The rest turn on evidence no one has produced yet. Examples:

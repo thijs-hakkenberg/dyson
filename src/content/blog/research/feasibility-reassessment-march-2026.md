@@ -68,6 +68,8 @@ The specific architectural decisions:
 
 ## Water Extraction: Asteroids Win, and Now We Know Why
 
+> **Correction, 24 December 2026.** Overtaken: the model supports no choice of water source. See the [correction on the comparison](/blog/asteroid-vs-lunar-water-extraction-comparison).
+
 Paper 05's Monte Carlo analysis compared C-type NEA water against lunar polar ice across 10,000 scenarios. Asteroids win 90% of the time at a median $3,333/kg vs $4,845/kg.
 
 The driver isn't water content or extraction difficulty. It's transport physics. Electric propulsion from NEAs delivers an 83% payload fraction; chemical propulsion from the lunar surface delivers only 57%. That 2.3x advantage propagates directly into cost per kilogram delivered.

@@ -16,6 +16,8 @@ relatedPhases:
 ---
 
 > **Correction, 23 December 2026.** Twelve entries in the tracker described here were sample data: they cited reviews, experiments, simulations and telemetry that this project has no record of. They have been removed. No outside expert has reviewed a claim; "expert review" below means AI models.
+>
+> **24 December 2026:** the claim of a crossover at about 3,500 units, listed below, is overtaken. No unit count is supported ([rq-1-12](/questions/isru-manufacturing-transition-point)).
 
 # From Theory to Experiment: Introducing Validation Tracking
 

@@ -4,7 +4,7 @@ slug: "planetary-perturbation-century-scale-stability"
 title: "Planetary gravitational perturbations on century-scale swarm stability"
 questionType: "analysis"
 priority: "high"
-status: "open"
+status: "investigating"
 sourcePhase: "phase-2"
 sourceBOMItemId: "bom-2-1"
 sourceBOMItemSlug: "collector-satellites"
@@ -40,6 +40,25 @@ For a swarm with active station-keeping, planetary perturbations are a continuou
 **Resonance hazards:** Swarm elements near orbital resonances with Jupiter (e.g., 2:1, 3:1 Kirkwood gaps in the asteroid belt) will experience enhanced perturbation effects. If the swarm operates near any solar system resonance, entire orbital bands could become unstable on shorter timescales.
 
 **Decommissioned element drift:** Failed elements that lose station-keeping will drift under planetary perturbations into new orbits. The timescale for drift into collision-hazardous trajectories determines how quickly failed elements must be removed by the repair/disposal fleet.
+
+## First result (2026-12-24)
+
+A hundred years with Venus, Earth, Jupiter, light pressure and laser recoil, without steering:
+
+| Distance from the Sun | Neighbours that start 6,580 km apart |
+|---|---|
+| 0.55–0.62, 0.65–0.66, 0.80–0.85, 0.87–0.91 AU | stay close, within about 7,000 km |
+| 0.63 AU | two orbits per Earth year: the ring swings by 5 million km |
+| 0.68–0.79 AU | scattered by Venus, up to tens of millions of km |
+| 0.86 AU | avoid, also a resonance |
+
+- **Venus, not Jupiter, decides here.** The rough table below gives Venus 100,000 years or more; near 0.70 AU it takes decades.
+- Tilting or stretching the ring does not cure it.
+- Calm rings still need units that start at the right speed and steer 5–8 m/s a year.
+- A second simulation with separate code confirmed the difference between 0.65, 0.70 and 0.81 AU. Drift of failed units is still open.
+
+*Screening model, `publications/data/swarm-orbit/` in the dyson-research repository.*
+
 
 ## Key Considerations
 

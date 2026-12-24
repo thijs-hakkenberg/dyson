@@ -22,6 +22,8 @@ arxivReferences:
 createdDate: "2026-02-01"
 ---
 
+> **New result, 2026-12-24.** In one flat ring neighbours meet at less than 1 m/s, not at orbital speed, and a chain of collisions needs billions of units, spacing below about 1.5 km, or crossing orbits ([rq-2-30](/questions/megaswarm-collisional-cascade-timescales)). An allowed rate of 1 hit in 10,000 units a year adds 0.1% to normal replacement. At a billion units the chain can no longer be ruled out.
+
 ## Background
 
 Solar Collector Satellites for Phase 2 Swarm Expansion are designed as autonomous, thin-film membrane spacecraft operating in coordinated formations of unprecedented scale. The consensus specification calls for full autonomous operation (Level 4+) including station-keeping, fault isolation, and swarm coordination, with individual units maintaining **10–50 km minimum separation** using boid-like flocking algorithms. The specification explicitly acknowledges that "human-in-the-loop operations cannot scale to billions of units."

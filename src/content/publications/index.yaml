@@ -10,6 +10,7 @@ publications:
     status: "draft"
     doi: null
     blogSlug: "isru-economic-crossover-paper"
+    note: "Checked in December 2026: the headline does not hold on equal terms. It needs a revision before anyone cites it."
 
   - number: "02"
     slug: "swarm-coordination-scaling"
@@ -18,6 +19,7 @@ publications:
     status: "draft"
     doi: null
     blogSlug: "swarm-coordination-scaling-paper"
+    note: "Revised in December 2026. The 35 kbps link holds only if radios lock on within 10 milliseconds, which nobody has measured."
 
   - number: "03"
     slug: "multi-model-ai-consensus"
@@ -42,6 +44,7 @@ publications:
     status: "draft"
     doi: null
     blogSlug: null
+    note: "Checked in December 2026: paper and code disagree, and the model supports no choice between asteroid and Moon."
 
   - number: "06"
     slug: "cryogenic-propellant-architecture"

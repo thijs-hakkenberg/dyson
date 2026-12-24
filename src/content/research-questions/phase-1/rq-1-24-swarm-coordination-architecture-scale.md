@@ -31,7 +31,7 @@ The ANH's communications specification calls for high-bandwidth Earth link (50 M
 
 Swarm coordination architecture is a critical path dependency for the entire Dyson swarm concept. Failure to establish a scalable architecture will result in one of several catastrophic outcomes:
 
-**Collision and debris cascades**: Without coordinated stationkeeping, collector units operating in overlapping orbital regimes risk collisions. At millions of units, even a 0.001% annual collision rate produces thousands of debris-generating events per year, potentially triggering Kessler-syndrome dynamics that destroy the swarm.
+**Collision and debris cascades**: Without coordinated stationkeeping, collector units operating in overlapping orbital regimes risk collisions. At millions of units, even a 0.001% annual collision rate produces thousands of debris-generating events per year, potentially triggering Kessler-syndrome dynamics that destroy the swarm. (24 December 2026: in our model of one flat ring this rate sets off no chain, see rq-2-30.)
 
 **Throughput limitations**: If the ANH becomes a coordination bottleneck, production capacity becomes meaningless—units cannot be deployed faster than they can be tracked and commanded. The 1–1.7 MW/month production target assumes deployed units can be integrated into the swarm without backlog.
 
@@ -53,7 +53,7 @@ Swarm coordination architecture is a critical path dependency for the entire Dys
 
 > **Not reproducible, 2026-12-23.** The tables below came in with one commit (df12a43, 3 February 2026) and the project's own simulator does not produce them, so treat them as unsupported. The question is open again (rerun below). A reduced run (100 and 1,000 nodes) gives about 21% overhead for the hierarchical design and 5–7% for the mesh, where the page says 0.5–8% and 8–25%. The simulator was also changed on 7 March 2026, after this page was written. The later design equations are in the coordination paper, which has its own open points.
 
-> **New result, 2026-12-24.** The rerun does not support the tables below. The simulator's overhead is a formula: about 21% for the hierarchical design and 3–7% for the mesh, at any size. Its limits are not measured either. Packet-level ns-3 runs support one building block: 100 units, a report every 10 seconds, 35 kbps, one round of retries. *Screening model, `publications/data/steering-swarm/` in the dyson-research repository.*
+> **New result, 2026-12-24.** The rerun does not support the tables below. The simulator's overhead is a formula: about 21% for the hierarchical design and 3–7% for the mesh, at any size. Its limits are not measured either. Packet-level ns-3 runs support one building block: 100 units, a report every 10 seconds, 35 kbps, one round of retries, if a radio locks on within 10 ms (we assume 5). *Screening model, `publications/data/steering-swarm/` in the dyson-research repository.*
 
 ## Answer (February 2026, unsupported)
 

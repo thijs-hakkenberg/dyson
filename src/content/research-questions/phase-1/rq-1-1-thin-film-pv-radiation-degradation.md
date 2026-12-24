@@ -53,7 +53,7 @@ This question is designated **critical priority** because the entire Phase 1 pow
 
 ## Research Directions
 
-1. **Proton Irradiation Testing Campaign**: Subject candidate thin-film samples (perovskite, perovskite-silicon tandem, CIGS) to proton fluences equivalent to 1, 3, and 5-year exposures at 0.3, 0.5, and 1.0 AU using particle accelerator facilities. Measure efficiency degradation curves and failure modes at each equivalent dose.
+1. **Proton Irradiation Testing Campaign**: Subject candidate thin-film samples (perovskite, perovskite-silicon tandem, CIGS) to proton fluences equivalent to 1, 3, and 5-year exposures at 0.3, 0.5, 0.70, 0.81 and 1.0 AU using particle accelerator facilities. (0.70 and 0.81 AU were added on 24 December 2026: film life now decides the proposed swarm orbit, rq-1-19. The first test to buy is ageing at 345, 375 and 395 K with ultraviolet.) Measure efficiency degradation curves and failure modes at each equivalent dose.
 
 2. **In-Situ Annealing Characterization**: Conduct irradiation testing at elevated temperatures (100-200°C) matching expected operational conditions to quantify thermal annealing effects on damage recovery rates.
 

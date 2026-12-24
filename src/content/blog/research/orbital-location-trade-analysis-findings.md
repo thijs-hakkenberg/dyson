@@ -16,7 +16,7 @@ relatedPhases:
   - "phase-1"
 ---
 
-> **Correction, 23 December 2026.** The simulator does not reproduce the velocity changes in this post (see [rq-1-19](/questions/orbital-location-trade-analysis)). **24 December 2026:** the simulator is repaired, and L4/L5 no longer comes out first: it wins 13% of runs. No location has a clear lead.
+> **Correction, 23 December 2026.** The simulator does not reproduce the velocity changes in this post (see [rq-1-19](/questions/orbital-location-trade-analysis)). **24 December 2026:** the simulator is repaired, and L4/L5 no longer comes out first: it wins 13% of runs. No location has a clear lead. 0.7 AU is no longer the proposed Phase 2 orbit either, because Venus scatters a ring there; about 0.81 AU is.
 
 # Where to Build: Multi-Objective Analysis Reveals Optimal Hub and Depot Locations
 

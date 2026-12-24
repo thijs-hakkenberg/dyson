@@ -142,7 +142,7 @@ export const PHASES: Phase[] = [
 			{
 				id: 'bom-1-4',
 				name: 'Assembly Node Hub',
-				description: 'Modular orbital manufacturing and assembly facility with robotic assembly cells. Located at Sun-Earth L1/L4. Earth manufacturing first 1,000-2,000 units, ISRU transition at ~4,300 units (conditional median at r=5%, 85% convergence probability). Hierarchical coordination to 1M+ nodes',
+				description: 'Modular orbital manufacturing and assembly facility with robotic assembly cells. Located at Sun-Earth L1/L4. Earth manufacturing first 1,000-2,000 units, the later switch to parts made in space depends on what the plant costs, and no unit count is supported (rq-1-12). Hierarchical coordination to 1M+ nodes',
 				quantity: 1,
 				unit: 'hub',
 				unitCost: 15000000000,
@@ -172,7 +172,7 @@ export const PHASES: Phase[] = [
 			{
 				id: 'bom-1-6',
 				name: 'Orbital Tugs',
-				description: 'Solar-electric propulsion spacecraft for cargo transport between orbits. Two-tier depot architecture: NRHO (cislunar) + L4/L5 (heliocentric)',
+				description: 'Solar-electric propulsion spacecraft for cargo transport between orbits. Two-tier depot architecture: NRHO (cislunar) + L4/L5 (heliocentric); reaching L4/L5 takes about 4 km/s from low Earth orbit, so the outer depot orbit is open (rq-1-19)',
 				quantity: 20,
 				unit: 'units',
 				unitCost: 100000000,
@@ -225,7 +225,7 @@ export const PHASES: Phase[] = [
 		number: 2,
 		title: 'Swarm Expansion',
 		description:
-			'Scale up satellite production and deployment to achieve grid-significant power delivery (goal ~1 TW to Earth; the December 2026 review puts 100,000 units at ~0.16 TW, and finds that solar arrays in geostationary orbit would deliver more per square metre, rq-2-37). CAPACITY COST MODEL: Self-replicating ISRU foundries produce 100,000 units; cost represents seed investment, bootstrap operations, and "vitamin" imports rather than unit-count multiplication.',
+			'Scale up satellite production and deployment to achieve grid-significant power delivery (goal ~1 TW to Earth; the December 2026 review puts 100,000 units at ~0.16 TW, and finds that for power on Earth, solar and wind plants on the ground with storage are cheaper than any space route unless parts are made in space very cheaply, rq-2-37). CAPACITY COST MODEL: Self-replicating ISRU foundries produce 100,000 units; cost represents seed investment, bootstrap operations, and "vitamin" imports rather than unit-count multiplication.',
 		status: 'planned',
 		objectives: [
 			'Achieve self-sustaining production capacity via self-replicating foundries',
@@ -240,7 +240,7 @@ export const PHASES: Phase[] = [
 			{
 				id: 'bom-2-1',
 				name: 'Solar Collector Satellites',
-				description: 'ISRU-manufactured swarm elements using Reference architecture (50,000 m², 0.7 AU, 35% efficiency). Cost represents seed foundries + bootstrap + vitamin imports, not unit-count multiplication. At 100k units: ~4.9 TW gross before heat; at an estimated 3–6% link efficiency that delivers ~0.11–0.23 TW to Earth, so 1 TW needs ~435,000–940,000 units (rq-2-23). Sending the power needs a separate laser sheet per collector that no specification has yet (rq-2-36).',
+				description: 'ISRU-manufactured swarm elements using Reference architecture (50,000 m², 0.7 AU, 35% efficiency). Cost represents seed foundries + bootstrap + vitamin imports, not unit-count multiplication. At 100k units: ~4.9 TW gross before heat; at an estimated 3–6% link efficiency that delivers ~0.11–0.23 TW to Earth, so 1 TW needs ~435,000–940,000 units (rq-2-23). The orbit is under review: about 0.81 AU is proposed (rq-1-19). Sending the power needs a separate laser sheet per collector that no specification has yet (rq-2-36).',
 				quantity: 100000,
 				unit: 'units',
 				unitCost: 2000000,
@@ -688,7 +688,7 @@ export function groupBOMByCategory(items: BOMItem[]): Record<string, BOMItem[]> 
  * decision window in months from Phase 0 start. Dependencies follow the gate criteria
  * (KDP-0B requires the four discriminating gates, the 0A mid-term review and the
  * pathfinder results; the target gate needs scout data). The integrated activity
- * schedule is open (rq-0-63); until it reports, this graph shows the gates only.
+ * schedule has a first screening answer (rq-0-63); this graph shows the gates only.
  */
 const PHASE_0_GATE_DEPENDENCIES: Record<string, string[]> = {
 	'kdp-0a': [],

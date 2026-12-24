@@ -4,7 +4,7 @@ slug: "isru-manufacturing-transition-point"
 title: "In-space vs Earth manufacturing transition point"
 questionType: "simulation"
 priority: "high"
-status: "answered"
+status: "investigating"
 sourcePhase: "phase-1"
 sourceBOMItemId: "bom-1-2"
 sourceBOMItemSlug: "pv-blanket-arrays"
@@ -53,9 +53,24 @@ The manufacturing location decision cascades through nearly every aspect of Phas
 
 **Orbital Location Coupling**: Gemini's 0.3 AU Mercury-orbit preference aligns with Mercury-based ISRU; Earth-Sun L1 deployment favors Earth or lunar manufacturing. The manufacturing location and operational orbit are interdependent decisions.
 
-> **Under review, 2026-12-23.** The paper's script does produce these numbers. An outside audit says the 85% falls to 54% when both routes must deliver on the same dates, and to 26% at the paper's own truss price. We have not checked that yet (A-029), so do not quote the 85% without this note.
+> **Checked, 2026-12-24. The answer below does not hold on equal terms.** The script does produce its numbers. But Earth pays about five years earlier than the space plant, and the simple truss is priced as a $50–100M spacecraft module.
 
-## Answer
+## Result (2026-12-24)
+
+| Comparison | Making it in space becomes cheaper within 40,000 units |
+|---|---|
+| As the paper has it | 85% of draws |
+| Both routes deliver on the same dates | 54% |
+| Truss at the paper's own price of $15–30M | 26% |
+| **Both corrections** | **3.5%** |
+
+- **No unit count for the switch is supported,** neither 3,500 nor 4,300. Do not plan one.
+- **Plant capital decides.** For simple structures the plant must cost less than about $13M per tonne it makes each year; for spacecraft-class products about $75M. Our $65B plant is an assumption.
+- **A much larger plant can turn it round.** At a hundred times the output 44% of draws favour space even at the truss price, if capital grows slower than output. So the long-term case is open, not lost.
+
+*Data: `publications/data/paper01-recheck/` in the dyson-research repository.*
+
+## Answer (March 2026, does not hold on equal terms)
 
 **A rigorous NPV-based Monte Carlo analysis (10,000 runs, 20 stochastic parameters, copula correlations) finds crossover in 85% of parameter draws at r=5%, with a conditional median of ~4,300 units and Kaplan-Meier median of ~5,350 units. The result is dominated by ISRU capital cost K (63% of variance).**
 
@@ -115,4 +130,4 @@ For revenue-generating infrastructure, deployment delay offsets cost savings abo
 
 4. ~~**Production Rate Trajectory Modeling**: Simulate ISRU production ramp-up from initial seed factory deployment through steady-state operation, accounting for equipment reliability, maintenance requirements, and autonomous quality control limitations. Compare cumulative PV area deployed versus parallel Earth-manufacturing scenarios.~~ **COMPLETED** — ramp-up modeled
 
-5. ~~**Hybrid Strategy Optimization**: Model a phased transition where Earth manufacturing supplies initial units while ISRU infrastructure is deployed and validated, identifying optimal timing for manufacturing handoff that minimizes total program cost and schedule risk.~~ **COMPLETED** — optimal transition at ~3,500 units
+5. ~~**Hybrid Strategy Optimization**: Model a phased transition where Earth manufacturing supplies initial units while ISRU infrastructure is deployed and validated, identifying optimal timing for manufacturing handoff that minimizes total program cost and schedule risk.~~ **OPEN AGAIN** — no unit count is supported (24 December 2026)

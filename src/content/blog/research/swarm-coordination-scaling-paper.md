@@ -1,7 +1,7 @@
 ---
 slug: "swarm-coordination-scaling-paper"
 title: "120 Versions, 3 AI Reviewers: Sizing the Coordination Link for 100,000 Spacecraft"
-description: "Our swarm coordination paper derives closed-form design equations for per-cluster TDMA sizing. Two tests -- byte budget and airtime schedulability -- yield a 35 kbps recommended PHY rate. The NS-3 check it first cited did not exist; a real one, run in December 2026, supports 35 kbps but not 30 kbps."
+description: "Our swarm coordination paper derives closed-form design equations for per-cluster TDMA sizing. Two tests -- byte budget and airtime schedulability -- yield a 35 kbps recommended PHY rate. The NS-3 check it first cited did not exist; a real one, run in December 2026, supports 35 kbps but not 30 kbps, if radios lock on within 10 milliseconds."
 author: "Thijs Hakkenberg"
 date: "2026-03-07"
 category: "Research"
@@ -20,6 +20,8 @@ relatedPhases:
 > **Correction, 23 December 2026.** The reviews this post describes were written by AI models. No person outside the project has reviewed the paper, and there is no record of a journal submission. The "NS-3 simulation" is not one: the script computes that curve from a formula plus an assumed spread, and no NS-3 output exists. Read the confirmation "within 3-8%" as withdrawn.
 >
 > **Update, 24 December 2026.** We have now run the cluster in ns-3 with real frames. See [the ns-3 section](#ns-3-validation).
+>
+> **Second update, 24 December 2026 (version DS).** 35 kbps holds with one round of retries, but only if a radio locks on within 10 milliseconds. Earlier versions said 19. We assume 5 and have not measured it. The table of alternative slot layouts was wrong up to version DR.
 
 # 120 Versions, 3 AI Reviewers: Sizing the Coordination Link for 100,000 Spacecraft
 
@@ -49,13 +51,15 @@ The coordinator ingress link is the bottleneck. In a 100-node cluster, 99 member
 
 | Step | Value | Basis |
 |------|-------|-------|
-| 1. Information rate requirement | 20.2 kbps | 99 nodes x 256B x 8 / 10s |
-| 2. Slot expansion (1/gamma) | 27.1 kbps | 20.2 / 0.745 |
-| 3. Half-duplex constraint (1/alpha_RX) | 29.9 kbps | 27.1 / 0.908 |
-| 4. Minimum viable PHY | 30 kbps | 680 ms margin |
-| 5. Recommended PHY | **35 kbps** | 1,830 ms margin |
+| 1. Information rate requirement | 20.3 kbps | 99 nodes x 256B x 8 / 10s |
+| 2. Slot expansion (1/gamma) | 27.2 kbps | 20.3 / 0.745 |
+| 3. Lowest rate without retries | 27.7 kbps | everything else in the cycle counted |
+| 4. Lowest rate with one round of retries | 32.7 kbps | room for 16 repeats, enough in 99% of cycles |
+| 5. Recommended rate | **35 kbps** | 1,874 ms free before retries |
 
-At 30 kbps the system works but has only 680 ms of margin in the superframe -- not enough to absorb ARQ retransmissions under fading. At 35 kbps the margin grows to 1,830 ms, which accommodates the P95 retransmission demand under the Gilbert-Elliott channel model with margin left over.
+*Corrected on 24 December 2026. The table used to give a minimum of 29.9 kbps, from a formula that returned whatever rate was put in.*
+
+At 35 kbps 1,874 ms are free. Retries take up to 1,280 ms, which leaves 594 ms. At 30 kbps there is room for only seven repeats, and 68% of cycles need more.
 
 At 24 kbps, the ingress phase alone exceeds 10 seconds. The link is physically infeasible.
 
@@ -88,6 +92,7 @@ We ran one cluster of 100 spacecraft in ns-3, a standard network simulator. Memb
 | What is the lowest rate with under 1% misses? | 33 kbps, with one round of retries |
 | Do two rounds of retries fit at 35 kbps? | No. 8.9% of cycles miss |
 | Is slot efficiency as the formula says? | Within 0.1-1.4%. The earlier "3-8% lower" is withdrawn |
+| How slowly may a radio lock on at 35 kbps? | 10 ms. At 19 ms, 90% of cycles miss |
 
 This checks our arithmetic. It does not check our inputs: acquisition time, guard time and link losses are still assumptions until someone measures them on hardware.
 
@@ -95,12 +100,12 @@ This checks our arithmetic. It does not check our inputs: acquisition time, guar
 
 The [earlier blog post](/blog/swarm-coordination-architecture-findings) reported "2-8% overhead" and confirmed that hierarchical coordination scales. The paper refines these findings:
 
-| Feature | Preliminary | Paper (Version DQ) |
+| Feature | Preliminary | Paper (Version DS) |
 |---------|-------------|-------------------|
 | Overhead model | Simple bandwidth = messages/s x bytes x 8 / 1000 | Three-component decomposition (baseline + architecture + command) |
 | TDMA analysis | None | Slot-level with gamma, superframe timing, ARQ |
 | Command traffic | Fixed | Campaign duty factor d parameterizes mission phases |
-| Coordinator bottleneck | Not identified | 20.2 kbps info-rate; 35 kbps recommended PHY |
+| Coordinator bottleneck | Not identified | 20.3 kbps info-rate; 35 kbps recommended PHY |
 | Validation | DES self-consistency | None beyond that; ns-3 runs were added in version DR |
 | Overhead number | "2-8%" | 5.6% architecture-specific; 20.5% baseline telemetry |
 | Channel model | None | Gilbert-Elliott with ARQ; inter-cycle recovery |
@@ -113,13 +118,13 @@ This paper went through 120 versions of iterative review by three AI models (Cla
 
 ## What This Means for the Roadmap
 
-### Per-Cluster Sizing is Established
+### Per-Cluster Sizing Holds for the Radio We Assume
 
-The coordinator link needs 35 kbps at S-band. This is a low rate -- well within the capability of small patch antennas. Per-node allocation of 1 kbps provides enough headroom for all known mission phases.
+The coordinator link needs 35 kbps at S-band with the radio we assume; 40 kbps is safer until the time a radio needs to lock on has been measured. This is a low rate -- well within the capability of small patch antennas. Per-node allocation of 1 kbps provides enough headroom for all known mission phases.
 
 ### Fleet-Level Spatial Reuse is the Next Gap
 
-All results in the paper are per-cluster (50-500 nodes per coordinator). Scaling to 100,000 nodes requires 1,000 clusters operating simultaneously. The paper shows that with spatial reuse factor R >= 3, fleet-level coordination is feasible at the 10-second cycle period. But R >= 3 requires either directional antennas or frequency planning, and this has not been validated. Fleet-level spatial reuse is the next validation priority.
+All results in the paper are per-cluster (50-500 nodes per coordinator). Scaling to 100,000 nodes requires 1,000 clusters operating simultaneously. The paper shows that with spatial reuse factor R >= 3, fleet-level coordination is feasible at the 10-second cycle period. (Corrected on 24 December 2026: only if at most 1.2% of clusters use the channel at once; at 10% the cycle grows to 90 seconds.) But R >= 3 requires either directional antennas or frequency planning, and this has not been validated. Fleet-level spatial reuse is the next validation priority.
 
 ### Architecture-Specific Overhead is Small
 
@@ -129,6 +134,7 @@ At 5.6%, the hierarchical coordination architecture adds modest overhead. Comman
 
 The simulation code (Python, MIT license) is open source:
 - `packet_level_tdma.py` -- TDMA slot-level model with gamma decomposition
+- `tdma_sizing.py` and `run_paper02_checks.py` -- repaired sizing equations and all checks
 - `run_ns3_tdma_study.py` and `analyse_ns3_tdma_study.py` -- ns-3 runs and comparison
 
 The ns-3 scenario is in `publications/ns3-validation/packet-level/` of the [dyson-research repository](https://github.com/thijs-hakkenberg/dyson-research). All results use deterministic seeds for reproducibility.

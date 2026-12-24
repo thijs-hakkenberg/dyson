@@ -18,6 +18,8 @@ relatedPhases:
   - "phase-2"
 ---
 
+> **Update, 24 December 2026.** [rq-1-6](/questions/swarm-collision-probability) is open again, and its limit of 10⁻⁶ had no basis. We also have a first estimate of the threshold this post asks for: in one flat ring a chain of collisions needs billions of units or spacing below about 1.5 km. Rings that cross, the case of the paper reviewed here, were not studied. See [rq-2-30](/questions/megaswarm-collisional-cascade-timescales).
+
 # How Long Does a Dyson Swarm Last? A New Paper Says Not as Long as You'd Think
 
 Brian C. Lacki of the Breakthrough Listen project published a paper in *The Astrophysical Journal* this year that should be required reading for anyone designing a megastructure: "Ground to Dust: Collisional Cascades and the Fate of Kardashev II Megaswarms" (arxiv:2504.21151). His central question is simple and devastating: if you build a swarm of satellites around a star, how long before they collide with each other and grind themselves into debris?
