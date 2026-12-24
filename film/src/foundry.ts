@@ -1,7 +1,7 @@
 /** Phase 2: one factory from ore to collector, its copy, then hundreds. Local metres; material moves towards +z, the Sun is at −x. */
 import * as T from 'three';
 import { instanced, noise, rng } from './build';
-import { canister, collectorLite } from '$explore/scene/models/craft';
+import { collector } from '$explore/scene/models/craft';
 import { Bits, Kit, M, glowMat, heat } from '$explore/scene/models/kit';
 import { foundryModules } from '$explore/scene/models/stations';
 import { clamp, mix, smooth, type V3 } from './camera';
@@ -12,15 +12,15 @@ export function foundryScene(st: Stage) {
 	const [a, b] = S.T.foundry, C = S.COPY, hero = st.group(S.FOUNDRY, null, a, b), mods = foundryModules(1); mods.forEach((m) => hero.add(m.g));
 	const copy = mods.map((m) => { const g = m.g.clone(); hero.add(g); return g; }), ORDER = [0, 1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 8, 12, 13, 14, 15];
 	const cone = new T.Mesh(new T.CylinderGeometry(44, 3, 34, 48, 1, true).rotateZ(-Math.PI / 2).translate(25, 0, -54), new T.MeshBasicMaterial({ color: new T.Color('#ffcf8a').multiplyScalar(0.025), transparent: true, blending: T.AdditiveBlending, depthWrite: false, side: T.DoubleSide })); hero.add(cone);
-	const strip = new Bits(new T.BoxGeometry(1, 1, 1), glowMat(0.8, 0.35), 120), stone = new Bits(new T.CylinderGeometry(0.9, 0.9, 1.7, 16), glowMat(0.3, 0.6), 60), kits = new T.Group(); hero.add(strip.o, stone.o, kits);
+	const strip = new Bits(new T.BoxGeometry(1, 1, 1), glowMat(0.8, 0.35), 120), stone = new Bits(new T.CylinderGeometry(0.9, 0.9, 1.7, 16), glowMat(0.3, 0.6), 60); hero.add(strip.o, stone.o);
 	// film: a moving sheet that turns from bright metal to deep blue
 	const fm = new T.MeshStandardMaterial({ color: '#ffffff', metalness: 0.75, roughness: 0.2, side: T.DoubleSide }), fu = { tm: { value: 0 } };
 	fm.onBeforeCompile = (s) => { Object.assign(s.uniforms, fu); s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vO;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvO=position;'); s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform float tm;varying vec3 vO;').replace('#include <color_fragment>', `float zz=vO.z;vec3 c=mix(vec3(.62,.63,.66),vec3(.50,.30,.42),smoothstep(-16.,-9.,zz));c=mix(c,vec3(.10,.17,.46),smoothstep(-4.,6.,zz));float gz=fract((zz-tm*7.)/3.),gx=fract(vO.x/2.4);float g=max(1.-smoothstep(.02,.06+fwidth(zz)*.5,min(gz,1.-gz)),1.-smoothstep(.02,.06+fwidth(vO.x)*.5,min(gx,1.-gx)));c=mix(c,vec3(.85,.66,.32),g*smoothstep(12.,16.,zz)*.8);diffuseColor.rgb=c;`); };
 	const sheet = new T.Mesh(new T.PlaneGeometry(20.5, 58, 1, 1).rotateX(-Math.PI / 2), fm); sheet.position.set(0, 0, 37); sheet.receiveShadow = true; hero.add(sheet);
 	const roll = new T.Group(); { const k = new Kit(); k.cyl('pv', 2.6, 20.4, [0, 0, 0], 'x'); for (const x of [-10.6, 10.6]) k.cyl('steel', 3.3, 0.5, [x, 0, 0], 'x'); for (let i = 0; i < 6; i++) k.box('orange', 0.55, 2.4, 0.5, [10.65, Math.cos(i * 1.047) * 1.8, Math.sin(i * 1.047) * 1.8], [i * 1.047, 0, 0]); roll.add(k.build()); } roll.position.set(0, -2.4, 67); hero.add(roll);
-	const lite = collectorLite(), outG = Array.from({ length: 7 }, () => { const g = lite.clone(); kits.add(g); return g; });
+	// one finished collector leaves, folded, and opens like collector number one
+	const fresh = collector(), qOut = new T.Quaternion().setFromUnitVectors(new T.Vector3(0, 1, 0), new T.Vector3(0, 0, 1)), qSun = new T.Quaternion().setFromUnitVectors(new T.Vector3(0, 1, 0), new T.Vector3(-1, 0, 0)); hero.add(fresh.g);
 	const tugs = Array.from({ length: 5 }, () => { const g = new T.Group(), k = new Kit(0.6); k.box('white', 4, 3, 5, [0, 6.5, 0]); k.box('orange', 4.05, 0.6, 1.4, [0, 7, 1]); for (const x of [-1, 1]) for (const z of [-1, 1]) { k.rod('steel', [x * 1.6, 5.2, z * 2], [x * 3.4, 1.6, z * 3], 0.25, 6); k.box('graphite', 0.7, 0.7, 0.7, [x * 2.4, 6.5, z * 2.6]); } k.box('lampB', 0.8, 0.8, 0.12, [0, 6.5, -2.6], undefined, 0); k.ball('lampA', 0.3, [0, 8.3, 0]); g.add(k.build()); hero.add(g); return g; });
-	const can = canister('copper', 0.5); void can;
 	// the many
 	const many = foundryModules(0.35), lump = new T.Group(); many.forEach((m) => lump.add(m.g)); const inst = instanced(lump, S.FMAX), mg = st.group(S.FOUNDRY, null, a, S.T.swarm[0] + 9); mg.add(inst.group);
 	const r = rng(12), pos = Array.from({ length: S.FMAX }, (_, i) => { if (i === 0) return new T.Vector3(); if (i === 5) return new T.Vector3(...C); const q = (i > 5 ? i - 1 : i), ring = Math.ceil((-3 + Math.sqrt(9 + 12 * q)) / 6), k = q - 3 * ring * (ring - 1) - 1, side = Math.floor(k / ring), f = (k % ring) / ring, cr = (s: number) => [Math.cos((s * Math.PI) / 3 + 0.4), Math.sin((s * Math.PI) / 3 + 0.4)], A = cr(side), B = cr(side + 1), R = ring * 900; return new T.Vector3((A[0] + (B[0] - A[0]) * f) * R, (r() - 0.5) * 160 - R * 0.05, (A[1] + (B[1] - A[1]) * f) * R); });
@@ -36,7 +36,7 @@ export function foundryScene(st: Stage) {
 			// plate gets longer, thinner and cooler through the mill
 			strip.begin(); for (let i = 0; i < 46; i++) { const u = i / 46, z = -39 + u * 47, h = Math.pow(1 - u, 1.1) * 0.62, c = heat(h), th = mix(2.6, 0.12, Math.pow(u, 0.6)); strip.put(0, 0, z, [mix(6, 11.5, u), th, 1.03], 0, 0, 0, ...c); } strip.end();
 			roll.rotation.x = -t * 2.6;
-			outG.forEach((g, i) => { const u = (t * 0.085 + i / 7) % 1, z = 80 + Math.pow(u, 1.4) * 620, k = 0.052 + 0.95 * smooth(0.18, 0.62, u); g.position.set(Math.pow(u, 1.8) * 420, Math.pow(u, 1.8) * 420, z); g.scale.setScalar(k); q0.setFromUnitVectors(new T.Vector3(0, 1, 0), p.set(-smooth(0.05, 0.5, u), 0, 1 - smooth(0.05, 0.5, u) + 0.001).normalize()); g.quaternion.copy(q0); g.rotateY(t * 0.4 * (1 - smooth(0.2, 0.6, u))); });
+			{ const s = t - S.T.out; fresh.g.visible = s > 0 && s < 16; if (fresh.g.visible) { fresh.g.position.set(...S.outPos(s)); fresh.g.quaternion.copy(qOut).slerp(qSun, smooth(1.8, 4.4, s)); fresh.open(smooth(3.9, 6, s), smooth(5.2, 8.2, s), smooth(8, 9, s), t); } }
 			// the copy: each module is carried across and set down
 			const [c0, c1] = S.T.copy; ORDER.forEach((mi, k) => { if (mi >= copy.length) return; const t0 = c0 + (k / 16) * (c1 - c0 - 2.2), e = smooth(t0, t0 + 2.2, t), g = copy[mi]; g.visible = t > t0; const f = e, arc = Math.sin(f * Math.PI); g.position.set(C[0] * f + arc * -40, C[1] * f + arc * 60 + (mi > 11 ? 0 : 0), C[2] * f); });
 			tugs.forEach((g, i) => { const t0 = c0 + ((i * 3) / 16) * (c1 - c0 - 2.2), u = ((t - t0) / 3.1 + 10) % 1, f = u < 0.7 ? smooth(0, 0.7, u) : 1 - smooth(0.7, 1, u), arc = Math.sin(f * Math.PI); g.visible = t > c0; g.position.set(C[0] * f - arc * 40, C[1] * f + arc * 60 + 14, C[2] * f - 60 + i * 34); g.rotation.y = u < 0.7 ? 2.6 : -0.5; });

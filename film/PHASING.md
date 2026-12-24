@@ -38,6 +38,8 @@ The first cut did not match the specification in three places. Now the plant has
 - The press, furnace and packing line on the Moon are invented. The specs only give a 100 kg payload and reusable carriers.
 - The mass driver fires every 3.2 s. The spec says 10–30 shots an hour. Packages leaving the track are drawn as streaks.
 - A factory copies itself in seconds, module by module, and collectors stand closer together than they would fly.
+- One collector is shown leaving the factory. It opens in seconds and speeds away far harder than sunlight could push it. The 10 to 25 days per collector follow from 2,000–5,000 m² of film a day.
+- The carts on the Moon move and tip faster than they would. The bucket lift that feeds the press is invented.
 - Orbits are slowed, and the swarm is drawn as 44 orbits filled one after another. Counters follow actual departures.
 - The robot arm that moves the ore canister, and the relay's structure, are my own design. The specs name neither.
 

@@ -39,13 +39,22 @@ export function moonScene(st: Stage) {
 	const L1 = st.light('#ff7a30'), L2 = st.light('#fff0dc'), L3 = st.light('#8fd0ff');
 	const hs = (i: number, s: number) => { const q = Math.sin(i * 127.1 + s * 311.7) * 43758.5453; return q - Math.floor(q); };
 	const v = new T.Vector3();
+	// a bucket lift from the floor to the hopper of the press: foot at z 6.2, head over the hopper
+	const FOOT: V3 = [-53, 1.1, 6.1], HEAD: V3 = [-53, 8.5, 3.3];
+	{ const c = new Kit(); for (const s of [-1, 1]) c.rod('white', [FOOT[0] + s * 0.62, FOOT[1] - 0.4, FOOT[2]], [HEAD[0] + s * 0.62, HEAD[1], HEAD[2]], 0.1, 8); for (const p of [FOOT, HEAD]) c.cyl('orange', 0.3, 1.5, p, 'x'); c.box('white', 4.4, 0.7, 0.14, [-53, 0.75, 6.85]); c.box('haz', 4.4, 0.14, 0.18, [-53, 1.12, 6.85], undefined, 0.01); for (const s of [-1, 1]) c.box('white', 0.14, 0.7, 1.4, [-53 + s * 2.2, 0.75, 6.2]); c.box('steel', 1.2, 0.08, 1.7, [-53, 8.1, 2.5], [0.55, 0, 0]); root.add(c.build()); }
+	const buckets = new Bits(new T.BoxGeometry(1.05, 0.34, 0.42), glowMat(0.6, 0.5), 30), scoops = new Bits(new T.SphereGeometry(1, 10, 6).scale(0.46, 0.2, 0.2), glowMat(0, 1), 30), pour = new Bits(new T.IcosahedronGeometry(1, 0), glowMat(0, 1), 700); root.add(buckets.o, scoops.o, pour.o);
 
 	return { update(t: number) {
 		// digging
 		const dx = S.diggerX(t), dz = 27; dig.g.position.set(dx, H(dx, dz) + 0.05, dz); dig.roll(dx); wheel.rotation.z = -t * 1.9;
-		haul.forEach((h, i) => { const [u, w, x, z] = S.cartAt(t, i); const back = u >= 0.54; h.g.position.set(x, H(x, z) + 0.05, z); h.g.rotation.y = back ? Math.PI + 0.55 : 0.55 * Math.sin(w * Math.PI) + 0.1; h.roll(x); h.g.children[h.g.children.length - 1].visible = !back; });
+		pour.begin();
+		haul.forEach((h, i) => { const c = S.cartAt(t, i); h.g.position.set(c.x, H(c.x, c.z) + 0.05, c.z); h.g.rotation.y = c.dir; h.roll(c.x - c.z); h.bed.rotation.x = -0.95 * c.tip; h.heap.visible = c.load > 0.02; h.heap.scale.set(0.6 + 0.4 * c.load, c.load, 0.7 + 0.3 * c.load);
+			// soil slides over the low edge into the trough, for as long as the bed empties
+			for (let n = 0; n < 560; n++) { const T1 = 0.9, u = (t + hs(n, 11) * T1) % T1, then = S.cartAt(t - u, i); if (then.tip < 0.75 || then.load < 0.03) continue; const x = c.x + (hs(n, 12) - 0.5) * 3.2, z = c.z - 1.45 - (0.5 + 0.5 * hs(n, 17)) * u, y = h.g.position.y + 1.75 - 0.3 * u - 0.81 * u * u; if (y < 0.7) continue; pour.put(x, y, z, 0.07 + 0.14 * hs(n, 13), n, t * 3, 0, 0.15, 0.145, 0.138); } });
+		buckets.begin(); scoops.begin(); for (let n = 0; n < 12; n++) { const u = (t * 0.16 + n / 12) % 1, x = -53, y = mix(FOOT[1], HEAD[1], u), z = mix(FOOT[2], HEAD[2], u) + 0.25; buckets.put(x, y, z, 1, -0.2, 0, 0, 0.5, 0.5, 0.52); scoops.put(x, y + 0.2, z, 1, 0, 0, 0, 0.15, 0.145, 0.138); } buckets.end(); scoops.end();
+		for (let n = 0; n < 60; n++) { const u = (t * 0.9 + hs(n, 14)) % 1; pour.put(-53 + (hs(n, 15) - 0.5) * 0.9, HEAD[1] - 0.2 - 0.9 * u, HEAD[2] - 0.3 - 1.5 * u, 0.05 + 0.08 * hs(n, 16), n, t * 2, 0, 0.15, 0.145, 0.138); } pour.end();
 		dust.begin(); for (let i = 0; i < 260; i++) { const T1 = 1.5, u = (t + hs(i, 1) * T1) % T1, a = 1.5 + 0.9 * hs(i, 2), V = 1.3 + 1.1 * hs(i, 3), x = dx + 5.6 - Math.cos(a) * -0.6 + Math.cos(a) * V * u, y0 = 1.6 + hs(i, 4) * 0.6, y = dig.g.position.y + y0 + Math.sin(a) * V * u - 0.81 * u * u, c = 0.3 + 0.14 * hs(i, 6); if (y < H(x, dz) + 0.05) continue; dust.put(x, y, dz + (hs(i, 5) - 0.5) * 1.5, 0.015 + 0.05 * hs(i, 7) ** 2, i, t * 4, 0, c * 0.6, c * 0.58, c * 0.55); }
-		for (let i = 0; i < 240; i++) { const u = (t * 0.55 + hs(i, 1)) % 1; if (u < 0.75) { const f = u / 0.75, x = dx - 1.3 - f * 4.7, y = dig.g.position.y + 1.72 + f * 2.05; dust.put(x, y, dz - 0.2 + (hs(i, 5) - 0.5) * 0.7, 0.05 + 0.07 * hs(i, 7), i, i, 0, 0.36, 0.35, 0.33); } else { const f = (u - 0.75) / 0.25, x = dx - 6 - f * 0.9; dust.put(x, dig.g.position.y + 3.77 - f * f * 1.4, dz - 0.2 + (hs(i, 5) - 0.5) * 0.7, 0.05 + 0.07 * hs(i, 7), i, i + t, 0, 0.36, 0.35, 0.33); } } dust.end();
+		for (let i = 0; i < 240; i++) { const u = (t * 0.55 + hs(i, 1)) % 1; if (u < 0.75) { const f = u / 0.75, x = dx - 1.3 - f * 4.7, y = dig.g.position.y + 1.72 + f * 2.05; dust.put(x, y, dz - 0.2 + (hs(i, 5) - 0.5) * 0.7, 0.05 + 0.07 * hs(i, 7), i, i, 0, 0.15, 0.145, 0.138); } else { const f = (u - 0.75) / 0.25, x = dx - 6 - f * 0.9; dust.put(x, dig.g.position.y + 3.77 - f * f * 1.4, dz - 0.2 + (hs(i, 5) - 0.5) * 0.7, 0.05 + 0.07 * hs(i, 7), i, i + t, 0, 0.15, 0.145, 0.138); } } dust.end();
 		// press: one package per cycle
 		const P = S.SHOT, c = (((t - S.T.fire) / P) % 1 + 1) % 1; rg.position.y = 2.55 + 1.5 * (c < 0.25 ? 1 - smooth(0, 0.22, c) : smooth(0.4, 0.6, c));
 		pack.begin(); bands.begin(); const step = 2.9, band = (x: number, y: number, z: number) => { for (const s of [-1, 1]) bands.put(x + s * 0.19, y, z, 1); };
@@ -63,7 +72,7 @@ export function moonScene(st: Stage) {
 		pack.end(); bands.end(); crane.position.set(hookAt[0], 0, 0); hook.position.set(hookAt[0], hookAt[1], hookAt[2]);
 		coils.begin(); for (let i = 0; i < NC; i++) { const x = 6 + i * 4, d = x - glowX, e = glowX < -1e8 ? 0 : gv < 0 ? smooth(-0.4, 0, gv) * Math.exp(-i / 5) : d > 0 ? Math.exp(-d / (8 + gv * 26)) : Math.exp(d / (14 + gv * 190)); const b = 0.42; coils.put(x, TY, 0, 1, 0, 0, 0, b + e * 1.4, b + e * 3.2, b + e * 6); } coils.end();
 		const w = 0.92 + 0.08 * noise(t * 6, 2, 2);
-		L1.set(S.mn(-41.6, 2.9, 2), 20 * w); L2.set(S.mn(t < 100 ? -28 : -21, 7, 3), 60); L3.set(S.mn(Math.min(Math.max(glowX, 2), 60), TY + 1.5, 2.5), glowX < -1e8 ? 0 : 120 * smooth(-0.4, 0.05, gv) * Math.exp(-Math.max(0, glowX) / 120));
+		L1.set(S.mn(-41.6, 2.9, 2), 20 * w); L2.set(S.mn(t < S.L(100) ? -28 : -21, 7, 3), 60); L3.set(S.mn(Math.min(Math.max(glowX, 2), 60), TY + 1.5, 2.5), glowX < -1e8 ? 0 : 120 * smooth(-0.4, 0.05, gv) * Math.exp(-Math.max(0, glowX) / 120));
 	} };
 }
 const norm3 = (x: number, y: number, z: number): V3 => { const l = Math.hypot(x, y, z); return [x / l, y / l, z / l]; };

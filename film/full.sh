@@ -3,7 +3,7 @@
 # FILM=matrioshka or FILM=engine picks a concept film
 # renders the whole film as independent pieces, two browsers at a time, then joins them with the score
 cd "$(dirname "$0")/.."; F=${FILM:-swarm}
-case $F in swarm) END=234; N=dyson-swarm; P=film/out/parts; A=film/out/score.wav;; matrioshka) END=148; N=matrioshka-brain;; engine) END=146; N=stellar-engine;; esac
+case $F in swarm) END=254; N=dyson-swarm; P=film/out/parts; A=film/out/score.wav;; matrioshka) END=148; N=matrioshka-brain;; engine) END=146; N=stellar-engine;; esac
 STEP=26; P=${P:-film/out/parts-$F}; A=${A:-film/out/score-$F.wav}; mkdir -p $P
 lane() { i=$1; while [ $((i*STEP)) -lt $END ]; do case " ${PARTS:-all} " in *" $i "*|" all ") ;; *) i=$((i+2)); continue;; esac; b=$(( (i+1)*STEP )); [ $b -gt $END ] && b=$END
 	node film/render.mjs --film=$F --port=$((5211+$1)) --from=$((i*STEP)) --to=$b --out=$P/$(printf %02d $i).mp4 2>&1 | grep -vE "optimized|^[0-9]+$|loaded" || true; i=$((i+2)); done; }

@@ -250,14 +250,14 @@ float a=abs(dot(normalize(vN),normalize(vP)));gl_FragColor=vec4(vec3(.42,.72,1.)
 		// Sun
 		const sp = rel([0, 0, 0]), sdist = sp.length(); sun.object.position.copy(sp); sun.object.scale.setScalar(S.R_SUN / D); sun.object.visible = air < 0.3;
 		sun.update({ year: S.yearAt(t), elapsed: t, camera, far: 1 });
-		glare.position.copy(sp); glare.scale.setScalar(sdist * mix(0.42, 0.62, smooth(182, 189, t)) * (1 - smooth(0.02, 0.4, air))); glare.visible = air < 0.4;
-		rings.forEach((r, i) => ((r.material as T.LineBasicMaterial).opacity = [0.22, 0.5][i] * smooth(184, 188, t) * (1 - smooth(204, 207, t)) * smooth(2e9, 5e10, D)));
+		glare.position.copy(sp); glare.scale.setScalar(sdist * mix(0.42, 0.62, smooth(S.L(182), S.L(189), t)) * (1 - smooth(0.02, 0.4, air))); glare.visible = air < 0.4;
+		rings.forEach((r, i) => ((r.material as T.LineBasicMaterial).opacity = [0.22, 0.5][i] * smooth(S.L(184), S.L(188), t) * (1 - smooth(S.L(204), S.L(207), t)) * smooth(2e9, 5e10, D)));
 		// Earth
 		const org = mul(sub(eye, S.EARTH), 1 / S.R_EARTH);
 		for (const m of [em, hm]) { m.uniforms.sun.value.set(...S.toSun); m.uniforms.org.value.set(...org); }
 		em.uniforms.unit.value = D / S.R_EARTH; em.uniforms.rot.value.setFromMatrix4(TMP.makeRotationFromEuler(earth.rotation));
 		mm.uniforms.rot.value.setFromMatrix4(TMP.makeRotationFromEuler(moon.rotation)); mm.uniforms.sun.value.copy(sd); mm.uniforms.gain.value = 1.15 * (sunL.intensity / 3.6);
-		em.uniforms.near.value = nearGround; em.uniforms.lights.value = (t < 60 ? 0.8 : mix(1.1, 1.7, smooth(204, 214, t))) * mix(0.16, 1, smooth(5.5, 7.5, Math.log10(D))); hm.uniforms.k.value = 1 - air;
+		em.uniforms.near.value = nearGround; em.uniforms.lights.value = (t < 60 ? 0.8 : mix(1.1, 1.7, smooth(S.L(204), S.L(214), t))) * mix(0.16, 1, smooth(5.5, 7.5, Math.log10(D))); hm.uniforms.k.value = 1 - air;
 		const showGround = alt < 3.5e5; ground.visible = showGround; sea.visible = alt < 5.5e4; seaM.uniforms.time.value = t; seaM.uniforms.show.value = 1 - smooth(1.2e4, 5.5e4, alt); // higher up the globe takes over
 		town.visible &&= showGround; lamps.pts.visible &&= showGround;
 		const mAlt = len(sub(eye, S.MOON)) - S.R_MOON; near.value = 1 - smooth(3.5e3, 1.4e4, mAlt); mare.visible &&= near.value > 0;
@@ -297,15 +297,15 @@ float a=abs(dot(normalize(vN),normalize(vP)));gl_FragColor=vec4(vec3(.42,.72,1.)
 		}
 		// swarm
 		const u = sm.uniforms; u.src.value.set(S.FOUNDRY[0] / S.AU, S.FOUNDRY[1] / S.AU, S.FOUNDRY[2] / S.AU); u.cam.value.set(eye[0] / S.AU, eye[1] / S.AU, eye[2] / S.AU); u.scale.value = S.AU / D; u.time.value = S.swarmClock(t);
-		u.dot.value = (H / 1080) * mix(1.9, 1.7, air); u.gain.value = mix(0.34, 0.55, air); swarm.visible = t > S.T.swarm[0] && (D > 2e6 || t > 192);
+		u.dot.value = (H / 1080) * mix(1.9, 1.7, air); u.gain.value = mix(0.34, 0.55, air); swarm.visible = t > S.T.swarm[0] && (D > 2e6 || t > S.L(192));
 		// beams
 		const bf = smooth(S.T.beam[0], S.T.beam[1], t); beams.visible = bf > 0 && air < 0.5; cone.visible = t > 106 + S.LATE;
 		if (beams.visible) {
 			const e = rel(S.RELAY);
 			for (let b = 0; b < NB; b++) { const i = b * 611, q = orbitJS([orb[i * 4], orb[i * 4 + 1], orb[i * 4 + 2], orb[i * 4 + 3]], S.swarmClock(t)), p = rel([q[0] * S.AU, q[1] * S.AU, q[2] * S.AU]), hr = 2500 * Math.sqrt((b * 0.618) % 1) / D, ha = b * 2.4, ey = e.y + hr * Math.cos(ha), ez = e.z + hr * Math.sin(ha); for (let s = 0; s < SEG; s++) for (let k = 0; k < 2; k++) { const h = 1 - Math.pow(1 - (s + k) / SEG, 2.2), o = ((b * SEG + s) * 2 + k) * 3; bp[o] = mix(p.x, e.x, h); bp[o + 1] = mix(p.y, ey, h); bp[o + 2] = mix(p.z, ez, h); } }
-			beamG.attributes.position.needsUpdate = true; const bu2 = (beams.material as T.ShaderMaterial).uniforms; bu2.f.value = bf; bu2.time.value = t; bu2.k.value = mix(0.22, 0.4, smooth(204, 209, t)) * (1 - air);
+			beamG.attributes.position.needsUpdate = true; const bu2 = (beams.material as T.ShaderMaterial).uniforms; bu2.f.value = bf; bu2.time.value = t; bu2.k.value = mix(0.22, 0.4, smooth(S.L(204), S.L(209), t)) * (1 - air);
 		}
-		if (cone.visible) { cone.position.copy(rel(coneMid)); cone.scale.set(1 / D, coneLen / D, 1 / D); (cone.material as T.ShaderMaterial).uniforms.k.value = 0.13 * smooth(204, 208, t) * mix(1, 0.3, air); }
+		if (cone.visible) { cone.position.copy(rel(coneMid)); cone.scale.set(1 / D, coneLen / D, 1 / D); (cone.material as T.ShaderMaterial).uniforms.k.value = 0.13 * smooth(S.L(204), S.L(208), t) * mix(1, 0.3, air); }
 		// town
 		if (t > 100 + S.LATE) { const on = smooth(114 + S.LATE, 123 + S.LATE, t), tu = (town.material as T.ShaderMaterial).uniforms; tu.on.value = 0.25 + 0.75 * on; tu.fogK.value = D / 26000; tu.unit.value = D;
 			lamps.begin(); lampAt.forEach(([x, y, z], i) => { const w = smooth(0, 0.25, on * 1.25 - (x < 5200 ? (5200 - x) / 4300 : 0)); lamps.put(x, y, z, 12, 1.5, 0.92, 0.42, 0.65 * (0.15 + 0.85 * w) * (0.7 + 0.3 * noise(i, 0, 0))); }); lamps.end(); (lamps.pts.material as T.ShaderMaterial).uniforms.minPx.value = 1.8; }
