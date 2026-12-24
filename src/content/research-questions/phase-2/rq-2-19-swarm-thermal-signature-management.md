@@ -11,7 +11,7 @@ sourceBOMItemSlug: "collector-satellites"
 sourceBOMItemName: "Solar Collector Satellites"
 relatedBOMItems:
   - "bom-2-1"
-  - "bom-3-3"
+  - "bom-3a-3"
 relatedResearchQuestions:
   - "rq-2-9"
   - "rq-2-16"
@@ -47,7 +47,7 @@ Understanding the swarm's thermal signature is essential for several reasons:
 
 **Technical dependencies:**
 - Phase 2 collector satellite thermal design (rq-2-9: drone thermal management)
-- Phase 3 thermal management systems (bom-3-3) depend on Phase 2 output characterization
+- Phase 3 thermal management systems (bom-3a-3) depend on Phase 2 output characterization
 - Radiator durability planning (rq-2-16) affects long-term thermal signature stability
 
 ## Key Considerations

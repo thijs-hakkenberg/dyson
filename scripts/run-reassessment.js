@@ -40,6 +40,7 @@ import { fileURLToPath } from 'url';
 import yaml from 'js-yaml';
 import { MODELS, archiveRaw, handleInfoFlags, panelArgs, queryModel, resolvePanel } from './lib/llm.js';
 import { critiquePrompt, critiqueSynthSpec, loadFramework, withCritiqueOutput } from './lib/critique.js';
+import { at } from './lib/research.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -119,7 +120,7 @@ open_questions:
 // ── Inputs ─────────────────────────────────────────────────────────────────
 async function read(p) {
 	try {
-		return await fs.readFile(path.join(ROOT, p), 'utf8');
+		return await fs.readFile(at(p), 'utf8');
 	} catch {
 		return null;
 	}
@@ -264,7 +265,7 @@ your own; if all models missed something obvious, list it under a final "Reviewe
 `;
 
 async function synthesize({ phaseId, round, keys, synthesizer, maxTokens, framework }) {
-	const base = path.join(ROOT, `reconciliation/${phaseId}/round-${round}`);
+	const base = at(`reconciliation/${phaseId}/round-${round}`);
 	const modelDirs = (await fs.readdir(base, { withFileTypes: true })).filter((d) => d.isDirectory() && MODELS[d.name]).map((d) => d.name);
 	const outDir = path.join(base, 'reconciliation');
 	const summary = [];
@@ -322,7 +323,7 @@ async function main() {
 	const dry = argv.includes('--dry-run');
 	const force = argv.includes('--force');
 	const panel = dry && !flags.panel && !flags.models ? [] : await resolvePanel(flags);
-	const base = path.join(ROOT, `reconciliation/${phaseId}/round-${round}`);
+	const base = at(`reconciliation/${phaseId}/round-${round}`);
 	const findingsSha = createHash('sha256').update(JSON.stringify(F)).digest('hex').slice(0, 12);
 	console.log(`Re-assessment ${phaseId} · round ${round} · panel: ${panel.map((k) => MODELS[k].name).join(', ') || '(dry run)'}${priorRound ? ` · reviewing round ${priorRound}` : ''}`);
 

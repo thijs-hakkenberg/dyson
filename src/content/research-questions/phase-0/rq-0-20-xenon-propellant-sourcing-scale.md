@@ -111,7 +111,7 @@ $50-100M allocated for:
 - Propellant-flexible vehicle design
 - Depot infrastructure development
 
-[Read Full Research Report](/content/research/xenon-propellant-analysis.md)
+[Read Full Research Report](https://github.com/thijs-hakkenberg/dyson-research/blob/main/research/literature/xenon-propellant-analysis.md)
 
 ## Re-assessment 2026-10 (Phase 0, round 2)
 

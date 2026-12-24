@@ -33,6 +33,25 @@ The purpose of the project is, initially, power for Earth (D-09). The plan does 
 
 Sunlight at 0.7 AU is twice as strong as at Earth. The price is one extra step: electricity to laser light, across space, and back to electricity.
 
+## Update with sourced inputs (2026-12-24)
+
+Most assumed link and mass figures are now published ones. **The order of the routes did not change, and the swarm fell further behind.** Medians, P10–P90 in brackets:
+
+| Route | To the grid, W per m² of film | Cost, $ per W delivered round the clock |
+|---|---|---|
+| Swarm at 0.7 AU, laser, relay | 30 (20–46) | 15 (10–25) |
+| Geostationary, following the Sun | 146 (114–181) | 7.3 (5.5–10) |
+| Ground solar with storage, best desert | – | 6.1 (5.2–6.8) |
+| Ground solar with storage, elsewhere | – | 11 (7.4–16) |
+
+- The swarm is cheaper than the arrays in none of 20,000 draws. It costs 2.0 times as much per watt (1.6–2.8).
+- The arrays beat the best desert in 22% of draws and other sites in 83%. In sunny countries such as Brazil, India or Australia the ground is about level or cheaper.
+- To match the arrays per m² the laser step must keep 57% after heat. It keeps 12%. Even a perfect laser would only tie on cost, and only with a very light emitter and receiver.
+- These figures need an emitter sheet better than the one specified (rq-2-36). With that one the swarm delivers about 3 W per m².
+- Still assumed: prices in space and the mass of the emitter sheet. They now decide the cost ratio.
+
+Sources and the comparison of old and new values: `publications/data/earth-power-options/` in the dyson-research repository. The figures below are the first pass.
+
 ## First results (2026-12-23)
 
 `publications/scripts/earth_power_options.py` in the dyson-research repository; 20,000 draws. All space routes get the same film, transmitter, ground stations and prices. Many inputs are assumed and marked in the script. Figures are P10 / **P50** / P90.
@@ -77,15 +96,15 @@ Cost per delivered watt; what is reused later; how much unproven technology come
 
 ## Proposed bet
 
-Option 2, with option 3 as the yardstick. The first space power station is an array in geostationary orbit that follows the Sun. It needs no laser across 1.7 AU, which is the least proven part of the plan, and it uses the same transmitters and ground stations. The swarm stays the long-term goal, and its laser link stays a research line with a pass mark: a laser step above 59% after heat, or film in geostationary orbit at least five times dearer than in the swarm.
+Option 2, with option 3 as the yardstick. The first space power station is an array in geostationary orbit that follows the Sun. It needs no laser across 1.7 AU, which is the least proven part of the plan, and it uses the same transmitters and ground stations. The swarm stays the long-term goal, and its laser link stays a research line with a pass mark: a laser step above 57% after heat and an emitter below about 1 kg/m², or film in geostationary orbit about nine times dearer than in the swarm. (First values: 59%, five times.)
 
 ## Revisit when
 
 - a laser step above 33% after heat is shown in one chain, or solar cells keep their efficiency at 500 K;
-- sourced masses replace the assumed ones and move a ratio by more than 1.5 times;
+- a sourced price in space or emitter mass moves a ratio by more than 1.5 times (the link and mass inputs were sourced on 2026-12-24: 1.54 times for all together per m² of film, against the swarm);
 - a power engineer from outside has checked the comparison.
 
 ## How this gets answered
 
-- **Simulation and literature**: replace the assumed areal masses, the turning joint of a Sun-following array and the ground-solar factor with sourced figures; add station-keeping and radiation in geostationary orbit, both left out here.
+- **Simulation and literature**: source the prices in space and the mass of an emitter sheet; add station-keeping and radiation in geostationary orbit, both left out here.
 - **People**: an outside review by a power engineer. No model can stand in for that.

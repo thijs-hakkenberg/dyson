@@ -1,0 +1,80 @@
+# Divergent Views for solar-wind-collectors
+# Auto-generated from consensus document
+
+bomId: "bom-3b-3"
+itemSlug: "solar-wind-collectors"
+generated: "2026-02-07"
+
+topics:
+  - id: "fleet-size-and-per-unit-mass"
+    topic: "Fleet size and per-unit mass"
+    positions:
+      - statement: "Claude specifies ~19,200 funnel units at ~45,000 tonnes each (total ~9 × 10⁸ tonnes) with 100 km outer diameter"
+        models:
+          - "Claude"
+      - statement: "Gemini specifies 12,000 MFS units at 45,000 tonnes each (total ~5.4 × 10¹¹ kg) with 2 km physical dimensions but 150 T peak throat field"
+        models:
+          - "Gemini"
+      - statement: "GPT specifies 10⁵–10⁷ collector cells at only 200–800 tonnes each (total 10¹⁰–10¹² kg) with 1–5 km superconducting loops and 50–500 km effective bubble radii. The fundamental disagreement is whether to build fewer large units or vastly more small, disposable ones."
+        models:
+          - "GPT"
+  - id: "target-collection-rate"
+    topic: "Target collection rate"
+    positions:
+      - statement: "Claude targets 5 × 10⁸ kg/s (capturing 30–50% of total solar wind)"
+        models:
+          - "Claude"
+      - statement: "Gemini targets 1.5 × 10⁹ kg/s (capturing essentially all solar wind plus CME buffering)"
+        models:
+          - "Gemini"
+      - statement: "GPT targets 10⁶–10⁸ kg/s (conservative, emphasizing diminishing returns beyond that level). This represents an order-of-magnitude disagreement on ambition and feasibility."
+        models:
+          - "GPT"
+  - id: "mhd-energy-recovery"
+    topic: "MHD energy recovery"
+    positions:
+      - statement: "Claude identifies MHD deceleration as a transformative feature, calculating ~2.75 PW recovered per unit and ~55 EW fleet-wide, making SWCs net power producers"
+        models:
+          - "Claude"
+      - statement: "Gemini does not include MHD energy recovery and instead lists 45 PW as a net power consumption"
+        models:
+          - "Gemini"
+      - statement: "GPT does not quantify energy recovery but focuses on plasma conditioning rather than energy harvesting. This is a fundamental architectural disagreement on whether SWCs are energy sources or energy sinks."
+        models:
+          - "GPT"
+  - id: "plasma-transport-to-processing-hubs"
+    topic: "Plasma transport to processing hubs"
+    positions:
+      - statement: "Claude proposes magnetically confined plasma pipelines spanning 0.05–0.15 AU (millions of km) with periodic booster stations"
+        models:
+          - "Claude"
+      - statement: "Gemini proposes magnetic confinement \"pipelines\" defined by field lines without physical walls but does not detail long-distance stability"
+        models:
+          - "Gemini"
+      - statement: "GPT flags transfer line stability over 10⁶–10⁸ km as an explicit open question and implies more localized processing may be necessary. The feasibility of long-distance plasma transport is unresolved."
+        models:
+          - "GPT"
+  - id: "space-weather-cme-dual-use-role"
+    topic: "Space weather / CME dual-use role"
+    positions:
+      - statement: "Gemini explicitly positions SWCs as a dual-purpose system for both mass collection and CME protection of inner Dyson swarm and Matrioshka Brain infrastructure"
+        models:
+          - "Gemini"
+      - statement: "Claude treats CME events primarily as operational hazards to exploit (enhanced He-3) or survive"
+        models:
+          - "Claude"
+      - statement: "GPT treats CMEs as a survival/design challenge with safe-mode protocols. The question of whether SWCs should be architected as a defensive shield is unresolved."
+        models:
+          - "GPT"
+  - id: "in-flight-pre-separation"
+    topic: "In-flight pre-separation"
+    positions:
+      - statement: "Gemini raises in-flight ion cyclotron resonance separation within the magnetic funnel as a potential efficiency gain"
+        models:
+          - "Gemini"
+      - statement: "Claude includes coarse gyroradius-based pre-separation at the collection stage achieving ~60% H purity"
+        models:
+          - "Claude"
+      - statement: "GPT defers separation entirely to the processing hub. The optimal point for initial species separation is disputed."
+        models:
+          - "GPT"

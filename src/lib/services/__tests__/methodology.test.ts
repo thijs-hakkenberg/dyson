@@ -2,6 +2,8 @@
 import { describe, expect, it } from 'vitest';
 import { createHash } from 'crypto';
 import { getMethodologyDocs, getMethodologyDoc, critiqueRoundsFor } from '../methodology';
+import { spawnSync } from 'child_process';
+import { hasResearch } from '../../../../scripts/lib/research.js';
 import { SCAFFOLD } from '../../../../scripts/lib/critique.js';
 
 describe('methodology content', () => {
@@ -44,5 +46,16 @@ describe('methodology content', () => {
 			{ phase: 'phase-0', round: 2, items: 2, synthesizer: 'claude-opus-5-5', current: true, path: 'reconciliation/phase-0/round-2' },
 			{ phase: 'phase-1', round: 3, items: 1, synthesizer: null, current: false, path: 'reconciliation/phase-1/round-3' }
 		]);
+	});
+
+	it('shows real rounds on the page', () => {
+		const rounds = critiqueRoundsFor(getMethodologyDoc('decision-frameworks')!.sha);
+		expect(rounds.length).toBeGreaterThan(0);
+		expect(rounds[0].items).toBeGreaterThan(0);
+	});
+
+	it.skipIf(!hasResearch())('the generated round list is up to date with dyson-research', () => {
+		const r = spawnSync(process.execPath, ['scripts/build-critique-rounds.js', '--check'], { encoding: 'utf8' });
+		expect(r.stderr).toBe('');
 	});
 });

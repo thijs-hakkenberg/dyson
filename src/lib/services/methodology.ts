@@ -7,6 +7,7 @@
 import { createHash } from 'crypto';
 import { Marked } from 'marked';
 import { parseMarkdown } from '$lib/utils/markdown';
+import critiqueRounds from '$lib/data/critique-rounds.json';
 
 const files = import.meta.glob('/src/content/methodology/*.md', {
 	query: '?raw',
@@ -14,12 +15,9 @@ const files = import.meta.glob('/src/content/methodology/*.md', {
 	eager: true
 }) as Record<string, string>;
 
-// Reconciliations written by critique rounds carry `framework: <sha>` in frontmatter
-const reconciliations = import.meta.glob('/reconciliation/*/round-*/reconciliation/*.md', {
-	query: '?raw',
-	import: 'default',
-	eager: true
-}) as Record<string, string>;
+// Frontmatter of the reconciliations that carry `framework: <sha>`; scripts/build-critique-rounds.js copies it
+// from the dyson-research repository
+const reconciliations: Record<string, string> = critiqueRounds;
 
 export interface MethodologyDoc {
 	slug: string;

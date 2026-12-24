@@ -73,7 +73,11 @@ function topicBlocks(section) {
 
 // Sentence starts: after . ! ? and a space, before a capital or a bold run. "$9.3B" and "C3 −0.7"
 // have no space after the point, so they never split.
-const SENTENCE_BREAK = /(?<=[.!?])\s+(?=\*{0,2}[A-Z])/;
+// A semicolon before a model name also starts a new position: "Gemini specifies…; GPT proposes…".
+const SENTENCE_BREAK = /(?<=[.!?])\s+(?=\*{0,2}[A-Z])|;\s+(?=(?:Claude|Gemini|GPT)\b)/;
+
+// Synthesizer remarks about missing input. They name a model but are not its view.
+const MISSING_SPEC = /\s*\(Note: [^()]*specification was not provided[^()]*\)|\bNo third model \([^()]*\) specification was provided[^.]*\./g;
 
 /**
  * @param {Line[]} lines
@@ -84,7 +88,9 @@ function positionsFor(lines) {
 	const positions = [];
 	/** @type {(Position & { depth: number }) | null} */
 	let current = null;
-	for (const { depth, text } of lines) {
+	for (const { depth, text: raw } of lines) {
+		const text = raw.replace(MISSING_SPEC, '').trim();
+		if (!text) continue;
 		const [first, ...rest] = text.split(SENTENCE_BREAK);
 		const models = modelsNamedAtStart(first);
 		if (models.length) {

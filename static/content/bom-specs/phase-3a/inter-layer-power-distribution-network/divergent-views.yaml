@@ -1,0 +1,62 @@
+# Divergent Views for inter-layer-power-distribution-network
+# Auto-generated from consensus document
+
+bomId: "bom-3a-7"
+itemSlug: "inter-layer-power-distribution-network"
+generated: "2026-02-07"
+
+topics:
+  - id: "single-hop-vs-relay-staged-beaming-topology"
+    topic: "Single-hop vs. relay-staged beaming topology"
+    positions:
+      - statement: "Gemini designs around direct long-range beams (up to 25 AU single hop) with large catchment zones (100–1,000 km diameter spots), accepting km-class sparse phased arrays at the transmitter"
+        models:
+          - "Gemini"
+      - statement: "GPT strongly opposes \"hero beams\" as a baseline, recommending relay-staged optical corridors with hops every 0.2–1 AU to reduce aperture requirements, pointing stringency, and weaponization risk."
+        models:
+          - "GPT"
+  - id: "hvdc-voltage-standardization"
+    topic: "HVDC voltage standardization"
+    positions:
+      - statement: "Gemini specifies a single ±100 kV DC backbone standard for the Layer 4 superconducting grid with 2 GW per cable bundle"
+        models:
+          - "Gemini"
+      - statement: "GPT proposes per-layer voltage selection from a family of ±10/±20/±50 kV standards, arguing that a single global standard over-constrains inner layers where cryogenic superconductors are unavailable and arcing risk differs."
+        models:
+          - "GPT"
+  - id: "microwave-fallback-mode"
+    topic: "Microwave fallback mode"
+    positions:
+      - statement: "GPT includes a dedicated secondary microwave beaming capability (5.8 GHz or 35 GHz rectennas, 10–25% efficiency) as a robustness/degraded-mode option when optical components are damaged or pointing is compromised"
+        models:
+          - "GPT"
+      - statement: "Gemini does not address microwave power transfer, relying entirely on the optical path with redundant apertures and dust mitigation."
+        models:
+          - "Gemini"
+  - id: "ilpdn-sizing-philosophy-fraction-of-total-captured-energy"
+    topic: "ILPDN sizing philosophy (fraction of total captured energy)"
+    positions:
+      - statement: "GPT frames ILPDN as a make-up/resilience overlay carrying ~1–10% of local layer power, with compute tiles remaining primarily self-powered by local TPV GPT explicitly flags this fraction as the single biggest open sizing variable."
+        models:
+          - "GPT"
+      - statement: "Gemini sizes the system as a primary power delivery mechanism for outer shells and foundries, implying a larger fraction of total energy budget routed through the network."
+        models:
+          - "Gemini"
+  - id: "backbone-relay-count-interpretation"
+    topic: "Backbone relay count interpretation"
+    positions:
+      - statement: "GPT reinterprets the consensus figure of 10⁷–10⁹ backbone relays as predominantly lightweight co-packaged beam taps (sub-ton to few-ton, 1–10 MW class) with only 10⁴–10⁶ heavy BPRS hubs"
+        models:
+          - "GPT"
+      - statement: "Gemini specifies 10⁸ transmitter units at 500 tonnes each, implying a much larger total mass commitment to the transmitter constellation."
+        models:
+          - "Gemini"
+  - id: "governance-and-multi-party-authorization"
+    topic: "Governance and multi-party authorization"
+    positions:
+      - statement: "GPT specifies multi-party quorum authorization from independent distributed OS authority nodes for any beam above a defined power threshold, plus an auditable power ledger logging every joule"
+        models:
+          - "GPT"
+      - statement: "Gemini relies primarily on physics-based safety (retro-directive pilot beam, sidelobe suppression) with less emphasis on cryptographic governance layers."
+        models:
+          - "Gemini"

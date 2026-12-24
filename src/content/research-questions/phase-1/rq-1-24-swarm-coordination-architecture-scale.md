@@ -51,7 +51,9 @@ Swarm coordination architecture is a critical path dependency for the entire Dys
 
 **Heterogeneous unit types**: Phase 1 may deploy uniform collector units, but later phases will include relay stations, maintenance vehicles, and upgraded collector designs. The architecture must accommodate heterogeneous participants with different capabilities and requirements.
 
-> **Not reproducible, 2026-12-23.** The tables below came in with one commit (df12a43, 3 February 2026) and the project's own simulator does not produce them, so treat them as unsupported. The question is open again (rerun: A-024). A reduced run (100 and 1,000 nodes) gives about 21% overhead for the hierarchical design and 5–7% for the mesh, where the page says 0.5–8% and 8–25%. The simulator was also changed on 7 March 2026, after this page was written. The later design equations are in the coordination paper, which has its own open points.
+> **Not reproducible, 2026-12-23.** The tables below came in with one commit (df12a43, 3 February 2026) and the project's own simulator does not produce them, so treat them as unsupported. The question is open again (rerun below). A reduced run (100 and 1,000 nodes) gives about 21% overhead for the hierarchical design and 5–7% for the mesh, where the page says 0.5–8% and 8–25%. The simulator was also changed on 7 March 2026, after this page was written. The later design equations are in the coordination paper, which has its own open points.
+
+> **New result, 2026-12-24.** The rerun does not support the tables below. The simulator's overhead is a formula: about 21% for the hierarchical design and 3–7% for the mesh, at any size. Its limits are not measured either. Packet-level ns-3 runs support one building block: 100 units, a report every 10 seconds, 35 kbps, one round of retries. *Screening model, `publications/data/steering-swarm/` in the dyson-research repository.*
 
 ## Answer (February 2026, unsupported)
 

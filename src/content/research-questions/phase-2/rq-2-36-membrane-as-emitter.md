@@ -71,9 +71,22 @@ With a separate sheet 100,000 collectors deliver about 0.4–0.6 TW, against 0.5
 - The relay receiver grows from 3.8 to about 6.5 km if the emitter shrinks to 120 m (rq-2-33).
 - A collector of this kind has about 4 million tiles of 5 cm. Making them is a question for rq-2-34.
 
+## Update, 2026-12-24: the sheet as specified fails
+
+A model of the sheet's movement (rq-1-47) gives these medians, with P10–P90 in brackets:
+
+| Emitter sheet, 120 m, stiff tiles that steer | Path error | Beam that arrives |
+|---|---|---|
+| As specified: 0.5 N/m, polyimide | 81 nm (48–244) | 5% (0–20) |
+| Built for the job: about 10 N/m, springy links, low expansion | 56 nm (39–87) | 88% (59–94) |
+
+- **Wrinkles are the problem.** They lean the tiles by about 24 milliradians, more than a tile can steer back.
+- **Vibration is not.** It adds about 8 nm, because each tile answers the pilot beam within 0.1 milliseconds. The light delay of minutes plays no part in that.
+- **The better sheet is a list of requirements, not a design:** at least 3 N/m everywhere, expansion of 5 ppm/K or less, tiles that steer by 10 milliradians, soft feet, tile positions known to 0.1 mm. Tile, laser, feet and motors together may weigh about 3.8 g. Its values are assumed.
+
 ## What is still open
 
-1. Real values for sheet vibration, wrinkles and tile mounts (rq-1-47). The result holds only while bending reaching a stiff tile stays below about 1%.
+1. A sheet and tile design that meets the list in the update of 2026-12-24 below, within about 3.8 g per tile.
 2. A shared phase reference good to about 15 nm across 120 m.
 3. Lasers that run at 380 K with 50% efficiency, or a larger and heavier emitter.
 4. Other layouts: a relay ahead of or behind Earth, or a swarm orbit that keeps Earth on the shaded side longer.

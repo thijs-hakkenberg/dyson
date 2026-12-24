@@ -4,7 +4,7 @@ slug: "membrane-flutter-fea-validation"
 title: "High-fidelity 3D FEA validation of membrane flutter boundaries"
 questionType: "simulation"
 priority: "low"
-status: "open"
+status: "investigating"
 sourcePhase: "phase-1"
 sourceBOMItemId: "bom-1-2"
 sourceBOMItemSlug: "pv-blanket-arrays"
@@ -21,6 +21,15 @@ tags:
   - "structural-validation"
 createdDate: "2026-02-10"
 ---
+
+## First results (2026-12-24)
+
+`publications/scripts/sheet_motion_model.py` in the dyson-research repository: a simple mode model, not finite elements.
+
+- The 240 m collector swings at about 6 millihertz, one swing in three minutes. It moves by about 3 mm (1–6) and needs about an hour to settle. Sunlight pushes it 6 cm out of flat.
+- Thruster steps and the turning joint cause most of the movement. Changes in sunlight cause hardly any.
+- **Wrinkles matter more than vibration.** At 0.5 N/m the sheet leans by about 24 milliradians from place to place. For a solar collector that is harmless. For a laser sheet it is not ([rq-2-36](/questions/membrane-as-emitter)).
+- Still open: rim and boom movement, damping at such slow swings, and flutter limits in full 3D.
 
 ## Background
 

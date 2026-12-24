@@ -7,12 +7,14 @@
  *   node scripts/pm-status.js --check    # errors only; exit 1 if there are any
  *   node scripts/pm-status.js --json
  *
+ * The register, plan and findings are in the dyson-research repository (see lib/research.js).
  * Reads files only. It never calls a model and never changes anything.
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import yaml from 'js-yaml';
+import { at as locate } from './lib/research.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const ROUTES = ['edit', 'simulation', 'literature', 'panel', 'experiment', 'external'];
@@ -24,8 +26,8 @@ const day = (v) => (v instanceof Date ? v.toISOString().slice(0, 10) : String(v 
 
 /** Everything the audit looks at, read once. */
 export function load(root = ROOT) {
-	const read = (p) => fs.readFileSync(path.join(root, p), 'utf8');
-	const ls = (p) => (fs.existsSync(path.join(root, p)) ? fs.readdirSync(path.join(root, p)) : []);
+	const read = (p) => fs.readFileSync(locate(p, root), 'utf8');
+	const ls = (p) => (fs.existsSync(locate(p, root)) ? fs.readdirSync(locate(p, root)) : []);
 	const R = 'src/content/research-questions';
 	const questions = ls(R).flatMap((ph) =>
 		ls(`${R}/${ph}`).filter((f) => /^rq-.*\.md$/.test(f)).map((f) => {
@@ -35,7 +37,7 @@ export function load(root = ROOT) {
 		})
 	);
 	const issues = [...read('src/lib/explore/CONSENSUS-ISSUES.md').matchAll(/^### (CI-\d+) · (.*?) · (\w+)[^·\n]*$/gm)].map((m) => ({ id: m[1], title: m[2], status: m[3] }));
-	const panels = ls('reconciliation').filter((p) => fs.existsSync(path.join(root, 'reconciliation', p, 'findings.yaml'))).map((p) => {
+	const panels = ls('reconciliation').filter((p) => fs.existsSync(locate(`reconciliation/${p}/findings.yaml`, root))).map((p) => {
 		const dir = `reconciliation/${p}/round-2/reconciliation`, answers = ls(dir).map((f) => read(`${dir}/${f}`)).join('\n');
 		const F = yaml.load(read(`reconciliation/${p}/findings.yaml`));
 		// settled: the panel's second round names the finding, so ones added later still need an action
@@ -72,7 +74,7 @@ export function audit(d, today = new Date()) {
 		if (!/^\d{4}-\d{2}-\d{2}$/.test(day(a.updated))) errors.push(`${at} no updated date`);
 		if (a.state === 'done') {
 			if (!a.evidence?.length) errors.push(`${at} done without evidence`);
-			for (const e of a.evidence ?? []) if (!fs.existsSync(path.join(d.root, e.split('#')[0]))) errors.push(`${at} evidence ${e} not found`);
+			for (const e of a.evidence ?? []) if (!fs.existsSync(locate(e.split('#')[0], d.root))) errors.push(`${at} evidence ${e} not found`);
 		} else {
 			if (!a.next) errors.push(`${at} no next step`);
 			const age = (today - new Date(day(a.updated))) / 864e5;

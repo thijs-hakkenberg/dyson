@@ -1,0 +1,59 @@
+# Divergent Views for shell-construction-maintenance-swarm
+# Auto-generated from consensus document
+
+bomId: "bom-3a-8"
+itemSlug: "shell-construction-maintenance-swarm"
+generated: "2026-02-07"
+
+topics:
+  - id: "fleet-class-granularity-and-naming-taxonomy"
+    topic: "Fleet class granularity and naming taxonomy"
+    positions:
+      - statement: "Gemini proposes three classes (Atlas/Weaver/Hermes) with clean functional separation—heavy tug, surface crawler, and fast logistics drone."
+        models:
+          - "Gemini"
+      - statement: "GPT proposes five classes (HAT, MCB, SSD, PSM, CAP) adding dedicated sub-kilogram patch microbots and autonomous cargo pods as distinct fleet elements. The core disagreement is whether patch/seal microbots and cargo pods warrant their own class designation or are subsumed into the logistics/repair tier."
+        models:
+          - "GPT"
+  - id: "locomotion-mode-for-surface-work"
+    topic: "Locomotion mode for surface work"
+    positions:
+      - statement: "Gemini specifies the Weaver class as a 6-legged electro-adhesive crawler (350 kg, Van der Waals grippers) that traverses membranes without propellant, treating propellantless surface locomotion as a primary design feature."
+        models:
+          - "Gemini"
+      - statement: "GPT's equivalent M-class bot (200–800 kg) is primarily a free-flying unit with microthrusters that docks to standardized service rails, with gecko-adhesive crawling reserved only for the smallest PSM microbots on designated crawlways. This reflects a fundamental disagreement on whether the dominant construction mode is \"walking on the structure\" versus \"flying to the structure and docking.\""
+        models:
+          - "GPT"
+  - id: "heavy-tug-mass-and-fleet-size"
+    topic: "Heavy tug mass and fleet size"
+    positions:
+      - statement: "Gemini specifies Atlas tugs at 8,500 kg dry mass with a fleet of 2×10⁶ units."
+        models:
+          - "Gemini"
+      - statement: "GPT specifies HATs at 20,000–80,000 kg with a fleet of only 10⁴–10⁵ units. This is roughly a 10× difference in unit mass and a 10–100× difference in fleet count, reflecting divergent strategies: Gemini favors many lighter tugs while GPT favors fewer, much heavier platforms with greater individual capability (deployable booms to 150 m, multi-MW power draws)."
+        models:
+          - "GPT"
+  - id: "membrane-tear-arrest-strategy"
+    topic: "Membrane tear arrest strategy"
+    positions:
+      - statement: "Gemini does not specify a dedicated tear-arrest robot class, relying on Weaver spiders for patching and Atlas tugs for debris capture. Gemini treats it as a maintenance task within the existing fleet."
+        models:
+          - "Gemini"
+      - statement: "GPT introduces a dedicated P-class Patch/Seal Microbot (PSM) fleet (10⁷–10⁸ units, 0.2–2 kg each) as an always-on patrol layer specifically for tear arrest, and further specifies that membranes themselves must include ripstop grids and tear-stop lines as a passive structural defense. GPT treats membrane tear cascades as a top-tier catastrophic risk requiring dedicated hardware"
+        models:
+          - "GPT"
+  - id: "yard-infrastructure-as-a-replicable-unit"
+    topic: "Yard infrastructure as a replicable unit"
+    positions:
+      - statement: "GPT explicitly defines Yards (staging depots with docking racks, tooling kiosks, spare depots, scrap compactors) as a first-class replicable infrastructure template—\"replicate yard templates the way you replicate foundries.\" Gemini does not define an intermediate logistics infrastructure layer between the Foundries and the robots themselves, implying robots operate directly from Foundry outputs. This divergence affects logistics chain depth and local autonomy."
+        models:
+          - "GPT"
+  - id: "kessler-syndrome-mitigation-approach"
+    topic: "Kessler syndrome mitigation approach"
+    positions:
+      - statement: "Gemini proposes soft-fail design where robots are constructed from sintered materials that fragment into \"harmless powder\" rather than shrapnel upon high-velocity impact, plus strict orbital lanes."
+        models:
+          - "Gemini"
+      - statement: "GPT proposes cell-level air-traffic control with geofenced corridors, speed limits, and deadman braking, plus behavioral anomaly detection and quarantine—a more software-governance-centric approach. The disagreement is whether the primary defense is passive (material design) or active (traffic management)."
+        models:
+          - "GPT"

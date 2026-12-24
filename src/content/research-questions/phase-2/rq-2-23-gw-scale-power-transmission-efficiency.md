@@ -6,11 +6,11 @@ questionType: "analysis"
 priority: "critical"
 status: "investigating"
 sourcePhase: "phase-2"
-sourceBOMItemId: "bom-2-6"
-sourceBOMItemSlug: "power-transmission-array"
-sourceBOMItemName: "Power Transmission Array"
+sourceBOMItemId: "bom-2-4"
+sourceBOMItemSlug: "power-relay-stations"
+sourceBOMItemName: "Power Relay Stations"
 relatedBOMItems:
-  - "bom-2-6"
+  - "bom-2-4"
   - "bom-2-1"
 tags:
   - "power-transmission"
@@ -33,6 +33,8 @@ externalReferences:
 ---
 
 > **Update, 2026-12-23.** The 8–13% link leaves out two stages, power conversion in space (about 90%) and transmitter losses (about 90%), and the heat in the cells. With them the link is about 8% (6–10%) and 100,000 collectors deliver about 0.3 TW (0.2–0.4). See rq-2-37.
+
+> **Update, 2026-12-24.** With published values for most stages the whole link keeps 3.9% (2.6–5.6), 3.2% after heat in the film. 100,000 collectors deliver 0.16 TW (0.11–0.23) and 1 TW needs 435,000–940,000. The largest losses are electricity to laser light (30–65%) and light back to electricity (40–69%). New in the chain are gaps between the relay cells and weak light on them: the light at the relay, about 0.2 W/cm², is 15 to 160 times weaker than in the laboratory tests. No measurement at that level was found. It would be a cheap test.
 
 ## Background
 

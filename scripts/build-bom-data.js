@@ -16,10 +16,11 @@ import fs from 'fs/promises';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import yaml from 'js-yaml';
+import { at } from './lib/research.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = 'src/lib/data/phase-0-bom.json';
-const read = (f) => fs.readFile(path.join(ROOT, f), 'utf-8');
+const read = (f) => fs.readFile(at(f), 'utf-8');
 
 function num(x, where) {
 	const n = typeof x === 'string' ? Number(x) : x;

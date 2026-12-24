@@ -51,7 +51,9 @@ Fleet sizing estimates vary dramatically based on depot assumptions: Claude's 50
 
 **Thermal constraints**: Operations inside 1 AU impose thermal management challenges. Depot placement must account for whether drones can safely loiter at certain heliocentric distances during refueling.
 
-> **Not reproducible, 2026-12-23.** The tables below came in with one commit (df12a43, 3 February 2026) and the project's own simulator does not produce them, so treat them as unsupported. The question is open again (rerun: A-024). The simulator's depot formula gives about 620,000 depots at 150,000 km spacing and 348,000 at 200,000 km, where the page says 400 and 250. The recommended spacing, fleet and repair time have no run behind them.
+> **Not reproducible, 2026-12-23.** The tables below came in with one commit (df12a43, 3 February 2026) and the project's own simulator does not produce them, so treat them as unsupported. The question is open again (rerun below). The simulator's depot formula gives about 620,000 depots at 150,000 km spacing and 348,000 at 200,000 km, where the page says 400 and 250. The recommended spacing, fleet and repair time have no run behind them.
+
+> **New result, 2026-12-24.** The number of depots depends on how long a repair may wait: about 520 (420–640) to reach every unit within 30 days, about 120 (90–150) within 90 days. The cheapest number is about 31 (19–74) if a depot costs $50M–1G, which is assumed. The table below pairs 150,000 km with 400 depots; 400 depots round the ring are 1.6 million km apart. The site simulator gives 348,000–620,000 because it fills a disc, not a ring. Open: a broken unit drifts away before help arrives. *Screening model, `publications/data/steering-swarm/` in the dyson-research repository.*
 
 ## Answer (February 2026, unsupported)
 

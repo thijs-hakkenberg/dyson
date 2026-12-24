@@ -16,7 +16,7 @@ relatedPhases:
   - "phase-1"
 ---
 
-> **Correction, 23 December 2026.** The simulator does not reproduce the tables in this post. The 2 km spacing is unsupported (see [rq-1-6](/questions/swarm-collision-probability)).
+> **Correction, 23 December 2026.** The simulator does not reproduce the tables in this post. The 2 km spacing is unsupported (see [rq-1-6](/questions/swarm-collision-probability)). A model with steering, run on 24 December, puts the safe distance near 15 km.
 
 # Solar Radiation Pressure: The Free Propulsion That Could Save Billions
 

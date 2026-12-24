@@ -1,15 +1,14 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest';
 import yaml from 'js-yaml';
+import { readFileSync } from 'fs';
+import { at, hasResearch } from '../../../../scripts/lib/research.js';
 import { KNOWN_MODELS, modelFamily, modelName } from '../models';
 import { MODEL_DISPLAY_NAMES, computeDiscussionStats } from '$lib/types/discussion';
 // The scripts' registry must agree with the site's
 import { MODELS as SCRIPT_MODELS, PANELS, nameFor, familyOf, resolvePanel, queryModel, agentFor, setTokenSource } from '../../../../scripts/lib/llm.js';
 
 const MODELS = SCRIPT_MODELS as Record<string, { name: string; family: string; transport: string }>;
-const FINDINGS = Object.values(
-	import.meta.glob('/reconciliation/phase-0/findings.yaml', { query: '?raw', import: 'default', eager: true })
-)[0] as string;
 
 describe('model registry', () => {
 	it('names and families for known and future models', () => {
@@ -141,8 +140,9 @@ describe('model registry', () => {
 	});
 });
 
-describe('phase 0 findings', () => {
-	const F = yaml.load(FINDINGS) as {
+// The findings are in the dyson-research repository; skipped without a checkout
+describe.skipIf(!hasResearch())('phase 0 findings', () => {
+	const F = yaml.load(hasResearch() ? readFileSync(at('reconciliation/phase-0/findings.yaml'), 'utf8') : '{}') as {
 		items: Record<string, string>;
 		findings: { id: string; kind: string; severity: string; items: string[]; question: string }[];
 		phase_asks: unknown[];

@@ -53,7 +53,9 @@ The simulation must parametrically evaluate:
 
 The recommended approach specifies 1 AU baseline for Phase 1 to "minimize thermal management complexity" and "reduce development risk," but this must be validated against lifecycle cost and schedule impacts of deferring inner-system migration.
 
-> **Not reproducible, 2026-12-23.** The tables below came in with one commit (df12a43, 3 February 2026) and the project's own simulator does not produce them, so treat them as unsupported. The question is open again (rerun: A-024). The simulator gives other velocity changes from Earth than the page: 0.9 km/s to L4/L5 (page: 4.5), 9.5 to Mercury L1 (12), 5.1 to 0.7 AU (6). Its low L4/L5 value looks wrong too, so neither table should be used.
+> **Not reproducible, 2026-12-23.** The tables below came in with one commit (df12a43, 3 February 2026) and the project's own simulator does not produce them, so treat them as unsupported. The question is open again (rerun below). The simulator gives other velocity changes from Earth than the page: 0.9 km/s to L4/L5 (page: 4.5), 9.5 to Mercury L1 (12), 5.1 to 0.7 AU (6). Its low L4/L5 value looks wrong too, so neither table should be used.
+
+> **New result, 2026-12-24.** Reaching L4 or L5 from low Earth orbit takes about 4 km/s and two years, or about 5 km/s and one year. The simulator used 0.9 km/s, which leaves out getting away from Earth. With the right values L4 and L5 win 2% of its runs instead of all, and its scoring counts the trip twice. **The orbit itself is in question too:** the ring at 0.7 AU lies 3.5 million km inside Venus's orbit. Units there wander by about a million km in 50 years, so no fixed place can be held; at 0.65 AU the wander is at least ten times smaller. *Screening model, `publications/data/steering-swarm/` in the dyson-research repository.*
 
 ## Answer (February 2026, unsupported)
 

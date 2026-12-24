@@ -14,13 +14,12 @@ npm run check        # Svelte + TypeScript checking
 npm run build        # Production build (Cloudflare Pages static adapter)
 npm run test:run     # Run all Vitest tests (24 files, ~2654 tests)
 
-# Python tests (publications simulation code)
-cd publications/scripts && source .venv/bin/activate
-pytest -m "not slow" --tb=short -v    # Fast tests (~500 tests, ~30s)
-pytest tests/test_water_extraction.py -v  # Single test file
+# Python tests: in the dyson-research repository
+cd ../dyson-research/publications/scripts && source .venv/bin/activate
+pytest -m "not slow" --tb=short -n auto
 ```
 
-**Pre-commit hook** runs both TypeScript and Python (fast) tests. Commits are blocked on test failure.
+**Pre-commit hook** runs the TypeScript tests here and the fast Python tests in dyson-research; its source is `scripts/hooks/pre-commit`. Commits are blocked on test failure.
 
 ## Environment Variables
 
@@ -31,6 +30,19 @@ DATABRICKS_WORKSPACE=https://adb-XXXX.XX.azuredatabricks.net
 ```
 
 For background shell commands, use `export $(cat .env | xargs) &&` prefix (not `source .env`, which doesn't propagate to background processes).
+
+## Two repositories
+
+Research lives in [`dyson-research`](https://github.com/thijs-hakkenberg/dyson-research), cloned next to this one (`../dyson-research`, or set `DYSON_RESEARCH_DIR`). This repository holds the site and the content it shows.
+
+| Here | In dyson-research |
+|------|-------------------|
+| Site, explorer, films, in-browser simulators | `publications/`: papers, Python simulation code, data |
+| `src/content/`: questions, answers, deliberations the site renders | `reconciliation/`: findings, model rounds, plan, roadmap, register, decisions |
+| `static/content/bom-specs/`: specs the site fetches | `data/raw-exchanges/`: raw model requests and responses |
+| Scripts that call models or build site data | `research/`: literature; `scripts/`: paper review, simulator training data |
+
+Paths such as `reconciliation/...` and `publications/...` below mean that repository. Scripts find it through `scripts/lib/research.js`. The site build and CI do not need it; tests that compare generated data with its source are skipped without it. New research goes there on a branch `sync/<yyyy-mm>-<topic>`.
 
 ## Architecture
 
@@ -92,6 +104,7 @@ Status values in `critical-path.ts`: `'open'`, `'investigating'`, `'answered'`
 node scripts/query-bom-specs.js --phase=phase-0 --item=item-slug
 node scripts/query-bom-specs.js --phase=phase-0 --item=item-slug --consensus-only
 node scripts/query-bom-specs.js --phase=phase-0 --divergent-only   # rebuild divergent-views.yaml from consensus.md (no API)
+node scripts/build-critique-rounds.js [--check]                     # methodology page: which rounds used the frameworks
 node scripts/build-bom-data.js [--check]                           # Phase 0 BOM JSON from bom-structure + bom-numbers
 
 node scripts/build-blueprints.js [--only=bom-0-4] [--check]          # Blueprint SVGs from the explorer's 3D designs
@@ -99,7 +112,7 @@ node scripts/build-blueprints.js [--only=bom-0-4] [--check]          # Blueprint
 # Run multi-model deliberation
 node scripts/run-discussion.js --question=<slug> --auto [--hidden-winner]
 
-# Run AI peer review on a paper
+# Run AI review on a paper (in dyson-research)
 node scripts/run-peer-review.js --paper=<NN> --version=<v> --model=<model-id>
 
 # Re-assess a phase's BOM against reconciliation/<phase>/findings.yaml (see reconciliation/README.md)
@@ -123,6 +136,12 @@ All LLM-calling scripts require `DATABRICKS_TOKEN` and `DATABRICKS_WORKSPACE` en
 ## Project management
 
 `/project-manager` (`.claude/skills/project-manager/SKILL.md`) and the agent of the same name keep findings, plan, roadmap and questions consistent. Every open consensus issue and finding has an entry in `reconciliation/REGISTER.yaml`. `node scripts/pm-status.js` shows the state; `--check` fails on contradictions, and the same audit runs in Vitest on every commit. Owner decisions: `reconciliation/DECISIONS.md`. Provisional BOM items: `src/lib/services/provisional-bom.ts`.
+
+## Roles
+
+Agents and skills for the project's recurring work are in `.claude/`; [`.claude/ROLES.md`](.claude/ROLES.md) says who does what
+and how work passes between them. One rule holds for all: whoever makes a result does not approve it. `node scripts/check-content.js`
+finds broken links, missing references and roles that point at missing files; it also runs in the tests.
 
 ## Content Conventions
 
@@ -160,4 +179,4 @@ Tracks empirical validation of LLM predictions. Each claim has status (`validate
 
 ## Peer Review Script Configuration
 
-Papers must be registered in `scripts/run-peer-review.js` under `PAPER_CONFIGS` with slug, directory, system prompt, expertise, and attention items. Currently configured: papers 01, 02, 03, 04, 05.
+Papers must be registered in `scripts/run-peer-review.js` (dyson-research) under `PAPER_CONFIGS` with slug, directory, system prompt, expertise, and attention items. Currently configured: papers 01, 02, 03, 04, 05.

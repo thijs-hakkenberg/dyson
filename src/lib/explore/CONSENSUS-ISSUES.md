@@ -48,6 +48,45 @@ Consensus "1.5–3 PW across the full constellation"; Claude's spec is quoted as
 500 plants). The stated consensus range doesn't contain the Claude figure.
 *Explorer:* base 1.5–3 PW / 500 plants, max = Gemini.
 
+## Found while making the Phase 3 concept films (2026-12-23)
+
+Arithmetic: `node film/concept-check.mjs`.
+
+### CI-54 · No shell temperature in the specification is possible at its distance — `phase-3a` · open
+Extends CI-03. Five black shells at 0.5, 1, 2.5, 8 and 25 AU settle at about 594, 410, 255, 143
+and 79 K. The specified 800–1200 K needs 0.11–0.24 AU; 40–80 K needs 24–97 AU; 10–20 K needs
+390–1,550 AU. Shifting the list by one row does not repair it.
+*Film:* shows the calculated temperatures.
+
+### CI-55 · The tile count covers one part in four billion of shell 1 — `bom-3a-1`, `bom-3a-2` · open
+10¹² tiles of 16.2 m² against a sphere at 0.5 AU. Covering it takes 32 further doublings and, at
+the tile's mass per area, 1.7×10²³ kg: half of Mercury. Shells 2 to 5 would take about 0.1, 0.7, 7
+and 73 Earth masses. Either the brain is a sparse swarm or the parts list is a first batch.
+*Film:* says so on screen.
+
+### CI-56 · Shell 2 at 1 AU sits on Earth's orbit — `phase-3a` · open
+Closed shells at 0.5 AU and 1 AU also end daylight on Earth. No specification mentions it.
+*Film:* listed as an open question.
+
+### CI-57 · Jet thrust assumes all lifted gas is exhaust — `bom-3b-2`, `bom-3b-5` · open
+3×10¹⁸ N is 10¹² kg/s at 0.01 c. The design returns the hydrogen and expels only helium, a quarter
+of the mass: about 7.5×10¹⁷ N, close to the most a half-Sun mirror could give (6.4×10¹⁷ N). By the
+Gliese 710 flyby in 1.3 million years the Sun would have moved about 2,100 AU instead of 8,500 AU.
+*Film:* uses the specified thrust and states this in the footnote.
+
+### CI-58 · The mirrors are too heavy to hover — `bom-3b-1` · open
+A perfect flat reflector hovers against solar gravity only below 1.53 g/m², at any distance. The
+specifications give 0.5–5 and 6 g/m². Heavier mirrors have to orbit, so they cannot hold a cap.
+*Film:* 1.5 g/m².
+
+### CI-59 · The explorer had mirror and jet pushing against each other — `bom-3b-1`, `bom-3b-2` · resolved
+Both sat north of the Sun. The mirror sends light south and pushes the Sun north; a jet leaving
+northward pushes it south. *Explorer:* the engine now sits south of the Sun and fires south.
+
+### CI-60 · Literature note on Caplan gives an acceleration 2,000× too high — `phase-3b` · open
+`stellar-engines-caplan-2019.md` pairs 10¹⁸ N with 10⁻⁹ m/s² (see CI-01); it is 5×10⁻¹³ m/s². Its
+values have not been checked against the paper itself.
+
 ## BOM ↔ consensus mismatches (quantity / sizing)
 
 ### CI-06 · Jet engine module count — `bom-3b-2` · open
@@ -98,7 +137,7 @@ flip means no aggregate can be computed.
 
 ## Missing data
 
-### CI-12 · Missing `divergent-views.yaml` · open
+### CI-12 · Missing `divergent-views.yaml` · resolved
 No structured divergent views for: `phase-3a/computational-substrate-tiles`,
 `phase-3a/inter-layer-power-distribution-network`,
 `phase-3a/shell-construction-maintenance-swarm`,
@@ -107,6 +146,11 @@ No structured divergent views for: `phase-3a/computational-substrate-tiles`,
 **Update 2026-12-23.** All four consensus documents have a "Divergent Views" section that
 `scripts/lib/divergent-views.js` parses (six topics each), so `query-bom-specs.js --divergent-only`
 can make the missing files without a model.
+
+**Resolved 2026-12-24.** The four files exist, made from the consensus texts with the owner's go-ahead. The parser
+first credited "Gemini wants X; GPT wants Y" to Gemini alone and read "no Claude specification was provided" as a
+view of Claude; both are fixed. There is no Claude view for three of the four items' topics because no Claude
+specification went into those syntheses.
 
 ### CI-13 · Items without power/throughput figures · open
 No consensus power or rate figure for: swarm control (`bom-1-7`), maintenance drones (`bom-2-2`), optical backbone
@@ -351,6 +395,8 @@ sequential nominal dates.
 
 **Update 2026-12-23.** Registered as rq-1-52 with three options and a proposed bet: design work and an Earth-made pilot from year 4, node launch after KDP-0B. Nominal dates in the explorer are unchanged.
 
+**Update 2026-12-24.** Priced (A-012). Design and pilot from year 8 end Phase 1 as early as from year 4, because the node waits for KDP-0B.
+
 ## Found in the BOM and plan review (2026-12-23)
 
 Models in `publications/scripts/{power_link,swarm_buildup,lunar_catch}_model.py`; results in
@@ -397,6 +443,8 @@ collector directly.
 **Update 2026-12-23.** First answer in rq-2-36: lasers on the flexing film fail, stiff tiles with a pilot beam work. The
 emitter should be a separate sheet (CI-42).
 
+**Update 2026-12-24.** The sheet as specified passes 5% of its beam because wrinkles tilt the tiles; a purpose-built sheet might pass 88% (A-010).
+
 ### CI-42 · A Sun-facing collector cannot see Earth from its shaded side most of the time — `bom-2-1` · open
 At 0.7 AU Earth lies on the shaded side 25% of the time. Lasers fixed to the back of the sheet give a
 median link of 4.7%; a separate emitter sheet that turns on its own gives 10.3%, or 10.0% at the
@@ -413,9 +461,13 @@ December 2026 audit. *Explorer:* base is the mid of 0.5–5 MW, so it is too hig
 The plan never compared them. With the same film, prices and transmitters, arrays that follow the Sun deliver 2.4–3.9
 times more per m² and cost less per watt in every draw. See rq-2-37, which proposes to build them first.
 
+**Update 2026-12-24.** With sourced inputs the arrays deliver 3.5–6.7 times more per m² (A-011).
+
 ### CI-45 · The power link leaves out heat and two loss stages — `bom-2-1`, `bom-2-4` · open
 Power conversion in space (~90%) and transmitter losses (~90%) are in NASA's 2024 chain and not in ours, and cells at
 0.7 AU run at ~361 K. The link is 6–10%, not 8–13%; 100,000 collectors give 0.2–0.4 TW, not 0.4–0.6. See rq-2-37.
+
+**Update 2026-12-24.** With sourced inputs the link is 3.9% (2.6–5.6) and 100,000 collectors give 0.11–0.23 TW (A-011).
 
 ### CI-46 · As drawn, the collector hides its own emitter half the time — `bom-2-1` · open
 A 120 m sheet 87 m behind the film loses 49% of its view of Earth over an orbit. Beside the film it loses none. Each
@@ -446,6 +498,8 @@ rq-1-2, 1-6, 1-19, 1-24, 1-36, 1-37, 1-39, 2-7 and 2-17 came in with one commit 
 duty cycle rest on them. They carry a notice and are open again. The simulators also seeded their runs with consecutive
 numbers, so first draws covered 4% of the range; that is fixed (2026-12-23), and older browser results predate it.
 
+**Update 2026-12-24.** Rerun (A-024): none of the nine is supported. 2 km misses the collision limit, about 15 km meets it; 30–520 depots. New results are on the question pages.
+
 ### CI-52 · Self-copying was simulated with 50 t factories; the design says 50,000 t — `bom-3a-4` · open
 `self-replication/monte-carlo.ts` uses 50,000 kg; the foundry consensus says ~50,000 t. The parts from Earth in rq-3a-2
 (91,000 t) are therefore about a thousand times too low for the design.
@@ -453,3 +507,25 @@ numbers, so first draws covered 4% of the range; that is fixed (2026-12-23), and
 ### CI-53 · Costly 0A work does not wait for the cheap studies that could stop it — `bom-0-11`, `bom-0-12` · open
 The project expects 0B iron to cost several times Earth supply. No gate makes qualification and the pathfinder wait for
 the desk studies on demand, cost and targets, and no smaller 0A was compared.
+
+**Update 2026-12-24.** Compared (A-012): a smaller 0A saves $7.8B on average and lowers the chance of 0B from 16% to 10%.
+
+### CI-61 · The reference orbit lies at the edge of the zone Venus makes chaotic — `bom-2-1`, `bom-1-7` · open
+The ring at 0.7 AU is 3.5 million km inside Venus's orbit. Units wander by about a million km in 50 years and cannot be held in
+fixed places. At 0.65 AU the wander is at least ten times smaller. No specification mentions Venus. See rq-1-19 (A-024).
+
+### CI-62 · No station-keeping budget counts the recoil of the laser light — `bom-2-1`, `bom-1-7` · open
+The light a collector sends out pushes it with about a seventh of the push of sunlight, three times what leaning the sheet can
+correct sideways. A unit whose laser stops leaves its place although it still steers. See rq-1-37 (A-024).
+
+### CI-63 · The orbit simulator has wrong speed changes and counts the trip from Earth twice — `phase-1` · open
+L4/L5 is 0.9 km/s "from low Earth orbit"; right is about 4.0–4.1. 0.7 AU is 5.1 (6.6), 0.5 AU 8.7 (11.0). With the right values its
+first choice is no longer L4/L5. *Site:* the simulator still runs with the old table (A-039).
+
+### CI-64 · The coordination simulator stops after minutes of a five-day run — `bom-1-7` · open
+It reaches an event limit after 390 seconds, before any handover, so all shift lengths look the same. Overhead and node limits
+are formulas, not results. *Site:* unchanged so far (A-039).
+
+### CI-65 · A sequential plan cannot pass its own demand gate — `phase-0`, `phase-1` · open
+KDP-0B needs signed, financially backed Phase 1 demand (rulings G-1.1, G-1.2). If Phase 1 starts only after Phase 0, nobody can sign
+it. An early start of Phase 1 design removes the contradiction (A-012).

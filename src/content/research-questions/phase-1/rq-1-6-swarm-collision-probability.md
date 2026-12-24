@@ -51,7 +51,9 @@ This question directly gates the swarm coordination subsystem design and influen
 
 **Debris Environment**: Operations at 0.3-1.0 AU expose the swarm to both natural micrometeoroid flux and any self-generated debris from deployment failures or component shedding.
 
-> **Not reproducible, 2026-12-23.** The tables below came in with one commit (df12a43, 3 February 2026) and the project's own simulator does not produce them, so treat them as unsupported. The question is open again (rerun: A-024). For a 10,000 m² collector the simulator gives a collision probability of 6–10% a year at 1 km and 0.05–0.2% at 5 km, not 0.03% and 0.00002%, and puts the spacing for one in a million at 80–130 km, not 2 km. It models a swarm that does not steer, so this does not show that 2 km is unsafe; it shows that 2 km is unsupported.
+> **Not reproducible, 2026-12-23.** The tables below came in with one commit (df12a43, 3 February 2026) and the project's own simulator does not produce them, so treat them as unsupported. The question is open again (rerun below). For a 10,000 m² collector the simulator gives a collision probability of 6–10% a year at 1 km and 0.05–0.2% at 5 km, not 0.03% and 0.00002%, and puts the spacing for one in a million at 80–130 km, not 2 km. It models a swarm that does not steer, so this does not show that 2 km is unsafe; it shows that 2 km is unsupported.
+
+> **New result, 2026-12-24.** A new model lets units steer. For the 50,000 m² collector, 2 km gives about 30 hits per million units a year; our limit is 1. About 15 km meets it (5.5–25), if the units fly in one flat sheet and none flies behind another. Broken units cause the risk. Neighbours can usually turn away in time; what remains is the chance that one cannot react, which is assumed (0.1–5%). At a limit of 1 in 10,000, 2 km passes. **Proposed bet: 25 km.** Nothing we know of needs units closer than that. Not yet studied: debris, and faults that hit a whole group. *Screening model, `publications/data/steering-swarm/` in the dyson-research repository.*
 
 ## Answer (February 2026, unsupported)
 

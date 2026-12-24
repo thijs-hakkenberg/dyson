@@ -55,10 +55,10 @@
 			</a>
 		</p>
 		<a
-			href="/plan/phase-2/bom/service-depots"
+			href="/plan/phase-2/bom/maintenance-drones"
 			class="text-sm text-star-faint hover:text-cosmic-cyan transition-colors"
 		>
-			View Service Depots BOM Item
+			View Maintenance Drones BOM Item
 		</a>
 	</div>
 </div>

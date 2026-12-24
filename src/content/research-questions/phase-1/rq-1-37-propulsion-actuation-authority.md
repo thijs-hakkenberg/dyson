@@ -44,7 +44,9 @@ This question also gates the recommended approach to "start with 1,000–3,000 n
 
 **Orbital regime differences**: At 0.5 AU (Claude's proposal), SRP is 4× stronger than at 1 AU (GPT's proposal), significantly affecting the viability of SRP-only control.
 
-> **Not reproducible, 2026-12-23.** The tables below came in with one commit (df12a43, 3 February 2026) and the project's own simulator does not produce them, so treat them as unsupported. The question is open again (rerun: A-024). It rests on the same station-keeping runs as rq-1-2. The simulator finds light pressure sufficient at every distance from 0.3 to 1 AU, where the page calls it insufficient at 1 AU.
+> **Not reproducible, 2026-12-23.** The tables below came in with one commit (df12a43, 3 February 2026) and the project's own simulator does not produce them, so treat them as unsupported. The question is open again (rerun below). It rests on the same station-keeping runs as rq-1-2. The simulator finds light pressure sufficient at every distance from 0.3 to 1 AU, where the page calls it insufficient at 1 AU.
+
+> **New result, 2026-12-24.** Light pressure alone is not reliably strong enough. Leaning gives about 0.7 µm/s² sideways; the unit's own laser pushes three times as hard. A thruster of about 0.1 N holds a unit to 30 m. To avoid a broken neighbour, turning edge-on to the Sun works from about 3 km if the unit is warned within an hour. *Screening model, `publications/data/steering-swarm/` in the dyson-research repository.*
 
 ## Answer (February 2026, unsupported)
 

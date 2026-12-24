@@ -45,13 +45,13 @@ topics:
   - id: "unit-and-fleet-cost-including-arrays"
     topic: "Unit and fleet cost, including arrays"
     positions:
-      - statement: "Claude recommends $280M per unit ($175–450M) and $3.8B for the item ($2.4–5.9B), with $40–90M of 0A design to PDR. Arrays are priced at $40–100/W. On the round-2 $150–350M per tug: Claude raises its top end to $450M; GPT rejects the range outright; Gemini's $220M sits within it."
+      - statement: "Claude recommends $280M per unit ($175–450M) and $3.8B for the item ($2.4–5.9B), with $40–90M of 0A design to PDR. Arrays are priced at $40–100/W. On the round-2 $150–350M per tug: Claude raises its top end to $450M"
         models:
           - "Claude"
-      - statement: "Gemini prefers $220M per unit, a $3.3B fleet, $1.2B NRE and ~$120M per vehicle for launch."
+      - statement: "Gemini prefers $220M per unit, a $3.3B fleet, $1.2B NRE and ~$120M per vehicle for launch. Gemini's $220M sits within it."
         models:
           - "Gemini"
-      - statement: "GPT suggests $0.43–1.2B per unit (working band $0.65–0.85B), a ~$10.5B fleet at 14 × $0.75B, and $1.6–4.0B of tug-related 0A work booked in bom-0-11 and bom-0-12."
+      - statement: "GPT suggests $0.43–1.2B per unit (working band $0.65–0.85B), a ~$10.5B fleet at 14 × $0.75B, and $1.6–4.0B of tug-related 0A work booked in bom-0-11 and bom-0-12. GPT rejects the range outright"
         models:
           - "GPT"
   - id: "waste-heat-rejection-and-t03-classification"
