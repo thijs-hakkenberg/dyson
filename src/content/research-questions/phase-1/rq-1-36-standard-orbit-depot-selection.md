@@ -54,7 +54,9 @@ Depot orbit selection is a critical path decision that locks in operational para
 
 5. **Propellant resupply**: Ground-launched xenon must reach the depot. NRHO offers lower Earth-departure Δv than heliocentric options, reducing tanker mission costs.
 
-> **Not reproducible, 2026-12-23.** The tables below came in with one commit (df12a43, 3 February 2026) and the project's own simulator does not produce them, so treat them as unsupported. The question is open again (rerun: A-024). It rests on the same orbit runs as rq-1-19, whose table the simulator does not produce.
+> **Not reproducible, 2026-12-23.** The tables below came in with one commit (df12a43, 3 February 2026) and the project's own simulator does not produce them, so treat them as unsupported. The question is open again (rerun below). It rests on the same orbit runs as rq-1-19, whose table the simulator does not produce.
+
+> **New result, 2026-12-24.** Reaching L4 or L5 from low Earth orbit takes about 4 km/s and two years, or about 5 km/s and one year. The simulator used 0.9 km/s, which leaves out getting away from Earth. With the right values L4 and L5 win 2% of its runs instead of all, and its scoring counts the trip twice. The choice of depot orbit is open. *Screening model, `publications/data/steering-swarm/` in the dyson-research repository.*
 
 ## Answer (February 2026, unsupported)
 

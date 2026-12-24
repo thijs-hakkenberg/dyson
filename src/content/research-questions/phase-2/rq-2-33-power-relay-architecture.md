@@ -28,6 +28,8 @@ createdDate: "2026-12-23"
 
 > **Update, 2026-12-23.** Arrays placed directly in geostationary orbit need the same transmitters but no laser receiver, and deliver about three times more per square metre of film (rq-2-37). The relay is needed only if the swarm route is chosen.
 
+> **Update, 2026-12-24.** The guesses of 1, 3 and 6 kg/m² for receiver, radiator and transmitter are now ranges from published designs: 0.25–2, 2.4–10 and 1.5–17. A 10 GW relay weighs 119 kt (82–173) and rejects about 50 GW of heat. 10 GW is now the lightest size per watt, because larger relays need large radiators. Relays for 1 TW weigh 12 Mt (8–17). The receiver figure comes from solar arrays; no laser receiver of this size has been designed.
+
 ## Background
 
 Phase 2 promises power on Earth but no BOM item carries it there (CI-33). rq-1-11 concluded that relays are needed and left their design open.

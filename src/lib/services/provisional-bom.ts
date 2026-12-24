@@ -56,7 +56,7 @@ export const PROVISIONAL_BOM: Record<string, (BOMItem & { slug: string })[]> = {
 			name: 'Power Relay Stations',
 			slug: 'power-relay-stations',
 			description:
-				'Stations in geostationary orbit that take laser light from the swarm, turn it into electricity and send it down at 5.8 GHz. About 100 stations of 10 GW: 6.5 km light receiver, ten 1 km transmitters, 12 km² of radiating surface, ~80 kt each at assumed areal masses.',
+				'Stations in geostationary orbit that take laser light from the swarm, turn it into electricity and send it down at 5.8 GHz. About 100 stations of 10 GW: 6.5 km light receiver, ten 1 km transmitters, large radiators, ~120 kt each (82–173) with areal masses from published designs.',
 			quantity: 100,
 			unit: 'stations',
 			unitCost: 27 * B,
@@ -65,7 +65,7 @@ export const PROVISIONAL_BOM: Record<string, (BOMItem & { slug: string })[]> = {
 			costMin: 0.8 * T,
 			costMax: 8 * T,
 			costConfidence: 'low',
-			costBasis: 'Order of magnitude: ~8 Mt at $100–1,000 per kg in orbit (middle ~$340). Only affordable if mostly made in space.',
+			costBasis: 'Order of magnitude, first sized for ~8 Mt at $100–1,000 per kg in orbit (middle ~$340); the mass is now ~12 Mt and the price has no source, so the figure was not changed. Only affordable if mostly made in space.',
 			provisional: true
 		},
 		{

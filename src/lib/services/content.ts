@@ -225,7 +225,7 @@ export const PHASES: Phase[] = [
 		number: 2,
 		title: 'Swarm Expansion',
 		description:
-			'Scale up satellite production and deployment to achieve grid-significant power delivery (goal ~1 TW to Earth; the December 2026 review puts 100,000 units at ~0.3 TW, and finds that solar arrays in geostationary orbit would deliver more per square metre, rq-2-37). CAPACITY COST MODEL: Self-replicating ISRU foundries produce 100,000 units; cost represents seed investment, bootstrap operations, and "vitamin" imports rather than unit-count multiplication.',
+			'Scale up satellite production and deployment to achieve grid-significant power delivery (goal ~1 TW to Earth; the December 2026 review puts 100,000 units at ~0.16 TW, and finds that solar arrays in geostationary orbit would deliver more per square metre, rq-2-37). CAPACITY COST MODEL: Self-replicating ISRU foundries produce 100,000 units; cost represents seed investment, bootstrap operations, and "vitamin" imports rather than unit-count multiplication.',
 		status: 'planned',
 		objectives: [
 			'Achieve self-sustaining production capacity via self-replicating foundries',
@@ -233,14 +233,14 @@ export const PHASES: Phase[] = [
 			'Reach Tier 1 threshold: 100 GW delivered to Earth (political sustainability milestone)',
 			'Reach Tier 2 threshold: 1 TW delivered to Earth (grid significance, irreversibility)',
 			'Deploy ~1,000 ground receiver stations',
-			'Establish redundant power transmission grid (15-30% end-to-end assumed; stage-by-stage estimate 6-10%, rq-2-37)',
+			'Establish redundant power transmission grid (15-30% end-to-end assumed; stage-by-stage estimate 3-6%, rq-2-23)',
 			'Develop autonomous maintenance systems'
 		],
 		bom: [
 			{
 				id: 'bom-2-1',
 				name: 'Solar Collector Satellites',
-				description: 'ISRU-manufactured swarm elements using Reference architecture (50,000 m², 0.7 AU, 35% efficiency). Cost represents seed foundries + bootstrap + vitamin imports, not unit-count multiplication. At 100k units: ~4.9 TW gross before heat; at an estimated 6–10% link efficiency that delivers ~0.2–0.4 TW to Earth, so 1 TW needs ~245,000–410,000 units (rq-2-37). Sending the power needs a separate laser sheet per collector that no specification has yet (rq-2-36).',
+				description: 'ISRU-manufactured swarm elements using Reference architecture (50,000 m², 0.7 AU, 35% efficiency). Cost represents seed foundries + bootstrap + vitamin imports, not unit-count multiplication. At 100k units: ~4.9 TW gross before heat; at an estimated 3–6% link efficiency that delivers ~0.11–0.23 TW to Earth, so 1 TW needs ~435,000–940,000 units (rq-2-23). Sending the power needs a separate laser sheet per collector that no specification has yet (rq-2-36).',
 				quantity: 100000,
 				unit: 'units',
 				unitCost: 2000000,

@@ -28,6 +28,14 @@ No panel model produced an integrated schedule; only fragments (Claude: 3–6 yr
 
 Raised by the Phase 0 re-assessment (round 2, 2026-10-12): `reconciliation/phase-0/round-2/reconciliation/phase.md` and `reconciliation/phase-0/decisions.md`.
 
+## Result (2026-12-24)
+
+- **KDP-0B falls in year 13.7 (11.3–15.0)**, later than the middle of the D-02 window. In about a third of the runs it reaches the automatic stop at month 180.
+- **The path to it** is scouts, target gate, pathfinder flight. Tug propulsion and robotic mating are ready around year 8 (7–10). A year of delay in the scouts or the pathfinder flight moves the end of Phase 1 by about half a year on average.
+- **A smaller 0A**, in which the pathfinder and the 0B-only research wait for the desk studies, saves $7.8B on average. 0B then goes ahead in 10% instead of 16% of runs, because less time is left before month 180.
+
+Screening model with several assumed inputs: `publications/data/phase1-start-schedule/` in the dyson-research repository.
+
 ## Why This Matters
 
 Gates must be timed to technology readiness, and D-01 accepts a delay whose size is unknown.

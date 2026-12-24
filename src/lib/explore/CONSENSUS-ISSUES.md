@@ -395,6 +395,8 @@ sequential nominal dates.
 
 **Update 2026-12-23.** Registered as rq-1-52 with three options and a proposed bet: design work and an Earth-made pilot from year 4, node launch after KDP-0B. Nominal dates in the explorer are unchanged.
 
+**Update 2026-12-24.** Priced (A-012). Design and pilot from year 8 end Phase 1 as early as from year 4, because the node waits for KDP-0B.
+
 ## Found in the BOM and plan review (2026-12-23)
 
 Models in `publications/scripts/{power_link,swarm_buildup,lunar_catch}_model.py`; results in
@@ -441,6 +443,8 @@ collector directly.
 **Update 2026-12-23.** First answer in rq-2-36: lasers on the flexing film fail, stiff tiles with a pilot beam work. The
 emitter should be a separate sheet (CI-42).
 
+**Update 2026-12-24.** The sheet as specified passes 5% of its beam because wrinkles tilt the tiles; a purpose-built sheet might pass 88% (A-010).
+
 ### CI-42 · A Sun-facing collector cannot see Earth from its shaded side most of the time — `bom-2-1` · open
 At 0.7 AU Earth lies on the shaded side 25% of the time. Lasers fixed to the back of the sheet give a
 median link of 4.7%; a separate emitter sheet that turns on its own gives 10.3%, or 10.0% at the
@@ -457,9 +461,13 @@ December 2026 audit. *Explorer:* base is the mid of 0.5–5 MW, so it is too hig
 The plan never compared them. With the same film, prices and transmitters, arrays that follow the Sun deliver 2.4–3.9
 times more per m² and cost less per watt in every draw. See rq-2-37, which proposes to build them first.
 
+**Update 2026-12-24.** With sourced inputs the arrays deliver 3.5–6.7 times more per m² (A-011).
+
 ### CI-45 · The power link leaves out heat and two loss stages — `bom-2-1`, `bom-2-4` · open
 Power conversion in space (~90%) and transmitter losses (~90%) are in NASA's 2024 chain and not in ours, and cells at
 0.7 AU run at ~361 K. The link is 6–10%, not 8–13%; 100,000 collectors give 0.2–0.4 TW, not 0.4–0.6. See rq-2-37.
+
+**Update 2026-12-24.** With sourced inputs the link is 3.9% (2.6–5.6) and 100,000 collectors give 0.11–0.23 TW (A-011).
 
 ### CI-46 · As drawn, the collector hides its own emitter half the time — `bom-2-1` · open
 A 120 m sheet 87 m behind the film loses 49% of its view of Earth over an orbit. Beside the film it loses none. Each
@@ -490,6 +498,8 @@ rq-1-2, 1-6, 1-19, 1-24, 1-36, 1-37, 1-39, 2-7 and 2-17 came in with one commit 
 duty cycle rest on them. They carry a notice and are open again. The simulators also seeded their runs with consecutive
 numbers, so first draws covered 4% of the range; that is fixed (2026-12-23), and older browser results predate it.
 
+**Update 2026-12-24.** Rerun (A-024): none of the nine is supported. 2 km misses the collision limit, about 15 km meets it; 30–520 depots. New results are on the question pages.
+
 ### CI-52 · Self-copying was simulated with 50 t factories; the design says 50,000 t — `bom-3a-4` · open
 `self-replication/monte-carlo.ts` uses 50,000 kg; the foundry consensus says ~50,000 t. The parts from Earth in rq-3a-2
 (91,000 t) are therefore about a thousand times too low for the design.
@@ -497,3 +507,25 @@ numbers, so first draws covered 4% of the range; that is fixed (2026-12-23), and
 ### CI-53 · Costly 0A work does not wait for the cheap studies that could stop it — `bom-0-11`, `bom-0-12` · open
 The project expects 0B iron to cost several times Earth supply. No gate makes qualification and the pathfinder wait for
 the desk studies on demand, cost and targets, and no smaller 0A was compared.
+
+**Update 2026-12-24.** Compared (A-012): a smaller 0A saves $7.8B on average and lowers the chance of 0B from 16% to 10%.
+
+### CI-61 · The reference orbit lies at the edge of the zone Venus makes chaotic — `bom-2-1`, `bom-1-7` · open
+The ring at 0.7 AU is 3.5 million km inside Venus's orbit. Units wander by about a million km in 50 years and cannot be held in
+fixed places. At 0.65 AU the wander is at least ten times smaller. No specification mentions Venus. See rq-1-19 (A-024).
+
+### CI-62 · No station-keeping budget counts the recoil of the laser light — `bom-2-1`, `bom-1-7` · open
+The light a collector sends out pushes it with about a seventh of the push of sunlight, three times what leaning the sheet can
+correct sideways. A unit whose laser stops leaves its place although it still steers. See rq-1-37 (A-024).
+
+### CI-63 · The orbit simulator has wrong speed changes and counts the trip from Earth twice — `phase-1` · open
+L4/L5 is 0.9 km/s "from low Earth orbit"; right is about 4.0–4.1. 0.7 AU is 5.1 (6.6), 0.5 AU 8.7 (11.0). With the right values its
+first choice is no longer L4/L5. *Site:* the simulator still runs with the old table (A-039).
+
+### CI-64 · The coordination simulator stops after minutes of a five-day run — `bom-1-7` · open
+It reaches an event limit after 390 seconds, before any handover, so all shift lengths look the same. Overhead and node limits
+are formulas, not results. *Site:* unchanged so far (A-039).
+
+### CI-65 · A sequential plan cannot pass its own demand gate — `phase-0`, `phase-1` · open
+KDP-0B needs signed, financially backed Phase 1 demand (rulings G-1.1, G-1.2). If Phase 1 starts only after Phase 0, nobody can sign
+it. An early start of Phase 1 design removes the contradiction (A-012).

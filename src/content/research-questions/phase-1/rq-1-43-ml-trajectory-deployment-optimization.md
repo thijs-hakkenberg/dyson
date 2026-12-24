@@ -71,7 +71,7 @@ Efficient deployment sequencing directly impacts Phase 1 schedule and cost. Rand
 **Phase 1 deployment constraints:**
 - Assembly node at Sun-Earth L1/L4 serves as deployment origin
 - Collector units have limited propulsion (SRP + ion); trajectories must be propellant-efficient
-- 2 km minimum spacing requirement during deployment transitions
+- 2 km minimum spacing requirement during deployment transitions (unsupported; 25 km is the working distance since 2026-12-24, rq-1-6)
 - Operational collectors must not be shadowed during deployment of new units
 
 **Optimization objectives:**

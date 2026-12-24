@@ -49,7 +49,9 @@ Incorrect duty cycle selection could cascade into collision avoidance failures i
 
 **Scalability to 10,000+ Nodes**: With 100 nodes per cluster, Phase 1 involves 10–30 clusters initially scaling to 100+ clusters. Rotation protocols must not require global coordination.
 
-> **Not reproducible, 2026-12-23.** The tables below came in with one commit (df12a43, 3 February 2026) and the project's own simulator does not produce them, so treat them as unsupported. The question is open again (rerun: A-024). A reduced run (100 nodes, 30 days, 3 runs) gives the same power variance (25%), availability (100%) and overhead (21%) for shifts of 1 to 168 hours. The simulator does not tell the options apart, so the 24–48 hour recommendation has no support.
+> **Not reproducible, 2026-12-23.** The tables below came in with one commit (df12a43, 3 February 2026) and the project's own simulator does not produce them, so treat them as unsupported. The question is open again (rerun below). A reduced run (100 nodes, 30 days, 3 runs) gives the same power variance (25%), availability (100%) and overhead (21%) for shifts of 1 to 168 hours. The simulator does not tell the options apart, so the 24–48 hour recommendation has no support.
+
+> **New result, 2026-12-24.** The simulator stops after minutes, before the first handover, so every shift length looks the same. Run to the end, shifts of 1 hour to 7 days all work. There is no basis for preferring 24 to 48 hours. *Screening model, `publications/data/steering-swarm/` in the dyson-research repository.*
 
 ## Answer (February 2026, unsupported)
 
