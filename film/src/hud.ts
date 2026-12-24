@@ -120,7 +120,7 @@ export function drawHud(g: CanvasRenderingContext2D, W: number, H: number, t: nu
 	if (end > 0) {
 		text('Project Dyson', w / 2, 250, 84, INK, 600, 'center', end);
 		text('An open plan for a swarm around the Sun', w / 2, 310, 34, DIM, 500, 'center', smooth(132.8, 134.8, t - LATE));
-		text('Earth, Moon: Solar System Scope (CC BY 4.0) · Milky Way: ESO/S. Brunier (CC BY 4.0) · Sun: photosphere', w / 2, h - 40, 18, 'rgba(214,224,238,0.7)', 500, 'center', smooth(133, 135, t - LATE));
+		text('Earth: Solar System Scope (CC BY 4.0) · Moon: NASA SVS · Milky Way: ESO/S. Brunier (CC BY 4.0) · Sun: photosphere', w / 2, h - 40, 18, 'rgba(214,224,238,0.7)', 500, 'center', smooth(133, 135, t - LATE));
 	}
 	const black = 1 - smooth(0, 1.4, t) + smooth(DURATION - 1.6, DURATION - 0.1, t);
 	if (black > 0) { g.globalAlpha = clamp(black); g.fillStyle = '#000'; g.fillRect(0, 0, w, h); }

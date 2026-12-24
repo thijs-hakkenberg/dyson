@@ -30,6 +30,7 @@ The first cut did not match the specification in three places. Now the plant has
 - Factory growth stops at 320 to keep them countable. The plan gives no number.
 - Collector size is the 50,000 m² reference unit from Phase 1 on. The Phase 1 consensus starts at 100–1,000 m².
 - Points are enlarged, and beams and swarm glow are made visible. A real collector would be around magnitude 20, far too faint to see.
+- Small craters, lunar soil, cloud texture and the grain of city lights are generated; only features of a few km and up come from real maps. The launch site is where the plan puts it, the lunar site is not a chosen place.
 - One hillside, one town and one relay stand for many. The coast is California's at 34.7° N; the town is invented.
 - Machines are cut open to show the work. Their size follows the specs; their layout, colours and mechanisms are mostly my own design.
 - The asteroid tug leaves in seconds. Its real push is far too weak to see, and its plumes would be fainter. The canisters that fly themselves up to it are invented.

@@ -5,15 +5,16 @@ import { Bits, Kit, Limb, M, glowMat, heat, skin } from '$explore/scene/models/k
 import { TY, breech, carrier, digger, hallMasts, hauler, packHall } from '$explore/scene/models/stations';
 import { mix, smooth, type V3 } from './camera';
 import * as S from './story';
+import { soil } from './planets';
 import type { Stage } from './stage';
 
 export function moonScene(st: Stage) {
 	const root = st.group(S.mn(0, 0, 0), S.MOONQ, S.T.moon[0], S.T.moon[1]);
-	const soil = (S_: number) => skin(new T.MeshStandardMaterial({ color: '#b9b4ad', roughness: 1, vertexColors: true }), 'rock', S_);
+	const powder = skin(new T.MeshStandardMaterial({ color: '#e9e9ea', roughness: 1, vertexColors: true }), 'none', 0.7, soil(1.6));
 	const gh = (x: number, z: number) => { const r = Math.hypot(x, z); return 0.12 - 7 * smooth(102, 140, r) + (0.22 * (fbm(x / 5, 2, z / 5, 4) - 0.47) + 1.6 * (fbm(x / 26, 6, z / 26, 3) - 0.47) * smooth(14, 40, Math.abs(z))) * smooth(2.5, 9, Math.abs(z - 1)); };
 	const pit = (x: number, z: number) => -1.5 * Math.exp(-(((x + 74) / 17) ** 2) - ((z - 27) / 7) ** 2); // where the soil has been taken from
 	const GX = -38, H = (x: number, z: number) => gh(x - GX, z) + pit(x, z);
-	const ground = patch(140, 1e12, (x, z) => gh(x, z) + pit(x + GX, z), (x, z) => { const track = Math.exp(-(((z - 27 + 8 * Math.sin((x + GX + 74) / 22)) % 3.1) ** 2) * 3) * 0.03; const k = 0.3 + 0.16 * fbm(x / 5, 3, z / 5, 4) - track; return [k * 1.03, k, k * 0.95]; }, 0.4, 260, 420); ground.material = soil(0.7); ground.position.x = GX; root.add(ground);
+	const ground = patch(140, 1e12, (x, z) => gh(x, z) + pit(x + GX, z), (x, z) => { const track = Math.exp(-(((z - 27 + 8 * Math.sin((x + GX + 74) / 22)) % 3.1) ** 2) * 3) * 0.03; const k = 0.3 + 0.16 * fbm(x / 5, 3, z / 5, 4) - track; return [k * 1.01, k, k * 0.965]; }, 0.4, 260, 420); ground.material = powder; ground.position.x = GX; root.add(ground);
 	{ const r = rng(14), g = new T.IcosahedronGeometry(1, 1), b = new Bits(g, skin(new T.MeshStandardMaterial({ color: '#77736d', roughness: 1 }), 'rock', 0.4), 700); b.begin(); for (let i = 0; i < 700; i++) { const x = GX + (r() - 0.5) * 190, z = (r() - 0.5) * 160, s = 0.06 * Math.pow(r() + 0.006, -0.6); if (Math.abs(z) < 11 || (Math.abs(z - 27) < 12 && s > 0.2)) continue; b.put(x, H(x, z) + s * 0.2, z, [s, s * 0.7, s], r() * 6, r() * 6, 0); } b.end(); root.add(b.o); }
 
 	// ── Digger and hauler ──

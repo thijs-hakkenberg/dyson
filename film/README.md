@@ -38,4 +38,6 @@ npx vite film --config film/vite.config.mjs                  # preview: space pl
 
 Leave `src/` alone while `full.sh` runs: the page reloads on every edit.
 
-Credits: Earth and Moon textures by Solar System Scope (CC BY 4.0); Milky Way by ESO/S. Brunier (CC BY 4.0); Sun by `photosphere`; music synthesised by `score.py`.
+Earth, its air and the Moon are drawn in `src/planets.ts`: light scattered by air, a sea that glints, clouds that throw shadows, and craters of every size below the detail of the maps.
+
+Credits: Earth textures by Solar System Scope (CC BY 4.0); Moon by NASA's Scientific Visualization Studio ([details](textures/CREDITS.md)); Milky Way by ESO/S. Brunier (CC BY 4.0); Sun by `photosphere`; music synthesised by `score.py`.

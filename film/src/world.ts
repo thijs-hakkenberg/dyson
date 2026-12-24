@@ -11,7 +11,8 @@ import { moonScene } from './moon';
 import { relayReceiver, relayTransmitter } from '$explore/scene/models/designs';
 import { nodeScene } from './node';
 import type { Glow, Stage } from './stage';
-import { NOISE, earthMaterial, haloMaterial, orbitJS, pointMaterial, skyMaterial, swarmMaterial } from './shaders';
+import { airMaterial, earthMaterial, moonMaterial, soil } from './planets';
+import { NOISE, orbitJS, pointMaterial, skyMaterial, swarmMaterial } from './shaders';
 
 const v3 = (a: V3) => new T.Vector3(...a);
 /** Rotation taking local x, y to the given world directions. */
@@ -20,6 +21,14 @@ const frame = (x: V3, up: V3) => {
 	return new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(xx, y, xx.clone().cross(y)));
 };
 const load = (l: T.TextureLoader, f: string, srgb = true) => l.loadAsync('/textures/' + f).then((t) => { if (srgb) t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; return t; });
+
+const map = (l: T.TextureLoader, url: string, srgb = true) => l.loadAsync(url).then((t) => { if (srgb) t.colorSpace = T.SRGBColorSpace; t.wrapS = T.RepeatWrapping; t.anisotropy = 16; return t; });
+/** 8K maps, for the film only: see film/textures/CREDITS.md */
+const TEX = {
+	day: new URL('../textures/earth_day.webp', import.meta.url).href, night: new URL('../textures/earth_night.webp', import.meta.url).href, clouds: new URL('../textures/earth_clouds.webp', import.meta.url).href,
+	normal: new URL('../textures/earth_normal.webp', import.meta.url).href, sea: new URL('../textures/earth_sea.webp', import.meta.url).href,
+	moon: new URL('../textures/moon_color.webp', import.meta.url).href, moonNormal: new URL('../textures/moon_normal.webp', import.meta.url).href
+};
 
 /** Dithered fade of a ground patch into the globe between radii a and b (metres). */
 const feather = (m: T.Mesh, a: number, b: number) => {
@@ -47,7 +56,7 @@ class Particles {
 
 export async function createWorld(renderer: T.WebGLRenderer, scene: T.Scene) {
 	const L = new T.TextureLoader();
-	const [day, night, clouds, moonT, milky] = await Promise.all([load(L, '2k_earth_daymap.webp'), load(L, '2k_earth_nightmap.webp'), load(L, '2k_earth_clouds.webp'), load(L, '2k_moon.webp'), load(L, 'milkyway_eso0932a.webp')]);
+	const [day, night, clouds, earthN, seaT, moonT, moonN, milky] = await Promise.all([map(L, TEX.day), map(L, TEX.night), map(L, TEX.clouds, false), map(L, TEX.normal, false), map(L, TEX.sea, false), map(L, TEX.moon), map(L, TEX.moonNormal, false), load(L, 'milkyway_eso0932a.webp')]);
 	type Item = { o: T.Object3D; at: V3 | ((t: number) => V3); k: number; from: number; to: number };
 	const items: Item[] = [];
 	/** Register an object: world position, metres per local unit, visible film window. */
@@ -89,10 +98,10 @@ export async function createWorld(renderer: T.WebGLRenderer, scene: T.Scene) {
 	const rings = [orbitLine(0.387, 0.25), orbitLine(1, 0.6)];
 
 	// ── Earth ──
-	const earth = place(new T.Mesh(new T.SphereGeometry(1, 384, 256), earthMaterial(day, night, clouds)), S.EARTH, -1, 999, S.R_EARTH - 2500);
+	const earth = place(new T.Mesh(new T.SphereGeometry(1, 384, 256), earthMaterial({ day, night, clouds, normal: earthN, sea: seaT })), S.EARTH, -1, 999, S.R_EARTH - 2500);
 	{ // turn the globe so the texture's 34.7° N, 120.6° W is under the site
 		const ph = ((-120.6 + 180) / 360) * Math.PI * 2, base = Math.atan2(Math.sin(ph), -Math.cos(ph)); earth.rotation.y = base - Math.atan2(S.N[2], S.N[0]); }
-	const halo = place(new T.Mesh(new T.SphereGeometry(1, 256, 128), haloMaterial()), S.EARTH, -1, 999, S.R_EARTH * 1.035);
+	const halo = place(new T.Mesh(new T.SphereGeometry(1, 384, 256), airMaterial()), S.EARTH, -1, 999, S.R_EARTH * 1.0132);
 	const em = earth.material as T.ShaderMaterial, hm = halo.material as T.ShaderMaterial;
 
 	// ── The hillside and the coast ──
@@ -108,16 +117,16 @@ export async function createWorld(renderer: T.WebGLRenderer, scene: T.Scene) {
 	const ground = place(patch(70000, S.R_EARTH, land, (x, z) => { const k = 0.05 + 0.07 * fbm(x / 60, 5, z / 60, 4); return [k * 0.86, k * 0.95, k * 0.72]; }), S.SITE, -1, 999); ground.quaternion.copy(siteQ); feather(ground, 40000, 69000);
 	const skyF = (skyMaterial().fragmentShader.match(/float az[\s\S]*?exp\(-a\*10\.\);/) ?? [''])[0];
 	const seaM = new T.ShaderMaterial({
-		uniforms: { up: { value: v3(S.N) }, sun: { value: v3(S.toSun) }, time: { value: 0 }, eyeL: { value: new T.Vector3() } },
+		uniforms: { up: { value: v3(S.N) }, sun: { value: v3(S.toSun) }, time: { value: 0 }, show: { value: 1 }, eyeL: { value: new T.Vector3() } },
 		vertexShader: `#include <common>\n#include <logdepthbuf_pars_vertex>\nvarying vec3 vW,vL;void main(){vL=position;vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;\n#include <logdepthbuf_vertex>\n}`,
-		fragmentShader: `#include <common>\n#include <logdepthbuf_pars_fragment>\nuniform vec3 up,sun;uniform float time;varying vec3 vW,vL;${NOISE}
+		fragmentShader: `#include <common>\n#include <logdepthbuf_pars_fragment>\nuniform vec3 up,sun;uniform float time,show;varying vec3 vW,vL;${NOISE}
 void main(){
 #include <logdepthbuf_fragment>
 vec3 v=normalize(vW);vec2 q=vL.xz;float f=1./(1.+length(vL)/30000.);
 vec3 rn=vec3(fbm(vec3(q/70.,time*.25))-.48,0.,fbm(vec3(q/70.+31.,time*.25))-.48)*.35*f;
 vec3 n=normalize(up+rn);vec3 d=reflect(v,n);float e=max(dot(d,up),.0);vec3 h=normalize(d-up*e),s=normalize(sun-up*dot(sun,up));
 ${skyF.replace('float a=max(e,0.);', 'float a=max(e,0.);')}
-float fr=.06+.94*pow(1.-max(dot(-v,n),0.),4.);if(fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))>smoothstep(69000.,40000.,length(vL.xz)))discard;gl_FragColor=vec4(c*fr*.9+vec3(.004,.008,.018),1.);}`
+float fr=.06+.94*pow(1.-max(dot(-v,n),0.),4.);if(fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))>smoothstep(69000.,40000.,length(vL.xz))*show)discard;gl_FragColor=vec4(c*fr*.9+vec3(.004,.008,.018),1.);}`
 	});
 	const sea = place(patch(70000, S.R_EARTH, () => S.PLAIN - 22, () => [0, 0, 0], 4000, 60, 240), S.SITE); sea.material = seaM as never; sea.quaternion.copy(siteQ); sea.receiveShadow = sea.castShadow = false;
 	const wrap = (o: T.Object3D) => { const g = new T.Group(); g.add(o); return g; };
@@ -167,12 +176,13 @@ c=mix(c,vec3(.30,.16,.13),clamp(1.-exp(-vZ*fogK),0.,.55));gl_FragColor=vec4(c,1.
 		im.count = i; im.frustumCulled = false; im.quaternion.copy(siteQ); place(im, S.RECT, 100 + S.LATE); }
 
 	// ── Moon ──
-	const moon = place(new T.Mesh(new T.SphereGeometry(1, 256, 160), new T.MeshStandardMaterial({ map: moonT, roughness: 1 })), S.MOON, -1, 999, S.R_MOON - 1200); moon.rotation.set(0.4, 2.2, 0);
+	const moon = place(new T.Mesh(new T.SphereGeometry(1, 256, 160), moonMaterial(moonT, moonN)), S.MOON, -1, 999, S.R_MOON - 1200); moon.rotation.set(0.4, 2.2, 0); const mm = moon.material as T.ShaderMaterial;
 	const craters = (() => { const r = rng(77); return Array.from({ length: 420 }, () => { const d = 500 + 30000 * Math.pow(r(), 1.3), a = r() * 7, R = 30 + 1400 * Math.pow(r(), 5) * (d > 4000 ? 2 : 0.35); return [Math.cos(a) * d, Math.sin(a) * d, R]; }); })();
 	const pits = craters.filter(([x, z, R]) => Math.hypot(Math.max(0, Math.abs(x) - S.DL / 2 - 160), z) > R * 1.85 + 130);
 	const regolith = (x: number, z: number, r: number) => { const off = Math.hypot(Math.max(0, Math.abs(x) - S.DL / 2 - 180), z); let h = 260 * (fbm(x / 5200 + 2, 6, z / 5200, 5) - 0.47) * smooth(500, 7000, off) - 5 * smooth(125, 50, Math.hypot(x + S.DL / 2 + 38, z)) + 5 * (fbm(x / 160, 2, z / 160, 5) - 0.47) * smooth(150, 700, Math.max(Math.abs(z), Math.abs(x) - S.DL / 2 - 180)); for (const [cx, cz, R] of pits) { const d = Math.hypot(x - cx, z - cz) / R; if (d < 1.8) h += R * (d < 1 ? 0.2 * (d * d - 1) + 0.045 : 0.045 * Math.pow((1.8 - d) / 0.8, 2)); } return h; };
 	const mq = S.MOONQ;
-	const mare = place(patch(60000, S.R_MOON, regolith, (x, z) => { const k = 0.2 + 0.14 * fbm(x / 420, 3, z / 420, 5); return [k * 1.03, k, k * 0.95]; }, 8, 300, 420), S.MSITE, 78, 122); mare.quaternion.copy(mq); mare.material = skin(new T.MeshStandardMaterial({ vertexColors: true, roughness: 1 }), 'rock', 14, (s) => { s.fragmentShader = s.fragmentShader.replace('#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>\nfloat fe=smoothstep(58000.,22000.,length(vO.xz));if(fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))>fe)discard;'); });
+	const mare = place(patch(60000, S.R_MOON, regolith, (x, z) => { const k = 0.25 + 0.15 * fbm(x / 420, 3, z / 420, 5); return [k * 1.01, k, k * 0.965]; }, 8, 300, 420), S.MSITE, 78, 122); mare.quaternion.copy(mq); const near = { value: 1 }; // seen from high up the globe takes over
+	mare.material = skin(new T.MeshStandardMaterial({ vertexColors: true, roughness: 1 }), 'none', 14, (s) => { soil(60)(s); s.uniforms.uNear = near; s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform float uNear;').replace('#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>\nfloat fe=smoothstep(58000.,22000.,length(vO.xz))*uNear;if(fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))>fe)discard;'); });
 	const DL = S.DL, slugs = new Particles(700, true); slugs.pts.quaternion.copy(mq); place(slugs.pts, S.MSITE, 100, 122);
 
 	// ── The working chapters ──
@@ -215,7 +225,7 @@ float a=abs(dot(normalize(vN),normalize(vP)));gl_FragColor=vec4(vec3(.42,.72,1.)
 	cone.frustumCulled = false; cone.renderOrder = 3; scene.add(cone);
 	const coneLen = len(sub(S.RECT, S.RELAY)), coneMid = mul(add(S.RECT, S.RELAY), 0.5); cone.quaternion.setFromUnitVectors(new T.Vector3(0, -1, 0), down);
 
-	void M;
+	void M; const TMP = new T.Matrix4();
 
 
 	
@@ -243,11 +253,14 @@ float a=abs(dot(normalize(vN),normalize(vP)));gl_FragColor=vec4(vec3(.42,.72,1.)
 		glare.position.copy(sp); glare.scale.setScalar(sdist * mix(0.42, 0.62, smooth(182, 189, t)) * (1 - smooth(0.02, 0.4, air))); glare.visible = air < 0.4;
 		rings.forEach((r, i) => ((r.material as T.LineBasicMaterial).opacity = [0.22, 0.5][i] * smooth(184, 188, t) * (1 - smooth(204, 207, t)) * smooth(2e9, 5e10, D)));
 		// Earth
-		for (const m of [em, hm]) { m.uniforms.sun.value.set(...S.toSun); m.uniforms.eye.value.set(0, 0, 0); }
+		const org = mul(sub(eye, S.EARTH), 1 / S.R_EARTH);
+		for (const m of [em, hm]) { m.uniforms.sun.value.set(...S.toSun); m.uniforms.org.value.set(...org); }
+		em.uniforms.unit.value = D / S.R_EARTH; em.uniforms.rot.value.setFromMatrix4(TMP.makeRotationFromEuler(earth.rotation));
+		mm.uniforms.rot.value.setFromMatrix4(TMP.makeRotationFromEuler(moon.rotation)); mm.uniforms.sun.value.copy(sd); mm.uniforms.gain.value = 1.15 * (sunL.intensity / 3.6);
 		em.uniforms.near.value = nearGround; em.uniforms.lights.value = (t < 60 ? 0.8 : mix(1.1, 1.7, smooth(204, 214, t))) * mix(0.16, 1, smooth(5.5, 7.5, Math.log10(D))); hm.uniforms.k.value = 1 - air;
-		const showGround = alt < 3.5e5; ground.visible = sea.visible = showGround; seaM.uniforms.time.value = t;
+		const showGround = alt < 3.5e5; ground.visible = showGround; sea.visible = alt < 5.5e4; seaM.uniforms.time.value = t; seaM.uniforms.show.value = 1 - smooth(1.2e4, 5.5e4, alt); // higher up the globe takes over
 		town.visible &&= showGround; lamps.pts.visible &&= showGround;
-		const mAlt = len(sub(eye, S.MOON)) - S.R_MOON; mare.visible &&= mAlt < 2.6e5;
+		const mAlt = len(sub(eye, S.MOON)) - S.R_MOON; near.value = 1 - smooth(3.5e3, 1.4e4, mAlt); mare.visible &&= near.value > 0;
 
 		// launch
 		const px = pxPerRad;
