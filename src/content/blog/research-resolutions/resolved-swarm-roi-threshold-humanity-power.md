@@ -15,6 +15,8 @@ tags:
   - "threshold"
 ---
 
+> **Correction, 24 December 2026.** The costs in this post do not hold. At this project's own, unsourced prices in space, power from the swarm costs $0.13–0.38 per kWh, and $0.58–1.63 if its parts are made on Earth, not $0.02–0.08. Solar and wind on the ground that deliver round the clock are estimated at $0.05–0.18 per kWh in 2035. See [rq-2-37](/questions/earth-power-route).
+
 # Resolved: When Does the Dyson Swarm Start Paying Off?
 
 The most consequential question for project justification isn't technical—it's economic. At what point does a multi-trillion dollar, multi-century megaproject begin delivering meaningful return on investment? Our multi-model discussion reached consensus after two rounds, and the answer reframes the entire question.

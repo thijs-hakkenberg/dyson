@@ -4,7 +4,7 @@ slug: "megaswarm-collisional-cascade-timescales"
 title: "Megaswarm collisional cascade timescales and long-term survivability"
 questionType: "analysis"
 priority: "high"
-status: "open"
+status: "investigating"
 sourcePhase: "phase-2"
 sourceBOMItemId: "bom-2-1"
 sourceBOMItemSlug: "collector-satellites"
@@ -29,6 +29,20 @@ createdDate: "2026-02-12"
 Lacki (2025, arxiv:2504.21151) analyzes the long-term fate of Dyson megaswarms without active maintenance, finding that collisional cascades destroy a minimal swarm at 1 AU around a solar-type star in approximately **41,000 years**. Even with an average inter-element collision time of ~1 million years, the stochastic nature of early collisions triggers cascading fragmentation far sooner. This research directly challenges the implicit assumption in Project Dyson's planning that the swarm, once built, remains structurally viable over indefinite timescales.
 
 While existing questions (rq-1-6, rq-2-3) address collision avoidance during the 10-25 year operational deployment phase, they do not model the **century-to-millennium-scale degradation trajectory** of the full swarm under realistic failure modes: guidance system degradation, propellant depletion, control software obsolescence, and cumulative debris generation from micrometeorite impacts.
+
+## First result (2026-12-24)
+
+**Does one collision set off the next? In our model it does not, as long as the swarm is one flat ring.**
+
+- Neighbours meet at less than 1 m/s. That is hundreds of thousands of times less energy per kilogram than it takes to shatter a satellite.
+- What comes loose is a second drifting unit and some film, and sunlight pushes the film out of the ring's sheet.
+- At 25 km one loose object makes about 0.001 new ones in a century, even with ten million units.
+- A runaway needs units closer than about 1.5 km that cannot react, or a swarm of billions.
+- **Dead units left in place** are no danger to 100,000 units for a century. With ten million units, removal starts to matter after a century or more.
+- **What we do not know:** how film tears in a slow contact. That is assumed, and we found no test of it. Rings that cross each other were not studied; there units meet at kilometres per second, as in the published 41,000 years.
+
+*Screening model, `publications/data/swarm-debris/` in the dyson-research repository.*
+
 
 ## Why This Matters
 

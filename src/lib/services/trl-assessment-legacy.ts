@@ -114,12 +114,12 @@ export const MARCH_2026_TRL_ASSESSMENTS: TRLAssessment[] = [
 		id: 'isru-water-extraction',
 		technology: 'ISRU Water Extraction from Asteroid Regolith',
 		description:
-			'Thermal extraction of water from C-type NEA regolith (CI/CM chondrite, ~10% water). Two approaches: mechanical excavation + thermal processing, or optical mining (concentrated solar). Paper 05 Monte Carlo: NEA preferred over lunar in 90% of scenarios.',
+			'Thermal extraction of water from C-type NEA regolith (CI/CM chondrite, ~10% water). Two approaches: mechanical excavation + thermal processing, or optical mining (concentrated solar). Paper 05 Monte Carlo: NEA preferred over lunar in 90% of scenarios (overtaken in December 2026: no source is favoured).',
 		currentTRL: 3,
 		currentTRLMax: 4,
 		targetTRL: 7,
 		evidence:
-			'OSIRIS-REx Bennu sample (2024): CI-chondrite composition with abundant hydrated phyllosilicates, 10%+ water. Glavin 2025: more volatile-rich than Ryugu. McCoy 2025: evaporite minerals from ancient brine. Sercel NIAC: 8kW optical mining demo on CI simulant. Metzger et al.: physics-based thermal extraction model. Paper 05 simulation: NEA median $3,333/kg vs Lunar $4,845/kg to L4/L5.',
+			'OSIRIS-REx Bennu sample (2024): CI-chondrite composition with abundant hydrated phyllosilicates, 10%+ water. Glavin 2025: more volatile-rich than Ryugu. McCoy 2025: evaporite minerals from ancient brine. Sercel NIAC: 8kW optical mining demo on CI simulant. Metzger et al.: physics-based thermal extraction model. Paper 05 simulation: NEA median $3,333/kg vs Lunar $4,845/kg to L4/L5 (overtaken in December 2026).',
 		experimentsNeeded: [
 			'Lab extraction from actual Bennu sample material (coordinate with OSIRIS-REx team)',
 			'Optical vs mechanical extraction efficiency comparison at 10+ kg scale',
@@ -134,7 +134,7 @@ export const MARCH_2026_TRL_ASSESSMENTS: TRLAssessment[] = [
 		threadId: 'isru-materials',
 		riskIfFail: 'project-ending',
 		fallbackApproach:
-			'Source water from lunar poles. Paper 05 shows lunar is 34% more expensive but viable. Maintains hedge capability per recommended strategy.'
+			'Source water from lunar poles. Paper 05 had lunar 34% more expensive but viable (overtaken in December 2026: no source is favoured). Maintains hedge capability per recommended strategy.'
 	},
 	{
 		id: 'in-space-silicon-purification',

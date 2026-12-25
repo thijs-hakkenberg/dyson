@@ -1,4 +1,5 @@
 <script lang="ts">
+	import SimulatorNotice from '$lib/components/simulators/SimulatorNotice.svelte';
 	import ISRUSimulator from '$lib/components/simulators/isru-economics/ISRUSimulator.svelte';
 
 	let { data } = $props();
@@ -42,6 +43,10 @@
 			Back to Research Question
 		</a>
 	</div>
+
+	<SimulatorNotice questionSlug={data.questionSlug}>
+		Earth builds 100 units a year here and space 500, and the cost totals are compared at different unit counts. Its crossover point means nothing.
+	</SimulatorNotice>
 
 	<!-- Simulator -->
 	<ISRUSimulator />

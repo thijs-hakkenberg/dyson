@@ -1,7 +1,7 @@
 ---
 slug: "asteroid-vs-lunar-water-extraction-comparison"
 title: "Asteroid vs. Lunar Water: Which Source Wins for Space Propellant?"
-description: "Monte Carlo analysis of 10,000 scenarios shows C-type asteroids deliver water to L4/L5 at $3,333/kg vs $4,845/kg for lunar ice. Asteroids win 90% of the time, driven by electric propulsion's payload fraction advantage."
+description: "A cost model said asteroid water beats lunar ice in 90% of cases. A check in December 2026 found that paper and code disagree, and that the model supports no choice of source."
 author: "Project Dyson Team"
 date: "2026-03-19"
 category: "Research"
@@ -15,6 +15,8 @@ tags:
   - "economics"
   - "paper-05"
 ---
+
+> **Correction, 24 December 2026. This model supports no choice between asteroid and Moon.** The paper and its code are not the same model. With the printed equations and inputs asteroids are cheaper in 27–72% of draws, not 90%, depending on which printed parts are used. If the tug's trips must fit in the 30-year programme it is 5%: ten round trips would take 107 years. Delay costs about 30% in the paper but was counted as 1%, and the share of water in the rock never enters the cost. What decides it is how long a tug takes there and back.
 
 > **Update, 20 October 2026.** Under the proposed decision D-05, water electric propulsion stays a desk study until a C-type target is confirmed, and Phase 0 delivers to SEL1 (D-04, proposed). This comparison is input to that desk study. See the [feasibility report](/analysis/feasibility).
 

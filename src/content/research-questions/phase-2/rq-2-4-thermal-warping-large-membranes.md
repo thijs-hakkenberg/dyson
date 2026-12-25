@@ -28,6 +28,8 @@ implications:
   - "Operating distance (0.3-1.0 AU) has negligible effect when tension exceeds threshold"
 ---
 
+> **Update, 24 December 2026.** This result is about bowing by heat, and only for collecting light. It does not hold for a sheet that sends power. At 0.5 N/m such a sheet wrinkles, its tiles lean by about 24 milliradians, and only about 5% (0–20) of a laser beam arrives. It would need at least 3 N/m, and steerable tiles (see [rq-1-47](/questions/membrane-flutter-fea-validation) and [rq-2-36](/questions/membrane-as-emitter)). Screening model.
+
 ## Background
 
 Solar Collector Satellites for Phase 2 Swarm Expansion utilize thin-film membrane architectures with deployed areas ranging from 5,000 m² to potentially 1,000,000 m² per unit. These membranes—constructed from Kapton, polyimide variants, or similar substrates—must maintain precise geometric configurations to function as effective power collection and, in some architectures, power transmission platforms. The consensus document identifies operating orbits between 0.3–1.0 AU, with the recommended compromise of 0.5–0.8 AU exposing membranes to solar flux levels of approximately 2,100–5,480 W/m². This intense, unidirectional thermal input creates significant temperature differentials between sun-facing surfaces (potentially exceeding 400°C at 0.3 AU) and shadowed structural elements or edge regions, generating thermal gradients that induce differential expansion across the membrane structure.

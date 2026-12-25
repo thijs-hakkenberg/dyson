@@ -27,6 +27,8 @@ createdDate: "2026-12-23"
 
 > **Update, 2026-12-23.** An outside audit led to four corrections, checked in `earth_power_options.py`. (1) "Stiff tiles work" holds only if every tile steers its own beam: the sheet tilts under a tile by about 4 milliradians (2–12), while a tile's beam is only 0.02 milliradians wide. Without steering no light arrives. (2) Mounted 87 m behind the film, as drawn, the emitter is hidden by the film 49% of the time. The working choice is now **beside** the collector, or at least 500 m behind it (13%). (3) The link below leaves out power conversion and transmitter losses; with them, and with heat, it is 6–10%, not 8–13%. (4) Whether this route should come first is now rq-2-37.
 
+> **Orbit under review, 2026-12-24.** The figures here are for 0.7 AU. At the now proposed 0.81 AU (rq-1-19) the longest distance is 1.81 AU and Earth lies on the shaded side 20% of the time.
+
 ## Background
 
 The link only closes if each collector is also a large emitter. A 10 m laser telescope per collector would need relay receivers of about 66 km. Using the full 240 m width brings that to 3.8 km, but then thousands of lasers across a flexing film must act as one, steered to about a nanoradian. Hubble holds its pointing to about 30 nanoradians.

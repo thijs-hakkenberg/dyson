@@ -65,7 +65,7 @@ export const PROVISIONAL_BOM: Record<string, (BOMItem & { slug: string })[]> = {
 			costMin: 0.8 * T,
 			costMax: 8 * T,
 			costConfidence: 'low',
-			costBasis: 'Order of magnitude, first sized for ~8 Mt at $100–1,000 per kg in orbit (middle ~$340); the mass is now ~12 Mt and the price has no source, so the figure was not changed. Only affordable if mostly made in space.',
+			costBasis: 'Order of magnitude, first sized for ~8 Mt at $100–1,000 per kg in orbit (middle ~$340); the mass is now ~12 Mt and the price has no source, so the figure was not changed. Made on Earth it would cost $1,200–2,430 per kg in orbit, or $14–29T for 12 Mt (rq-2-37).',
 			provisional: true
 		},
 		{
@@ -82,7 +82,7 @@ export const PROVISIONAL_BOM: Record<string, (BOMItem & { slug: string })[]> = {
 			costMin: 2 * T,
 			costMax: 5 * T,
 			costConfidence: 'low',
-			costBasis: 'rq-2-20 conclusion: ~1,000 stations at $2–5T in total (geometric middle shown).',
+			costBasis: 'rq-2-20 conclusion: ~1,000 stations at $2–5T in total (geometric middle shown). Three published designs give $0.4–4.1B per station, middle $1.7B (rq-2-37).',
 			provisional: true
 		}
 	]

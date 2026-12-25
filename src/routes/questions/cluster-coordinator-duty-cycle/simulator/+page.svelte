@@ -1,4 +1,5 @@
 <script lang="ts">
+	import SimulatorNotice from '$lib/components/simulators/SimulatorNotice.svelte';
 	import CoordinationSimulator from '$lib/components/simulators/swarm-coordination/CoordinationSimulator.svelte';
 
 	let { data } = $props();
@@ -42,6 +43,10 @@
 			Back to Research Question
 		</a>
 	</div>
+
+	<SimulatorNotice questionSlug={data.questionSlug}>
+		It stops after minutes of the days it should cover, before any coordinator hands over. Overhead and size limits are formulas, not results.
+	</SimulatorNotice>
 
 	<!-- Simulator -->
 	<CoordinationSimulator />

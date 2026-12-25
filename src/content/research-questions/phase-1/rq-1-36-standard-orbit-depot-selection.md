@@ -58,6 +58,8 @@ Depot orbit selection is a critical path decision that locks in operational para
 
 > **New result, 2026-12-24.** Reaching L4 or L5 from low Earth orbit takes about 4 km/s and two years, or about 5 km/s and one year. The simulator used 0.9 km/s, which leaves out getting away from Earth. With the right values L4 and L5 win 2% of its runs instead of all, and its scoring counts the trip twice. The choice of depot orbit is open. *Screening model, `publications/data/steering-swarm/` in the dyson-research repository.*
 
+> **Simulator repaired, 2026-12-24.** It now counts every velocity change from low Earth orbit, counts the trip from Earth once, and uses the right signal delays. With its default settings the lunar halo orbit leads in 54% of 2,000 runs and a 1 AU solar orbit in 32%; L4 and L5 together have 13%. The scores lie within 2% of each other and rest on chosen weights, so this is no choice of orbit.
+
 ## Answer (February 2026, unsupported)
 
 **Monte Carlo trade analysis recommends a two-tier depot architecture: NRHO for cislunar staging and Sun-Earth L4/L5 for heliocentric operations. This hybrid approach minimizes delta-V costs while maintaining thermal feasibility.**

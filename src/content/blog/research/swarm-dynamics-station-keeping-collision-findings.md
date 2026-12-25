@@ -16,7 +16,7 @@ relatedPhases:
   - "phase-1"
 ---
 
-> **Correction, 23 December 2026.** The simulator does not reproduce the tables in this post. The 2 km spacing is unsupported (see [rq-1-6](/questions/swarm-collision-probability)). A model with steering, run on 24 December, puts the safe distance near 15 km.
+> **Correction, 23 December 2026.** The simulator does not reproduce the tables in this post. The 2 km spacing is unsupported (see [rq-1-6](/questions/swarm-collision-probability)). A model with steering, run on 24 December, puts the safe distance near 15 km for one hit in a million. That limit had no basis: at the proposed 1 in 10,000 it is 1 to 1.5 km for single failures and 5 to 7 km for faults that strike a whole cluster. The plan keeps 25 km.
 
 # Solar Radiation Pressure: The Free Propulsion That Could Save Billions
 

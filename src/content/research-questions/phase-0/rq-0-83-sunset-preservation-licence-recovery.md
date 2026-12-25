@@ -24,6 +24,8 @@ tags:
 createdDate: "2026-10-20"
 ---
 
+> **Evidence, 2026-12-24.** How much room month 180 leaves is now estimated in [rq-0-69](/questions/phase-0-sunset-rule).
+
 ## Background
 
 The owner has ruled that the month-180 sunset acts automatically (G-1.6) and that a failed licence gate allows one bounded reapplication (G-1.3). Still open:

@@ -168,7 +168,7 @@ validations:
     questionId: "rq-1-6"
     status: "unvalidated"
     validations: []
-    note: "Corrected 2026-12-23: the 10^8-trial simulation it cited has no record. This project's own simulator, which models an uncontrolled swarm, gives far higher odds at close spacing (rq-1-6), so the claim is unvalidated."
+    note: "Corrected 2026-12-23: the 10^8-trial simulation it cited has no record. This project's own simulator, which models an uncontrolled swarm, gives far higher odds at close spacing (rq-1-6), so the claim is unvalidated. 2026-12-24: a model with steering gives about 2 in a million at 10 km, which contradicts the claim."
     lastUpdated: "2026-12-23"
     phaseId: "phase-1"
     tags:
@@ -262,7 +262,7 @@ validations:
     claim: "C-type NEA water delivered to L4/L5 is cheaper than lunar polar ice in 90%+ of scenarios"
     bomItemId: "bom-0-4"
     questionId: "rq-0-6"
-    status: "partially-validated"
+    status: "unvalidated"
     validations:
       - id: "val-011-1"
         date: "2026-03-19"
@@ -287,7 +287,17 @@ validations:
           - "rq-0-59"
         validator: "Phase 0 Re-assessment Panel"
         notes: "Context note; status unchanged."
-    lastUpdated: "2026-10-20"
+      - id: "val-011-3"
+        date: "2026-12-24"
+        source: "simulation"
+        sourceDetails: "Recheck of Paper 05 (100,000 draws), publications/data/paper05-recheck/ in the dyson-research repository"
+        conclusion: "The claim does not hold. As printed the asteroid is cheaper in 27-72% of draws, and in 5% if tug trips must fit in the 30-year programme."
+        confidence: 70
+        relatedRQs:
+          - "rq-2-32"
+        validator: "Project recheck"
+        notes: "A model is not a validation. Thrust, trip count and extraction rate decide the outcome and are assumed."
+    lastUpdated: "2026-12-24"
     phaseId: "phase-0"
     tags:
       - "isru"

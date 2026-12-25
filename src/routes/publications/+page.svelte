@@ -65,6 +65,9 @@
 							{:else}
 								{pub.title}
 							{/if}
+							{#if pub.note}
+								<p class="mt-1 text-sm text-star-dim">{pub.note}</p>
+							{/if}
 						</td>
 						<td class="px-4 py-4 text-star-dim text-sm">{pub.venue}</td>
 						<td class="px-4 py-4">

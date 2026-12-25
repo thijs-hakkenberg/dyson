@@ -34,6 +34,8 @@ Raised by the Phase 0 re-assessment (round 2, 2026-10-12): `reconciliation/phase
 - **The path to it** is scouts, target gate, pathfinder flight. Tug propulsion and robotic mating are ready around year 8 (7–10). A year of delay in the scouts or the pathfinder flight moves the end of Phase 1 by about half a year on average.
 - **A smaller 0A**, in which the pathfinder and the 0B-only research wait for the desk studies, saves $7.8B on average. 0B then goes ahead in 10% instead of 16% of runs, because less time is left before month 180.
 
+- **Month 180 leaves little room.** It keeps 68% of the cases in which 0B would pass, and none that need a second pathfinder. Month 216 keeps 85%, month 240 93%. A rule "last pathfinder launched by month 180" keeps 86% (`publications/data/node-launch-evidence/`).
+
 Screening model with several assumed inputs: `publications/data/phase1-start-schedule/` in the dyson-research repository.
 
 ## Why This Matters

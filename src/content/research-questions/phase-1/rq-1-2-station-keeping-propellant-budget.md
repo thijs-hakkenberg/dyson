@@ -48,7 +48,7 @@ The answer determines:
 
 > **Not reproducible, 2026-12-23.** The tables below came in with one commit (df12a43, 3 February 2026) and the project's own simulator does not produce them, so treat them as unsupported. The question is open again (rerun below). The simulator finds light pressure more than strong enough at every distance from 0.3 to 1 AU, and a yearly need that falls outward (27 m/s at 0.3 AU, 2.4 m/s at 1 AU). The page says the opposite on both.
 
-> **New result, 2026-12-24.** Sister units drift apart because sunlight and laser recoil push them unequally. At 0.7 AU this costs about 6 m/s a year (2.5–15), and it falls further from the Sun. Leaning the collector does this without propellant in half of the cases. With thrusters only, 100,000 units would use about 1,100 tonnes of xenon a year, many times what the world makes. So units need both: light first, a small thruster for the rest. *Screening model, `publications/data/steering-swarm/` in the dyson-research repository.*
+> **New result, 2026-12-24.** Sister units drift apart because sunlight and laser recoil push them unequally. At 0.7 AU this costs about 6 m/s a year (2.5–15), and it falls further from the Sun: 7.4 m/s at 0.65 AU, 5.2 (2.2–11) at 0.81. Leaning the collector does this without propellant in half of the cases. With thrusters only, 100,000 units would use about 1,100 tonnes of xenon a year, many times what the world makes. So units need both: light first, a small thruster for the rest. *Screening model, `publications/data/steering-swarm/` in the dyson-research repository.*
 
 ## Answer (February 2026, unsupported)
 

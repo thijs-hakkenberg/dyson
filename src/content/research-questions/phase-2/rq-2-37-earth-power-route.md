@@ -33,6 +33,29 @@ The purpose of the project is, initially, power for Earth (D-09). The plan does 
 
 Sunlight at 0.7 AU is twice as strong as at Earth. The price is one extra step: electricity to laser light, across space, and back to electricity.
 
+## Prices for every route (2026-12-24, later the same day)
+
+**Arrays in geostationary orbit no longer beat ordinary solar and wind plants on the ground, unless they are made in space at a price nobody has shown.** The swarm stays the dearest route. 20,000 draws, the same for all routes, 5% interest; P10 / **P50** / P90.
+
+| Route | $ per W delivered | $ per MWh |
+|---|---|---|
+| Arrays, made on Earth, mature prices | 14 / **22** / 35 | 170 / **270** / 428 |
+| Arrays, at this project's prices in space | 4.2 / **6.2** / 9.3 | 50 / **75** / 114 |
+| Swarm, made on Earth, mature prices | 49 / **80** / 133 | 580 / **969** / 1,630 |
+| Swarm, at this project's prices in space | 11 / **18** / 31 | 125 / **213** / 376 |
+| Ground in 2035, best desert | 3.8 / **4.3** / 4.8 | 45 / **50** / 56 |
+| Ground in 2035, sunny countries | 4.5 / **5.6** / 6.9 | 53 / **66** / 81 |
+| Ground in 2035, northern Europe with its winter | 8.1 / **11** / 15 | 94 / **128** / 178 |
+
+- **How often the arrays win.** Made on Earth: never against the desert or sunny countries, 4% against northern Europe. At the project's prices: 11%, 36% and 91%.
+- **The price that decides.** Everything in orbit, assembly included, may cost about $178 per kg to tie with the best desert, $286 with sunny countries and $728 with northern Europe. Made on Earth it costs about $1,740 (1,200–2,430). This project assumed about $340, and no source supports that.
+- **Launch is not what decides.** At mature hardware prices even free launch does not let the arrays beat sunny ground sites.
+- **Mass counts as much as price.** Our arrays weigh 11.6 kg per kW. Published paper designs weigh 1.5–9. At 3 kg per kW, Earth-made arrays would beat about half of the ordinary ground sites. No hardware comes near that yet.
+- **Ground stations look cheaper than we assumed:** $1.7 per W in the sources (0.4–4.1), not 3.2.
+- Costs of the ground are for 2035, because no array can deliver before then. Radiation, debris, development and land are left out.
+
+Sources: `publications/data/earth-power-prices/` in the dyson-research repository. The sections below are the earlier passes.
+
 ## Update with sourced inputs (2026-12-24)
 
 Most assumed link and mass figures are now published ones. **The order of the routes did not change, and the swarm fell further behind.** Medians, P10–P90 in brackets:
@@ -96,15 +119,22 @@ Cost per delivered watt; what is reused later; how much unproven technology come
 
 ## Proposed bet
 
-Option 2, with option 3 as the yardstick. The first space power station is an array in geostationary orbit that follows the Sun. It needs no laser across 1.7 AU, which is the least proven part of the plan, and it uses the same transmitters and ground stations. The swarm stays the long-term goal, and its laser link stays a research line with a pass mark: a laser step above 57% after heat and an emitter below about 1 kg/m², or film in geostationary orbit about nine times dearer than in the swarm. (First values: 59%, five times.)
+**Since 24 December 2026: option 3.** Solar and wind with storage on the ground bring the first terawatt. Arrays in geostationary orbit become a research line with a pass mark. The swarm's case rests on power used in space, not on power for Earth.
+
+The pass mark for arrays: below $3.4 per delivered watt in orbit to beat sunny countries, below $8.5 for northern Europe. Northern winter supply is the likeliest first market.
+
+**The bet before that, 23 December:** option 2, with option 3 as the yardstick. The first space power station is an array in geostationary orbit that follows the Sun. It needs no laser across 1.7 AU, which is the least proven part of the plan, and it uses the same transmitters and ground stations. The swarm stays the long-term goal, and its laser link stays a research line with a pass mark: a laser step above 57% after heat and an emitter below about 1 kg/m², or film in geostationary orbit about nine times dearer than in the swarm. (First values: 59%, five times.)
 
 ## Revisit when
 
+- a complete array design weighs under 5 kg per delivered kW, with its tile tested in space, at an all-in price below about $650 per kg;
+- something made in space is sold below $300 per kg;
+- ground costs stop falling near their 2025 level;
 - a laser step above 33% after heat is shown in one chain, or solar cells keep their efficiency at 500 K;
 - a sourced price in space or emitter mass moves a ratio by more than 1.5 times (the link and mass inputs were sourced on 2026-12-24: 1.54 times for all together per m² of film, against the swarm);
 - a power engineer from outside has checked the comparison.
 
 ## How this gets answered
 
-- **Simulation and literature**: source the prices in space and the mass of an emitter sheet; add station-keeping and radiation in geostationary orbit, both left out here.
+- **Simulation and literature**: prices are done, except that nothing made in space has a price. Left: station-keeping and radiation in geostationary orbit, both left out here.
 - **People**: an outside review by a power engineer. No model can stand in for that.

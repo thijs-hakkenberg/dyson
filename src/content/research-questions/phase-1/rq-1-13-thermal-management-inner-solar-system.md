@@ -4,7 +4,7 @@ slug: "thermal-management-inner-solar-system"
 title: "Thermal management at 0.5 AU or closer"
 questionType: "engineering-decision"
 priority: "critical"
-status: "open"
+status: "investigating"
 sourcePhase: "phase-1"
 sourceBOMItemId: "bom-1-3"
 sourceBOMItemSlug: "assembly-robots"
@@ -38,9 +38,22 @@ However, thermal failure modes cascade catastrophically through robot systems:
 
 The mass/reliability tradeoff identified in the consensus document is critical: passive radiator systems add mass but have no failure modes, while active cooling loops offer better performance but introduce pumps, working fluids, and potential leak points across a 5–20 year operational life.
 
+## Result for the collector film (2026-12-24)
+
+| Distance from the Sun | 0.60 AU | 0.65 | 0.70 | 0.81 |
+|---|---|---|---|---|
+| Film temperature, K | 411 | 392 | 375 (361–391) | 345 (332–360) |
+| Electricity, W per m² | 896 | 819 | 749 | 618 |
+| Film life against 0.70 AU (modelled, mostly assumed) | 0.28 | 0.59 | 1 | 1.76 |
+
+Both faces of the film are equally hot, within 0.3 K. If the film may not pass a set temperature it has to lean away from the Sun, and a closer orbit then gains nothing: with a limit below 359 K, 0.81 AU beats 0.70. The specification of the Phase 1 collector allows 250–340 K, which does not fit 0.70 AU. The robots and tugs this page asks about are still open.
+
+*Screening model, `publications/data/swarm-orbit/` in the dyson-research repository.*
+
+
 ## Key Considerations
 
-**Thermal Environment Severity**: At 0.5 AU, equilibrium temperature for a flat absorbing surface reaches approximately 394 K (121°C) assuming α/ε = 1.0. Actual robot surfaces with solar arrays, radiators, and mixed coatings will experience significant thermal gradients and cycling as orientation changes during operations.
+**Thermal Environment Severity**: At 0.5 AU, equilibrium temperature for a flat absorbing surface reaches about 557 K when one side radiates and 468 K when both do, assuming α/ε = 1.0. (Corrected on 24 December 2026: the 394 K given before is the value at 1 AU.) Actual robot surfaces with solar arrays, radiators, and mixed coatings will experience significant thermal gradients and cycling as orientation changes during operations.
 
 **Power System Coupling**: The same solar flux that creates thermal challenges also drives power generation. GaAs triple-junction cells lose approximately 0.2%/°C efficiency above 25°C, creating a direct tradeoff between thermal control mass and power system performance.
 

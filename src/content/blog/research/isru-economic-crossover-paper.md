@@ -1,7 +1,7 @@
 ---
 slug: "isru-economic-crossover-paper"
 title: "39 Versions, 3 AI Reviewers, 1 Answer: When Does Space Manufacturing Win?"
-description: "A draft paper on when making things in space beats launching them, revised 39 times against reviews by AI models. A 10,000-run Monte Carlo with 20 stochastic parameters finds crossover in 85% of draws at r=5%, with ISRU capital cost K explaining 63% of variance."
+description: "A draft paper on when making things in space beats launching them. Its headline, 85% of draws, did not survive a check in December 2026: on equal terms it is 3.5%."
 author: "Thijs Hakkenberg"
 date: "2026-02-22"
 category: "Research"
@@ -17,6 +17,8 @@ relatedPhases:
   - "phase-1"
   - "phase-2"
 ---
+
+> **Correction, 24 December 2026.** We checked the headline and it falls. The 85% compares routes that deliver five years apart, and prices a simple truss as a $50–100M spacecraft module. With equal delivery dates it is 54%, with the paper's own truss price 26%, with both 3.5%. "Phase 1 strategy is confirmed" and "ready for submission" below no longer apply. The model draws 19 inputs, 3 of them correlated, not the numbers given below. See [rq-1-12](/questions/isru-manufacturing-transition-point).
 
 > **Correction, 23 December 2026.** The reviews this post describes were written by AI models. No person outside the project has reviewed the paper, and there is no record of a journal submission. The summary has been changed: in the February round two models said accept and one asked for a minor revision, not "3/3 accept", and a newer model later asked for a major revision of the same version. An outside audit also questions the 85% result; that check is open.
 

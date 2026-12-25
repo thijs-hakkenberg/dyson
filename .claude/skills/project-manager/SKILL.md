@@ -79,6 +79,7 @@ on whom, what could overturn the plan. Give numbers with their range and say whi
    roadmap, content, explorer notes, findings files and film notes. Try both `-` and `–`, and the numbers
    derived from it (mass, cost, counts). Blog posts get a dated correction, not a rewrite.
    Models that take the old value as input are rerun, and what depends on them is updated too.
+   What a visitor sees and cannot be changed yet, such as a film or a simulator, gets a row in `SITE-UPDATES.md`.
 3. If it breaks a bet, update that question and the plan in the same change.
 4. Simulators, tests, data and literature are written in the dyson-research repository from the start.
 

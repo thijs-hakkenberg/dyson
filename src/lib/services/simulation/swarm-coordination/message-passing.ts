@@ -374,6 +374,13 @@ export function computeGamma(
 	return T_payload / T_slot;
 }
 
+/** Smallest k with P(X <= k) >= q for X ~ Binomial(n, p) */
+export function binomialQuantile(n: number, p: number, q: number): number {
+	let term = Math.pow(1 - p, n), sum = term, k = 0;
+	while (sum < q && k < n) { k++; term *= ((n - k + 1) / k) * (p / (1 - p)); sum += term; }
+	return k;
+}
+
 /**
  * Compute two-test TDMA feasibility for given configuration.
  * Implements Paper 02 Algorithm 1.
@@ -408,22 +415,16 @@ export function computeTDMAFeasibility(
 		(p.S_eph * 8 + p.O_frame) / p.R_FEC / R_PHY + p.T_guard_ms / 1000 + p.T_acq_ms / 1000;
 	const T_ing = (k_c - 1) * T_slot_s;
 
-	// Egress: command + heartbeat + sync
-	const T_cmd =
-		(p.S_cmd * 8 + p.O_frame) / p.R_FEC / R_PHY + p.T_guard_ms / 1000 + p.T_acq_ms / 1000;
-	const T_hb = 0.02; // ~20ms heartbeat
-	const T_sync = 0.005; // ~5ms sync beacon
-	const T_egr = T_cmd + T_hb + T_sync;
+	// Everything that is not a member report: broadcasts, acknowledgements (16 bits per member), sync, turnaround
+	const members = k_c - 1;
+	const fixedBits = 5536 + 16 * members;
+	const T_turn = 0.004;
+	const T_egr = fixedBits / R_PHY + T_turn;
 
-	// ARQ estimate (P95 failed members under GE channel)
-	const pi_B = 0.091; // Steady-state bad probability
-	const p_B = 0.9; // Per-packet loss in bad state
-	const expectedFailed = (k_c - 1) * pi_B * p_B;
-	const p95Failed = Math.ceil(
-		expectedFailed + 2 * Math.sqrt(expectedFailed * (1 - pi_B * p_B))
-	);
-	const M_r = 2; // Max retransmissions
-	const T_ARQ = p95Failed * M_r * T_slot_s;
+	// One round of retries, with room for the losses of 99% of cycles. A second round does not fit at 35 kbps.
+	const pLoss = 0.0909 * 0.9 + 0.9091 * 0.01;
+	const retrySlots = binomialQuantile(members, pLoss, 0.99);
+	const T_ARQ = retrySlots * T_slot_s;
 
 	const totalTime = T_ing + T_ARQ + T_egr;
 	const marginMs = (T_c - totalTime) * 1000;
@@ -432,7 +433,10 @@ export function computeTDMAFeasibility(
 	// Derived quantities
 	const coordInfoRateKbps = ((k_c - 1) * p.S_eph * 8) / (T_c * 1000);
 	const alphaRX = T_ing / T_c;
-	const minPhyRateKbps = coordInfoRateKbps / (gamma * Math.min(alphaRX, 0.95));
+	// Rate at which reports, one round of retries and the fixed part just fill the cycle (Infinity: guard times alone fill it)
+	const slotBits = (p.S_eph * 8 + p.O_frame) / p.R_FEC;
+	const freeTime = T_c - (members + retrySlots) * ((p.T_guard_ms + p.T_acq_ms) / 1000) - T_turn;
+	const minPhyRateKbps = freeTime > 0 ? ((members + retrySlots) * slotBits + fixedBits) / freeTime / 1000 : Infinity;
 
 	return {
 		gamma,

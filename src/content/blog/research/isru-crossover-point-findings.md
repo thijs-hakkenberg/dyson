@@ -1,7 +1,7 @@
 ---
 slug: "isru-crossover-point-findings"
 title: "The $50 Billion Question: When Does Space Manufacturing Beat Earth Launch?"
-description: "Monte Carlo cost modeling identifies the crossover point where in-space manufacturing becomes cheaper than Earth production plus launch—approximately 3,500 units under baseline assumptions."
+description: "An early cost model put the point where making things in space beats launching them at about 3,500 units. A check in December 2026 found that no such number is supported."
 author: "Research Team"
 date: "2026-02-03"
 category: "Research"
@@ -16,6 +16,8 @@ relatedPhases:
   - "phase-1"
   - "phase-2"
 ---
+
+> **Correction, 24 December 2026.** The switch at about 3,500 units, and the 85% quoted later, do not hold when both routes deliver on the same dates and a truss is priced as a truss: space then wins in 3.5% of draws. See [rq-1-12](/questions/isru-manufacturing-transition-point).
 
 > **Correction, 23 December 2026.** The paper mentioned below was reviewed by AI models only; it is not peer-reviewed in the usual sense.
 

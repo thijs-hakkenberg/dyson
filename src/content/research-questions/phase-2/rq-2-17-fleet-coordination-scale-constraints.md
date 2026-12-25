@@ -53,7 +53,7 @@ The consensus document's Recommended Approach explicitly states: "Operations wil
 
 > **Not reproducible, 2026-12-23.** The tables below came in with one commit (df12a43, 3 February 2026) and the project's own simulator does not produce them, so treat them as unsupported. The question is open again (rerun below). It rests on the same coordination runs as rq-1-24. A reduced run gives about 21% overhead for the hierarchical design, not 0.5–8%.
 
-> **New result, 2026-12-24.** The rerun does not support the tables below. The simulator's overhead is a formula: about 21% for the hierarchical design and 3–7% for the mesh, at any size. Its limits are not measured either. Packet-level ns-3 runs support one building block: 100 units, a report every 10 seconds, 35 kbps, one round of retries. *Screening model, `publications/data/steering-swarm/` in the dyson-research repository.*
+> **New result, 2026-12-24.** The rerun does not support the tables below. The simulator's overhead is a formula: about 21% for the hierarchical design and 3–7% for the mesh, at any size. Its limits are not measured either. Packet-level ns-3 runs support one building block: 100 units, a report every 10 seconds, 35 kbps, one round of retries, if a radio locks on within 10 ms (we assume 5). *Screening model, `publications/data/steering-swarm/` in the dyson-research repository.*
 
 ## Answer (February 2026, unsupported)
 

@@ -20,6 +20,8 @@ tags:
 createdDate: "2026-02-01"
 ---
 
+> **First numbers, 2026-12-24.** Left alone, failed units are no danger to a swarm of 100,000 for a century. With ten million units removal starts to matter after a century or more. *Screening model of one flat ring, `publications/data/swarm-debris/` in the dyson-research repository.*
+
 ## Background
 
 The Swarm Control System governs the autonomous operation, coordination, and safety of thousands of satellites in heliocentric orbit around the Sun. The consensus document specifies a Phase 1 deployment of 1,000–10,000 nodes operating at distances between 0.5 and 1.0 AU, with an accepted annual failure rate of 1–3% when using automotive-grade components with selective shielding. This failure rate, while acceptable for operational continuity, means that a mature 10,000-node swarm will generate 100–300 failed or degraded nodes per year. The consensus document explicitly identifies end-of-life disposal as an open question, asking whether the project should implement drift to "graveyard" bands, controlled deorbit, or accept debris persistence.

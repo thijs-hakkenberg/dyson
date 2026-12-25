@@ -8,4 +8,6 @@ export interface Publication {
 	status: PublicationStatus;
 	doi: string | null;
 	blogSlug: string | null;
+	/** What a reader must know before using the paper */
+	note?: string;
 }

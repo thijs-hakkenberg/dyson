@@ -397,6 +397,9 @@ sequential nominal dates.
 
 **Update 2026-12-24.** Priced (A-012). Design and pilot from year 8 end Phase 1 as early as from year 4, because the node waits for KDP-0B.
 
+**Second update 2026-12-24 (A-036).** The node need not wait, but alone that saves nothing; with robots, control and tugs early Phase 1 ends 4 to 5.5
+years sooner. Still inconsistent: the timeline makes the swarm of 1,000 wait for lunar drivers, while its first 1,000–2,000 collectors are Earth-made.
+
 ## Found in the BOM and plan review (2026-12-23)
 
 Models in `publications/scripts/{power_link,swarm_buildup,lunar_catch}_model.py`; results in
@@ -463,6 +466,9 @@ times more per m² and cost less per watt in every draw. See rq-2-37, which prop
 
 **Update 2026-12-24.** With sourced inputs the arrays deliver 3.5–6.7 times more per m² (A-011).
 
+**Second update 2026-12-24.** With prices (A-023) the arrays beat ordinary ground plants in 2% of draws if made on Earth, and in 63% at the
+project's own prices in space, which no source supports. rq-2-37 now proposes ground power first and arrays as a research line.
+
 ### CI-45 · The power link leaves out heat and two loss stages — `bom-2-1`, `bom-2-4` · open
 Power conversion in space (~90%) and transmitter losses (~90%) are in NASA's 2024 chain and not in ours, and cells at
 0.7 AU run at ~361 K. The link is 6–10%, not 8–13%; 100,000 collectors give 0.2–0.4 TW, not 0.4–0.6. See rq-2-37.
@@ -509,10 +515,14 @@ The project expects 0B iron to cost several times Earth supply. No gate makes qu
 the desk studies on demand, cost and targets, and no smaller 0A was compared.
 
 **Update 2026-12-24.** Compared (A-012): a smaller 0A saves $7.8B on average and lowers the chance of 0B from 16% to 10%.
+With the stop at month 216 instead of 180 it would be 17% (A-036).
 
 ### CI-61 · The reference orbit lies at the edge of the zone Venus makes chaotic — `bom-2-1`, `bom-1-7` · open
 The ring at 0.7 AU is 3.5 million km inside Venus's orbit. Units wander by about a million km in 50 years and cannot be held in
 fixed places. At 0.65 AU the wander is at least ten times smaller. No specification mentions Venus. See rq-1-19 (A-024).
+
+**Update 2026-12-24 (A-037).** The factor of ten leaves out laser recoil, which moves every ring by ~0.8 million km. The real difference: neighbours stay
+together at 0.65 and 0.81 AU and scatter at 0.68–0.79. The band of 0.5–0.8 AU in bom-2-1 also holds 0.63 AU, a resonance with the Earth. Proposed: 0.81 AU.
 
 ### CI-62 · No station-keeping budget counts the recoil of the laser light — `bom-2-1`, `bom-1-7` · open
 The light a collector sends out pushes it with about a seventh of the push of sunlight, three times what leaning the sheet can
@@ -520,12 +530,57 @@ correct sideways. A unit whose laser stops leaves its place although it still st
 
 ### CI-63 · The orbit simulator has wrong speed changes and counts the trip from Earth twice — `phase-1` · open
 L4/L5 is 0.9 km/s "from low Earth orbit"; right is about 4.0–4.1. 0.7 AU is 5.1 (6.6), 0.5 AU 8.7 (11.0). With the right values its
-first choice is no longer L4/L5. *Site:* the simulator still runs with the old table (A-039).
+first choice is no longer L4/L5. *Site:* simulator repaired 2026-12-24.
 
 ### CI-64 · The coordination simulator stops after minutes of a five-day run — `bom-1-7` · open
 It reaches an event limit after 390 seconds, before any handover, so all shift lengths look the same. Overhead and node limits
-are formulas, not results. *Site:* unchanged so far (A-039).
+are formulas, not results. *Site:* a notice stands on the simulator pages; replacement is in `SITE-UPDATES.md` (A-039).
 
 ### CI-65 · A sequential plan cannot pass its own demand gate — `phase-0`, `phase-1` · open
 KDP-0B needs signed, financially backed Phase 1 demand (rulings G-1.1, G-1.2). If Phase 1 starts only after Phase 0, nobody can sign
-it. An early start of Phase 1 design removes the contradiction (A-012).
+it. An early start of Phase 1 design removes the contradiction (A-012), and a gate of its own for the assembly node does so for the hardware (A-036).
+
+## From the second batch of studies (2026-12-24)
+
+### CI-66 · Finished relay stations are priced at a tenth of our own figure for raw asteroid water — `bom-2-4` · open
+bom-2-4 rests on $100–1,000 per kg in orbit, middle about $340. Paper 05 finds $3,333 per kg for water at L4/L5. Both cannot hold (A-023).
+
+### CI-67 · Ground stations cost about twice the sourced middle — `bom-2-5` · open
+The project uses $3.2 per W. Three published designs give 0.4, 1.6–1.7 and 4.1 (A-023).
+
+### CI-68 · Our geostationary arrays are 2 to 8 times heavier than most published designs — rq-2-37 · open
+11.6 kg per kW against 1.5–5 in three of four designs. Either we are cautious or they are optimistic. It decides the route as much as price does (A-023).
+
+### CI-69 · The assembly node has no demonstrator, no assembly test and little time — `bom-1-4` · open
+The consensus wants a one-fifth demonstrator first. No timeline step, cost line or gate contains one, and no gate tests robotic assembly.
+The timeline gives the node 5 years from design to launch; 11 NASA projects, nearly all far cheaper, took 7.6 (A-036).
+
+### CI-70 · The gate table allows a second pathfinder that never fits — `phase-0` · open
+"Re-fly if inside the sunset": in the simulated schedule none does before month 180 (A-036).
+
+### CI-71 · The film temperature range does not fit the orbit — `bom-1-1`, `bom-2-1` · open
+bom-1-1 allows 250–340 K. The film runs at about 375 K at 0.70 AU and 345 K at 0.81 (A-037).
+
+### CI-72 · The assembly-node text rested on a crossover that fails on equal terms — `bom-1-4` · open
+The switch to parts made in space at ~4,300 units with 85% certainty becomes 3.5% with equal dates and a truss price (A-029). *Site:* text of
+bom-1-4 and rq-1-12 corrected 2026-12-24. The ISRU decision in the Phase 1 timeline still has no criterion.
+
+### CI-73 · The local-production simulator does not compare like with like — `bom-1-2` · open
+Earth makes 100 units a year by default and space 500, and year-end totals are compared at different unit counts (A-029).
+
+### CI-74 · The water comparison lets a tug fly for longer than the programme — `bom-0-4` · open
+It allows 10–30 round trips of about 10.7 years in a 30-year programme, and leaves the grade of the ore out of the cost (A-033).
+
+### CI-75 · The coordination simulator called the recommended link infeasible — `bom-1-7` · resolved (2026-12-24)
+At its defaults it counted two rounds of retries, where the design has one, and its "minimum rate" repeated the slider (A-034).
+*Site:* timing check of the simulator repaired 2026-12-24; it now gives 32.7 kbps as the lowest rate. The event simulation behind it is still wrong (CI-64).
+
+### CI-76 · No specification describes the collector that the plan counts — `bom-2-1` · open
+The consensus says 1,000–5,000 m² and 225–2,500 kg. The plan and the simulators use 50,000 m² and about 31 t, from assumed masses (A-038).
+
+### CI-77 · No specification names a safe state for a unit that loses control — `bom-2-1`, `bom-1-7` · open
+Facing the Sun drives neighbours into each other. Edge-on with the laser off is about a hundred times safer (A-038).
+
+### CI-78 · The swarm is drawn on crossing orbits, and the plan needs one flat ring — `bom-2-1` · open
+The film shows units on many tilted orbits around the Sun, and the explorer a band from 0.5 to 0.8 AU that is 8 degrees thick. Spacing, debris and the calm orbit were worked out for one flat ring, where neighbours
+meet below 1 m/s. On crossing orbits they would meet at kilometres per second. 100,000 units fill less than 1% of one ring (A-037, A-038).

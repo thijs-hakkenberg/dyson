@@ -1,4 +1,5 @@
 <script lang="ts">
+	import SimulatorNotice from '$lib/components/simulators/SimulatorNotice.svelte';
 	import DepotSimulator from '$lib/components/simulators/depot-logistics/DepotSimulator.svelte';
 
 	let { data } = $props();
@@ -42,6 +43,10 @@
 			Back to Research Question
 		</a>
 	</div>
+
+	<SimulatorNotice questionSlug={data.questionSlug}>
+		It spreads depots over a flat disc around the whole Sun, while the swarm is a ring. It therefore asks for hundreds of thousands of depots where tens to hundreds are enough.
+	</SimulatorNotice>
 
 	<!-- Simulator -->
 	<DepotSimulator />
