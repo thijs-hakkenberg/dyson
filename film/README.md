@@ -2,7 +2,7 @@
 
 | Film | Length | Command | Output in `film/out/` |
 |------|--------|---------|--------|
-| From one hillside: the swarm | 3:54 | `film/full.sh` | `dyson-swarm.mp4` |
+| From one hillside: the swarm | 4:14 | `film/full.sh` | `dyson-swarm.mp4` |
 | The Matrioshka brain (Phase 3a, concept) | 2:28 | `FILM=matrioshka film/full.sh` | `matrioshka-brain.mp4` |
 | The stellar engine (Phase 3b, concept) | 2:26 | `FILM=engine film/full.sh` | `stellar-engine.mp4` |
 
@@ -10,7 +10,7 @@ The concept films live in `src/concept/`. Their figures come from `node film/con
 
 ## From one hillside
 
-A 3 min 54 s film of the swarm's construction, as one continuous camera move with a live scale bar. It starts on a person watching a launch in 2030, follows the material from the ground of an asteroid and the Moon through every step to a finished collector, pulls out to the whole swarm (about 2 AU across the frame), then follows the power back to the same hillside in 2142.
+A 4 min 14 s film of the swarm's construction, as one continuous camera move with a live scale bar. It starts on a person watching a launch in 2030, follows the material from the ground of an asteroid and the Moon through every step to a finished collector, pulls out to the whole swarm (about 2 AU across the frame), then follows the power back to the same hillside in 2142.
 
 The ending rests on geometry: at 0.7 AU the collectors stay within 44° of the Sun in the sky, like Venus, so they stand in the west after sunset.
 
@@ -18,13 +18,13 @@ The ending rests on geometry: at 0.7 AU the collectors stay within 44° of the S
 |------|-------|------|
 | 0:00 | Hillside, launch, Earth | Phase 0 |
 | 0:32 | Asteroid: dig, seal and carry, sort, melt, cast, haul | bom-0 robots, processing plant, tug |
-| 1:23 | Moon: dig, press and pack, load, launch | bom-1-5 |
-| 1:58 | Workshop built bay by bay; one collector assembled | bom-1-4, bom-1-1 |
-| 2:18 | Collector one opens; one thousand in formation | Phase 1 complete |
-| 2:40 | One factory, its copy, 320 | bom-2-3 |
-| 3:02 | The swarm fills orbit by orbit | bom-2-1 |
-| 3:19 | Relay, Earth, receiver field, town | rq-2-20 |
-| 3:40 | The hillside again | |
+| 1:23 | Moon: dig, carry and tip, press and pack, load, launch | bom-1-5 |
+| 2:07 | Workshop built bay by bay; one collector assembled | bom-1-4, bom-1-1 |
+| 2:27 | Collector one opens; one thousand in formation | Phase 1 complete |
+| 2:49 | One factory, its first collector, its copy, 320 | bom-2-3 |
+| 3:22 | The swarm fills orbit by orbit | bom-2-1 |
+| 3:39 | Relay, Earth, receiver field, town | rq-2-20 |
+| 4:00 | The hillside again | |
 
 Machines are at true size, built in `src/craft.ts`, `asteroid.ts`, `moon.ts`, `node.ts` and `foundry.ts` from the parts and materials in `kit.ts`. Story, dates, counters and captions are in `src/story.ts`; [PHASING.md](PHASING.md) lists the liberties taken.
 
@@ -38,4 +38,6 @@ npx vite film --config film/vite.config.mjs                  # preview: space pl
 
 Leave `src/` alone while `full.sh` runs: the page reloads on every edit.
 
-Credits: Earth and Moon textures by Solar System Scope (CC BY 4.0); Milky Way by ESO/S. Brunier (CC BY 4.0); Sun by `photosphere`; music synthesised by `score.py`.
+Earth, its air and the Moon are drawn in `src/planets.ts`: light scattered by air, a sea that glints, clouds that throw shadows, and craters of every size below the detail of the maps.
+
+Credits: Earth textures by Solar System Scope (CC BY 4.0); Moon by NASA's Scientific Visualization Studio ([details](textures/CREDITS.md)); Milky Way by ESO/S. Brunier (CC BY 4.0); Sun by `photosphere`; music synthesised by `score.py`.

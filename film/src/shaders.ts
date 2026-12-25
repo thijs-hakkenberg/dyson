@@ -6,49 +6,6 @@ const LOGF = `#include <common>\n#include <logdepthbuf_pars_fragment>`;
 
 export { NOISE };
 
-/** Day/night Earth with city lights, clouds and a limb haze. */
-export function earthMaterial(day: T.Texture, night: T.Texture, clouds: T.Texture) {
-	return new T.ShaderMaterial({
-		uniforms: { day: { value: day }, night: { value: night }, clouds: { value: clouds }, sun: { value: new T.Vector3() }, eye: { value: new T.Vector3() }, lights: { value: 1 }, near: { value: 0 } },
-		vertexShader: `${LOGV}\nvarying vec2 vUv;varying vec3 vN;varying vec3 vP;
-void main(){vUv=uv;vN=normalize(mat3(modelMatrix)*normal);vec4 w=modelMatrix*vec4(position,1.);vP=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;\n#include <logdepthbuf_vertex>\n}`,
-		fragmentShader: `${LOGF}\nuniform sampler2D day,night,clouds;uniform vec3 sun,eye;uniform float lights,near;varying vec2 vUv;varying vec3 vN,vP;${NOISE}
-void main(){
-#include <logdepthbuf_fragment>
-vec3 n=normalize(vN),v=normalize(eye-vP);float c=dot(n,sun);
-vec3 d=texture2D(day,vUv).rgb;float sea=smoothstep(.02,.12,d.b-d.r);
-float cl=texture2D(clouds,vUv).r;cl*=.55+.9*fbm(n*60.);
-float lit=smoothstep(-.08,.35,c)*1.25;
-vec3 warm=mix(vec3(1.,.5,.25),vec3(1.),smoothstep(-.02,.3,c));
-vec3 col=d*lit*warm*1.15;
-vec3 h=normalize(sun+v);col+=sea*pow(max(dot(n,h),0.),220.)*vec3(1.,.8,.55)*.3*smoothstep(0.,.1,c);
-col=mix(col,vec3(1.)*lit*warm,clamp(cl,0.,1.)*.8);
-float nt=1.-smoothstep(-.12,.08,c);
-vec3 ci=texture2D(night,vUv).rgb;col+=ci*ci*vec3(1.,.72,.4)*3.2*nt*lights*(1.-cl*.6);
-float fr=pow(1.-max(dot(n,v),0.),3.);
-col+=vec3(.25,.5,1.)*fr*smoothstep(-.2,.35,c)*.9;
-col+=vec3(.012,.02,.04);
-col=mix(col,mix(vec3(.012,.014,.03),vec3(.30,.17,.17),pow(1.-max(dot(n,v),0.),5.)),near);
-gl_FragColor=vec4(col,1.);}`
-	});
-}
-
-export function haloMaterial() {
-	return new T.ShaderMaterial({
-		uniforms: { sun: { value: new T.Vector3() }, eye: { value: new T.Vector3() }, k: { value: 1 } },
-		transparent: true, depthWrite: false, side: T.BackSide, blending: T.AdditiveBlending,
-		vertexShader: `${LOGV}\nvarying vec3 vN;varying vec3 vP;
-void main(){vN=normalize(mat3(modelMatrix)*normal);vec4 w=modelMatrix*vec4(position,1.);vP=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;\n#include <logdepthbuf_vertex>\n}`,
-		fragmentShader: `${LOGF}\nuniform vec3 sun,eye;uniform float k;varying vec3 vN,vP;
-void main(){
-#include <logdepthbuf_fragment>
-vec3 n=normalize(vN),v=normalize(eye-vP);float a=max(-dot(n,v),0.);
-float c=dot(n,sun);float g=pow(smoothstep(0.,.26,a),2.2);
-vec3 col=mix(vec3(1.,.42,.18),vec3(.28,.56,1.),smoothstep(-.12,.2,c));
-gl_FragColor=vec4(col*g*smoothstep(-.3,.25,c)*1.3*k,1.);}`
-	});
-}
-
 /** Evening sky seen from inside the atmosphere. */
 export function skyMaterial() {
 	return new T.ShaderMaterial({

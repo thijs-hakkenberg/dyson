@@ -4,14 +4,16 @@ import { WORK_DIR, rockRadius } from './build';
 import { add, cross, clamp, dot, mix, mul, norm, smooth, sub, type Key, type V3 } from './camera';
 
 export const FPS = 30;
-export const DURATION = 234;
+/** Two scenes were given more time after the first cuts: the carts on the Moon (+9 s) and the first collector out of the factory (+11 s). Times written inside L() are those of the earlier cut. */
+export const L = (t: number) => t + (t >= 90 ? 9 : 0) + (t >= 168.2 ? 11 : 0);
+export const DURATION = L(234);
 /** The way home (relay to hillside) keeps the timing it had in the first cut, moved by this much. */
-export const LATE = 96;
+export const LATE = 116;
 /** Scene windows and beats, seconds */
 export const T = {
 	rock: [28, 84.5], ride: [49.5, 55.5], drum: [57, 62], melt: [64, 69], cast: [71, 76.5],
-	moon: [83, 119], fire: 103, node: [118, 158], kit: [129, 136.5], free: 137.3, open: [138.5, 148], field: [147.5, 157.5],
-	foundry: [156, 194], copy: [168.5, 176], swarm: [182.5, 200], beam: [198, 203]
+	moon: [83, L(119)], fire: L(103), node: [L(118), L(158)], kit: [L(129), L(136.5)], free: L(137.3), open: [L(138.5), L(148)], field: [L(147.5), L(157.5)],
+	foundry: [L(156), L(194)], /** a finished collector leaves the first factory */ out: 180.5, copy: [L(168.5), L(176)], swarm: [L(182.5), L(200)], beam: [L(198), L(203)]
 } as const;
 
 export const AU = 1.495978707e11;
@@ -65,9 +67,21 @@ export const canisterPos = (t: number): V3 => {
 export const DL = 3400;
 export const MOONQ = frame(norm([0.75, 0, 0.62]), MN);
 export const mn = (x: number, y: number, z: number): V3 => add(MSITE, turn(MOONQ, [x - DL / 2, y - 0.85, z]));
-/** Carts shuttle between the digger and the press: share of the round trip, share of the way, x and z */
 export const diggerX = (t: number) => -84 + (t - T.moon[0]) * 0.42;
-export const cartAt = (t: number, i: number): [number, number, number, number] => { const u = (t * 0.055 + i * 0.5 + 0.1) % 1, w = u < 0.5 ? smooth(0.08, 0.5, u) : 1 - smooth(0.58, 1, u); return [u, w, mix(diggerX(t) - 7.5, -53, w), mix(28.2, 8.6, w)]; };
+/** One round of a cart, seconds, as shares: under the digger's belt, to the hall, tipping, back */
+export const ROUND = 18, FILLED = 0.12, THERE = 0.44, TIPPED = 0.62;
+export const HALL: [number, number] = [-53, 8.2];
+export interface Cart { x: number; z: number; /** heading, radians from +x towards −z */ dir: number; /** 0..1 */ load: number; tip: number }
+export const cartAt = (t: number, i: number): Cart => {
+	const u = (((t - 86.6) / ROUND + i * 0.5) % 1 + 1) % 1, back = u > TIPPED;
+	const w = back ? 1 - smooth(TIPPED, 1, u) : smooth(FILLED, THERE, u), side = back ? 2.4 : -2.4; // full and empty carts keep to their own lane
+	// starts across the digger's track, under its belt, and curves round to the hall
+	const at = (v: number): [number, number] => { const x0 = diggerX(t) - 6.6, z0 = 26.8, q = 1 - v, dx = 2 * v * (HALL[0] - x0), dz = -2 * q * (z0 - HALL[1]), l = Math.hypot(dx, dz) || 1, o = side * Math.sin(Math.PI * v) ** 2; return [x0 + (HALL[0] - x0) * v * v - (dz / l) * o, HALL[1] + (z0 - HALL[1]) * q * q + (dx / l) * o]; };
+	const [x, z] = at(w), a = at(Math.max(0, w - 0.01)), b = at(Math.min(1, w + 0.01));
+	return { x, z, dir: Math.atan2(a[1] - b[1], b[0] - a[0]), load: back ? 0 : smooth(0, FILLED, u) * (1 - smooth(THERE + 0.05, THERE + 0.12, u)), tip: smooth(THERE + 0.01, THERE + 0.06, u) * (1 - smooth(TIPPED - 0.05, TIPPED, u)) };
+};
+/** The first collector out of the factory: metres from the factory, `s` seconds after it shows at the joiner */
+export const outPos = (s: number): V3 => { const k = Math.max(0, s - 3); return [-3 * k * k, 2.2 * k * k, 72 + 5 * s + 6 * s * s]; };
 export const BAND_X = -30.2, PICK_X = -27.3, LOAD_X = -22;
 /** seconds between shots on screen; the plan's rate is 10–30 an hour */
 export const SHOT = 3.2;
@@ -102,7 +116,7 @@ export const rocketAxis = (t: number): V3 => [Math.sin(rocketTilt(t)), Math.cos(
 
 // ── Plan figures ────────────────────────────────────────────────────────────
 /** Nominal windows of the explorer timeline: P0 2030–2042.5, P1 –2067.5, P2 –2142.5 */
-const YEARS: [number, number][] = [[0, 2030], [20, 2030], [30, 2036], [38, 2038], [80, 2042], [84, 2043], [113, 2047], [120, 2052], [140, 2058], [157.5, 2067.5], [162, 2069], [182.5, 2085], [200, 2142], [234, 2142.5]];
+const YEARS: [number, number][] = ([[0, 2030], [20, 2030], [30, 2036], [38, 2038], [80, 2042], [84, 2043], [113, 2047], [120, 2052], [140, 2058], [157.5, 2067.5], [162, 2069], [182.5, 2085], [200, 2142], [234, 2142.5]] as [number, number][]).map(([t, y]) => [L(t), y]);
 const PHASES: [number, string][] = [[2042.5, 'PHASE 0 · SPACE RESOURCES'], [2067.6, 'PHASE 1 · FIRST SWARM'], [9999, 'PHASE 2 · EXPANSION']];
 const interp = (tab: [number, number][], t: number) => {
 	const i = Math.max(1, tab.findIndex((k) => k[0] >= t));
@@ -142,6 +156,7 @@ const rd = (x: number, y: number, z: number): V3 => turn(ROCKQ, norm([x, y, z]))
 const md = (x: number, y: number, z: number): V3 => turn(MOONQ, norm([x, y, z]));
 const one = (t: number): V3 => add(SEL1, onePos(t));
 
+const old = (k: Key): Key => ({ ...k, t: L(k.t) });
 export const KEYS: Key[] = [
 	{ t: 0, focus: people, d: 4.2, shift: 0.42, dir: sd(-1, 0.1, 0.42), up: N },
 	{ t: 8, focus: people, d: 9, shift: 0.5, dir: sd(-1, 0.16, 0.1), up: N },
@@ -160,33 +175,40 @@ export const KEYS: Key[] = [
 	{ t: 78.4, focus: at(rk(PLANT_X + 6, 39, 32)), d: 92, sx: 0.1, dir: rd(-0.86, 0.2, -0.46), up: WD },
 	{ t: 82, focus: (t) => rk(...tugPos(t)), d: 215, sx: 0.08, dir: rd(-0.84, 0.34, -0.42), up: WD },
 	// dig, press, pack, load, launch
-	{ t: 86.5, focus: at(mn(-78, 2.2, 26)), d: 19, sx: 0.12, dir: md(0.22, 0.24, 0.95), up: MN },
-	{ t: 92, focus: at(mn(-43.5, 3.1, 1)), d: 10.5, sx: 0.1, dir: md(0.14, 0.12, 1), up: MN },
-	{ t: 97.5, focus: at(mn(-24.5, 3.4, 0.5)), d: 10.5, sx: 0.08, dir: md(-0.12, 0.16, 1), up: MN },
-	{ t: 102, focus: at(mn(6, 3.2, 0)), d: 17, sx: 0.08, dir: md(-0.78, 0.26, 0.6), up: MN },
-	{ t: 107, focus: at(mn(45, 5, 0)), d: 75, dir: md(-0.86, 0.22, 0.46), up: MN },
-	{ t: 114, focus: at(mn(1500, 190, 0)), d: 1500, dir: norm([-0.42, 0.04, 0.9]), up: MN },
+	{ t: 87.3, focus: (t) => mn(diggerX(t) - 4.5, 1.9, 26), d: 15.5, sx: 0.1, dir: md(-0.5, 0.4, 0.76), up: MN },
+	{ t: 91.2, focus: (t) => { const c = cartAt(t, 0); return mn(c.x, 1.8, c.z); }, d: 15, sx: 0.08, dir: md(-0.62, 0.34, 0.7), up: MN },
+	{ t: 95, focus: at(mn(-53, 3, 6.4)), d: 14.5, sx: 0.1, dir: md(-0.92, 0.3, 0.26), up: MN },
+	{ t: 98.2, focus: at(mn(-52.8, 3.2, 6)), d: 12.5, sx: 0.1, dir: md(-0.9, 0.24, 0.36), up: MN },
+	old({ t: 92, focus: at(mn(-43.5, 3.1, 1)), d: 10.5, sx: 0.1, dir: md(0.14, 0.12, 1), up: MN }),
+	old({ t: 97.5, focus: at(mn(-24.5, 3.4, 0.5)), d: 10.5, sx: 0.08, dir: md(-0.12, 0.16, 1), up: MN }),
+	old({ t: 102, focus: at(mn(6, 3.2, 0)), d: 17, sx: 0.08, dir: md(-0.78, 0.26, 0.6), up: MN }),
+	old({ t: 107, focus: at(mn(45, 5, 0)), d: 75, dir: md(-0.86, 0.22, 0.46), up: MN }),
+	old({ t: 114, focus: at(mn(1500, 190, 0)), d: 1500, dir: norm([-0.42, 0.04, 0.9]), up: MN }),
 	// workshop, kit, collector, formation
-	{ t: 120, focus: at(SEL1), d: 170, sx: 0.12, dir: norm([-0.62, 0.38, 0.7]), up: Y },
-	{ t: 125.5, focus: at(wl(-4, 0.8, 2.2)), d: 12.5, sx: 0.12, dir: norm([-0.8, 0.34, 0.5]), up: Y },
-	{ t: 131.5, focus: at(wl(-15, 0, 0)), d: 36, sx: 0.12, dir: norm([-0.86, 0.26, 0.44]), up: Y },
-	{ t: 136.8, focus: one, d: 42, sx: 0.12, dir: norm([-0.8, 0.3, 0.54]), up: Y },
-	{ t: 142, focus: one, d: 330, sx: 0.14, dir: norm([-0.8, 0.4, 0.46]), up: Y },
-	{ t: 148.5, focus: one, d: 420, sx: 0.16, dir: norm([-0.8, 0.44, 0.42]), up: Y },
-	{ t: 157.5, focus: at(FIELD), d: 2.6e4, sx: 0.22, dir: norm([-0.74, 0.36, 0.56]), up: Y },
+	old({ t: 120, focus: at(SEL1), d: 170, sx: 0.12, dir: norm([-0.62, 0.38, 0.7]), up: Y }),
+	old({ t: 125.5, focus: at(wl(-4, 0.8, 2.2)), d: 12.5, sx: 0.12, dir: norm([-0.8, 0.34, 0.5]), up: Y }),
+	old({ t: 131.5, focus: at(wl(-15, 0, 0)), d: 36, sx: 0.12, dir: norm([-0.86, 0.26, 0.44]), up: Y }),
+	old({ t: 136.8, focus: one, d: 42, sx: 0.12, dir: norm([-0.8, 0.3, 0.54]), up: Y }),
+	old({ t: 142, focus: one, d: 330, sx: 0.14, dir: norm([-0.8, 0.4, 0.46]), up: Y }),
+	old({ t: 148.5, focus: one, d: 420, sx: 0.16, dir: norm([-0.8, 0.44, 0.42]), up: Y }),
+	old({ t: 157.5, focus: at(FIELD), d: 2.6e4, sx: 0.22, dir: norm([-0.74, 0.36, 0.56]), up: Y }),
 	// one factory, its copy, hundreds
-	{ t: 163.5, focus: at(fl(0, 0, -62)), d: 235, sx: 0.1, dir: norm([-0.86, 0.34, -0.36]), up: Y },
-	{ t: 167, focus: at(fl(0, 0, -6)), d: 74, sx: 0.1, dir: norm([-0.7, 0.68, -0.2]), up: Y },
-	{ t: 170.5, focus: at(fl(0, 0, 44)), d: 112, sx: 0.1, dir: norm([-0.72, 0.56, 0.42]), up: Y },
-	{ t: 176, focus: at(fl(70, -10, -120)), d: 760, sx: 0.12, dir: norm([-0.62, 0.5, 0.6]), up: Y },
-	{ t: 182, focus: at(FOUNDRY), d: 2.9e4, sx: 0.15, dir: norm([-0.25, 0.6, 0.8]), up: Y },
-	{ t: 187.8, focus: at([0, 0, 0]), d: 4.6e11, sx: 0.2, dir: norm([0.25, 0.5, 0.84]), up: Y },
-	{ t: 203, focus: at([0.3 * AU, 0, 0]), d: 3.9e11, sx: 0.2, dir: norm([0.55, 0.34, 0.74]), up: Y },
-	{ t: 208, focus: at(RELAY), d: 15500, sx: 0.12, dir: norm([-0.66, 0.4, 0.64]), up: Y },
-	{ t: 213.2, focus: at(RELAY), d: 9000, sx: 0.12, dir: norm([-0.2, 0.36, 0.9]), up: Y },
-	{ t: 218.5, focus: at(site(3300, PLAIN + 60, 250)), d: 4300, dir: sd(-0.9, 0.3, 0.42), up: N },
-	{ t: 225, focus: people, d: 8.5, shift: 0.55, dir: sd(-1, 0.12, -0.12), up: N },
-	{ t: 234, focus: people, d: 5.6, shift: 0.66, dir: sd(-1, 0.03, -0.3), up: N }
+	old({ t: 163.5, focus: at(fl(0, 0, -62)), d: 235, sx: 0.1, dir: norm([-0.86, 0.34, -0.36]), up: Y }),
+	old({ t: 167, focus: at(fl(0, 0, -6)), d: 74, sx: 0.1, dir: norm([-0.7, 0.68, -0.2]), up: Y }),
+	{ t: 179.4, focus: at(fl(0, 0, 38)), d: 92, sx: 0.1, dir: norm([-0.74, 0.54, 0.1]), up: Y },
+	{ t: 182.6, focus: at(fl(0, 2, 92)), d: 104, sx: 0.1, dir: norm([-0.8, 0.36, 0.42]), up: Y },
+	{ t: 184.6, focus: (t) => { const p = outPos(t - T.out); return fl(p[0], p[1] + 2, p[2] - 45); }, d: 230, sx: 0.1, dir: norm([-0.82, 0.36, 0.42]), up: Y },
+	{ t: 187.4, focus: (t) => fl(...outPos(t - T.out)), d: 560, sx: 0.14, dir: norm([-0.84, 0.36, 0.4]), up: Y },
+	{ t: 189.6, focus: at(fl(-20, 40, 430)), d: 980, sx: 0.12, dir: norm([-0.76, 0.42, 0.5]), up: Y },
+	old({ t: 176, focus: at(fl(70, -10, -120)), d: 760, sx: 0.12, dir: norm([-0.62, 0.5, 0.6]), up: Y }),
+	old({ t: 182, focus: at(FOUNDRY), d: 2.9e4, sx: 0.15, dir: norm([-0.25, 0.6, 0.8]), up: Y }),
+	old({ t: 187.8, focus: at([0, 0, 0]), d: 4.6e11, sx: 0.2, dir: norm([0.25, 0.5, 0.84]), up: Y }),
+	old({ t: 203, focus: at([0.3 * AU, 0, 0]), d: 3.9e11, sx: 0.2, dir: norm([0.55, 0.34, 0.74]), up: Y }),
+	old({ t: 208, focus: at(RELAY), d: 15500, sx: 0.12, dir: norm([-0.66, 0.4, 0.64]), up: Y }),
+	old({ t: 213.2, focus: at(RELAY), d: 9000, sx: 0.12, dir: norm([-0.2, 0.36, 0.9]), up: Y }),
+	old({ t: 218.5, focus: at(site(3300, PLAIN + 60, 250)), d: 4300, dir: sd(-0.9, 0.3, 0.42), up: N }),
+	old({ t: 225, focus: people, d: 8.5, shift: 0.55, dir: sd(-1, 0.12, -0.12), up: N }),
+	old({ t: 234, focus: people, d: 5.6, shift: 0.66, dir: sd(-1, 0.03, -0.3), up: N })
 ];
 
 // ── Captions ────────────────────────────────────────────────────────────────
@@ -203,24 +225,26 @@ export const CAPTIONS: Caption[] = [
 	{ a: 71.2, b: 75.4, title: 'Cast', body: ['Ingots cool on the belt and are packed.', 'Full production is an option, decided on the evidence.'] },
 	{ a: 76.6, b: 82.4, title: 'Haul', body: ['A tug takes the metal away on sunlight and a trickle of gas.', 'It pushes gently, for months on end.'] },
 	{ a: 84.8, b: 89.6, title: 'The Moon: dig', body: ['Lunar soil needs no hunting:', 'it lies there, already ground to powder.'] },
-	{ a: 90.4, b: 95.4, title: 'Press and pack', body: ['Pressed, baked and banded', 'into packages of 100 kg.'] },
-	{ a: 96.2, b: 100.6, title: 'Load', body: ['Each package rides in a magnetic carrier.', 'The carriers are built to be used again.'] },
-	{ a: 101.6, b: 108.4, title: 'Launch, without a rocket', body: ['Coils fire one after another: 100 g for two and a half seconds.', 'At the end of the track it is doing 2.4 km per second.'] },
-	{ a: 110, b: 115.6, title: 'Shot after shot', body: ['Bulk material for what comes next.', 'Catching it is a job for Phase 2.'] },
-	{ a: 118.6, b: 127.6, title: 'Build the place that builds', body: ['1.5 million km sunward, robots join a workshop', 'far too large to launch in one piece.'] },
-	{ a: 129, b: 136.6, title: 'From parts to a collector', body: ['Six cassettes of solar film around one hub.', 'The film and electronics still come from Earth.'] },
-	{ a: 138.8, b: 148.6, title: 'Collector number one', body: ['Booms run out, then the film unrolls: 280 m across.', 'It opens once, and faces the Sun for decades.'] },
-	{ a: 150.4, b: 158.4, title: 'One thousand', body: ['Each flies itself to its own place in the formation.', 'Enough to learn what the ground cannot teach.'] },
-	{ a: 160.4, b: 168, title: 'Put every step under one roof', body: ['Ore goes in at one end. Sunlight melts it,', 'rollers thin it, and it leaves as collectors.'] },
-	{ a: 169.4, b: 176.2, title: 'Then let the factory build a factory', body: ['Five alone would need over 500 years.', 'So first, they copy themselves.'] },
-	{ a: 177, b: 183, title: 'Two, four, eight', body: ['Most of each copy is made on the spot.', 'Chips and other fine parts still come from Earth.'] },
-	{ a: 186.5, b: 196.8, title: 'A swarm', body: ['100,000 collectors at 0.7 AU, one orbit after another.', 'Side by side they would cover a square just 71 km wide.'] },
-	{ a: 199.2, b: 207, title: 'Then the power comes home', body: ['Light to relay stations above Earth.', 'Microwaves from there down, through cloud.'] },
-	{ a: 210.5, b: 217.5, title: 'A third of a terawatt', body: ['Delivered around the clock: close to a tenth', 'of all the electricity the world used in 2024.'] },
-	{ a: 220.5, b: 227, title: 'The same hillside, 112 years on', body: ['The swarm keeps the evening star’s company:', 'low in the west, after sunset.'] }
+	{ a: 91, b: 98.4, title: 'Carry and tip', body: ['Carts bring it in, load after load, with nobody on board.', 'A lift takes it up to the press.'] },
+	{ a: L(90.4), b: L(95.4), title: 'Press and pack', body: ['Pressed, baked and banded', 'into packages of 100 kg.'] },
+	{ a: L(96.2), b: L(100.6), title: 'Load', body: ['Each package rides in a magnetic carrier.', 'The carriers are built to be used again.'] },
+	{ a: L(101.6), b: L(108.4), title: 'Launch, without a rocket', body: ['Coils fire one after another: 100 g for two and a half seconds.', 'At the end of the track it is doing 2.4 km per second.'] },
+	{ a: L(110), b: L(115.6), title: 'Shot after shot', body: ['Bulk material for what comes next.', 'Catching it is a job for Phase 2.'] },
+	{ a: L(118.6), b: L(127.6), title: 'Build the place that builds', body: ['1.5 million km sunward, robots join a workshop', 'far too large to launch in one piece.'] },
+	{ a: L(129), b: L(136.6), title: 'From parts to a collector', body: ['Six cassettes of solar film around one hub.', 'The film and electronics still come from Earth.'] },
+	{ a: L(138.8), b: L(148.6), title: 'Collector number one', body: ['Booms run out, then the film unrolls: 280 m across.', 'It opens once, and faces the Sun for decades.'] },
+	{ a: L(150.4), b: L(158.4), title: 'One thousand', body: ['Each flies itself to its own place in the formation.', 'Enough to learn what the ground cannot teach.'] },
+	{ a: L(160.4), b: L(168), title: 'Put every step under one roof', body: ['Ore goes in at one end. Sunlight melts it,', 'rollers thin it, and it leaves as collectors.'] },
+	{ a: 180.4, b: 188.2, title: 'Out comes a collector', body: ['Folded at first. Once clear of the factory, it opens.', 'One factory finishes one every 10 to 25 days.'] },
+	{ a: L(169.4), b: L(176.2), title: 'Then let the factory build a factory', body: ['Five alone would need over 500 years.', 'So first, they copy themselves.'] },
+	{ a: L(177), b: L(183), title: 'Two, four, eight', body: ['Most of each copy is made on the spot.', 'Chips and other fine parts still come from Earth.'] },
+	{ a: L(186.5), b: L(196.8), title: 'A swarm', body: ['100,000 collectors at 0.7 AU, one orbit after another.', 'Side by side they would cover a square just 71 km wide.'] },
+	{ a: L(199.2), b: L(207), title: 'Then the power comes home', body: ['Light to relay stations above Earth.', 'Microwaves from there down, through cloud.'] },
+	{ a: L(210.5), b: L(217.5), title: 'A third of a terawatt', body: ['Delivered around the clock: close to a tenth', 'of all the electricity the world used in 2024.'] },
+	{ a: L(220.5), b: L(227), title: 'The same hillside, 112 years on', body: ['The swarm keeps the evening star’s company:', 'low in the west, after sunset.'] }
 ];
 /** The material's journey, shown as a line of steps */
-export const STEPS: [number, string][] = [[38, 'Dig'], [57, 'Sort'], [64, 'Melt'], [71, 'Cast'], [83.5, 'Launch'], [118, 'Assemble'], [168.5, 'Copy'], [184.5, 'Swarm'], [198.5, 'Power']];
+export const STEPS: [number, string][] = ([[38, 'Dig'], [57, 'Sort'], [64, 'Melt'], [71, 'Cast'], [83.5, 'Launch'], [118, 'Assemble'], [168.5, 'Copy'], [184.5, 'Swarm'], [198.5, 'Power']] as [number, string][]).map(([t, n]) => [L(t), n]);
 
 export interface Label { a: number; b: number; at: (t: number) => V3; text: string; /** ring the spot: the target is still too small to see */ ring?: true }
 export const LABELS: Label[] = [
@@ -233,20 +257,21 @@ export const LABELS: Label[] = [
 	{ a: 58.6, b: 62.8, at: () => rk(PLANT_X - 1, 8.4, 13.1), text: 'Rock' },
 	{ a: 77, b: 82.6, at: (t) => { const p = tugPos(t); return rk(p[0], p[1] + 4, p[2] + 12); }, text: 'Cargo tug, 100 m across' },
 	{ a: 78.6, b: 82.4, at: () => rk(PLANT_X, 13, 22), text: 'Processing plant' },
-	{ a: 85.6, b: 90, at: (t) => ((c) => mn(c[2], 3, c[3]))(cartAt(t, 0)), text: 'Cart, no driver' },
-	{ a: 90.6, b: 94.4, at: () => mn(-47.6, 6.4, 2), text: 'Press' },
-	{ a: 91, b: 94.8, at: () => mn(-41.6, 4.4, 2), text: 'Furnace' },
-	{ a: 97, b: 100.4, at: () => mn(LOAD_X, 3.3, 0.5), text: 'Carrier' },
-	{ a: 109.5, b: 115.5, at: () => EARTH, text: 'Earth' },
-	{ a: 115.6, b: 118.6, at: () => SEL1, text: 'Sun–Earth L1', ring: true },
-	{ a: 151.5, b: 158, at: () => SEL1, text: 'Assembly node · Sun–Earth L1' },
-	{ a: 161.6, b: 166, at: () => fl(42, 38, -54), text: 'Solar furnace' },
-	{ a: 164.5, b: 168.6, at: () => fl(0, 6, -16), text: 'Rolling mill' },
-	{ a: 168, b: 172, at: () => fl(0, 1, 50), text: 'Film line' },
-	{ a: 173, b: 177.4, at: () => fl(COPY[0], COPY[1] + 60, COPY[2]), text: 'The copy' },
-	{ a: 187.5, b: 205, at: () => EARTH, text: 'Earth' },
-	{ a: 187.5, b: 203, at: () => [0, 0, 0], text: 'Sun' },
-	{ a: 207.2, b: 212, at: () => add(RELAY, [0, 2600, 0]), text: 'Laser cells, facing the swarm' },
-	{ a: 209.8, b: 214, at: () => add(RELAY, [1000, 1500, -500]), text: 'Microwave discs, facing Earth' },
-	{ a: 215, b: 221, at: () => RECT, text: 'Receiver field' }
+	{ a: 89.6, b: 94.4, at: (t) => ((c) => mn(c.x, 3, c.z))(cartAt(t, 0)), text: 'Cart, no driver' },
+	{ a: L(90.6), b: L(94.4), at: () => mn(-47.6, 6.4, 2), text: 'Press' },
+	{ a: L(91), b: L(94.8), at: () => mn(-41.6, 4.4, 2), text: 'Furnace' },
+	{ a: L(97), b: L(100.4), at: () => mn(LOAD_X, 3.3, 0.5), text: 'Carrier' },
+	{ a: L(109.5), b: L(115.5), at: () => EARTH, text: 'Earth' },
+	{ a: L(115.6), b: L(118.6), at: () => SEL1, text: 'Sun–Earth L1', ring: true },
+	{ a: L(151.5), b: L(158), at: () => SEL1, text: 'Assembly node · Sun–Earth L1' },
+	{ a: L(161.6), b: L(166), at: () => fl(42, 38, -54), text: 'Solar furnace' },
+	{ a: L(164.5), b: 178, at: () => fl(0, 6, -16), text: 'Rolling mill' },
+	{ a: 178.2, b: 181.4, at: () => fl(0, 1, 44), text: 'Film line' },
+	{ a: 181.6, b: 187.6, at: (t) => { const p = outPos(t - T.out); return fl(p[0], p[1] + 5, p[2]); }, text: 'New collector' },
+	{ a: L(173), b: L(177.4), at: () => fl(COPY[0], COPY[1] + 60, COPY[2]), text: 'The copy' },
+	{ a: L(187.5), b: L(205), at: () => EARTH, text: 'Earth' },
+	{ a: L(187.5), b: L(203), at: () => [0, 0, 0], text: 'Sun' },
+	{ a: L(207.2), b: L(212), at: () => add(RELAY, [0, 2600, 0]), text: 'Laser cells, facing the swarm' },
+	{ a: L(209.8), b: L(214), at: () => add(RELAY, [1000, 1500, -500]), text: 'Microwave discs, facing Earth' },
+	{ a: L(215), b: L(221), at: () => RECT, text: 'Receiver field' }
 ];

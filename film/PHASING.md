@@ -30,6 +30,7 @@ The first cut did not match the specification in three places. Now the plant has
 - Factory growth stops at 320 to keep them countable. The plan gives no number.
 - Collector size is the 50,000 m² reference unit from Phase 1 on. The Phase 1 consensus starts at 100–1,000 m².
 - Points are enlarged, and beams and swarm glow are made visible. A real collector would be around magnitude 20, far too faint to see.
+- Small craters, lunar soil, cloud texture and the grain of city lights are generated; only features of a few km and up come from real maps. The launch site is where the plan puts it, the lunar site is not a chosen place.
 - One hillside, one town and one relay stand for many. The coast is California's at 34.7° N; the town is invented.
 - Machines are cut open to show the work. Their size follows the specs; their layout, colours and mechanisms are mostly my own design.
 - The asteroid tug leaves in seconds. Its real push is far too weak to see, and its plumes would be fainter. The canisters that fly themselves up to it are invented.
@@ -37,6 +38,8 @@ The first cut did not match the specification in three places. Now the plant has
 - The press, furnace and packing line on the Moon are invented. The specs only give a 100 kg payload and reusable carriers.
 - The mass driver fires every 3.2 s. The spec says 10–30 shots an hour. Packages leaving the track are drawn as streaks.
 - A factory copies itself in seconds, module by module, and collectors stand closer together than they would fly.
+- One collector is shown leaving the factory. It opens in seconds and speeds away far harder than sunlight could push it. The 10 to 25 days per collector follow from 2,000–5,000 m² of film a day.
+- The carts on the Moon move and tip faster than they would. The bucket lift that feeds the press is invented.
 - Orbits are slowed, and the swarm is drawn as 44 orbits filled one after another. Counters follow actual departures.
 - The robot arm that moves the ore canister, and the relay's structure, are my own design. The specs name neither.
 

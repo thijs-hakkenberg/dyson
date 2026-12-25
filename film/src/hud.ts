@@ -1,5 +1,5 @@
 /** Overlay drawn on a 2D canvas: scale bar, zoom ladder, year, counters, captions, labels, honesty line. */
-import { CAPTIONS, DURATION, LABELS, LATE, STEPS, T, deliveredW, foundries, phaseAt, units, yearAt } from './story';
+import { CAPTIONS, DURATION, L as at, LABELS, LATE, STEPS, T, deliveredW, foundries, phaseAt, units, yearAt } from './story';
 import { clamp, smooth, type V3 } from './camera';
 
 const AU = 1.495978707e11;
@@ -51,7 +51,7 @@ export function drawHud(g: CanvasRenderingContext2D, W: number, H: number, t: nu
 	}
 
 	// Soft scrims under all text
-	const sa = hud * smooth(37, 38.5, t) * (1 - smooth(207, 209, t));
+	const sa = hud * smooth(37, 38.5, t) * (1 - smooth(at(207), at(209), t));
 	if (sa > 0) {
 		const s = g.createLinearGradient(0, 0, 0, 210); s.addColorStop(0, 'rgba(4,7,14,0.72)'); s.addColorStop(0.6, 'rgba(4,7,14,0.55)'); s.addColorStop(1, 'rgba(4,7,14,0)');
 		g.globalAlpha = sa; g.fillStyle = s; g.fillRect(0, 0, w, 210); g.globalAlpha = 1;
@@ -100,7 +100,7 @@ export function drawHud(g: CanvasRenderingContext2D, W: number, H: number, t: nu
 		const n = units(t);
 		const L8 = t - LATE;
 		if (n > 0 && L8 < 125.5) cells.push([n.toLocaleString('en-US'), n === 1 ? 'collector' : 'collectors', smooth(T.free + 1, T.free + 2.5, t) * (1 - smooth(123.5, 125, L8))]);
-		if (t > 160 && t < 193) cells.push([String(Math.floor(foundries(t))), 'factories', smooth(160.5, 162, t) * (1 - smooth(191, 193, t))]);
+		if (t > at(160) && t < at(193)) cells.push([String(Math.floor(foundries(t))), 'factories', smooth(at(160.5), at(162), t) * (1 - smooth(at(191), at(193), t))]);
 		if (deliveredW(t) > 1e8 && L8 < 125.5) cells.push([watts(deliveredW(t)), 'reaching Earth', smooth(T.beam[0] + 1, T.beam[0] + 2.5, t) * (1 - smooth(123.5, 125, L8))]);
 		cells.forEach(([v, l, a], i) => {
 			const cx = M + 470 + i * 270;
@@ -120,7 +120,7 @@ export function drawHud(g: CanvasRenderingContext2D, W: number, H: number, t: nu
 	if (end > 0) {
 		text('Project Dyson', w / 2, 250, 84, INK, 600, 'center', end);
 		text('An open plan for a swarm around the Sun', w / 2, 310, 34, DIM, 500, 'center', smooth(132.8, 134.8, t - LATE));
-		text('Earth, Moon: Solar System Scope (CC BY 4.0) · Milky Way: ESO/S. Brunier (CC BY 4.0) · Sun: photosphere', w / 2, h - 40, 18, 'rgba(214,224,238,0.7)', 500, 'center', smooth(133, 135, t - LATE));
+		text('Earth: Solar System Scope (CC BY 4.0) · Moon: NASA SVS · Milky Way: ESO/S. Brunier (CC BY 4.0) · Sun: photosphere', w / 2, h - 40, 18, 'rgba(214,224,238,0.7)', 500, 'center', smooth(133, 135, t - LATE));
 	}
 	const black = 1 - smooth(0, 1.4, t) + smooth(DURATION - 1.6, DURATION - 0.1, t);
 	if (black > 0) { g.globalAlpha = clamp(black); g.fillStyle = '#000'; g.fillRect(0, 0, w, h); }
