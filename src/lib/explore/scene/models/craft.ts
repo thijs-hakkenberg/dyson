@@ -145,7 +145,7 @@ const NOISE2 = 'float h31(vec3 p){p=fract(p*.1031);p+=dot(p,p.zyx+31.32);return 
 /** zone grid 14.4 × 11 m with cells inside; bus lines converge on the hub */
 const SHEET_COLOR = `#include <color_fragment>
 vec2 zq=vec2(vO.x/14.4,vO.z/11.);vec2 zi=floor(zq),zf=fract(zq);float zw=max(fwidth(zq.x),fwidth(zq.y)),zh=h31(vec3(zi,2.));vec2 ze=min(zf,1.-zf)*vec2(14.4,11.);
-float bus=1.-smoothstep(.18,.24+zw*13.,min(ze.x,ze.y));float bk=1.-smoothstep(.25,1.,zw);
+float bus=1.-smoothstep(.18,.24+zw*13.,min(ze.x,ze.y));float bk=1.-smoothstep(.05,.4,zw);
 vec2 cq=vO.xz/1.2;float cw=max(fwidth(cq.x),fwidth(cq.y));vec2 cf=fract(cq);float cl=(1.-smoothstep(.02,.05+cw,min(min(cf.x,1.-cf.x),min(cf.y,1.-cf.y))))*(1.-smoothstep(.15,.5,cw));
 diffuseColor.rgb*=.62+.85*zh;diffuseColor.rgb*=1.-.45*cl;diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.8,.6,.3),bus*bk*.75);
 if(!gl_FrontFacing)diffuseColor.rgb=vec3(.62,.6,.55);
@@ -158,10 +158,11 @@ export function collectorLite() {
 	g.add(k.build());
 	const U = { tm: { value: 0 }, live: { value: 0 } };
 	const m = new T.MeshStandardMaterial({ color: '#2546a6', metalness: 0.35, roughness: 0.28, side: T.DoubleSide });
-	m.onBeforeCompile = (s) => { Object.assign(s.uniforms, U); s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vO;').replace('#include <begin_vertex>', '#include <begin_vertex>\nfloat an=atan(position.z,position.x);an=an-floor(an/1.0471976+.5)*1.0471976;float ln=length(position.xz);vO=vec3(ln*cos(an),0.,ln*sin(an));');
+	m.onBeforeCompile = (s) => { Object.assign(s.uniforms, U); s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vO;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvO=vec3(uv.x,0.,uv.y);');
 		s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\nuniform float live,tm;varying vec3 vO;${NOISE2}`).replace('#include <color_fragment>', SHEET_COLOR.replace('LIVE', '0.')).replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor*=.7+.7*zh;'); };
-	const P: number[] = [], pt = (r: number, a: number) => [Math.cos(a) * r, 0, Math.sin(a) * r];
-	for (let i = 0; i < 6; i++) { const a = (i * Math.PI) / 3 - Math.PI / 6, b = a + Math.PI / 3; for (const [r0, r1] of [[0, 0.5], [0.5, 1]]) { const p = [pt(r0 * HEX_R, a), pt(r0 * HEX_R, b), pt(r1 * HEX_R, a), pt(r1 * HEX_R, b)]; P.push(...p[0], ...p[1], ...p[2], ...p[1], ...p[3], ...p[2]); } }
-	const sg = new T.BufferGeometry(); sg.setAttribute('position', new T.Float32BufferAttribute(P, 3)); sg.setAttribute('normal', new T.Float32BufferAttribute(P.map((_, i) => (i % 3 === 1 ? 1 : 0)), 3)); g.add(new T.Mesh(sg, m)); void AP;
+	// uv = place within the sector (outward, sideways); worked out here because a corner lies on the border of two sectors
+	const P: number[] = [], Q: number[] = [], pt = (r: number, a: number) => [Math.cos(a) * r, 0, Math.sin(a) * r];
+	for (let i = 0; i < 6; i++) { const a = (i * Math.PI) / 3 - Math.PI / 6, b = a + Math.PI / 3; for (const [r0, r1] of [[0, 0.5], [0.5, 1]]) { const p = [pt(r0 * HEX_R, a), pt(r0 * HEX_R, b), pt(r1 * HEX_R, a), pt(r1 * HEX_R, b)]; P.push(...p[0], ...p[1], ...p[2], ...p[1], ...p[3], ...p[2]); const q = [[r0, -1], [r0, 1], [r1, -1], [r1, 1]].map(([r, s]) => [r * AP, (s * r * HEX_R) / 2]); Q.push(...q[0], ...q[1], ...q[2], ...q[1], ...q[3], ...q[2]); } }
+	const sg = new T.BufferGeometry(); sg.setAttribute('position', new T.Float32BufferAttribute(P, 3)); sg.setAttribute('normal', new T.Float32BufferAttribute(P.map((_, i) => (i % 3 === 1 ? 1 : 0)), 3)); sg.setAttribute('uv', new T.Float32BufferAttribute(Q, 2)); g.add(new T.Mesh(sg, m));
 	return g;
 }

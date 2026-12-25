@@ -22,11 +22,13 @@ Check the story against the plan: order, dates, sizes, counts, power. Contradict
 - A machine shows how it works: joints, grippers, cables, radiators, sensors. A plain cable or box is a placeholder.
 - Every link in the chain gets a shot long enough to read (about three seconds) and a label. Ask: which machine did
   the viewer not see?
+- Every film ends with the address of the site (`film/src/site.ts`), readable for at least four seconds: films get shared
+  without their page.
 - Captions: a short title and at most two lines. Phase 3 is marked "Concept".
 
 ## Working
 
-1. `film/look.sh sheet.jpg 45 66 98` for stills (`FILM=matrioshka` or `FILM=engine` for the others). **Look at them**:
+1. `film/look.sh sheet.jpg 45 66 98` for stills (`FILM=expansion`, `matrioshka` or `engine` for the others). **Look at them**:
    overlapping text, things that float or pass through each other, empty frames.
 2. Render only what changed: `PARTS="2 3" film/full.sh`; pieces are 26 seconds.
 3. Never more than two browsers at a time, and leave `film/src/` alone during a render: pages reload on every edit.

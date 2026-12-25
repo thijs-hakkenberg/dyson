@@ -10,7 +10,8 @@ import { add, mul, viewAt, type V3 } from './camera';
 const films = {
 	swarm: async () => ({ ...(await import('./story')), ...(await import('./world')), ...(await import('./hud')) }),
 	matrioshka: () => import('./concept/matrioshka'),
-	engine: () => import('./concept/engine')
+	engine: () => import('./concept/engine'),
+	expansion: () => import('./concept/expansion')
 };
 
 const q = new URLSearchParams(location.search);

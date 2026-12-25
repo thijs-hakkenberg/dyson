@@ -1,7 +1,7 @@
 /**
  * Render the film, frame by frame, with the locally installed Chrome (no extra dependencies).
  *   node film/render.mjs --stills=2,14,60           JPEG stills in film/out/stills
- *   --film=swarm|matrioshka|engine                  which film (default swarm)
+ *   --film=swarm|expansion|matrioshka|engine                which film (default swarm)
  *   node film/render.mjs [--from=0 --to=138] [--w=1920] [--audio=film/out/score.wav]
  */
 import { spawn } from 'node:child_process';
