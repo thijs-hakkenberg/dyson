@@ -6,7 +6,7 @@ import { add, cross, clamp, dot, mix, mul, norm, smooth, sub, type Key, type V3 
 export const FPS = 30;
 /** Two scenes were given more time after the first cuts: the carts on the Moon (+9 s) and the first collector out of the factory (+11 s). Times written inside L() are those of the earlier cut. */
 export const L = (t: number) => t + (t >= 90 ? 9 : 0) + (t >= 168.2 ? 11 : 0);
-export const DURATION = L(234);
+export const DURATION = L(238);
 /** The way home (relay to hillside) keeps the timing it had in the first cut, moved by this much. */
 export const LATE = 116;
 /** Scene windows and beats, seconds */

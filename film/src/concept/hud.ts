@@ -1,6 +1,7 @@
 /** Overlay for the concept films: captions, labels, steps, scale bar, ladder, counters and an end card. */
 import { clamp, smooth, type V3 } from '../camera';
 import { metres, niceBar } from '../hud';
+import { SITE } from '../site';
 
 const FONT = '"Avenir Next", "Helvetica Neue", Arial, sans-serif', INK = '#eef2f7', DIM = 'rgba(214,224,238,0.78)', AMBER = '#ffc27a';
 export interface HudSpec {
@@ -52,6 +53,7 @@ export function makeHud(S: HudSpec) {
 		if (e > 0) {
 			g.globalAlpha = e * 0.66; g.fillStyle = '#04070e'; g.fillRect(0, 0, w, h); g.globalAlpha = 1;
 			text(S.end.title, w / 2, 260, 84, INK, 600, 'center', e); text(S.end.sub, w / 2, 322, 34, DIM, 500, 'center', e);
+			text(SITE, w / 2, 420, 46, AMBER, 600, 'center', smooth(E + 0.8, E + 2, t));
 			text('Still open', w / 2, 560, 30, AMBER, 600, 'center', smooth(E + 1.6, E + 2.8, t)); S.end.open.forEach((s, i) => text(s, w / 2, 616 + i * 50, 32, INK, 500, 'center', smooth(E + 2.1 + i * 0.7, E + 3.2 + i * 0.7, t)));
 			text(S.end.credits, w / 2, h - 40, 18, 'rgba(214,224,238,0.7)', 500, 'center', smooth(E + 2, E + 3.5, t));
 		}
