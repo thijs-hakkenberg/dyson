@@ -61,3 +61,24 @@ This question sits at the apex of the system design hierarchy—nearly every dow
 4. **Pointing Budget Analysis**: Derive pointing accuracy requirements for laser beaming at various distances (0.3 AU to Earth, 0.3 AU to Mercury, 1 AU to Earth) and compare against achievable performance with the mass-constrained attitude control systems implied by 35-50 g/m² areal density targets.
 
 5. **Phase 1 Demonstration Scope Definition**: Recommend minimum viable power delivery demonstration for Phase 1 flights—whether symbolic (watts to ground receiver), functional (powering co-orbital systems), or scalable (prototype of full architecture).
+
+## Result: who would use the power (2026-12-25)
+
+**Before Phase 3 we find no user for whom a beam from the swarm is the cheapest source.** Screening model, ranges are P10–P90.
+
+| User | Beam against solar arrays on the spot |
+|---|---|
+| Anything at the Earth's distance | 20 times dearer (12–34) |
+| Mars, in sunlight | 11 times dearer (7–19) |
+| Large users on Mars, day and night | the beam can win |
+| Bulk power beyond about 7–10 AU | the beam can win |
+
+- **The one terawatt candidate is another machine:** arrays with computers on board, near the Earth. They need no beam.
+- 100,000 collectors make 3.1 TW and could deliver about 0.36 TW through a beam in space.
+- The conclusion of our February discussion, Mercury first, does not hold on cost: arrays beside the factory, or a reactor for the night, are cheaper.
+
+**Proposed bet:** sending power away is no longer the goal of Phase 2. The beam stays a research line, the array with its load on board gets a study of its own, and 100,000 units wait for a named user.
+
+**Revisit when** a funded user asks for 10 GW or more on Mars or beyond 7 AU; the laser step reaches 60% with a sheet of 0.3 kg/m² or less; a source 1 km wide in phase is shown in space and a Mars user of 0.3 GW is funded; or computing in orbit passes 10 GW.
+
+*`publications/data/space-power-users/` in the dyson-research repository.*

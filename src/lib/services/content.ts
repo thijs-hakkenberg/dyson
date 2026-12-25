@@ -42,7 +42,7 @@ export const PHASES: Phase[] = [
 			'Manufacture first batch of solar collectors',
 			'Deploy initial swarm constellation (1,000 units)',
 			'Establish swarm control and communication network',
-			'Deploy mass drivers for lunar material transport',
+			'Test a mass driver track on Earth (the plan now proposes to hold the lunar drivers for Phase 2, rq-1-53)',
 			'Begin power transmission tests',
 			'Initiate ground receiver site selection (10-20 stations) for Phase 2 power delivery',
 			'Fly a relay pilot: laser in, microwave down, one pilot receiving station (provisional)'
@@ -157,7 +157,7 @@ export const PHASES: Phase[] = [
 			{
 				id: 'bom-1-5',
 				name: 'Mass Drivers',
-				description: 'Electromagnetic coilgun systems for launching lunar materials to orbit',
+				description: 'Electromagnetic coilgun systems for launching lunar materials to orbit. The plan now proposes to move them to Phase 2, behind a demand trigger: Phase 1 needs no lunar material (rq-1-53)',
 				quantity: 2,
 				unit: 'systems',
 				unitCost: 4000000000,
@@ -229,7 +229,7 @@ export const PHASES: Phase[] = [
 		status: 'planned',
 		objectives: [
 			'Achieve self-sustaining production capacity via self-replicating foundries',
-			'Deploy 100,000+ collector satellites (ISRU-manufactured)',
+			'Deploy 100,000+ collector satellites (ISRU-manufactured), once a user for their power is named (rq-1-11)',
 			'Reach Tier 1 threshold: 100 GW delivered to Earth (political sustainability milestone)',
 			'Reach Tier 2 threshold: 1 TW delivered to Earth (grid significance, irreversibility)',
 			'Deploy ~1,000 ground receiver stations',
@@ -899,7 +899,7 @@ export const PHASE_1_TIMELINE: PhaseDependencyGraph = {
 			type: 'decision',
 			startMonth: 120,
 			endMonth: 132,
-			dependencies: ['assembly-node-deploy', 'mass-driver-deploy'],
+			dependencies: ['assembly-node-deploy'],
 			status: 'pending',
 			criticalPath: true
 		},

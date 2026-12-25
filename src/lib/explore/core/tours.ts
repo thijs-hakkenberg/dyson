@@ -514,7 +514,7 @@ export const TOURS: Tour[] = [
 			},
 			{
 				title: 'Mass drivers on the Moon',
-				body: 'Feedstock leaves the Moon on **mass drivers**: coilguns with 650 m–3.4 km tracks, accelerating cargo at 100–1,000 g. How often they fire is disputed — from 5 launches an hour (Claude) to 6 a minute (Gemini).',
+				body: 'If the swarm grows large enough to need it, feedstock leaves the Moon on **mass drivers**: coilguns with 650 m–3.4 km tracks, accelerating cargo at 100–1,000 g. How often they fire is disputed — from 5 launches an hour (Claude) to 6 a minute (Gemini).',
 				duration: 11,
 				year: { to: at('phase-1', 0.22), over: 3 },
 				focus: 'bom-1-5',

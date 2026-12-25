@@ -24,6 +24,8 @@ relatedPhases:
   - "phase-3a"
 ---
 
+> **Correction, 25 December 2026.** The lunar trade study this post asks for has been done: Phase 1 needs no lunar material, and launching from Earth is cheaper until orders reach about 50,000 tonnes a year at $400 per kg. The $1,136 per kg for asteroid water is one paper's figure. Our own model gives about $23,000 at 20 tonnes a year and $3,100 at 10,000. See [lunar mass drivers](/questions/lunar-driver-purpose) and [feedstock costs](/questions/comparative-feedstock-economics-multi-source).
+
 # Beyond Asteroid ISRU: Alternative Material Sources for the Dyson Swarm
 
 Project Dyson's feedstock strategy has been asteroid-centric since inception. The consensus documents for Phase 1 assume C-type and S-type near-Earth asteroid ISRU as the primary material source, with the Assembly Node Hub designed around processing semi-refined asteroid ore. This made sense as a starting point: asteroids are nearby, their compositions are increasingly well-characterized, and the delta-v requirements for material return are favorable (0.5-4 km/s).

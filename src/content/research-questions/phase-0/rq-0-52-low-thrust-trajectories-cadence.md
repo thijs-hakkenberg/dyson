@@ -474,6 +474,10 @@ What the review changes (proposed positions, not settled):
 
 The paper, if written, would rest on C1, C2, C4, C5 and C7, with C3, C6 and C9 as context. It is provisionally Paper 12 ("NEA tug cycles through a Sun–Earth halo node with lunar swingbys"); number 06 is the cryogenic paper.
 
+## Tugs in regular service (2026-12-25)
+
+Everything above gives the shortest single cycle of a target. A tug that goes back and forth also waits for windows. Scheduled that way, with 225 t of water on board, it delivers every 6.0 years from Bennu and every 6.4–6.6 from Ryugu. For the metal targets, at 5 km/s per leg, it is 6.7 years (5.0–9.0) against 4.3 for the best single cycle. These use the stored legs, a thin sample of windows, and repeat them after 6, 7 or 13 years (assumed); a dense search may shorten the waits. *`publications/data/water-trips/` in the dyson-research repository.*
+
 ## Next steps
 
 1. Before framing a paper: (a) re-optimise five legs from scratch in the full model, to see how much of the 135 m/s is repair rather than the Moon; (b) let the tug wait whole revolutions on the halo before leaving, to test whether several stations are needed (Chen et al. 2016b).

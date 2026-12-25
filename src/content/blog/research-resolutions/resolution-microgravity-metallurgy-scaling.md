@@ -18,6 +18,8 @@ tags:
 
 > **Update, 20 October 2026.** The station this resolution sized was abandoned in the October 2026 re-assessment. Whether gravity is needed at all is now contested: partial-gravity melting (T07) is one route alongside no-melt carbonyl refining (T06) and H₂ reduction (T17), each at TRL 2–3 to 2–4. A 100 g ISS experiment cannot retire the risk. See the [TRL dashboard](/analysis/technology-readiness).
 
+> **Correction, 25 December 2026.** The gravity needed to separate slag depends on the size of the droplets: about 0.002 g for 1 mm and 0.18 g for 0.1 mm. A single threshold does not follow from the equation in our Paper 04. The parts listed in that paper add up to 291–408 tonnes, not 340–430. Four of its sources could not be found. See the note on the [publications page](/publications).
+
 # Resolved: Can We Do Metallurgy in Space at Industrial Scale?
 
 This was the question that kept us up at night. Project Dyson's Material Processing Station needs to process 50,000 tonnes of asteroid material per year. The ISS Electromagnetic Levitator processes 2-gram samples. That's a gap of six to eight orders of magnitude, and the entire project dies if we can't bridge it.
@@ -53,4 +55,4 @@ The critical unknown is the minimum gravity level for each process step. Almost 
 ## Read More
 
 
-- Paper 04 draft: *Microgravity Metallurgy at Industrial Scale* (Version B, under review)
+- Paper 04 draft: *Microgravity Metallurgy at Industrial Scale* (Version B, needs a revision, see the [publications page](/publications))

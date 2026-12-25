@@ -20,7 +20,7 @@ export const PROVISIONAL_BOM: Record<string, (BOMItem & { slug: string })[]> = {
 			name: 'Lunar Feedstock and Packing Plant',
 			slug: 'lunar-feedstock-plant',
 			description:
-				'Digs regolith at the mass driver, presses and sinters it into banded 100 kg packages and loads the carriers. The mass-driver spec starts at the breech and assumes the packages exist. One plant per driver, ~17,500 t/yr at 20 launches an hour.',
+				'Digs regolith at the mass driver, presses and sinters it into banded 100 kg packages and loads the carriers. The mass-driver spec starts at the breech and assumes the packages exist. One plant per driver, ~17,500 t/yr at 20 launches an hour. It only presses soil; refining it into metal, glass or silicon would take about 4,600 t per driver (A-013). Proposed to wait for Phase 2, with the drivers (rq-1-53).',
 			quantity: 2,
 			unit: 'plants',
 			unitCost: 6 * B,

@@ -5,7 +5,7 @@
 	import { renderMarkdown } from '../core/wbstore.svelte';
 	import { VOTE_COLORS, familyOf, roundScores, roundVotes } from '../core/deliberation';
 	import { MODEL_COLORS } from '../core/theme';
-	import { MODEL_DISPLAY_NAMES, type DiscussionModelId } from '$lib/types/discussion';
+	import { MODEL_DISPLAY_NAMES, isTied, type DiscussionModelId } from '$lib/types/discussion';
 
 	const thread = $derived(delib.thread);
 	const pickId = $derived(explorer.delibPick);
@@ -32,7 +32,7 @@
 	<aside class="ci panel" aria-label="Deliberation reader">
 		{#if resp}
 			<header>
-				<div class="eyebrow" style="color:{color(resp.x.modelId)}">Round {resp.r.roundNumber} · response{resp.r.winnerId === resp.x.modelId ? ' · round winner' : ''}</div>
+				<div class="eyebrow" style="color:{color(resp.x.modelId)}">Round {resp.r.roundNumber} · response{resp.r.winnerId === resp.x.modelId ? (isTied(resp.r) ? ' · tied, first listed' : ' · round winner') : ''}</div>
 				<h2>{name(resp.x.modelId)}</h2>
 			</header>
 			<div class="body md">{@html renderMarkdown(resp.x.content)}</div>

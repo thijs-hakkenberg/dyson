@@ -31,6 +31,8 @@ arxivReferences:
 createdDate: "2026-02-13"
 ---
 
+> **Update, 2026-12-25.** Lunar soil lacks the carbon, hydrogen and nitrogen of the film. The Moon could supply 31% of a collector's mass as designed, and 54% after a redesign. For the first 100–1,000 units (direction 4 below) lunar material is about five times dearer than launching from Earth. *Screening model, `publications/data/material-demand/` in the dyson-research repository.*
+
 ## Background
 
 The Moon represents the closest and most accessible extraterrestrial material source, with a well-characterized surface composition, existing infrastructure roadmaps (Artemis, CLPS), and a 2.4 km/s escape velocity that makes material export far cheaper than from Earth (11.2 km/s) or Mars (5.0 km/s). Lunar regolith contains all major elements needed for solar collector manufacturing: silicon (20-21 wt% as SiO₂), aluminum (10-18 wt% as Al₂O₃), iron (5-15 wt% as FeO), titanium (1-8 wt% as TiO₂), and oxygen (43-45 wt%) as the dominant constituent by mass.
