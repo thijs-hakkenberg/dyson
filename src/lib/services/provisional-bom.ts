@@ -5,6 +5,8 @@
  * them yet, so every view marks them "provisional". When the panel has assessed an item, move it into
  * content.ts and bom-data.ts with the panel's numbers and drop the flag. If it is rejected, take it out here.
  *
+ * bom-1-8 and bom-1-9 moved from Phase 1 to Phase 2 on 2026-12-26 (D-10). Their ids stay.
+ *
  * Sizes come from publications/scripts/{power_link,membrane_emitter,swarm_buildup,lunar_catch}_model.py; costs are
  * order-of-magnitude only. Each has a document at static/content/bom-specs/<phase>/<slug>/proposal.md.
  */
@@ -14,13 +16,13 @@ const B = 1e9,
 	T = 1e12;
 
 export const PROVISIONAL_BOM: Record<string, (BOMItem & { slug: string })[]> = {
-	'phase-1': [
+	'phase-2': [
 		{
 			id: 'bom-1-8',
 			name: 'Lunar Feedstock and Packing Plant',
 			slug: 'lunar-feedstock-plant',
 			description:
-				'Digs regolith at the mass driver, presses and sinters it into banded 100 kg packages and loads the carriers. The mass-driver spec starts at the breech and assumes the packages exist. One plant per driver, ~17,500 t/yr at 20 launches an hour. It only presses soil; refining it into metal, glass or silicon would take about 4,600 t per driver (A-013). Proposed to wait for Phase 2, with the drivers (rq-1-53).',
+				'Digs regolith at the mass driver, presses and sinters it into banded 100 kg packages and loads the carriers. The mass-driver spec starts at the breech and assumes the packages exist. One plant per driver, ~17,500 t/yr at 20 launches an hour. It only presses soil; refining it into metal, glass or silicon would take about 4,600 t per driver (A-013). Built only with the drivers, if demand is large enough (rq-1-53).',
 			quantity: 2,
 			unit: 'plants',
 			unitCost: 6 * B,
@@ -37,7 +39,7 @@ export const PROVISIONAL_BOM: Record<string, (BOMItem & { slug: string })[]> = {
 			name: 'Cargo Catcher',
 			slug: 'cargo-catcher',
 			description:
-				'Station near Earth–Moon L2 that collects lunar packages arriving at 150–430 m/s. A launch speed error of 1 cm/s moves the arrival point by about 11 km after two days, so it needs a ±50 km zone, steerable packages and retrieval craft, not one net.',
+				'Station near Earth–Moon L2 that collects lunar packages arriving at 150–430 m/s. A launch speed error of 1 cm/s moves the arrival point by about 11 km after two days, so it needs a ±50 km zone, steerable packages and retrieval craft, not one net. Built only with the drivers, if demand is large enough (rq-1-53).',
 			quantity: 1,
 			unit: 'station',
 			unitCost: 5 * B,
@@ -48,9 +50,7 @@ export const PROVISIONAL_BOM: Record<string, (BOMItem & { slug: string })[]> = {
 			costConfidence: 'low',
 			costBasis: 'Order of magnitude by analogy with bom-1-4 at about a third of its size. Architecture open (rq-1-25).',
 			provisional: true
-		}
-	],
-	'phase-2': [
+		},
 		{
 			id: 'bom-2-4',
 			name: 'Power Relay Stations',
@@ -90,4 +90,4 @@ export const PROVISIONAL_BOM: Record<string, (BOMItem & { slug: string })[]> = {
 
 export const PROVISIONAL_ITEMS = Object.values(PROVISIONAL_BOM).flat();
 export const isProvisional = (bomId: string) => PROVISIONAL_ITEMS.some((b) => b.id === bomId);
-export const provisionalCost = (phaseId: string) => PROVISIONAL_BOM[phaseId].reduce((s, b) => s + b.totalCost, 0);
+export const provisionalCost = (phaseId: string) => (PROVISIONAL_BOM[phaseId] ?? []).reduce((s, b) => s + b.totalCost, 0);

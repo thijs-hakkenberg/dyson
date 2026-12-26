@@ -46,9 +46,11 @@ Early spending, learning time before Phase 2, dependence on one material source,
 
 ## Proposed bet
 
+**Adopted by the owner on 26 December 2026.** The parts lists, the timelines and the explorer now show the three items in Phase 2. The question stays open: the trigger below can bring them forward or take them out.
+
 **Since 25 December 2026: no lunar track in Phase 1 at all.** Both drivers, the feedstock plant and the catcher move to Phase 2 and wait for a trigger. In Phase 1 a test track on Earth and a sample test of glass and silicon from lunar soil answer the open points.
 
-The trigger has two parts, and both must hold: firm orders for at least 50 kilotonnes of stock a year for 15 years at a launch price of $400 per kg (350,000 t at $200, 7,000 t at $1,000), and a factory in space shown to make parts for less than they cost from Earth. That is about 42,000 collectors over 35 years. A first review makes sense around year 22.
+The trigger to build has two parts, and both must hold: firm orders for at least 50 kilotonnes of stock a year for 15 years at a launch price of $400 per kg (350,000 t at $200, 7,000 t at $1,000), and a factory in space shown to make parts for less than they cost from Earth. That is about 42,000 collectors over 35 years. A first review makes sense around year 22.
 
 **The bet before that:** option 2. Move the full-size tracks to the start of Phase 2, sized by the relay demand.
 

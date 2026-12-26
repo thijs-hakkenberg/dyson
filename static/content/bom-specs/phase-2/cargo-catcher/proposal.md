@@ -7,8 +7,10 @@ status: "provisional"
 accepted: "2026-12-23"
 generatedBy: "claude-opus-5-6"
 generated: "2026-12-23"
-phase: "phase-1"
+phase: "phase-2"
 ---
+
+> **Moved from Phase 1 to Phase 2 on 26 December 2026**, with the mass drivers. Built only if demand is large enough (rq-1-53). The item number stays.
 
 ## What it does
 

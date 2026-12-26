@@ -239,7 +239,7 @@ export const ELEMENT_MODELS: ElementModel[] = [
 			{ label: 'Short track · 1,000 g', size: 650, note: 'Range low' },
 			{ label: 'Long track · 100 g', size: 3400, note: 'Range high' }
 		],
-		source: SRC('phase-1/mass-drivers')
+		source: SRC('phase-2/mass-drivers')
 	},
 	{
 		bomId: 'bom-1-6',
@@ -272,7 +272,7 @@ export const ELEMENT_MODELS: ElementModel[] = [
 		mass: '80–250 t landed (estimate)',
 		dims: 'Hall 42 × 13 × 9 m plus digger, haulers and solar masts',
 		variants: [],
-		source: 'bom-specs/phase-1/lunar-feedstock-plant/proposal.md'
+		source: 'bom-specs/phase-2/lunar-feedstock-plant/proposal.md'
 	},
 	{
 		bomId: 'bom-1-9',
@@ -281,7 +281,7 @@ export const ELEMENT_MODELS: ElementModel[] = [
 		mass: 'Not estimated',
 		dims: 'Net ring 100 m across, six retrieval craft, one week of cargo on board',
 		variants: [],
-		source: 'bom-specs/phase-1/cargo-catcher/proposal.md'
+		source: 'bom-specs/phase-2/cargo-catcher/proposal.md'
 	},
 	{
 		bomId: 'bom-2-1',

@@ -1,6 +1,7 @@
 <script lang="ts">
 	import type { ResearchQuestion } from '$lib/types/entities';
 	import type { DiscussionThread } from '$lib/types/discussion';
+	import { phaseOfItem } from '$lib/services/bom/bom-data';
 	import { renderMarkdown } from '$lib/utils/markdown';
 	import QuestionTypeBadge from './QuestionTypeBadge.svelte';
 	import PriorityIndicator from './PriorityIndicator.svelte';
@@ -270,7 +271,7 @@
 				<dt class="text-xs text-star-faint uppercase tracking-wider mb-1">Source BOM Item</dt>
 				<dd>
 					<a
-						href="/plan/{question.sourcePhaseId}/bom/{question.sourceBOMItemSlug}"
+						href="/plan/{phaseOfItem(question.sourceBOMItemSlug) ?? question.sourcePhaseId}/bom/{question.sourceBOMItemSlug}"
 						class="text-cosmic-cyan hover:underline"
 					>
 						{question.sourceBOMItemName || question.sourceBOMItemSlug}

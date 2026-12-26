@@ -494,7 +494,7 @@ export const TOURS: Tour[] = [
 		steps: [
 			{
 				title: 'Phase 1 · Initial swarm deployment',
-				body: `Seven bill-of-materials items, about **${F1.cost}** and **~${F1.years} years** (nominal) to put the first collectors in orbit. Here is how they fit together.`,
+				body: `${F1.items} bill-of-materials items, about **${F1.cost}** and **~${F1.years} years** (nominal) to put the first collectors in orbit. Here is how they fit together.`,
 				duration: 9,
 				lens: 'physical',
 				workbench: null,
@@ -513,17 +513,8 @@ export const TOURS: Tour[] = [
 				select: 'bom-1-4'
 			},
 			{
-				title: 'Mass drivers on the Moon',
-				body: 'If the swarm grows large enough to need it, feedstock leaves the Moon on **mass drivers**: coilguns with 650 m–3.4 km tracks, accelerating cargo at 100–1,000 g. How often they fire is disputed — from 5 launches an hour (Claude) to 6 a minute (Gemini).',
-				duration: 11,
-				year: { to: at('phase-1', 0.22), over: 3 },
-				focus: 'bom-1-5',
-				select: 'bom-1-5',
-				camera: { distance: 0.004, polar: 65 }
-			},
-			{
 				title: 'Orbital tugs',
-				body: '**20 orbital tugs** — 50 kW solar-electric craft with Hall thrusters — haul 2–8 t payloads from the catch points to the node.',
+				body: '**20 orbital tugs** — 50 kW solar-electric craft with Hall thrusters — haul 2–8 t payloads to the node. In this phase the cargo comes from Earth.',
 				duration: 9,
 				year: { to: at('phase-1', 0.3), over: 3 },
 				focus: 'earth',
@@ -560,7 +551,7 @@ export const TOURS: Tour[] = [
 			},
 			{
 				title: 'End of Phase 1',
-				body: 'By the end of the phase the telemetry panel shows the result: spend, power, production and fleet counts, all derived from these seven items.',
+				body: 'By the end of the phase the telemetry panel shows the result: spend, power, production and fleet counts, all derived from these items.',
 				duration: 9,
 				year: { to: at('phase-1', 0.99), over: 4 },
 				select: null,
@@ -573,14 +564,6 @@ export const TOURS: Tour[] = [
 				workbench: 'bom-1-4',
 				wbView: 'model',
 				camera: { azimuth: 40, polar: 64 }
-			},
-			{
-				title: 'Mass driver, at scale',
-				body: 'A lunar **mass driver**: coil segments on a track **650 m–3.4 km** long, capacitor banks and a solar field alongside. Short track at 1,000 g, long track at 100 g.',
-				duration: 11,
-				workbench: 'bom-1-5',
-				wbView: 'model',
-				camera: { azimuth: 25, polar: 70 }
 			},
 			{
 				title: 'Inside the node',
@@ -712,10 +695,29 @@ export const TOURS: Tour[] = [
 				select: 'bom-2-3'
 			},
 			{
+				title: 'Mass drivers on the Moon',
+				body: 'The plan builds these **only if demand is large enough**: about 50 kilotonnes a year for 15 years. Then feedstock leaves the Moon on **mass drivers**: coilguns with 650 m–3.4 km tracks, accelerating cargo at 100–1,000 g. How often they fire is disputed — from 5 launches an hour (Claude) to 6 a minute (Gemini).',
+				duration: 13,
+				year: { to: at('phase-2', 0.35), over: 3 },
+				focus: 'bom-1-5',
+				select: 'bom-1-5',
+				camera: { distance: 0.004, polar: 65 }
+			},
+			{
+				title: 'Mass driver, at scale',
+				body: 'A lunar **mass driver**: coil segments on a track **650 m–3.4 km** long, capacitor banks and a solar field alongside. Short track at 1,000 g, long track at 100 g.',
+				duration: 11,
+				workbench: 'bom-1-5',
+				wbView: 'model',
+				camera: { azimuth: 25, polar: 70 }
+			},
+			{
 				title: 'Collector satellites',
 				body: '**100,000 satellites** of 1,000–5,000 m² thin film, 25–42% efficient, at 0.5–0.8 AU. The recommended start is GPT’s 5,000 m² class at ~1.3 MW each.',
 				duration: 11,
 				year: { to: at('phase-2', 0.75), over: 5 },
+				workbench: null,
+				focus: 'sun',
 				select: 'bom-2-1',
 				camera: { distance: 1.8, polar: 55 }
 			},

@@ -7,8 +7,10 @@ status: "provisional"
 accepted: "2026-12-23"
 generatedBy: "claude-opus-5-6"
 generated: "2026-12-23"
-phase: "phase-1"
+phase: "phase-2"
 ---
+
+> **Moved from Phase 1 to Phase 2 on 26 December 2026**, with the mass drivers. Built only if demand is large enough (rq-1-53). The item number stays.
 
 ## What it does
 
@@ -32,5 +34,5 @@ The mass-driver spec (bom-1-5) begins at the breech. It sets a 100 kg payload an
 ## Open questions
 
 - Will the package survive launch and capture? (rq-1-54)
-- Are the drivers needed in Phase 1 at all? They have almost nothing to carry until the relay stations are built. (rq-1-53)
+- Will demand ever be large enough to build the drivers? Phase 1 needs nothing from the Moon. (rq-1-53)
 - Energy per tonne: heating soil to about 1,100 °C takes roughly 0.3 MWh/t before losses, so 2 t/h needs around 1 MW. To be checked in rq-1-54.

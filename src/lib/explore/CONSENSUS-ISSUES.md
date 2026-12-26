@@ -427,6 +427,8 @@ other two). They are cargo only if made in space from lunar material. In Phase 2
 
 **Update 2026-12-25.** With the counted collector of about 31 t, 1,000 units weigh 31 kt and all of Phase 1 33 kt (25–46). Lunar supply is still not worth it at that size (A-013). Relays: about 12 Mt per TW, no longer planned for Earth.
 
+**Update 2026-12-26.** The owner moved drivers, plant and catcher to Phase 2, behind the trigger of rq-1-53 (D-10). The specification still describes them as Phase 1 hardware, so this stays open for the panel. *Explorer:* shown in Phase 2 as if the trigger is met.
+
 ### CI-39 · Factory count is not stated, and wear sets a floor — `bom-2-3` · open
 Five factories copy themselves; no spec says how many there should be in the end. With collectors
 lasting 10–25 years, about 530 factories are needed just to keep 1 TW running. `film/PHASING.md`
@@ -605,7 +607,7 @@ It is a polymer, and lunar soil lacks carbon, hydrogen and nitrogen. No specific
 About 5 t per yearly tonne of film; a 1979 study assumed 0.45. This decides whether making collectors in space ever pays (A-013).
 
 ### CI-82 · The decision on parts made in space waited for the lunar drivers — `bom-1-5`, `bom-1-4` · open
-The first 1,000 collectors come from Earth, so it need not (A-013). *Site:* dependency removed from the timeline 2026-12-25. The drivers themselves are still in Phase 1 there.
+The first 1,000 collectors come from Earth, so it need not (A-013). *Site:* dependency removed from the timeline 2026-12-25. The drivers followed on 2026-12-26 (D-10).
 
 ### CI-83 · Phase 2 has a number of collectors but no user — `bom-2-1` · open
 rq-2-37 said the swarm serves power used in space and named nobody. None was found before Phase 3 (A-040).

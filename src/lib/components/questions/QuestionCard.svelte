@@ -2,6 +2,7 @@
 	import type { ResearchQuestion } from '$lib/types/entities';
 	import QuestionTypeBadge from './QuestionTypeBadge.svelte';
 	import PriorityIndicator from './PriorityIndicator.svelte';
+	import { phaseOfItem } from '$lib/services/bom/bom-data';
 	import { TopicPill } from '$lib/components/ontology';
 
 	interface Props {
@@ -74,7 +75,7 @@
 				{phaseLabels[question.sourcePhaseId]}
 			</span>
 			<a
-				href="/plan/{question.sourcePhaseId}/bom/{question.sourceBOMItemSlug}"
+				href="/plan/{phaseOfItem(question.sourceBOMItemSlug) ?? question.sourcePhaseId}/bom/{question.sourceBOMItemSlug}"
 				class="text-cosmic-cyan hover:underline truncate max-w-[120px]"
 			>
 				{question.sourceBOMItemSlug}

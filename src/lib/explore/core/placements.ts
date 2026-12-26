@@ -303,27 +303,11 @@ export const PLACEMENTS: Placement[] = [
 		visual: 'marker'
 	},
 	{
-		bomId: 'bom-1-5',
-		slug: 'mass-drivers',
-		phaseId: 'phase-1',
-		anchor: { kind: 'body', body: 'moon' },
-		baselineModels: [],
-		note: 'Consensus: pilot coilgun on the lunar polar surface (300–500 m subscale), then 1.8–3.4 km full-scale track.',
-		alternatives: [
-			{
-				anchor: { kind: 'body', body: 'mercury' },
-				models: ['Gemini'],
-				note: 'Mercury surface mass driver feeding an inner-system node'
-			}
-		],
-		visual: 'marker'
-	},
-	{
 		bomId: 'bom-1-6',
 		slug: 'orbital-tugs',
 		phaseId: 'phase-1',
 		baselineModels: [],
-		note: 'Cargo transfer between mass-driver catch points and the assembly node.',
+		note: 'Cargo transfer to the assembly node. In Phase 1 the cargo comes from Earth; the specifications assumed lunar catch points.',
 		alternatives: [],
 		visual: 'none'
 	},
@@ -336,27 +320,43 @@ export const PLACEMENTS: Placement[] = [
 		alternatives: [],
 		visual: 'none'
 	},
+	// ── Phase 2 ────────────────────────────────────────────────────────────
+	{
+		bomId: 'bom-1-5',
+		slug: 'mass-drivers',
+		phaseId: 'phase-2',
+		anchor: { kind: 'body', body: 'moon' },
+		baselineModels: [],
+		note: 'Built only if demand is large enough (rq-1-53). Consensus: pilot coilgun on the lunar polar surface (300–500 m subscale), then 1.8–3.4 km full-scale track.',
+		alternatives: [
+			{
+				anchor: { kind: 'body', body: 'mercury' },
+				models: ['Gemini'],
+				note: 'Mercury surface mass driver feeding an inner-system node'
+			}
+		],
+		visual: 'marker'
+	},
 	{
 		bomId: 'bom-1-8',
 		slug: 'lunar-feedstock-plant',
-		phaseId: 'phase-1',
+		phaseId: 'phase-2',
 		anchor: { kind: 'body', body: 'moon' },
 		baselineModels: [],
-		note: 'Provisional, no model consensus. At the breech of each lunar mass driver.',
+		note: 'Built only if demand is large enough (rq-1-53). Provisional, no model consensus. At the breech of each lunar mass driver.',
 		alternatives: [],
 		visual: 'marker'
 	},
 	{
 		bomId: 'bom-1-9',
 		slug: 'cargo-catcher',
-		phaseId: 'phase-1',
+		phaseId: 'phase-2',
 		anchor: { kind: 'body', body: 'moon', altKm: 64_500 },
 		baselineModels: [],
-		note: 'Provisional, no model consensus. Shown at the distance of Earth–Moon L2, ~64,500 km from the Moon (direction not to scale). A catch straight at Sun–Earth L1 needs roughly ten times better launch accuracy.',
+		note: 'Built only if demand is large enough (rq-1-53). Provisional, no model consensus. Shown at the distance of Earth–Moon L2, ~64,500 km from the Moon (direction not to scale). A catch straight at Sun–Earth L1 needs roughly ten times better launch accuracy.',
 		alternatives: [],
 		visual: 'marker'
 	},
-	// ── Phase 2 ────────────────────────────────────────────────────────────
 	{
 		bomId: 'bom-2-1',
 		slug: 'collector-satellites',

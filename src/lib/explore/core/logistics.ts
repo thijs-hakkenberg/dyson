@@ -13,7 +13,7 @@
  *    receiving node at Sun–Earth L1 (D-04 interim) for the Phase 1 assembly
  *    node (regenerated consensus, 2026-10-20). The mining stage is ore, the
  *    others product; the gap between the two is the beneficiation ratio (CI-20).
- *  - Lunar launch (P1): mass drivers ~21,900 t/yr each (Claude; GPT
+ *  - Lunar launch (P2, only if demand is met, rq-1-53): mass drivers ~21,900 t/yr each (Claude; GPT
  *    8,760–26,280; Gemini 31,536) → assembly node.
  *  - Swarm manufacturing (P2): nodes refine 10–25 t/day → collector band.
  *  - Shell feedstock (P3a): pipeline ships 50–500 t/day each → foundries.
@@ -124,10 +124,10 @@ export function buildChains(): Chain[] {
 		},
 		{
 			id: 'lunar',
-			label: 'Lunar launch',
-			phaseId: 'phase-1',
+			label: 'Lunar launch (if triggered)',
+			phaseId: 'phase-2',
 			color: '#22d3ee',
-			note: 'Per driver: Claude 21,900 t/yr, GPT 8,760–26,280, Gemini 31,536.',
+			note: 'Built only if demand is large enough (rq-1-53). Per driver: Claude 21,900 t/yr, GPT 8,760–26,280, Gemini 31,536.',
 			stages: [
 				{ id: 'drivers', label: 'Mass drivers (Moon)', bomId: 'bom-1-5', capacity: 0, pos: (y) => [moonPosition(y)] },
 				{

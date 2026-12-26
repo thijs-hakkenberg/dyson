@@ -36,6 +36,8 @@ export interface BOMItemMeta {
 	materialAlternatives?: MaterialAlternativeMeta[];
 	/** Accepted by the owner for now; no consensus spec yet */
 	provisional?: boolean;
+	/** What has to happen before the item is built at all */
+	condition?: string;
 }
 
 /**
@@ -65,7 +67,6 @@ export const BOM_ITEM_SLUGS: Record<string, string> = {
 	'bom-1-2': 'pv-blanket-arrays',
 	'bom-1-3': 'assembly-robots',
 	'bom-1-4': 'assembly-node',
-	'bom-1-5': 'mass-drivers',
 	'bom-1-6': 'orbital-tugs',
 	'bom-1-7': 'swarm-control-system',
 	...Object.fromEntries(PROVISIONAL_ITEMS.map((i) => [i.id, i.slug])),
@@ -73,6 +74,7 @@ export const BOM_ITEM_SLUGS: Record<string, string> = {
 	'bom-2-1': 'collector-satellites',
 	'bom-2-2': 'maintenance-drones',
 	'bom-2-3': 'manufacturing-expansion',
+	'bom-1-5': 'mass-drivers', // moved from Phase 1 on 2026-12-26 (D-10); the id stays
 	// Phase 3a - Matrioshka Brain
 	'bom-3a-1': 'computational-substrate-tiles',
 	'bom-3a-2': 'inter-layer-optical-backbone',
@@ -211,18 +213,6 @@ export const PHASE_1_BOM_ITEMS: BOMItemMeta[] = [
 		costBasis: 'Novel orbital manufacturing facility; no direct heritage systems for comparison'
 	},
 	{
-		bomId: 'bom-1-5',
-		slug: 'mass-drivers',
-		name: 'Mass Drivers',
-		quantity: '2 systems',
-		cost: '$8B',
-		category: 'Infrastructure',
-		costMin: '$4.8B',
-		costMax: '$12.8B',
-		costConfidence: 'low',
-		costBasis: 'Electromagnetic launch technology TRL 4-5; significant development costs expected'
-	},
-	{
 		bomId: 'bom-1-6',
 		slug: 'orbital-tugs',
 		name: 'Orbital Tugs',
@@ -330,6 +320,19 @@ export const PHASE_2_BOM_ITEMS: BOMItemMeta[] = [
 		costMax: '$250B',
 		costConfidence: 'medium',
 		costBasis: 'CAPACITY MODEL: This is the PRIMARY cost driver for Phase 2. Seed foundry development ($80B) + first-generation replication validation ($40B) + quality assurance systems ($30B). Self-replicating foundries with 12-month cycle produce all subsequent capacity.'
+	},
+	{
+		bomId: 'bom-1-5',
+		slug: 'mass-drivers',
+		name: 'Mass Drivers',
+		quantity: '2 systems',
+		cost: '$8B',
+		category: 'Infrastructure',
+		costMin: '$4.8B',
+		costMax: '$12.8B',
+		costConfidence: 'low',
+		costBasis: 'Electromagnetic launch technology TRL 4-5; significant development costs expected',
+		condition: 'Moved from Phase 1 in December 2026. Built only if demand is large enough. The specifications below were written for Phase 1.'
 	}
 ];
 
@@ -590,7 +593,7 @@ export type LLMModelId = keyof typeof LLM_MODELS;
  */
 const usd = (v: number) => (v >= 1e12 ? `$${+(v / 1e12).toPrecision(2)}T` : `$${+(v / 1e9).toPrecision(3)}B`);
 /** Provisional items of one phase in display form */
-const provisional = (phaseId: string): BOMItemMeta[] => PROVISIONAL_BOM[phaseId].map((i) => ({
+const provisional = (phaseId: string): BOMItemMeta[] => (PROVISIONAL_BOM[phaseId] ?? []).map((i) => ({
 	bomId: i.id,
 	slug: i.slug,
 	name: i.name,
@@ -618,6 +621,10 @@ export function getBOMItemBySlug(slug: string, phaseId?: string): BOMItemMeta | 
 		PHASE_3B_BOM_ITEMS.find((item) => item.slug === slug)
 	);
 }
+
+/** Phase whose parts list holds an item now. The number in a bomId is where it started: bom-1-5, 1-8 and 1-9 are in Phase 2. */
+export const phaseOfItem = (slug: string): string | undefined =>
+	['phase-0', 'phase-1', 'phase-2', 'phase-3a', 'phase-3b'].find((p) => getAllBOMItemsForPhase(p).some((i) => i.slug === slug));
 
 /**
  * Get all BOM items for a phase
