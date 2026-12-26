@@ -102,9 +102,10 @@ How fast could industry grow if it made nothing but its own machines? A growth r
 - **Real robot systems** cost about 0.85 dollars per dollar of yearly pay they replace (0.57–1.28), for the jobs robots do now. That makes the yardstick **1.8 years (1.6–2.2)**.
 - **History shows the tables are no hard limit.** From 1973 to 2023 fast-growing US industries needed about half as many extra machines as the tables say, partly because idle machines went back to work. In the war, once machines were busy, the two grew nearly in step.
 - **But nobody has grown at this speed.** With the state paying, US industry took five to six years to double its machines from 1939 to 1944.
+- **One steel mill has been weighed.** The caster and rolling mill of Geneva Steel in Utah, 36,000 tons for about 2.2 million tons of steel a year, were sold to China in 2005. Brought to the size of our factory that fits what our list assumes.
 - **One real plant has been counted.** At a Mazak plant in Japan in 1986, 60 machine tools and 30 robots made 250 machine tools a month: about 50 a year from each. Castings and electronics came from outside.
 
-*`publications/data/own-growth/`, `growth-history/`, `robots-per-job/` and `factory-machine-list/` in the dyson-research repository. One author, no outside reader.*
+*`publications/data/own-growth/`, `growth-history/`, `robots-per-job/`, `factory-machine-list/`, `refinery-weight/` and `plant-counts/` in the dyson-research repository. One author, no outside reader.*
 
 
 ## Proposed bet
@@ -119,6 +120,6 @@ If the swarm grows beyond Phase 2, its next goal is **0.01% of the Sun**: about 
 
 ## Next
 
-Weigh a refinery on paper: tonnes of plant per tonne of metal a year, from lunar rock and from a metal asteroid. That number now decides the pace. Then count more real plants like the one above. A small workshop that copies its own parts for a year would still measure it directly, for one place.
+A refinery weighed on paper gave about 0.5 tonnes of plant per tonne of metal a year on lunar highland rock, 0.2 on mare rock and 0.1 with a metal asteroid. So the ore decides the pace, and the site of the first factory comes next. We also still need more real plants like the ones above; a second machine tool plant was not found. A small workshop that copies its own parts for a year would still measure it directly, for one place.
 
 We plan a paper on what history, real plants and a list of machines say about this. The calculation from national tables is not ours to claim: it was published in May 2026.
