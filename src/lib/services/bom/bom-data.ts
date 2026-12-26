@@ -319,7 +319,7 @@ export const PHASE_2_BOM_ITEMS: BOMItemMeta[] = [
 		costMin: '$100B',
 		costMax: '$250B',
 		costConfidence: 'medium',
-		costBasis: 'CAPACITY MODEL: This is the PRIMARY cost driver for Phase 2. Seed foundry development ($80B) + first-generation replication validation ($40B) + quality assurance systems ($30B). Self-replicating foundries with 12-month cycle produce all subsequent capacity.'
+		costBasis: 'CAPACITY MODEL: This is the PRIMARY cost driver for Phase 2. Seed foundry development ($80B) + first-generation replication validation ($40B) + quality assurance systems ($30B). Self-replicating foundries produce all subsequent capacity; imported parts for later copies are not included (rq-2-34).'
 	},
 	{
 		bomId: 'bom-1-5',

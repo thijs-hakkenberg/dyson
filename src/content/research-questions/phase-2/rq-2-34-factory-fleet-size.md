@@ -16,6 +16,7 @@ relatedResearchQuestions:
   - "rq-0-45"
   - "rq-2-17"
   - "rq-2-20"
+  - "rq-2-38"
 tags:
   - "self-replication"
   - "growth"
@@ -23,17 +24,44 @@ tags:
 createdDate: "2026-12-23"
 ---
 
-> **Update, 2026-12-23.** The collector numbers here use the 8–13% link. With heat and two missing stages 1 TW needs about 245,000–410,000 collectors, not 160,000–250,000, so the factory number rises by about 1.6 times (rq-2-37, A-015).
-
-> **Update, 2026-12-24.** With the link at 3.2% after film heat, 1,280 factories miss 1 TW in 96% of draws, 2,560 in 45% and 5,120 in 2%. 100 GW comes in year 16.5 of Phase 2 with 1,280. The table below uses the older link.
-
-> **Update, 2026-12-25. The bet of 2,600 needs a new look.** With the link at about 3%, replacing worn collectors alone takes about 2,200 factories (1,300–3,600) at 0.70 AU and 1,700 (950–2,900) at 0.81. The 700 below used the older link. *Screening model, `publications/data/film-ageing/` in the dyson-research repository.*
-
 ## Background
 
 The BOM lists five self-copying factories and gives no final number. The film shows 320, a number chosen to keep them countable.
 
-## First results (2026-12-23)
+## Result (2026-12-26)
+
+**The answer depends on where the power is used.** Screening model, ranges are P10–P90. No machine has shown the number that decides the copy time, so read the years as a test of the plan, not as a forecast.
+
+| Holding 1 TW | Power sent to Earth | Power used on the collector |
+|---|---|---|
+| Collectors in place | 744,000 (534,000–1,040,000) | 26,700 |
+| Factories needed to replace what wears out | 3,800 (1,900–8,700) | 92 (50–190) |
+| Parts from Earth, tonnes a year | 510,000 (280,000–970,000) | 5,900 (3,400–10,600) |
+| Launches of 100 t a year | 7,400 (4,100–13,900) | 84 (48–153) |
+
+- **Sending 1 TW to Earth is not something the factories can carry.** The parts from Earth alone cost about $130 per MWh. The earlier bet of 2,600 factories misses 1 TW in 78% of draws.
+- **For power used on board, 320 factories reach 1 TW in year 25 of Phase 2** (13–86) and miss it in 6% of draws. This leaves out the load itself, which could weigh far more than the collectors.
+- **A copy takes 19 months (10–37)** if the factory spends 90% of its time on it, and 57 months (30–111) at the 30% the consensus recommends. With failures, wear and spares the fleet doubles in 30 months (13–134).
+- **What decides it:** how much machinery a factory makes per kilogram of itself. We use 0.66 kg a year (0.34–1.25), which is assumed.
+- **Copying errors** hardly matter for 320 factories. They do after 25 copies or more (rq-0-45).
+
+*`publications/data/factory-fleet/` in the dyson-research repository.*
+
+## Proposed bet
+
+**At most 320 factories, with a stop at 40.** No fleet sized for sending power to Earth. While copying, a factory puts about 90% of its time into it. This replaces the bet of 2,600 of 23 December, and the 1,300 before it.
+
+## Revisit when
+
+- **Go beyond 40 only if** a user for the power has signed, and the first two copies show at least 0.75 kg of machinery per kg of factory a year.
+- **Stop copying if** the first copy shows less than 0.5, or more than about 10% of the factories are lost each year.
+- **Go beyond 320 only if** the link to Earth passes about 20%, or at least 90% of a collector including its lasers is made in space, or the swarm itself is to grow toward a real share of the Sun (rq-2-38).
+
+## Next
+
+Weigh a small machine shop on Earth that runs without people for a year and makes its own parts. That measures the number that decides the copy time.
+
+## Earlier results, replaced (2026-12-23)
 
 `publications/scripts/swarm_buildup_model.py`, 1,500 draws, link of 8–12% (P10–P90, median 10%, rq-2-23), stations started 20 years early. Rerun the same day after rq-2-36 lowered the link from 13%.
 
@@ -51,20 +79,3 @@ The BOM lists five self-copying factories and gives no final number. The film sh
 **The emitter sheet is not counted above.** Each collector needs a second sheet of about 11,000 m² (rq-2-36). If factories made it as fast as film, 1,280 factories would reach 1 TW in year 40 (median) and fail in 19% of draws; 2,560 still take 29 years. Laser tiles are probably slower to make than film, so this is the hopeful case.
 
 A larger fleet delays the first 100 GW a little, because factories spend their first years on copies.
-
-## Proposed bet
-
-Plan for about 2,600 factories (nine doublings from five), and decide at the 100 GW milestone whether to stop at 1,300. The ninth doubling delays the first 100 GW by about a year and takes away most of the risk of never reaching 1 TW.
-
-This replaces the first bet of 1,300, made when the link was put at 13%.
-
-## Revisit when
-
-Collector life is measured (rq-2-2), film output per factory is demonstrated, or the link efficiency changes.
-
-## Next
-
-1. Production rate of the emitter sheet: about 4 million laser tiles per collector (rq-2-36).
-2. Add imported parts (6–10% of factory mass) and their launch traffic.
-3. Copying errors across generations (rq-0-45).
-4. Factory life and repair.

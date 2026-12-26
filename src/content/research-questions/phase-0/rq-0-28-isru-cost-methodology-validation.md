@@ -90,7 +90,7 @@ These costs include:
 
 Phase 3a explicitly specifies self-replicating manufacturing foundries with "96% mass closure from in-situ resources." At this closure rate:
 
-- Each foundry produces ~25 copies of itself per replication cycle (12 months)
+- Each foundry produces ~25 copies of itself per replication cycle (12 months). *Update, 2026-12-26: 4% imports allows 25 copies per foundry mass sent from Earth, not per year. A copy takes about 19 months (10–37) at best effort (rq-2-34).*
 - Exponential growth means 1,000 seed foundries become 10^6 in ~10 cycles
 - Marginal cost per foundry approaches the 4% imported component cost
 - Total system cost becomes dominated by seed investment, not unit count

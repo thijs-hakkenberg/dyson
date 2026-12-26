@@ -26,7 +26,7 @@ All three models converge on the following core specifications:
 
 - **Autonomy Level**: Full autonomous operation required (Level 4+) including deployment sequencing, station-keeping, fault isolation, and swarm coordination—human-in-the-loop operations cannot scale to billions of units
 
-- **Design Lifetime**: **10–25 years** operational lifetime with acceptance of gradual degradation rather than catastrophic failure modes
+- **Design Lifetime**: **10–25 years** operational lifetime with acceptance of gradual degradation rather than catastrophic failure modes. *Note, 2026-12-26: this is film life alone and has no test behind it. If a unit otherwise fails like a satellite it lasts 25 years on average at 0.81 AU (17–37) and 14 at 0.70 AU (11–18), rq-2-2.*
 
 - **Manufacturing Philosophy**: Design for exponential production scaling with emphasis on roll-to-roll processes, standardized interfaces, and acceptance of statistical defect rates over perfection
 

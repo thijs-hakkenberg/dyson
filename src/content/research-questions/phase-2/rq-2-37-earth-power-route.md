@@ -106,7 +106,7 @@ Sources and the comparison of old and new values: `publications/data/earth-power
 
 The swarm's sunlight is an advantage where the power is used in space: 1.6–1.8 times more per m² than at 1 AU, with no link at all. An outside check of the radiator mass this needs is open.
 
-> **Update, 2026-12-25.** For computing on board, the extra sunlight saves about 0.6% of the cost, less than the trip there takes away (rq-1-11).
+> **Update, 2026-12-25.** For computing on board, the extra sunlight saves about 0.6% of the cost, less than the trip there takes away. **26 December:** computing near the Earth also costs more than on the ground (rq-1-11).
 
 ## Options
 
@@ -121,7 +121,7 @@ Cost per delivered watt; what is reused later; how much unproven technology come
 
 ## Proposed bet
 
-**Since 24 December 2026: option 3.** Solar and wind with storage on the ground bring the first terawatt. Arrays in geostationary orbit become a research line with a pass mark. The swarm's case does not rest on power for Earth. **Update, 25 December:** nor on power for others in space, as far as we can find: before Phase 3 no user is served best by a beam from the swarm (rq-1-11).
+**Since 24 December 2026: option 3.** Solar and wind with storage on the ground bring the first terawatt. Arrays in geostationary orbit become a research line with a pass mark. The swarm's case does not rest on power for Earth. **Update, 25 December:** nor on power for others in space, as far as we can find: before Phase 3 no user is served best by a beam from the swarm (rq-1-11). **26 December:** nor on computing near the Earth.
 
 The pass mark for arrays: below $3.4 per delivered watt in orbit to beat sunny countries, below $8.5 for northern Europe. Northern winter supply is the likeliest first market.
 

@@ -149,8 +149,8 @@
 	<div class="section-inner">
 		<div class="section-label reveal">The Problem</div>
 		<h2 class="section-title reveal reveal-delay-1">
-			What if we could capture the<br>
-			full energy output of a star?
+			What if we could build<br>
+			a power plant around a star?
 		</h2>
 		<p class="section-desc reveal reveal-delay-2">
 			A Dyson swarm is a constellation of solar-collecting satellites orbiting a star.

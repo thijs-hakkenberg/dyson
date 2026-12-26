@@ -22,6 +22,8 @@ relatedPhases:
 
 When your swarm contains 10 million collectors, maintenance becomes a logistics challenge of unprecedented scale. We built a discrete event simulator to answer: **How should maintenance depots be distributed to minimize response time while controlling costs?**
 
+> **Correction, 26 December 2026.** The failure rate of 2% a year has no source. Satellites give 0.1–1.7%, and the project now plans with 1%, which halves the number of failures below.
+
 ## The Challenge
 
 At scale, the Dyson swarm faces daunting maintenance requirements:

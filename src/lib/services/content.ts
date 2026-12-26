@@ -212,7 +212,7 @@ export const PHASES: Phase[] = [
 			'Scale up satellite production and deployment to achieve grid-significant power delivery (goal ~1 TW to Earth; the December 2026 review puts 100,000 units at ~0.16 TW, and finds that for power on Earth, solar and wind plants on the ground with storage are cheaper than any space route unless parts are made in space very cheaply, rq-2-37). CAPACITY COST MODEL: Self-replicating ISRU foundries produce 100,000 units; cost represents seed investment, bootstrap operations, and "vitamin" imports rather than unit-count multiplication.',
 		status: 'planned',
 		objectives: [
-			'Achieve self-sustaining production capacity via self-replicating foundries',
+			'Achieve self-sustaining production capacity via self-replicating foundries (electronics and lasers still come from Earth, rq-2-34)',
 			'Deploy 100,000+ collector satellites (ISRU-manufactured), once a user for their power is named (rq-1-11)',
 			'Reach Tier 1 threshold: 100 GW delivered to Earth (political sustainability milestone)',
 			'Reach Tier 2 threshold: 1 TW delivered to Earth (grid significance, irreversibility)',
@@ -281,7 +281,7 @@ export const PHASES: Phase[] = [
 			{
 				id: 'bom-2-3',
 				name: 'Additional Manufacturing Capacity',
-				description: 'Self-replicating orbital factories—PRIMARY COST DRIVER for Phase 2. Cost represents seed foundry development, first-generation validation, and quality assurance. 12-month replication cycle produces all subsequent capacity.',
+				description: 'Self-replicating orbital factories—PRIMARY COST DRIVER for Phase 2. Cost represents seed foundry development, first-generation validation, and quality assurance. A copy takes about 19 months at best effort (10–37), and the fleet doubles in about 30; imported parts for later factories are not in this cost (rq-2-34).',
 				quantity: 5,
 				unit: 'self-replicating facilities',
 				unitCost: 30000000000,
@@ -291,7 +291,7 @@ export const PHASES: Phase[] = [
 				costMin: 100000000000,
 				costMax: 250000000000,
 				costConfidence: 'medium',
-				costBasis: 'CAPACITY MODEL: PRIMARY COST DRIVER. Seed foundry development + first-generation replication validation + quality assurance systems. Self-replicating foundries with 12-month cycle produce all subsequent capacity.'
+				costBasis: 'CAPACITY MODEL: PRIMARY COST DRIVER. Seed foundry development + first-generation replication validation + quality assurance systems. Self-replicating foundries produce all subsequent capacity; imported parts for later copies are not included (rq-2-34).'
 			},
 			{
 				id: 'bom-1-5',

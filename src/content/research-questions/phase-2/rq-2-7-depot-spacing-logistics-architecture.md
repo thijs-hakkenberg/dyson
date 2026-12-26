@@ -69,6 +69,8 @@ Fleet sizing estimates vary dramatically based on depot assumptions: Claude's 50
 | **200,000 km** | 250 | 7 days | 88% | **$250k** |
 | 500,000 km | 50 | 15 days | 95% | $400k |
 
+> **Update, 2026-12-26.** The 2% a year below has no source. Satellites give 0.1–1.7%, and we now plan with 1% (rq-2-2).
+
 ### Fleet Sizing Analysis
 
 For 10 million collector swarm with 2% annual failure rate:

@@ -48,6 +48,8 @@ Deployment reliability is a mission-critical parameter that directly determines 
 
 **Statistical Validation**: Demonstrating 99% deployment reliability with 95% confidence requires approximately 300 successful deployments with zero failures, or sophisticated Bayesian approaches combining ground test data, component-level qualification, and similarity analysis.
 
+*Update, 2026-12-26: one of the seven solar sails that opened in space tore. The largest was 200 m²; our reference unit is 50,000 m². (`research/rq-2-2-loss-causes/` in the dyson-research repository.*
+
 **Hybrid Mechanisms**: The consensus recommends hybrid attitude control combining reaction wheels with solar radiation pressure. Deployment mechanisms must deliver membrane geometry compatible with both pointing precision requirements and heliogyro-style pressure management.
 
 ## Research Directions

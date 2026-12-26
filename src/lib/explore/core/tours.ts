@@ -689,7 +689,7 @@ export const TOURS: Tour[] = [
 			},
 			{
 				title: 'Self-replicating factories',
-				body: '**5 manufacturing nodes** of ~2,400 t each aim to copy themselves every **18–24 months** with 90–94% of their mass from local material, turning out 10–25 t of metal a day.',
+				body: '**5 manufacturing nodes** of ~2,400 t each aim to copy themselves every **18–24 months** with 90–94% of their mass from local material, turning out 10–25 t of metal a day. Our own estimate is 19 months with nearly all their time spent on it; no machine has shown it.',
 				duration: 11,
 				year: { to: at('phase-2', 0.3), over: 4 },
 				select: 'bom-2-3'

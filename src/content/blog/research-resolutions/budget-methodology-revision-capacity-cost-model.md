@@ -22,6 +22,8 @@ relatedPhases:
 
 # From $10 Quadrillion to $9 Trillion: Adopting the Capacity Cost Model
 
+> **Correction, 26 December 2026.** The factories are the main cost only while the power stays in space. If 1 TW is sent to Earth, parts from Earth for the collectors cost about $1.2 trillion a year ($0.5–2.5T), far more than the $80 billion below. See [rq-2-34](/questions/factory-fleet-size).
+
 Today we're announcing a **fundamental revision** to Project Dyson's budget methodology, reducing total estimated costs from ~$10.3 quadrillion to ~$9 trillion—a reduction of over 1,000x for later phases. This isn't a correction of arithmetic errors or updated material prices. It's a recognition that **our previous methodology was categorically wrong** for a self-replicating, autonomous, in-situ manufacturing architecture.
 
 ## The Problem: Linear Scaling in a Non-Linear System
