@@ -14,6 +14,8 @@ tags:
   - "laser-beaming"
 ---
 
+> **Correction, 25 December 2026.** The two uses this post puts after local use do not hold up on cost. For a factory on Mercury, solar arrays beside it, or a reactor for the night, are cheaper than a beam from the swarm. For the Earth, solar and wind plants on the ground are cheaper. Before Phase 3 we found no user for whom the beam is the cheapest source. The conclusion below was also written from the winning proposal only. See [the open question](/questions/swarm-power-architecture-end-use).
+
 # Resolved: Where Does Dyson Swarm Power Go?
 
 The most fundamental question about a Dyson swarm isn't "can we build it?"—it's "what do we do with the power?" Our multi-model discussion reached unanimous consensus on an answer that challenges the intuitive assumption of beaming power to Earth.

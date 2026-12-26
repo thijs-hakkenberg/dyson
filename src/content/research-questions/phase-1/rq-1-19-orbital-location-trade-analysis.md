@@ -63,6 +63,8 @@ The recommended approach specifies 1 AU baseline for Phase 1 to "minimize therma
 >
 > **The weak spot:** how wear depends on heat and light is mostly assumed. If distance did not matter for film life, 0.81 AU would be 3% dearer. A film test at 345, 375 and 395 K would settle it (rq-1-1). *Screening model, `publications/data/swarm-orbit/` in the dyson-research repository.*
 
+> **Film wear checked against published tests, 2026-12-25. The bet on 0.81 AU stands.** Film lasts 1.5 times as long there as at 0.70 AU (1.2–2.1), not 1.8, and power costs 6% less (1–14%), not 9%. 0.81 AU is cheaper in 93% of draws. The tie is a life 1.11 times as long. Published data support the direction; no test gives the size for a film we would fly. The bet falls if more than about 80% of units are lost to causes that ignore distance, or if film lasts beyond about 45 years at 0.70 AU. *Screening model, `publications/data/film-ageing/` in the dyson-research repository.*
+
 ## Answer (February 2026, unsupported)
 
 **Multi-objective Monte Carlo analysis recommends Sun-Earth L1/L4 or heliocentric 1.0 AU for Phase 1 Assembly Hub, balancing thermal feasibility, delta-V costs, and communication latency. Mercury orbit (0.39 AU) offers superior power but requires significant thermal management investment.**

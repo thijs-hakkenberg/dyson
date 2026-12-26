@@ -36,7 +36,7 @@ From `publications/scripts/power_link_model.py`. The areal masses are assumed. U
 ## Consequences
 
 - At ~8 Mt the relay fleet is heavier than the 200,000 collectors it serves (0.9–5 Mt at 85–500 g/m²). Their emitter sheets add about 3.5 Mt. It can only be built mostly from material already in space.
-- It gives the lunar mass drivers the customer they lack in Phase 1 (rq-1-53).
+- It gives the lunar mass drivers the customer they lack in Phase 1 (rq-1-53). *25 December 2026: power for Earth from the swarm is no longer the proposed route, so the drivers now wait for a demand trigger instead.*
 
 ## Open questions
 

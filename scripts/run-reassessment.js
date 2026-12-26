@@ -161,8 +161,17 @@ function bomTable(rows) {
 	].join('\n');
 }
 
+/** An item's documents. A finding can name an item that has since moved to another phase (bom-1-5, 1-8, 1-9). */
+async function specDir(phaseId, slug) {
+	const base = 'static/content/bom-specs';
+	for (const p of [phaseId, ...(await fs.readdir(path.join(ROOT, base)))]) {
+		if (await fs.stat(path.join(ROOT, base, p, slug)).catch(() => null)) return `${base}/${p}/${slug}`;
+	}
+	return `${base}/${phaseId}/${slug}`;
+}
+
 async function itemContext(phaseId, slug, includeSpecs) {
-	const dir = `static/content/bom-specs/${phaseId}/${slug}`;
+	const dir = await specDir(phaseId, slug);
 	const parts = [];
 	const consensus = await read(`${dir}/consensus.md`);
 	parts.push(consensus ? `### Current consensus (${dir}/consensus.md)\n\n${consensus}` : `### Current consensus\n\n(No specification exists for this item.)`);

@@ -119,7 +119,7 @@ export const MARCH_2026_TRL_ASSESSMENTS: TRLAssessment[] = [
 		currentTRLMax: 4,
 		targetTRL: 7,
 		evidence:
-			'OSIRIS-REx Bennu sample (2024): CI-chondrite composition with abundant hydrated phyllosilicates, 10%+ water. Glavin 2025: more volatile-rich than Ryugu. McCoy 2025: evaporite minerals from ancient brine. Sercel NIAC: 8kW optical mining demo on CI simulant. Metzger et al.: physics-based thermal extraction model. Paper 05 simulation: NEA median $3,333/kg vs Lunar $4,845/kg to L4/L5 (overtaken in December 2026).',
+			'OSIRIS-REx Bennu sample (2024): CI-chondrite composition with abundant hydrated phyllosilicates, 10%+ water (December 2026: 0.90–0.93% hydrogen, about 6.7% water). Glavin 2025: more volatile-rich than Ryugu. McCoy 2025: evaporite minerals from ancient brine. Sercel NIAC: 8kW optical mining demo on CI simulant. Metzger et al.: physics-based thermal extraction model. Paper 05 simulation: NEA median $3,333/kg vs Lunar $4,845/kg to L4/L5 (overtaken in December 2026).',
 		experimentsNeeded: [
 			'Lab extraction from actual Bennu sample material (coordinate with OSIRIS-REx team)',
 			'Optical vs mechanical extraction efficiency comparison at 10+ kg scale',

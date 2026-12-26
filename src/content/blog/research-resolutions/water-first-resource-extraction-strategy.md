@@ -16,6 +16,8 @@ relatedPhases:
   - "phase-0"
 ---
 
+> **Overtaken, 25 December 2026.** Phase 0 no longer starts with water: since October 2026 it makes iron-nickel, with water as a pilot at most. At the pilot's 10–30 tonnes a year, water launched from Earth is cheapest. The temperatures below are also too low for clays, which hold most of the water in these asteroids: they release it at 400–770 °C, not 150–500 °C. See [the open question](/questions/water-first-resource-strategy).
+
 # Resolved: Water First — Why Early ISRU Should Chase H2O, Not Metal
 
 Project Dyson's Phase 0 specifications originally prioritized metal extraction for Dyson swarm structural materials, with propellant production listed as secondary. After a systematic review of arxiv literature spanning techno-economic modeling, thermal extraction science, hydrated NEO surveys, and ISRU system design, we're changing course: **water should be the primary extraction target in early operations**.

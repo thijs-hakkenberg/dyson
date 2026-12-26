@@ -113,7 +113,7 @@ export interface DiscussionRound {
  * Final conclusion of a discussion
  */
 export interface DiscussionConclusion {
-	summary: string; // Synthesized conclusion from all rounds
+	summary: string; // Before October 2026: written from the winning proposal of each round, not from all three
 	keyPoints: string[]; // Main points of agreement
 	unresolvedQuestions: string[]; // Questions that remain open
 	recommendedActions: string[]; // Suggested next steps
@@ -238,9 +238,15 @@ export function calculateResponseScore(
 	};
 }
 
+/** The votes did not separate the winner from another proposal: the script then took the first in its fixed list. */
+export function isTied(round: Pick<DiscussionRound, 'winnerId' | 'votes'>): boolean {
+	const top = round.votes?.find((v) => v.targetId === round.winnerId);
+	return !!top && round.votes.some((v) => v !== top && v.weightedScore === top.weightedScore && v.approveCount === top.approveCount);
+}
+
 /**
  * Determine winner from vote results with tie-breaking
- * Tie-breaker: most APPROVE votes from others
+ * Tie-breaker: most APPROVE votes, a model's own included; what is left goes to the first in the list
  */
 export function determineWinner(voteResults: ResponseVoteResults[]): DiscussionModelId {
 	const sorted = [...voteResults].sort((a, b) => {

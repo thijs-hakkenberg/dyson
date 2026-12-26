@@ -171,6 +171,9 @@
 						{itemMeta?.provisional ? 'First sizing of a provisional item, before any model review, for' : 'Detailed technical specifications from multiple AI perspectives for'} Phase {phase.number}
 						- {phase.title}
 					</p>
+					{#if itemMeta.condition}
+						<p class="text-sm text-sun-gold mt-2">{itemMeta.condition} <a href="/questions/lunar-driver-purpose" class="underline">When that is</a></p>
+					{/if}
 				</div>
 			</div>
 

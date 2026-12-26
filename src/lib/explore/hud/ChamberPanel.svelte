@@ -3,7 +3,7 @@
 	import { delib } from '../core/delibstore.svelte';
 	import { familyOf } from '../core/deliberation';
 	import { MODEL_COLORS, PHASE_COLORS } from '../core/theme';
-	import { MODEL_DISPLAY_NAMES, type DiscussionModelId } from '$lib/types/discussion';
+	import { MODEL_DISPLAY_NAMES, isTied, type DiscussionModelId } from '$lib/types/discussion';
 
 	const thread = $derived(delib.thread);
 	const n = $derived(thread?.rounds?.length ?? 0);
@@ -40,7 +40,7 @@
 				<li>
 					<button type="button" class:on={r.roundNumber === explorer.delibRound} onclick={() => (explorer.delibRound = r.roundNumber)}>
 						R{r.roundNumber}
-						<i style="background:{MODEL_COLORS[familyOf(r.winnerId)]}" title="winner {MODEL_DISPLAY_NAMES[r.winnerId]}"></i>
+						<i style="background:{MODEL_COLORS[familyOf(r.winnerId)]}" title="{isTied(r) ? 'tied, first listed:' : 'winner'} {MODEL_DISPLAY_NAMES[r.winnerId]}"></i>
 					</button>
 				</li>
 			{/each}

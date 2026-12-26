@@ -27,6 +27,8 @@ createdDate: "2026-12-23"
 
 > **Update, 2026-12-24.** With the link at 3.2% after film heat, 1,280 factories miss 1 TW in 96% of draws, 2,560 in 45% and 5,120 in 2%. 100 GW comes in year 16.5 of Phase 2 with 1,280. The table below uses the older link.
 
+> **Update, 2026-12-25. The bet of 2,600 needs a new look.** With the link at about 3%, replacing worn collectors alone takes about 2,200 factories (1,300–3,600) at 0.70 AU and 1,700 (950–2,900) at 0.81. The 700 below used the older link. *Screening model, `publications/data/film-ageing/` in the dyson-research repository.*
+
 ## Background
 
 The BOM lists five self-copying factories and gives no final number. The film shows 320, a number chosen to keep them countable.

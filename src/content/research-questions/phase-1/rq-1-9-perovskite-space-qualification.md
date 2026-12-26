@@ -52,7 +52,7 @@ The thermal management specification (passive radiative cooling, 250-340K operat
 
 ## Key Considerations
 
-**Radiation environment**: At 1 AU, annual proton fluence is approximately 10¹⁰-10¹¹ protons/cm² (>10 MeV). Perovskite cells show mixed radiation response in literature—some compositions demonstrate self-healing behavior, while others exhibit rapid degradation of organic transport layers. The consensus 10-15% lifetime degradation budget must account for both radiation damage and intrinsic material instability.
+**Radiation environment**: At 1 AU, annual proton fluence above 10 MeV is about 2.6×10⁹ protons/cm² in a median active year and 2×10¹⁰ in one year out of ten (ECSS model; corrected on 25 December 2026, before: 10¹⁰–10¹¹). Perovskite cells show mixed radiation response in literature—some compositions demonstrate self-healing behavior, while others exhibit rapid degradation of organic transport layers. The consensus 10-15% lifetime degradation budget must account for both radiation damage and intrinsic material instability.
 
 **Thermal cycling**: Units will experience thermal cycles during eclipse periods (for L1 halo orbits) or attitude maneuvers. Perovskite phase stability, particularly for formulations containing methylammonium, degrades above 85°C. The 340K upper operating temperature approaches this threshold.
 
@@ -66,7 +66,7 @@ The thermal management specification (passive radiative cooling, 250-340K operat
 
 1. **Proton irradiation testing campaign**: Subject candidate perovskite compositions (CsFAPbI₃, all-inorganic CsPbI₂Br) to cumulative proton fluences representing 1, 5, and 25-year exposures at 1 AU and 0.3 AU equivalent doses. Measure efficiency degradation, open-circuit voltage stability, and defect density evolution.
 
-2. **Thermal cycling endurance characterization**: Perform accelerated thermal cycling (-40°C to +70°C, 10,000+ cycles) on encapsulated perovskite mini-modules to establish degradation rates and failure modes relevant to the 250-340K operating envelope.
+2. **Thermal cycling endurance characterization**: Perform accelerated thermal cycling (-40°C to +70°C, 10,000+ cycles; that number fits low Earth orbit, the swarm's ring without eclipses sees at most about 100 in 25 years, assumed) on encapsulated perovskite mini-modules to establish degradation rates and failure modes relevant to the 250-340K operating envelope.
 
 3. **Combined stressor testing**: Develop test protocols applying simultaneous UV exposure, thermal cycling, and proton irradiation to capture synergistic degradation mechanisms not visible in single-stressor tests.
 

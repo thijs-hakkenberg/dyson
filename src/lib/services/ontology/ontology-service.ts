@@ -18,7 +18,7 @@ import { loadTaxonomy, loadArtifactMappings } from './ontology-fetchers';
 import { fetchAllQuestions } from '$lib/services/questions';
 import { fetchAllBlogPosts } from '$lib/services/blog';
 import { fetchAllValidations } from '$lib/services/validation';
-import { BOM_ITEM_SLUGS } from '$lib/services/bom/bom-data';
+import { BOM_ITEM_SLUGS, phaseOfItem } from '$lib/services/bom/bom-data';
 
 // Cached indexes
 let domainsCache: OntologyDomain[] | null = null;
@@ -237,7 +237,7 @@ export async function getArtifactsForTopic(topicId: TopicId): Promise<ArtifactRe
 		for (const item of group.items) {
 			if (item.topics.includes(topicId)) {
 				const bomName = getBOMItemName(item.id);
-				const phaseId = `phase-${item.id.split('-')[1]}` as string;
+				const phaseId = phaseOfItem(item.slug) ?? `phase-${item.id.split('-')[1]}`;
 				artifacts.push({
 					type: group.type,
 					id: item.id,

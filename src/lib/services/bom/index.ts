@@ -12,6 +12,7 @@ export {
 	LLM_MODELS,
 	getBOMItemBySlug,
 	getAllBOMItemsForPhase,
+	phaseOfItem,
 	type BOMItemMeta,
 	type LLMModelId
 } from './bom-data';

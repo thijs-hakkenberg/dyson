@@ -52,7 +52,7 @@ Substrate degradation directly determines whether the swarm achieves its design 
 
 ## Research Directions
 
-1. **Establish Accelerated Testing Protocol with Flight Correlation**: Deploy material witness coupons on existing heliocentric missions (Solar Orbiter, Parker Solar Probe proximity) while conducting parallel ground-based accelerated testing. Correlate results to validate acceleration factors for polyimide variants at 0.3–0.5 AU equivalent flux levels, and at 0.70 and 0.81 AU, where the swarm may fly. Twenty years there mean 358,000 and 267,000 hours of full sunlight; the longest film test we read ran 1,000.
+1. **Establish Accelerated Testing Protocol with Flight Correlation**: Deploy material witness coupons on existing heliocentric missions (Solar Orbiter, Parker Solar Probe proximity) while conducting parallel ground-based accelerated testing. Correlate results to validate acceleration factors for polyimide variants at 0.3–0.5 AU equivalent flux levels, and at 0.70 and 0.81 AU, where the swarm may fly. Twenty years there mean 358,000 and 267,000 hours of full sunlight; the longest tests we found ran about 17,600 (aluminised Kapton, 1977) and 2,000 (thin film cells).
 
 2. **Characterize Candidate Substrate Chemistries**: Systematically test Kapton HN, Kapton HPP-ST, UPILEX-S, and colorless polyimide variants under vacuum UV exposure. Measure mechanical properties (tensile strength, elongation at break), optical transmission, and electrical resistivity as functions of cumulative UV dose.
 

@@ -131,8 +131,8 @@ Industrial chemical plants operating on the lunar surface or in orbit. The syste
 ---
 
 ## Phase 1: Initial Swarm Deployment
-**Setting:** Heliocentric orbit (0.7-1.0 AU), Sun-Earth L1, lunar surface
-**Timeline:** 20-30 years | **Budget:** $158B
+**Setting:** Heliocentric orbit (0.7-1.0 AU), Sun-Earth L1
+**Timeline:** 20-30 years | **Budget:** $150B
 **Visual Theme:** Gossamer elegance meets industrial scale - delicate membrane spacecraft, electromagnetic infrastructure, heterogeneous robotics
 
 ---
@@ -237,6 +237,8 @@ The hub might feature a hexagonal 6-petal architecture (340 m diameter) or a lin
 ---
 
 ### 11. Mass Drivers (bom-1-5)
+*In Phase 2 since December 2026, and built only if demand is large enough.*
+
 **Category:** Infrastructure | **Quantity:** 2 systems | **Track Length:** 650 m - 3,400 m
 
 **Visual Description:**

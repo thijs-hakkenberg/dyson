@@ -17,6 +17,8 @@ tags:
 ---
 
 > **Correction, 24 December 2026. This model supports no choice between asteroid and Moon.** The paper and its code are not the same model. With the printed equations and inputs asteroids are cheaper in 27–72% of draws, not 90%, depending on which printed parts are used. If the tug's trips must fit in the 30-year programme it is 5%: ten round trips would take 107 years. Delay costs about 30% in the paper but was counted as 1%, and the share of water in the rock never enters the cost. What decides it is how long a tug takes there and back.
+>
+> **Second correction, 25 December 2026.** With real tug trips and the grade of the ore in the model, trip time turns out to matter less than the share of ice in lunar soil and the mass of the mining gear. There is still no choice between asteroid and Moon. Up to a few thousand tonnes a year, water launched from Earth is cheaper than both ([details](/questions/comparative-feedstock-economics-multi-source)).
 
 > **Update, 20 October 2026.** Under the proposed decision D-05, water electric propulsion stays a desk study until a C-type target is confirmed, and Phase 0 delivers to SEL1 (D-04, proposed). This comparison is input to that desk study. See the [feasibility report](/analysis/feasibility).
 

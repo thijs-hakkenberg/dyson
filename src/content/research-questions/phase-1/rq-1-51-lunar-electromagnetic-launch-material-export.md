@@ -31,7 +31,7 @@ createdDate: "2026-02-13"
 
 Electromagnetic launch from the lunar surface is one of the oldest proposed methods for space resource utilization, dating to O'Neill's mass driver concepts in the 1970s. The Moon's low escape velocity (2.4 km/s), negligible atmosphere, and abundant surface materials make it an ideal candidate for electromagnetic catapult systems. Two recent papers advance this concept: one analyzing electromagnetic launch system architectures for lunar export (arxiv:2106.11443), and another evaluating advanced coilgun designs for space resource applications (arxiv:2410.09616).
 
-Project Dyson already includes mass drivers as a Phase 1 BOM item (bom-1-5), but the consensus design focuses on asteroid-to-orbit applications. Lunar mass drivers face different engineering constraints: higher gravity (1.62 m/s²) requiring greater acceleration, but stable foundations, abundant solar power, and well-characterized trajectories to collection points at Earth-Moon Lagrange points or heliocentric transfer orbits.
+Project Dyson already includes mass drivers as a BOM item (bom-1-5, in Phase 2 since December 2026), but the consensus design focuses on asteroid-to-orbit applications. Lunar mass drivers face different engineering constraints: higher gravity (1.62 m/s²) requiring greater acceleration, but stable foundations, abundant solar power, and well-characterized trajectories to collection points at Earth-Moon Lagrange points or heliocentric transfer orbits.
 
 This question examines the specific engineering requirements and economics of lunar electromagnetic launch as the export mechanism for a lunar feedstock supply chain, complementing rq-1-50's analysis of regolith processing.
 

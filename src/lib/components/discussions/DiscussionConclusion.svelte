@@ -26,6 +26,12 @@
 		</span>
 	</div>
 
+	{#if conclusion.generatedAt < '2026-10'}
+		<p class="text-sm text-star-dim mb-4">
+			Written from the winning proposal of each round, not from all three (checked December 2026).
+		</p>
+	{/if}
+
 	<!-- Summary -->
 	<div class="prose prose-invert max-w-none mb-6">
 		{@html renderedSummary}

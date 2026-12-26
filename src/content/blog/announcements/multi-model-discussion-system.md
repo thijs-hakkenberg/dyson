@@ -17,6 +17,8 @@ relatedPhases:
   - "phase-2"
 ---
 
+> **Correction, 25 December 2026.** Three things worked differently from what this post says. A tie went to the first model in a fixed list, which is Claude, and that decided 16 of the first 23 rounds. The tie-breaker counted all approvals, a model's own included. And the conclusion was written from the winning proposals only, not from all three: in 17 of the first 20 discussions these were all Claude's. Read those conclusions as one model's opinion that the others mostly approved.
+
 # Multi-Model Deliberation: LLM Discussion System for Research Questions
 
 Project Dyson's research questions span multiple types: simulations that need numerical modeling, meta-research requiring literature review, and **discussion questions** that require stakeholder consensus on policy decisions.

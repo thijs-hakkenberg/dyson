@@ -22,6 +22,8 @@ tags:
 createdDate: "2026-10-12"
 ---
 
+> **First numbers, 2026-12-25.** Water made and used at the asteroid is cheaper than water sent from Earth in 4% of draws at 20 t a year, 61% at 100 and 85% at 300. So this pays only for a fleet that fills up there with a few hundred tonnes a year, which no phase has funded. *Screening model, `publications/data/water-trips/` in the dyson-research repository.*
+
 ## Background
 
 Water EP is the only route by which ISPP gets a Phase 0 customer (Claude). Gemini proposes 1,500 t/yr of industrial water at Isp 800–1,200 s. GPT: water at 200–800 s "does not create self-sustaining transport closure"; the mass ratio is ~21 at 200 s for 6 km/s.

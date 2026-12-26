@@ -248,7 +248,17 @@ validations:
           - "rq-0-56"
         validator: "Phase 0 Re-assessment Panel"
         notes: "Marked outdated: the station premise no longer holds."
-    lastUpdated: "2026-10-20"
+      - id: "val-010-3"
+        date: "2026-12-25"
+        source: "simulation"
+        sourceDetails: "Recheck of Paper 04, publications/data/paper04-references/ in the dyson-research repository"
+        conclusion: "The gravity needed depends on droplet size: about 0.002 g for 1 mm droplets and 0.18 g for 0.1 mm, so 0.05-0.15 g does not follow without a size. The parts listed in Paper 04 add up to 291-408 t, not 340-430 t."
+        confidence: 70
+        relatedRQs:
+          - "rq-0-11"
+        validator: "Project recheck"
+        notes: "Recomputed from the paper's own equation and table. Not a test."
+    lastUpdated: "2026-12-25"
     phaseId: "phase-0"
     tags:
       - "metallurgy"
@@ -297,7 +307,17 @@ validations:
           - "rq-2-32"
         validator: "Project recheck"
         notes: "A model is not a validation. Thrust, trip count and extraction rate decide the outcome and are assumed."
-    lastUpdated: "2026-12-24"
+      - id: "val-011-4"
+        date: "2026-12-25"
+        source: "simulation"
+        sourceDetails: "New model with real tug trips, ore grade and supply from Earth, publications/data/water-trips/ in the dyson-research repository"
+        conclusion: "Asteroid water is cheaper than lunar water in 47-80% of draws, depending on demand, and in 5-99% depending on the reading. Water from Earth beats both at Phase 0 quantities."
+        confidence: 70
+        relatedRQs:
+          - "rq-2-32"
+        validator: "Project recheck"
+        notes: "A model is not a validation. The share of ice in lunar ground decides most, and its middle value is our judgement."
+    lastUpdated: "2026-12-25"
     phaseId: "phase-0"
     tags:
       - "isru"

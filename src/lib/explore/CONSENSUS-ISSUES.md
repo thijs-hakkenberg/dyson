@@ -425,6 +425,10 @@ One driver throws 8.8–31.5 kt a year. See rq-1-53.
 **Update 2026-12-23.** Exception: 5,000 PV blankets (bom-1-2) weigh 225 kt at Claude's 1 km² size (3.5–4.3 kt at the
 other two). They are cargo only if made in space from lunar material. In Phase 2 the relays may need about 8 Mt.
 
+**Update 2026-12-25.** With the counted collector of about 31 t, 1,000 units weigh 31 kt and all of Phase 1 33 kt (25–46). Lunar supply is still not worth it at that size (A-013). Relays: about 12 Mt per TW, no longer planned for Earth.
+
+**Update 2026-12-26.** The owner moved drivers, plant and catcher to Phase 2, behind the trigger of rq-1-53 (D-10). The specification still describes them as Phase 1 hardware, so this stays open for the panel. *Explorer:* shown in Phase 2 as if the trigger is met.
+
 ### CI-39 · Factory count is not stated, and wear sets a floor — `bom-2-3` · open
 Five factories copy themselves; no spec says how many there should be in the end. With collectors
 lasting 10–25 years, about 530 factories are needed just to keep 1 TW running. `film/PHASING.md`
@@ -432,6 +436,8 @@ said factory growth was probably not the limit; it left out wear and is correcte
 
 **Update 2026-12-23.** With the 8–13% link the floor is about 700 factories (470–1,070), and the emitter sheet each
 collector needs is not in that number. The proposed bet in rq-2-34 goes from 1,300 to 2,600.
+
+**Update 2026-12-25.** With the 3% link the floor is about 2,200 factories (1,300–3,600) at 0.70 AU and 1,700 (950–2,900) at 0.81 (A-017). The bet of 2,600 leaves little room.
 
 ### CI-40 · Coordinator spacecraft are specified but in no parts list — `bom-1-7`, `bom-2-1` · open
 The collector consensus has "Shepherd" craft for every 1,000–5,000 collectors (20–100 for Phase 2).
@@ -468,6 +474,8 @@ times more per m² and cost less per watt in every draw. See rq-2-37, which prop
 
 **Second update 2026-12-24.** With prices (A-023) the arrays beat ordinary ground plants in 2% of draws if made on Earth, and in 63% at the
 project's own prices in space, which no source supports. rq-2-37 now proposes ground power first and arrays as a research line.
+
+**Update 2026-12-25.** For users in space the swarm loses too: arrays on the spot are 20 times cheaper at 1 AU and 11 times at Mars. Exceptions: large day-and-night users on Mars, and bulk power beyond about 7–10 AU (A-040).
 
 ### CI-45 · The power link leaves out heat and two loss stages — `bom-2-1`, `bom-2-4` · open
 Power conversion in space (~90%) and transmitter losses (~90%) are in NASA's 2024 chain and not in ours, and cells at
@@ -545,6 +553,8 @@ it. An early start of Phase 1 design removes the contradiction (A-012), and a ga
 ### CI-66 · Finished relay stations are priced at a tenth of our own figure for raw asteroid water — `bom-2-4` · open
 bom-2-4 rests on $100–1,000 per kg in orbit, middle about $340. Paper 05 finds $3,333 per kg for water at L4/L5. Both cannot hold (A-023).
 
+**Update 2026-12-25.** With real trips asteroid water at SEL1 costs $3,100–5,200 per kg at 500–10,000 t a year (A-042). The contradiction stands.
+
 ### CI-67 · Ground stations cost about twice the sourced middle — `bom-2-5` · open
 The project uses $3.2 per W. Three published designs give 0.4, 1.6–1.7 and 4.1 (A-023).
 
@@ -568,8 +578,10 @@ bom-1-4 and rq-1-12 corrected 2026-12-24. The ISRU decision in the Phase 1 timel
 ### CI-73 · The local-production simulator does not compare like with like — `bom-1-2` · open
 Earth makes 100 units a year by default and space 500, and year-end totals are compared at different unit counts (A-029).
 
-### CI-74 · The water comparison lets a tug fly for longer than the programme — `bom-0-4` · open
+### CI-74 · The water comparison lets a tug fly for longer than the programme — `bom-0-4` · resolved (2026-12-25)
 It allows 10–30 round trips of about 10.7 years in a 30-year programme, and leaves the grade of the ore out of the cost (A-033).
+
+**Resolved 2026-12-25** by a new model with scheduled trips and ore grade (A-042): from Earth for Phase 0, no choice between asteroid and Moon. Paper 05 itself still has the fault (A-043).
 
 ### CI-75 · The coordination simulator called the recommended link infeasible — `bom-1-7` · resolved (2026-12-24)
 At its defaults it counted two rounds of retries, where the design has one, and its "minimum rate" repeated the slider (A-034).
@@ -584,3 +596,50 @@ Facing the Sun drives neighbours into each other. Edge-on with the laser off is 
 ### CI-78 · The swarm is drawn on crossing orbits, and the plan needs one flat ring — `bom-2-1` · open
 The film shows units on many tilted orbits around the Sun, and the explorer a band from 0.5 to 0.8 AU that is 8 degrees thick. Spacing, debris and the calm orbit were worked out for one flat ring, where neighbours
 meet below 1 m/s. On crossing orbits they would meet at kilometres per second. 100,000 units fill less than 1% of one ring (A-037, A-038).
+
+### CI-79 · No item refines lunar soil — `bom-1-8` · open
+The plant (80–250 t) presses soil into packages. Turning soil into metal, glass or silicon for one driver takes about 4,600 t of plant (2,700–8,500) (A-013).
+
+### CI-80 · The film cannot come from the Moon — `bom-1-1`, `bom-1-5` · open
+It is a polymer, and lunar soil lacks carbon, hydrogen and nitrogen. No specification says what a collector from lunar material looks like (A-013).
+
+### CI-81 · The film factory weighs ten times what an earlier study assumed — `bom-2-3` · open
+About 5 t per yearly tonne of film; a 1979 study assumed 0.45. This decides whether making collectors in space ever pays (A-013).
+
+### CI-82 · The decision on parts made in space waited for the lunar drivers — `bom-1-5`, `bom-1-4` · open
+The first 1,000 collectors come from Earth, so it need not (A-013). *Site:* dependency removed from the timeline 2026-12-25. The drivers followed on 2026-12-26 (D-10).
+
+### CI-83 · Phase 2 has a number of collectors but no user — `bom-2-1` · open
+rq-2-37 said the swarm serves power used in space and named nobody. None was found before Phase 3 (A-040).
+
+### CI-84 · The discussion on power use puts Mercury first — rq-1-11 · open
+On cost, arrays beside the factory or a reactor beat a beam from the swarm (A-040). The record stays; the question carries the result.
+
+### CI-85 · The power the factories themselves need is not in the plan — `bom-2-3` · open
+Up to 256 GW for the planned fleet (A-040).
+
+### CI-86 · Early conclusions rest on one proposal, and ties went to the first model — discussions · open
+Of the first 20 conclusions 17 were written by Claude from Claude's proposals alone; 19 of 29 rounds were tied and went to the first in the list. Outside framework mode
+`scripts/run-discussion.js` still does both (A-031). *Site:* each of these conclusions says so, and ties show as ties, since 2026-12-25.
+
+### CI-87 · rq-0-14 shows a repeated trial, not the original discussion — `bom-0-6` · open
+The record on the site is trial 5 of the February repeats (A-031).
+
+### CI-88 · The gravity asked for slag separation has no droplet size — `bom-0-3` · open
+T07 asks for 0.05–0.15 g. The equation gives 0.002 g for 1 mm droplets and 0.18 g for 0.1 mm (A-032).
+
+### CI-89 · The tug fleet is sized on each target's best single cycle — `bom-0-4` · open
+A tug in regular service waits for windows: 6.7 years per delivery (5.0–9.0) against 4.3 on the stored legs, so 24–25 tugs may be about 1.5 times too few (A-042). Thin sample.
+
+### CI-90 · The thrust rule in the chain model is too kind to heavy tugs — `bom-0-4` · open
+Solved again, 64% of the return legs it allows exist at 300 t of load and 17% at 600 t (A-042).
+
+### CI-91 · The trigger for the swarm orbit used the tie of another pair of orbits — rq-1-19 · open
+The power of –0.4 belongs to 0.65 against 0.70 AU; for 0.81 against 0.70 it is –0.7 (A-017). *Plan:* corrected 2026-12-25. Open: the share of losses that ignore distance, which would overturn the
+bet above about 80%, is assumed.
+
+### CI-92 · Nothing supports a collector life of 10–25 years — `bom-2-1`, `bom-1-1` · open
+The longest lamp test found for a thin film cell is about 2,000 sun hours, 41 days at 0.70 AU (A-017).
+
+### CI-93 · The yearly proton dose in rq-1-9 was too high — rq-1-9 · resolved (2026-12-25)
+10¹⁰–10¹¹ per cm² above 10 MeV; the ECSS model gives 2.6×10⁹ in a median active year (A-017). *Site:* corrected.

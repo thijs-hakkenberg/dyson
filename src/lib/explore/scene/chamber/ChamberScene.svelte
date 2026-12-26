@@ -26,7 +26,7 @@
 		seatPosition
 	} from '../../core/deliberation';
 	import { MODEL_COLORS } from '../../core/theme';
-	import { MODEL_DISPLAY_NAMES, type DiscussionModelId } from '$lib/types/discussion';
+	import { MODEL_DISPLAY_NAMES, isTied, type DiscussionModelId } from '$lib/types/discussion';
 
 	interactivity();
 
@@ -123,7 +123,7 @@
 			<WbLabel
 				id="round:{r.roundNumber}"
 				label="Round {r.roundNumber}"
-				sub={i < shown ? `winner ${MODEL_DISPLAY_NAMES[r.winnerId] ?? r.winnerId}` : ''}
+				sub={i < shown ? `${isTied(r) ? 'tied, first listed:' : 'winner'} ${MODEL_DISPLAY_NAMES[r.winnerId] ?? r.winnerId}` : ''}
 				color={active ? '#ffffff' : '#64748b'}
 				selected={active}
 				onpick={() => (explorer.delibRound = r.roundNumber)}

@@ -19,7 +19,7 @@ relatedPhases:
 
 > **Correction, 23 December 2026.** The reviews this post describes were written by AI models. No person outside the project has reviewed the paper, and there is no record of a journal submission. The "NS-3 simulation" is not one: the script computes that curve from a formula plus an assumed spread, and no NS-3 output exists. Read the confirmation "within 3-8%" as withdrawn.
 >
-> **Update, 24 December 2026.** We have now run the cluster in ns-3 with real frames. See [the ns-3 section](#ns-3-validation).
+> **Update, 24 December 2026.** We have now run the cluster in ns-3 with real frames. See the section "NS-3 Validation" below.
 >
 > **Second update, 24 December 2026 (version DS).** 35 kbps holds with one round of retries, but only if a radio locks on within 10 milliseconds. Earlier versions said 19. We assume 5 and have not measured it. The table of alternative slot layouts was wrong up to version DR.
 

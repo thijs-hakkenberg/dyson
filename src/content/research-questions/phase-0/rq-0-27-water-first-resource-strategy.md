@@ -35,7 +35,7 @@ arxivReferences:
 createdDate: "2026-02-07"
 ---
 
-> **Overtaken, 2026-12-23.** Since October 2026 Phase 0 makes iron-nickel at the asteroid, and water is a pilot only if the target is C-type (D-05, proposed). A water-first Phase 0 is no longer the plan.
+> **Overtaken, 2026-12-23.** Since October 2026 Phase 0 makes iron-nickel at the asteroid, and water is a pilot only if the target is C-type (D-05, proposed). A water-first Phase 0 is no longer the plan. **25 December 2026:** at the pilot's 10–30 t a year, water launched from Earth is cheapest in every draw (rq-2-32).
 
 ## Background
 
