@@ -16,6 +16,7 @@ relatedBOMItems:
 relatedResearchQuestions:
   - "rq-1-21"
   - "rq-3a-2"
+  - "rq-2-38"
 tags:
   - "Mercury"
   - "self-replication"
@@ -29,6 +30,8 @@ arxivReferences:
 createdDate: "2026-02-13"
 ---
 
+> **Update, 2026-12-26.** Heat is what limits Mercury. Each kilogram launched leaves about 16 MJ on the planet (10–26), so with a fifth of the surface under radiators it can give about 5×10¹⁷ kg a year. That is enough for 0.01% of the Sun, not for 1%. Up to 0.01% the Moon does as well (rq-2-38). *Screening model, `publications/data/one-percent/` in the dyson-research repository.*
+
 ## Background
 
 Mercury has long been proposed as the optimal material source for megastructure construction due to its unique combination of properties: 3.3×10²³ kg of accessible mass (far more than all asteroids combined), 6.7× solar flux relative to 1 AU enabling abundant energy for processing, low surface gravity (0.38g) reducing launch costs, and a silicon/iron-rich composition suitable for solar collector manufacturing. Shubov (2021, arxiv:2110.15198) proposes a "Grey Solar Factory Replicator" (GSFR) concept where self-replicating factories on Mercury's surface could undergo ~50 doublings to convert a significant fraction of the planet into Dyson swarm components.
@@ -41,7 +44,7 @@ Project Dyson currently mentions Mercury only in the context of Gemini's mass-dr
 
 The choice of primary feedstock source fundamentally determines the swarm's construction timeline, manufacturing architecture, and total achievable scale:
 
-**Scale Advantage**: Mercury's mass (~3.3×10²³ kg) dwarfs the entire asteroid belt (~3×10²¹ kg) by two orders of magnitude. If the goal is a complete or near-complete Dyson swarm, asteroid ISRU alone may be insufficient, making Mercury an eventual necessity rather than an option.
+**Scale Advantage**: Mercury's mass (~3.3×10²³ kg) dwarfs the entire asteroid belt (~2.4×10²¹ kg) by two orders of magnitude. If the goal is a complete or near-complete Dyson swarm, asteroid ISRU alone may be insufficient, making Mercury an eventual necessity rather than an option.
 
 **Energy Abundance**: At 0.39 AU, Mercury receives 6.7× the solar flux of 1 AU. Self-replicating factories powered by local solar energy could achieve processing rates impossible in the asteroid belt, where solar flux is lower and targets are dispersed.
 

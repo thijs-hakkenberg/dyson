@@ -20,6 +20,8 @@ tags:
 createdDate: "2026-02-01"
 ---
 
+> **Update, 2026-12-26.** Film wear ends about 57% of units at 0.81 AU (24–81%), if collectors otherwise fail like satellites. A unit then lasts 25 years on average (17–37), and 14 at 0.70 AU (11–18). For film to end most units, random losses must stay below 1.7% a year. The first 100 collectors would show within about two years whether they do. *Screening model, `publications/data/loss-causes/` in the dyson-research repository.*
+
 ## Background
 
 Solar Collector Satellites form the fundamental energy-harvesting infrastructure of the Phase 2 Dyson swarm, with each unit deploying thin-film photovoltaic membranes across 1,000–5,000 m² of collection area. The consensus specification calls for polyimide-based substrates (Kapton or variants) supporting multi-junction photovoltaic cells operating at 25–42% conversion efficiency at beginning of life (BOL). These satellites must achieve operational lifetimes of 10–25 years while exposed to solar flux intensities ranging from 1,361 W/m² at 1.0 AU to approximately 15,000 W/m² at 0.3 AU, with the recommended compromise orbit at 0.5 AU experiencing roughly 5,480 W/m².

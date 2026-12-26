@@ -14,8 +14,8 @@ The project manager role keeps it. A new result adds its rows the same day, or m
 |---|---|---|---|---|---|
 | S-01 | Film "From one hillside" (`film/src/story.ts:115`) | 6.5% of the power arrives, 0.32 TW | 3.2% (2.3–4.5), 0.16 TW (0.11–0.23); 15% less at 0.81 AU | re-render | adoption of the orbit bet (rq-1-19), so orbit and power change in one render |
 | S-02 | Same film, orbit and distances (`story.ts:217`, `world.ts`, `shaders.ts`, `film/README.md:15`, concept film `matrioshka.ts:72`, `space.ts:104`) | collectors at 0.7 AU, on many crossing orbits | about 0.81 AU, one flat ring (CI-78) | re-render | the same, and A-045 for the shape |
-| S-03 | Same film, ending (`story.ts:242`) | power for Earth comes home from the swarm | the plan proposes ground solar and wind first, and no user in space was found before Phase 3 (A-040). Say so beside the film; a new ending waits for a purpose | text, later scene | A-048 |
-| S-04 | `film/PHASING.md:9`, `:16`, `:28` | 0.32 TW, 6.5%; 530 factories for replacements; launcher before the node | 0.16 TW, 3.2%; 1,700 (950–2,900) at 0.81 AU; no launcher in Phase 1 | edit | S-01, pull request #41 |
+| S-03 | Same film, ending (`story.ts:242`) | power for Earth comes home from the swarm | the plan proposes ground solar and wind first, and no user in space was found before Phase 3 (A-040, A-048). Say so beside the film; a new ending waits for a purpose | text, later scene | – |
+| S-04 | `film/PHASING.md:9`, `:16`, `:28` | 0.32 TW, 6.5%; 530 factories for replacements; launcher before the node | 0.16 TW, 3.2%; 3,800 (1,900–8,700) for 1 TW on Earth, 92 (50–190) for 1 TW used on board; no launcher in Phase 1 | edit | S-01, pull request #41 |
 | S-05 | Depot simulator page | notice: disc instead of ring | show the results of `steering-swarm` in dyson-research, or a ring model | replacement | – |
 | S-06 | Collision and station-keeping simulator, three pages | notice: units do not steer; `collision-model.ts` has a cascade function with drag that does not exist there | curves from `swarm-debris` and `steering-swarm` | replacement | – |
 | S-07 | Coordination simulator, three pages | notice: stops after minutes. Its timing check is repaired | show the ns-3 results, or run handovers to the end | replacement | – |
@@ -26,6 +26,9 @@ The project manager role keeps it. A new result adds its rows the same day, or m
 | S-13 | Phase 1 timeline (`content.ts`, node launch) | no node gate, no demonstrator | as proposed in rq-1-52 | edit | adoption of that bet, A-004 |
 | S-14 | Consensus texts bom-1-1, bom-1-7, and the relay and ground station proposals | hit limit 10⁻⁶, film at 250–340 K, prices without a source | dated notes with the new values | edit | – |
 | S-16 | Film "From one hillside" (`story.ts:227-233`), `film/README.md:21` | the Moon launches before the workshop | after the first thousand collectors, or marked as an option | re-render | with S-01 and S-02 |
+| S-18 | Factory simulator (`simulation/self-replication/`, `sandboxes.ts:157`) | copy time is an input; factories never fail or wear out | output per kilogram, factory life and failures as inputs (A-015) | simulator repair | – |
+| S-19 | Depot and fleet simulators (`depot-logistics/monte-carlo.ts:32`, `fleet-logistics/monte-carlo.ts:26`), `reliability-model.ts:171-190` | 2%, 3% and 5% losses, no source | one shared 1% a year, 3% early losses (0.5–15), wear set by film life; rerun the page results (A-049) | simulator repair | S-05 |
+| S-20 | Item bom-2-3: quantity | 5 self-replicating facilities | 5 at the start, up to 320 | edit | adoption of the factory bet (rq-2-34) |
 | S-17 | T07 in `phase-0-readiness.json` | 0.05–0.15 g | add a droplet size (CI-88) | generated | A-007 |
 
 ## Done
@@ -48,4 +51,5 @@ The project manager role keeps it. A new result adds its rows the same day, or m
 | 2026-12-25 | Publications page, claims val-010 and val-011 | notes under Papers 03 and 04, Earth supply under Paper 05 | A-031, 032, 042 |
 | 2026-12-25 | Conclusions of the first 20 discussions; explorer replay | a line that they were written from the winning proposals; ties shown as ties | A-031 |
 | 2026-12-25 | Phase 1 timeline | the decision on parts made in space no longer waits for the lunar drivers | A-013 |
+| 2026-12-26 | Question pages, three posts, item text bom-2-3, issue log (CI-94 to CI-101), new question rq-2-38, homepage headline | results of the fourth batch | A-015, 048, 049, 050 |
 | 2026-12-26 | Parts lists, totals, timelines and explorer (was S-15) | mass drivers, feedstock plant and catcher in Phase 2, behind the trigger: Phase 1 $175B to $150B, Phase 2 up by $25B. Item numbers stay, old addresses redirect | A-013, D-10 |

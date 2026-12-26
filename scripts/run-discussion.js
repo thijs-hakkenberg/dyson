@@ -18,6 +18,9 @@
  *   # Run until termination (auto mode)
  *   node scripts/run-discussion.js --question=swarm-power-architecture-end-use --auto
  *
+ *   # Conclusion from the winning responses only, fixed order of responses (paper 03; for reruns of that work)
+ *   node scripts/run-discussion.js --question=<slug> --auto --as-published
+ *
  *   # Force conclude and generate summary
  *   node scripts/run-discussion.js --question=swarm-power-architecture-end-use --conclude
  *
@@ -288,7 +291,7 @@ ${SCAFFOLD.map((s, i) => `${i + 1}. ${s}`).join('\n')}
 			for (const response of round.responses) {
 				const model = MODELS[response.modelId];
 				if (!hiddenWinner) {
-				const isWinner = response.modelId === round.winnerId;
+				const isWinner = response.modelId === round.winnerId && !tiedOf(round).length;
 				context += `**${model.name}**${isWinner ? ' (Winning Response)' : ''}:\n`;
 			} else {
 				context += `**${model.name}**:\n`;
@@ -301,7 +304,7 @@ ${SCAFFOLD.map((s, i) => `${i + 1}. ${s}`).join('\n')}
 			}
 
 			if (!hiddenWinner) {
-				context += `Winner: ${MODELS[round.winnerId].name} (Score: ${round.winnerScore.toFixed(1)})\n\n`;
+				context += `${standing(round)}\n\n`;
 			}
 		}
 	}
@@ -362,8 +365,8 @@ Vote CONTINUE if you believe further rounds would be beneficial.`;
 }
 
 /** Map a vote's targetId onto the panel: blind label, exact id, or a same-family model. */
-function resolveTarget(targetId, { blind = false } = {}) {
-	if (blind && /^[A-Z]$/.test(targetId ?? '')) return DISCUSSION_MODELS[targetId.charCodeAt(0) - 65] ?? targetId;
+function resolveTarget(targetId, { blind = false, order = DISCUSSION_MODELS } = {}) {
+	if (blind && /^[A-Z]$/.test(targetId ?? '')) return order[targetId.charCodeAt(0) - 65] ?? targetId;
 	if (DISCUSSION_MODELS.includes(targetId)) return targetId;
 	const same = DISCUSSION_MODELS.filter((m) => familyOf(m) === familyOf(targetId ?? ''));
 	return same.length === 1 ? same[0] : targetId;
@@ -372,7 +375,7 @@ function resolveTarget(targetId, { blind = false } = {}) {
 /**
  * Parse voting response from model
  */
-export function parseVotingResponse(content, voterId, { blind = false } = {}) {
+export function parseVotingResponse(content, voterId, { blind = false, order = DISCUSSION_MODELS } = {}) {
 	try {
 		// Extract JSON from response (handle markdown code blocks)
 		let jsonStr = content;
@@ -392,7 +395,7 @@ export function parseVotingResponse(content, voterId, { blind = false } = {}) {
 		return {
 			votes: parsed.votes.map(v => ({
 				voterId,
-				targetId: resolveTarget(v.targetId, { blind }),
+				targetId: resolveTarget(v.targetId, { blind, order }),
 				vote: v.vote,
 				...(v.weakestLink ? { weakestLink: v.weakestLink } : {}),
 				reasoning: v.reasoning
@@ -470,15 +473,24 @@ function calculateResponseVoteResults(votes, targetId, config = DEFAULT_CONFIG) 
 /**
  * Determine winner from vote results
  */
-function determineWinner(voteResults) {
-	const sorted = [...voteResults].sort((a, b) => {
-		if (b.weightedScore !== a.weightedScore) {
-			return b.weightedScore - a.weightedScore;
-		}
-		return b.approveCount - a.approveCount;
-	});
+export function determineWinner(voteResults) {
+	const [top] = [...voteResults].sort((a, b) => b.weightedScore - a.weightedScore || b.approveCount - a.approveCount);
+	const tied = voteResults.filter((v) => v.weightedScore === top.weightedScore && v.approveCount === top.approveCount);
+	// winnerId stays filled for readers of the records; with a tie it is only the first in the list
+	return { winnerId: top.targetId, tiedIds: tied.length > 1 ? tied.map((v) => v.targetId) : [] };
+}
 
-	return sorted[0].targetId;
+/** Models that shared the top of a round; older records have no tiedIds, so it follows from their votes. */
+function tiedOf(round) {
+	if (round.tiedIds) return round.tiedIds;
+	const scored = (round.votes ?? []).filter((v) => typeof v.weightedScore === 'number');
+	return scored.length ? determineWinner(scored).tiedIds : [];
+}
+
+/** Responses in another order for each voter and round, so that no model is always read first. */
+export function votingOrder(responses, voterIndex, roundNumber) {
+	const k = (voterIndex + roundNumber - 1) % responses.length;
+	return [...responses.slice(k), ...responses.slice(0, k)];
 }
 
 /**
@@ -516,7 +528,8 @@ function checkTermination(currentRound, previousRounds, config = DEFAULT_CONFIG)
 	// Convergence (same winner 3+ times with high score)
 	if (previousRounds.length >= 2) {
 		const lastThreeWinners = [...previousRounds.slice(-2), currentRound].map(r => r.winnerId);
-		const allSameWinner = lastThreeWinners.every(w => w === currentRound.winnerId);
+		const anyTie = [...previousRounds.slice(-2), currentRound].some(r => tiedOf(r).length);
+		const allSameWinner = !anyTie && lastThreeWinners.every(w => w === currentRound.winnerId);
 		const highScore = currentRound.winnerScore >= 5;
 
 		if (allSameWinner && highScore) {
@@ -575,11 +588,13 @@ async function runRound(question, thread, roundNumber, method = {}) {
 	const allVotes = [];
 	const terminationVotes = [];
 
-	for (const modelKey of DISCUSSION_MODELS) {
+	for (const [voterIndex, modelKey] of DISCUSSION_MODELS.entries()) {
 		const model = MODELS[modelKey];
 		console.log(`      ${model.name} voting...`);
 
-		const votingPrompt = generateVotingPrompt(question, responses, modelKey, { framework, blind });
+		const shown = method.asPublished ? responses : votingOrder(responses, voterIndex, roundNumber);
+		const order = shown.map((x) => x.modelId);
+		const votingPrompt = generateVotingPrompt(question, shown, modelKey, { framework, blind });
 		const voteContent = await queryDatabricks(modelKey, votingPrompt, {
 			label: `round-${roundNumber}-vote`,
 			systemPrompt: 'You are evaluating responses in a structured discussion. Respond only with valid JSON.',
@@ -588,7 +603,7 @@ async function runRound(question, thread, roundNumber, method = {}) {
 		});
 
 		if (voteContent) {
-			const parsed = parseVotingResponse(voteContent, modelKey, { blind });
+			const parsed = parseVotingResponse(voteContent, modelKey, { blind, order });
 			allVotes.push(...parsed.votes);
 			terminationVotes.push(parsed.terminationVote);
 		} else {
@@ -614,10 +629,12 @@ async function runRound(question, thread, roundNumber, method = {}) {
 		calculateResponseVoteResults(allVotes, targetId)
 	);
 
-	const winnerId = determineWinner(voteResults);
+	const { winnerId, tiedIds } = determineWinner(voteResults);
 	const winnerResult = voteResults.find(r => r.targetId === winnerId);
 
-	console.log(`    Winner: ${MODELS[winnerId].name} (Score: ${winnerResult.weightedScore.toFixed(1)})`);
+	console.log(tiedIds.length
+		? `    Tied: ${tiedIds.map((m) => MODELS[m].name).join(', ')} (Score: ${winnerResult.weightedScore.toFixed(1)})`
+		: `    Winner: ${MODELS[winnerId].name} (Score: ${winnerResult.weightedScore.toFixed(1)})`);
 
 	// Build round object
 	const round = {
@@ -625,6 +642,7 @@ async function runRound(question, thread, roundNumber, method = {}) {
 		responses,
 		votes: voteResults,
 		winnerId,
+		...(tiedIds.length ? { tiedIds } : {}),
 		winnerScore: winnerResult.weightedScore,
 		terminationVotes,
 		shouldTerminate: false,
@@ -637,19 +655,28 @@ async function runRound(question, thread, roundNumber, method = {}) {
 		terminationVotes,
 		voteResults,
 		winnerId,
+		...(tiedIds.length ? { tiedIds } : {}),
 		winnerScore: winnerResult.weightedScore
 	});
 
 	return round;
 }
 
+/** One line on who led a round; a tie is called a tie. */
+function standing(round) {
+	const score = `(Score: ${round.winnerScore.toFixed(1)})`;
+	const tied = tiedOf(round);
+	return tied.length ? `Tied: ${tied.map((m) => MODELS[m]?.name ?? m).join(', ')} ${score}` : `Winner: ${MODELS[round.winnerId].name} ${score}`;
+}
+
 /**
- * Conclusion prompt. Default: the winning responses (as published in paper 03).
+ * Conclusion prompt. Default: every response of every round. --as-published: the winning
+ * responses only, as in paper 03, where most early conclusions rested on one model (CI-86).
  * Framework mode: every response of every round with the votes' weakest links, a
  * decision record, a decision-quality audit and a divergent-views YAML block.
  */
-/** @param {any} question @param {any} thread @param {{ framework?: any }} [method] */
-export function conclusionPrompt(question, thread, { framework = null } = {}) {
+/** @param {any} question @param {any} thread @param {{ framework?: any, asPublished?: boolean }} [method] */
+export function conclusionPrompt(question, thread, { framework = null, asPublished = false } = {}) {
 	let context = `# Generate Discussion Conclusion
 
 ## Question: ${question.title}
@@ -672,6 +699,11 @@ This discussion ran for ${thread.rounds.length} round(s).
 			for (const vr of round.votes ?? [])
 				for (const v of vr.votes ?? [])
 					context += `- ${MODELS[v.voterId]?.name ?? v.voterId} → ${MODELS[v.targetId]?.name ?? v.targetId}: ${v.vote}${v.weakestLink ? ` (weakest link: ${v.weakestLink})` : ''} — ${v.reasoning ?? ''}\n`;
+			continue;
+		}
+		if (!asPublished) {
+			context += `${standing(round)}\n`;
+			for (const r of round.responses) context += `\n#### ${MODELS[r.modelId]?.name ?? r.modelId}\n${r.content}\n`;
 			continue;
 		}
 		context += `Winner: ${MODELS[round.winnerId].name} (Score: ${round.winnerScore.toFixed(1)})\n`;
@@ -722,7 +754,7 @@ Synthesize the discussion into a conclusion document with:
 2. **Key Points**: 4-6 bullet points of main agreements
 3. **Unresolved Questions**: 2-4 questions that remain open
 4. **Recommended Actions**: 3-5 specific next steps
-
+${asPublished ? '' : '\nWeigh every response, not only the one with the most votes. Name the model behind each claim. Where they disagree, say so and leave it open.\n'}
 Format your response in markdown.`;
 	return context;
 }
@@ -867,7 +899,7 @@ function computeStats(rounds) {
 	let responseCount = 0;
 
 	for (const round of rounds) {
-		roundWinners[round.winnerId]++;
+		if (!tiedOf(round).length) roundWinners[round.winnerId]++;
 
 		for (const voteResult of round.votes) {
 			for (const vote of voteResult.votes) {
@@ -905,10 +937,10 @@ async function main() {
 	// --framework: decision-frameworks scaffold + blind voting + full prior rounds + winner hidden
 	const method = frameworkMode
 		? { framework: await loadFramework(PROJECT_ROOT), blind: true, priorContext: 'full', hiddenWinner: true }
-		: { hiddenWinner: args.includes('--hidden-winner') };
+		: { hiddenWinner: args.includes('--hidden-winner'), asPublished: args.includes('--as-published') };
 
 	if (!questionSlug && !args.includes('--list-models') && !args.includes('--discover')) {
-		console.error('Usage: node scripts/run-discussion.js --question=<slug> [--round=N] [--auto] [--conclude] [--framework] [--hidden-winner] [--resynthesize] [--panel=feb|may|oct|latest | --models=a,b,c] [--synthesizer=key]');
+		console.error('Usage: node scripts/run-discussion.js --question=<slug> [--round=N] [--auto] [--conclude] [--framework] [--as-published] [--hidden-winner] [--resynthesize] [--panel=feb|may|oct|latest | --models=a,b,c] [--synthesizer=key]');
 		process.exit(1);
 	}
 

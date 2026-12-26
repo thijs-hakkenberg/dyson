@@ -21,6 +21,8 @@ createdDate: "2026-02-01"
 answeredDate: "2026-02-03"
 ---
 
+> **Update, 2026-12-26.** A copy in 18–24 months is possible on paper only if about 90% of a factory's time goes into it. At the 30% below, the fleet fails to grow in 57% of draws (rq-2-34).
+
 ## Background
 
 The Manufacturing Expansion BOM item specifies deployment of standardized manufacturing nodes in the 2,000-3,000 tonne class, each capable of 18-24 month self-replication cycles with 94% mass closure from in-situ resources. The consensus document explicitly identifies fleet coordination as an open question (referenced as "Claude: Q9; GPT: inter-node logistics"), asking: "At what fleet size (hundreds to thousands of nodes) do coordination, communication bandwidth, and software update challenges become dominant constraints?"

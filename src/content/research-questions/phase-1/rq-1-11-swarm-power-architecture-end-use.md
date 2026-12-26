@@ -73,12 +73,33 @@ This question sits at the apex of the system design hierarchy—nearly every dow
 | Large users on Mars, day and night | the beam can win |
 | Bulk power beyond about 7–10 AU | the beam can win |
 
-- **The one terawatt candidate is another machine:** arrays with computers on board, near the Earth. They need no beam.
+- **The one terawatt candidate is another machine:** arrays with computers on board, near the Earth. They need no beam. **Update, 26 December:** they cost more than a data centre on the ground, see below.
 - 100,000 collectors make 3.1 TW and could deliver about 0.36 TW through a beam in space.
 - The conclusion of our February discussion, Mercury first, does not hold on cost: arrays beside the factory, or a reactor for the night, are cheaper.
 
-**Proposed bet:** sending power away is no longer the goal of Phase 2. The beam stays a research line, the array with its load on board gets a study of its own, and 100,000 units wait for a named user.
+**Proposed bet:** sending power away is no longer the goal of Phase 2. The beam stays a research line, the array with its load on board gets a study of its own (done, see below), and 100,000 units wait for a named user.
 
-**Revisit when** a funded user asks for 10 GW or more on Mars or beyond 7 AU; the laser step reaches 60% with a sheet of 0.3 kg/m² or less; a source 1 km wide in phase is shown in space and a Mars user of 0.3 GW is funded; or computing in orbit passes 10 GW.
+**Revisit when** a funded user asks for 10 GW or more on Mars or beyond 7 AU; the laser step reaches 60% with a sheet of 0.3 kg/m² or less; a source 1 km wide in phase is shown in space and a Mars user of 0.3 GW is funded; or computing in orbit passes 10 GW at the cost marks below.
 
 *`publications/data/space-power-users/` in the dyson-research repository.*
+
+## Result: computers on board, near the Earth (2026-12-26)
+
+**No: computing in orbit costs more than on the ground at every launch price we expect.** The comparison is with the same computers in a new data centre that has its own solar, wind and storage, at 2035 costs. Screening model, ranges are P10–P90.
+
+| Launch to low orbit | Orbit against ground | Orbit cheaper in |
+|---|---|---|
+| $20 per kg | 1.4 times (1.2–1.7) | 0.01% of draws |
+| $150 per kg | 1.5 times (1.3–1.8) | 0% |
+| $400 per kg, used in our studies | 1.75 times | 0% |
+| $1,600 per kg, about today | 2.9 times | 0% |
+
+- **Launch does not decide it.** The price per kilogram of the satellite does, then computers that break and cannot be replaced.
+- **It would tie** if a satellite weighed 13 kg per kW, cost $300 per kg and lost few computers, all at once. None of the three has been shown in flight.
+- **It is a side road.** It shares cheap launch and part of the film work with the swarm, but not the orbit, the size, the lasers or the robots.
+
+**Proposed bet:** no phase for this machine, and Phase 2 stays without a named user. **Reconsider when** flown hardware costs about $5 per W in orbit, launch included and computers not, and loses at most 3% of its computers a year over two years. A phase then also needs a buyer for about 10 GW.
+
+This does not say that nobody will build it. Companies may, for speed or strategy.
+
+*`publications/data/onboard-load/` in the dyson-research repository.*

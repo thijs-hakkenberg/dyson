@@ -68,6 +68,8 @@ and 73 Earth masses. Either the brain is a sparse swarm or the parts list is a f
 Closed shells at 0.5 AU and 1 AU also end daylight on Earth. No specification mentions it.
 *Film:* listed as an open question.
 
+**Update 2026-12-26.** Even 1% inside Earth's orbit takes at least 0.6% of Earth's sunlight, unless units turn edge-on while they pass in front of the Sun (A-050).
+
 ### CI-57 · Jet thrust assumes all lifted gas is exhaust — `bom-3b-2`, `bom-3b-5` · open
 3×10¹⁸ N is 10¹² kg/s at 0.01 c. The design returns the hydrogen and expels only helium, a quarter
 of the mass: about 7.5×10¹⁷ N, close to the most a half-Sun mirror could give (6.4×10¹⁷ N). By the
@@ -258,6 +260,8 @@ divergent *sign* (Claude: net producer via MHD recovery; Gemini: 45 PW consumer)
 and is not summed. *Explorer:* telemetry flags the deficit and its largest loads;
 the ROI section shows cumulative net energy turning negative.
 
+**Update 2026-12-26.** The missing 2.25 PW takes about 55 million collectors, some 29 years of growth after Phase 2 (18–51), rq-2-38. They are still in no parts list.
+
 ### CI-25 · The BOM never approaches a saturated swarm · open
 At full build-out (nominal, 2743) the summed generation is ~8 PW, **2×10⁻¹¹ of
 the Sun's 3.8×10²⁶ W**. Phase 2's 10⁵ collectors, even at the largest proposal
@@ -267,6 +271,8 @@ star", homepage) implies quantities some ten orders of magnitude beyond the BOM.
 (Phases 2–3a) is the stated route to scale, but no phase lists the target count,
 the doubling time to reach it, or where the power for growth comes from (see CI-24).
 *Explorer:* telemetry shows generation as a fraction of L☉ (saturation).
+
+**Update 2026-12-26.** With the collector as planned 1% of the Sun is out of reach; 0.01% takes about a century (A-050, rq-2-38). *Site:* the homepage no longer asks about the full output of a star.
 
 ## Phase 0 BOM after regeneration (2026-10-21)
 
@@ -439,6 +445,8 @@ collector needs is not in that number. The proposed bet in rq-2-34 goes from 1,3
 
 **Update 2026-12-25.** With the 3% link the floor is about 2,200 factories (1,300–3,600) at 0.70 AU and 1,700 (950–2,900) at 0.81 (A-017). The bet of 2,600 leaves little room.
 
+**Update 2026-12-26.** Counted with laser sheet, spares and factory life the floor is 3,800 (1,900–8,700) for 1 TW on Earth and 92 (50–190) for 1 TW used on board (A-015). Proposed: at most 320, stop at 40.
+
 ### CI-40 · Coordinator spacecraft are specified but in no parts list — `bom-1-7`, `bom-2-1` · open
 The collector consensus has "Shepherd" craft for every 1,000–5,000 collectors (20–100 for Phase 2).
 bom-1-7 covers only the 0.45–2.1 kg box on each collector.
@@ -500,6 +508,8 @@ replication milestone in the timeline is in Phase 3a. No question or Phase 1 ite
 ### CI-49 · Earth-made parts for 1,300 to 2,600 factories are in no cost — `bom-2-3` · open
 At 94% closure a 2,500 t factory still needs ~150 t from Earth. For 1,300 factories that is ~195,000 t, or $0.2–2T at
 $1,000–10,000 per kg, against $0.15T for the whole item.
+
+**Update 2026-12-26.** 46,000 t for 320 factories. Parts for the collectors are far more: some 510,000 t a year to hold 1 TW on Earth (A-015).
 
 ### CI-50 · The falsifier of D-02 is met and nobody has ruled on it — `phase-0` · open
 A2 in D-02 says: TRL ≤ 3 with AD² ≥ 4 for any project-ending technology turns the gate into a research-only programme.
@@ -611,16 +621,18 @@ The first 1,000 collectors come from Earth, so it need not (A-013). *Site:* depe
 
 ### CI-83 · Phase 2 has a number of collectors but no user — `bom-2-1` · open
 rq-2-37 said the swarm serves power used in space and named nobody. None was found before Phase 3 (A-040).
+Computers on board near the Earth were checked too: 1.4–1.5 times as dear as the ground at $20–150 per kg to orbit (A-048, 2026-12-26).
 
 ### CI-84 · The discussion on power use puts Mercury first — rq-1-11 · open
 On cost, arrays beside the factory or a reactor beat a beam from the swarm (A-040). The record stays; the question carries the result.
 
 ### CI-85 · The power the factories themselves need is not in the plan — `bom-2-3` · open
-Up to 256 GW for the planned fleet (A-040).
+Up to 256 GW for the planned fleet (A-040); 11 GW for 320 factories, 0.6% of what the swarm makes (A-015, 2026-12-26).
 
 ### CI-86 · Early conclusions rest on one proposal, and ties went to the first model — discussions · open
 Of the first 20 conclusions 17 were written by Claude from Claude's proposals alone; 19 of 29 rounds were tied and went to the first in the list. Outside framework mode
 `scripts/run-discussion.js` still does both (A-031). *Site:* each of these conclusions says so, and ties show as ties, since 2026-12-25.
+**Update 2026-12-26.** The script now passes every proposal and records ties. The conclusions themselves are not rewritten yet (A-047).
 
 ### CI-87 · rq-0-14 shows a repeated trial, not the original discussion — `bom-0-6` · open
 The record on the site is trial 5 of the February repeats (A-031).
@@ -635,11 +647,35 @@ A tug in regular service waits for windows: 6.7 years per delivery (5.0–9.0) a
 Solved again, 64% of the return legs it allows exist at 300 t of load and 17% at 600 t (A-042).
 
 ### CI-91 · The trigger for the swarm orbit used the tie of another pair of orbits — rq-1-19 · open
-The power of –0.4 belongs to 0.65 against 0.70 AU; for 0.81 against 0.70 it is –0.7 (A-017). *Plan:* corrected 2026-12-25. Open: the share of losses that ignore distance, which would overturn the
-bet above about 80%, is assumed.
+The power of –0.4 belongs to 0.65 against 0.70 AU; for 0.81 against 0.70 it is –0.7 (A-017). *Plan:* corrected 2026-12-25. The share of losses that ignore distance is
+21% at 0.81 AU (9–41%) if collectors fail like satellites; no large sheet has a record (A-049, 2026-12-26). The trigger is now a loss rate, not a share.
 
 ### CI-92 · Nothing supports a collector life of 10–25 years — `bom-2-1`, `bom-1-1` · open
 The longest lamp test found for a thin film cell is about 2,000 sun hours, 41 days at 0.70 AU (A-017).
 
 ### CI-93 · The yearly proton dose in rq-1-9 was too high — rq-1-9 · resolved (2026-12-25)
 10¹⁰–10¹¹ per cm² above 10 MeV; the ECSS model gives 2.6×10⁹ in a median active year (A-017). *Site:* corrected.
+
+### CI-94 · The factory's own figures do not give its copy time — `bom-2-3` · open
+The consensus puts 30% of a factory's time into copies and one copy at 18–24 months. That takes 1.4 times the metal output it states. Claude 4.6 gives a copy in 7 months; its own numbers give 9.8 (A-015).
+
+### CI-95 · Imported share was read as speed — rq-0-28, rq-0-45 · resolved (2026-12-26)
+"About 25 copies in 12 months" is one divided by the 4% imported share. That limits copies per tonne sent from Earth, not per year. Mass flow gives about 19 months a copy (A-015). *Site:* corrected on both pages.
+
+### CI-96 · Film output and metal output of one factory differ 17 to 70 times in mass — `bom-2-3` · open
+It is unclear what the rest of the metal is for (A-015).
+
+### CI-97 · Imported parts for later factories and their collectors have no budget — `bom-2-3` · open
+The $150B names none. 320 factories and their collectors take about 260,000 t until 1 TW on board, some $0.6T ($0.3–1.1T); the February budget post has $80B for all of Phase 2 (A-015).
+
+### CI-98 · The plan has no launch price by date — all phases · open
+Studies use $400 per kg to low orbit, also in the trigger for the lunar items. Forecasts for 2040 run from $24 to $300 (A-048).
+
+### CI-99 · Failure rates of collectors run from 0.1% to 5% a year, without a source — `bom-2-1`, `bom-1-7` · open
+Satellites give 0.1–1.7%. A film life of 10–25 years and 2–3% random loss also do not fit together at 0.81 AU: film would end fewer than half of the units (A-049).
+
+### CI-100 · The cell and film cannot be made in the numbers a real share of the Sun needs — `bom-2-1` · open
+At 1% the cells take hundreds of times more indium than Mercury holds, and the polymer film three times the carbon of the asteroid belt (A-050).
+
+### CI-101 · Nothing says where the heat of launching from Mercury goes — rq-1-49 · open
+About 16 MJ stays behind per kilogram launched (A-050). This limits Mercury more than energy or copying speed.

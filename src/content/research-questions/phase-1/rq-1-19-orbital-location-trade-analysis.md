@@ -65,6 +65,10 @@ The recommended approach specifies 1 AU baseline for Phase 1 to "minimize therma
 
 > **Film wear checked against published tests, 2026-12-25. The bet on 0.81 AU stands.** Film lasts 1.5 times as long there as at 0.70 AU (1.2–2.1), not 1.8, and power costs 6% less (1–14%), not 9%. 0.81 AU is cheaper in 93% of draws. The tie is a life 1.11 times as long. Published data support the direction; no test gives the size for a film we would fly. The bet falls if more than about 80% of units are lost to causes that ignore distance, or if film lasts beyond about 45 years at 0.70 AU. *Screening model, `publications/data/film-ageing/` in the dyson-research repository.*
 
+> **Losses that ignore distance, 2026-12-26. The bet on 0.81 AU stands, with a better trigger.** If collectors fail about as often as satellites, 21% of units at 0.81 AU (9–41%) are lost to causes that ignore distance, against the 80% named above. No large sheet has a failure record, so this rate is borrowed. 0.81 AU then costs 10% less per MWh than 0.70 (4–17%).
+>
+> **The bet now falls if** random losses that ignore distance pass 10% a year (3% if film lasts 40 years at 0.70 AU), if units are replaced by plan before about 13 years, or if film lasts beyond about 45 years at 0.70 AU. Planned replacement is the new weak spot: swapped after five years, as Starlink does, 0.81 AU costs 1–2% more. *Screening model, `publications/data/loss-causes/` in the dyson-research repository.*
+
 ## Answer (February 2026, unsupported)
 
 **Multi-objective Monte Carlo analysis recommends Sun-Earth L1/L4 or heliocentric 1.0 AU for Phase 1 Assembly Hub, balancing thermal feasibility, delta-V costs, and communication latency. Mercury orbit (0.39 AU) offers superior power but requires significant thermal management investment.**

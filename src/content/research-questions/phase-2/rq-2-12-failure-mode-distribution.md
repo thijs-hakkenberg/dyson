@@ -19,6 +19,8 @@ tags:
 createdDate: "2026-02-01"
 ---
 
+> **Update, 2026-12-26.** Satellite records show failure rates that fall with age, which constant-rate methods such as MIL-HDBK-217 miss. Large fleets lose 0.1–1.7% a year to dead units without control, after 0–2.3% early losses. Causes and rates are in `research/rq-2-2-loss-causes/` in the dyson-research repository.*
+
 ## Background
 
 Maintenance Drones for Phase 2 Swarm Expansion represent the autonomous servicing infrastructure required to sustain approximately 10 million satellite collectors in heliocentric orbit. The consensus document establishes a two-tier heterogeneous fleet architecture: lightweight inspection drones (15-50 kg class) for continuous patrol and fault detection, and medium servicer drones (180-250 kg class) for Orbital Replaceable Unit (ORU) replacement and moderate repairs. The recommended approach prioritizes swap-and-replace operations over in-situ repair to reduce robotic complexity and increase sortie tempo.

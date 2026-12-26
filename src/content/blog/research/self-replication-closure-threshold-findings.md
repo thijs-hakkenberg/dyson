@@ -18,6 +18,8 @@ relatedPhases:
 
 # Self-Replication: Quality Control Beats Closure Ratio Every Time
 
+> **Correction, 26 December 2026.** That quality beats closure holds for many generations. Two things were missing here. How much machinery a factory makes per kilogram of itself decides the copy time: about 19 months at best effort (10–37). And finding and repairing faults in each copy holds quality without perfect manufacturing. See [rq-2-34](/questions/factory-fleet-size).
+
 Von Neumann self-replication is the linchpin of Dyson swarm construction at scale. Without foundries that can build copies of themselves from in-situ resources, we are stuck launching millions of tonnes from Earth—a logistical impossibility. The entire Matrioshka brain timeline rests on exponential manufacturing growth, and that growth depends on how well each foundry can reproduce.
 
 We built a Monte Carlo replication simulator to quantify exactly what drives success or failure.

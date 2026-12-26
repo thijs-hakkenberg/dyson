@@ -69,3 +69,16 @@ This question is designated **critical priority** because it fundamentally const
 4. **Supply Chain Bottleneck Identification**: Map the complete supply chain for each PV technology and identify rate-limiting materials or processes that constrain production scaling.
 
 5. **ISRU Crossover Analysis Integration**: Couple Earth-based production rate models with in-space manufacturing cost models to determine optimal transition timing and production rate targets.
+
+## First result (2026-12-26)
+
+| | Solar film a year |
+|---|---|
+| Phase 1, 900 collectors in 9.5 years | **4.7 km²** |
+| One present-day silicon site of 5 GW a year | 25.5 km² |
+| Holding 1 TW used on the collectors | 49 km² (35–73) |
+| Holding 1 TW on Earth | 1,380 km² (860–2,300) |
+
+By area, Phase 1 needs a fifth of one present-day factory site. The question for Phase 1 is a light cell that survives space, not volume.
+
+*`publications/data/factory-fleet/` in the dyson-research repository.*

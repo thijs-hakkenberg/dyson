@@ -27,7 +27,7 @@ The first cut did not match the specification in three places. Now the plant has
 - Events that overlap for decades are shown one after another. Dates are the explorer's nominal timeline with its assumed 2030 start.
 - The lunar launcher appears before the node. The specs defer catching its cargo to Phase 2.
 - Collectors go to 0.7 AU (rq-2-20). The models proposed 0.3, 0.5 and 1.0 AU, and rq-1-11 prefers 0.3 AU early on.
-- Factory growth stops at 320 to keep them countable. The plan gives no number.
+- Factory growth stops at 320 to keep them countable. Since 26 December 2026 that is also the proposed limit (rq-2-34).
 - Collector size is the 50,000 m² reference unit from Phase 1 on. The Phase 1 consensus starts at 100–1,000 m².
 - Points are enlarged, and beams and swarm glow are made visible. A real collector would be around magnitude 20, far too faint to see.
 - Small craters, lunar soil, cloud texture and the grain of city lights are generated; only features of a few km and up come from real maps. The launch site is where the plan puts it, the lunar site is not a chosen place.

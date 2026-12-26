@@ -89,3 +89,5 @@ Lacki's finding that Jupiter's gravitational perturbations alone destroy a 1 AU 
 4. **Institutional maintenance requirements**: Connect cascade timescales to the governance question (rq-0-29) by quantifying what "active maintenance" means in terms of manufacturing capacity, repair fleet size, and organizational continuity.
 
 5. **Architecture optimization for longevity**: Evaluate whether Lacki's ring-based architecture is compatible with phased-array power transmission, and whether orbital geometry choices can extend cascade timescales by orders of magnitude while maintaining energy collection efficiency.
+
+> **Update, 2026-12-26: a much larger swarm.** At 1% of the Sun a flat ring no longer fits, so units cross each other. A unit that cannot steer is then hit after about 12 years, and dead units have to be gone within about nine days to stay below the plan's limit. At 0.01% there are 850 days (rq-2-38).

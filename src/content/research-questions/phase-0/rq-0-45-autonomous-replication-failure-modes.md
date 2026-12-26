@@ -22,6 +22,8 @@ tags:
 createdDate: "2026-02-10"
 ---
 
+> **Update, 2026-12-26.** The "25 copies per 12 months" below mixes two things: 4% imported parts limits copies per tonne sent from Earth, not copies per year. From mass flow a copy takes 19 months (10–37) at best effort (rq-2-34).
+
 ## Background
 
 The capacity cost model from rq-0-28 assumes self-replicating manufacturing foundries that produce approximately 25 copies per 12-month replication cycle, growing from 1,000 seed foundries to 10^6 in roughly 10 generations. However, each generation of replication introduces potential quality degradation — manufacturing tolerances compound, sensor calibration drifts, and material impurities accumulate. Unlike biological replication, which has error-correction mechanisms refined over billions of years, engineered self-replication must address quality drift explicitly.
@@ -57,3 +59,20 @@ Understanding and bounding generational failure modes is essential for validatin
 4. **Graceful degradation boundaries**: Establish performance thresholds below which a replicated unit should not itself replicate, creating a natural quality firewall.
 
 5. **Biological error correction analogs**: Study DNA replication error correction mechanisms for principles applicable to engineered self-replication (checksums, redundancy, repair cycles).
+
+## First result (2026-12-26)
+
+Each copy is assumed to lose a fixed share of its parent's quality. **No measured value exists**; 1% and 5% are illustrations.
+
+| Lost per copy | Quality after 9 / 25 / 38 copies, uncorrected | Faults to find and repair in each copy to hold 95% |
+|---|---|---|
+| 1% | 0.91 / 0.78 / 0.68 | 16% |
+| 2% | 0.83 / 0.60 / 0.46 | 28% |
+| 5% | 0.63 / 0.28 / 0.14 | 49% |
+
+- **For 320 factories (six copies) this is a nuisance.** For a swarm that catches a real share of the Sun it would stop growth.
+- **Modest inspection holds it,** because repair resets the start of every copy. Faults that inspection never looks for keep adding up.
+- Master gauges and software checks from Earth weigh a few kilograms and remove the doubt.
+- The model says nothing about a design fault that all copies share.
+
+*`publications/data/factory-fleet/` in the dyson-research repository.*
