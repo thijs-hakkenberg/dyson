@@ -4,7 +4,7 @@ import fs from 'fs/promises';
 import os from 'os';
 import path from 'path';
 import { createHash } from 'crypto';
-import { generateResponsePrompt, generateVotingPrompt, parseVotingResponse, setPanel, conclusionPrompt, conclusionFiles } from '../../../../scripts/run-discussion.js';
+import { generateResponsePrompt, generateVotingPrompt, parseVotingResponse, setPanel, conclusionPrompt, conclusionFiles, determineWinner, votingOrder } from '../../../../scripts/run-discussion.js';
 import { SCAFFOLD, loadFramework } from '../../../../scripts/lib/critique.js';
 import { buildProvenance } from '../../../../scripts/lib/provenance.js';
 
@@ -101,11 +101,41 @@ describe('framework-mode conclusion', () => {
 		expect(p).toMatch(/resolution_status/);
 	});
 
-	it('the default conclusion prompt is unchanged: winning responses only', () => {
+	it('the default conclusion sees every response; --as-published keeps the winning ones only', () => {
 		setPanel(PANEL);
 		const p = conclusionPrompt(question, voted, {});
-		expect(p).toContain('END-gpt-6-1-sol');
-		expect(p).not.toContain('END-claude-opus-5-5');
+		for (const id of PANEL) expect(p).toContain(`END-${id}`);
+		expect(p).toMatch(/Weigh every response/);
+		const old = conclusionPrompt(question, voted, { asPublished: true });
+		expect(old).toContain('END-gpt-6-1-sol');
+		expect(old).not.toContain('END-claude-opus-5-5');
+		expect(old).not.toMatch(/Weigh every response/);
+	});
+});
+
+describe('ties and order of reading (CI-86)', () => {
+	const score = (targetId: string, weightedScore: number, approveCount: number) => ({ targetId, weightedScore, approveCount });
+	it('a tie is recorded with every model in it', () => {
+		expect(determineWinner([score('a', 4, 2), score('b', 5, 2), score('c', 5, 2)])).toEqual({ winnerId: 'b', tiedIds: ['b', 'c'] });
+		expect(determineWinner([score('a', 4, 2), score('b', 5, 2), score('c', 5, 3)])).toEqual({ winnerId: 'c', tiedIds: [] });
+	});
+
+	it('names no winner in the next round after a tie, also in records without tiedIds', () => {
+		setPanel(PANEL);
+		const tied = { rounds: [{ ...thread.rounds[0], votes: [score(PANEL[0], 5, 2), score(PANEL[1], 3, 1), score(PANEL[2], 5, 2)] }] };
+		const p = generateResponsePrompt(question, tied, 2, {});
+		expect(p).not.toContain('(Winning Response)');
+		expect(p).toMatch(/Tied: .*, .*\(Score: 5\.0\)/);
+	});
+
+	it('each voter reads another response first, and blind labels follow that order', () => {
+		setPanel(PANEL);
+		const first = [0, 1, 2].map((i) => votingOrder(responses, i, 1)[0].modelId);
+		expect(new Set(first).size).toBe(3);
+		expect(votingOrder(responses, 0, 2)[0].modelId).toBe(PANEL[1]);
+		const order = votingOrder(responses, 1, 1).map((x: { modelId: string }) => x.modelId);
+		const r = parseVotingResponse('{"votes":[{"targetId":"A","vote":"APPROVE","reasoning":"r"}],"terminationVote":"CONTINUE"}', PANEL[1], { blind: true, order });
+		expect(r.votes[0].targetId).toBe(order[0]);
 	});
 });
 
