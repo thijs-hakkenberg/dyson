@@ -43,6 +43,17 @@ The first cut did not match the specification in three places. Now the plant has
 - Orbits are slowed, and the swarm is drawn as 44 orbits filled one after another. Counters follow actual departures.
 - The robot arm that moves the ore canister, and the relay's structure, are my own design. The specs name neither.
 
+## Swarm expansion (2026-12-25)
+
+Counts are medians: 2,560 factories (rq-2-34), 40,650 collectors a year (P10-P90 30,500-54,700), copying in 14.5 years (11.4-16.6), 740,000 collectors at 0.81 AU in about year 45 (33-75) with 2,560 factories. The orbit is a bet that rests on film life, and the number of collectors was worked out for 1 TW on Earth, a purpose the plan has set aside (rq-2-37). So the film names no use for the power and asks about it at the end.
+
+- Factories stand 900 m apart and tugs 250-400 m; real distances would leave one machine in the picture.
+- Collectors leave the factories thousands of times faster than one every 23 days per factory.
+- The tug traffic is a picture of "many". Load per tug and the source of the material (Moon or asteroid) are open, so neither is named. 3,500 tonnes a day is finished mass; what must be dug is more.
+- Edge to edge is a comparison only: the real spacing is 25 km or more. The carpet floats 40 km above the ground at true size.
+- In the ring every collector is a dot, enlarged about a million times, and the band is drawn thicker than planned.
+- Years run linearly within a scene; wear is counted, repair is not shown.
+
 ## Concept films
 
 Phase 3 has early specifications only, so both films carry a "Concept" mark and end on open questions. Contradictions met on the way are CI-54 to CI-60.

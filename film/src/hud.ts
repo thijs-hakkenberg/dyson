@@ -1,6 +1,7 @@
 /** Overlay drawn on a 2D canvas: scale bar, zoom ladder, year, counters, captions, labels, honesty line. */
 import { CAPTIONS, DURATION, L as at, LABELS, LATE, STEPS, T, deliveredW, foundries, phaseAt, units, yearAt } from './story';
 import { clamp, smooth, type V3 } from './camera';
+import { SITE } from './site';
 
 const AU = 1.495978707e11;
 const FONT = '"Avenir Next", "Helvetica Neue", Arial, sans-serif';
@@ -120,6 +121,7 @@ export function drawHud(g: CanvasRenderingContext2D, W: number, H: number, t: nu
 	if (end > 0) {
 		text('Project Dyson', w / 2, 250, 84, INK, 600, 'center', end);
 		text('An open plan for a swarm around the Sun', w / 2, 310, 34, DIM, 500, 'center', smooth(132.8, 134.8, t - LATE));
+		text(SITE, w / 2, 400, 46, AMBER, 600, 'center', smooth(133, 134.4, t - LATE));
 		text('Earth: Solar System Scope (CC BY 4.0) · Moon: NASA SVS · Milky Way: ESO/S. Brunier (CC BY 4.0) · Sun: photosphere', w / 2, h - 40, 18, 'rgba(214,224,238,0.7)', 500, 'center', smooth(133, 135, t - LATE));
 	}
 	const black = 1 - smooth(0, 1.4, t) + smooth(DURATION - 1.6, DURATION - 0.1, t);

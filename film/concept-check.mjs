@@ -28,3 +28,14 @@ row('Jet power, helium at 0.01 c, share of sunlight', ((0.5 * 1e12 * (0.01 * C) 
 row('Most a mirror over half the Sun can give, L/2c', e(L / (2 * C)) + ' N');
 row('Heaviest mirror that can hover (perfect reflector)', ((2 * L) / (4 * Math.PI * G * M_SUN * C) * 1000).toFixed(2) + ' g/m2', 'at any distance');
 row('Sun radius', e(R_SUN) + ' m');
+
+console.log('\nSWARM EXPANSION (phase 2). Medians of swarm_buildup_model.py with film life at 0.81 AU (swarm-orbit), dyson-research');
+const FACT = 2560, PER_YEAR = 40650, UNITS = 740000, AREA = 5e4, MASS = 31, LIFE = 33.7, YEARS_COPY = 14.5; // yearly output 30,500-54,700 (P10-P90)
+row('Doublings from 5 to 2,560 factories', Math.log2(FACT / 5).toFixed(0), `${YEARS_COPY} yr (11.4-16.6)`);
+row('One collector every', (YEAR / 60 / PER_YEAR).toFixed(1) + ' min', 'per factory ' + (PER_YEAR / FACT).toFixed(1) + ' a year');
+row('The thousand of Phase 1, built again in', (1000 / (PER_YEAR / 365.25)).toFixed(1) + ' days', `${(365250 / 54700).toFixed(1)}-${(365250 / 30500).toFixed(1)}`);
+row('Finished mass a day', ((PER_YEAR * MASS) / 365.25).toFixed(0) + ' t');
+row('Collectors edge to edge', ((UNITS * AREA) / 1e6).toFixed(0) + ' km2', 'Netherlands: 33,500 land, 41,900 with water');
+row('Mass of the swarm', ((UNITS * MASS) / 1e6).toFixed(1) + ' Mt', `${((UNITS * MASS) / 6e6).toFixed(1)} Great Pyramids`);
+row('Share of sunlight caught at 0.81 AU', '1 in ' + e((4 * Math.PI * (0.81 * AU) ** 2) / (UNITS * AREA)));
+row('Replacing worn collectors, one every', (YEAR / 60 / (UNITS / LIFE)).toFixed(0) + ' min');

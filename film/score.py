@@ -17,7 +17,7 @@ def L(t):
     return t + (9 if t >= 90 else 0) + (11 if t >= 168.2 else 0)
 
 
-rng = start(L(234.0))
+rng = start(L(238.0))
 
 # Chords: (start, length, pad notes, bass, level). D minor opening, D major when the power comes home.
 CH = [
