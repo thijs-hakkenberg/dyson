@@ -51,5 +51,6 @@ The project manager role keeps it. A new result adds its rows the same day, or m
 | 2026-12-25 | Publications page, claims val-010 and val-011 | notes under Papers 03 and 04, Earth supply under Paper 05 | A-031, 032, 042 |
 | 2026-12-25 | Conclusions of the first 20 discussions; explorer replay | a line that they were written from the winning proposals; ties shown as ties | A-031 |
 | 2026-12-25 | Phase 1 timeline | the decision on parts made in space no longer waits for the lunar drivers | A-013 |
+| 2026-12-26 | rq-2-38, rq-2-34, homepage headline and energy bars | doubling times from the outside review; "put a star to work" | A-050 |
 | 2026-12-26 | Question pages, three posts, item text bom-2-3, issue log (CI-94 to CI-101), new question rq-2-38, homepage headline | results of the fourth batch | A-015, 048, 049, 050 |
 | 2026-12-26 | Parts lists, totals, timelines and explorer (was S-15) | mass drivers, feedstock plant and catcher in Phase 2, behind the trigger: Phase 1 $175B to $150B, Phase 2 up by $25B. Item numbers stay, old addresses redirect | A-013, D-10 |

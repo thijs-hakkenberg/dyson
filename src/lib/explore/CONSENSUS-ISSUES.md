@@ -272,7 +272,7 @@ star", homepage) implies quantities some ten orders of magnitude beyond the BOM.
 the doubling time to reach it, or where the power for growth comes from (see CI-24).
 *Explorer:* telemetry shows generation as a fraction of L☉ (saturation).
 
-**Update 2026-12-26.** With the collector as planned 1% of the Sun is out of reach; 0.01% takes about a century (A-050, rq-2-38). *Site:* the homepage no longer asks about the full output of a star.
+**Update 2026-12-26.** With the collector as planned 1% of the Sun is out of reach; 0.01% takes one to five centuries, depending on how fast factories double (A-050, rq-2-38). *Site:* the homepage asks what it takes to put a star to work.
 
 ## Phase 0 BOM after regeneration (2026-10-21)
 

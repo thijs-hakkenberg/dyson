@@ -149,8 +149,8 @@
 	<div class="section-inner">
 		<div class="section-label reveal">The Problem</div>
 		<h2 class="section-title reveal reveal-delay-1">
-			What if we could build<br>
-			a power plant around a star?
+			What if we could<br>
+			put a star to work?
 		</h2>
 		<p class="section-desc reveal reveal-delay-2">
 			A Dyson swarm is a constellation of solar-collecting satellites orbiting a star.
@@ -160,7 +160,7 @@
 			<div class="energy-bar">
 				<div class="energy-label">
 					<span class="name">Earth's total energy use</span>
-					<span class="value">580 exajoules/year</span>
+					<span class="value">about 18 trillion watts</span>
 				</div>
 				<div class="bar-track">
 					<div class="bar-fill earth" style="width: {energyBarsVisible ? '0.3%' : '0'}"></div>
@@ -168,8 +168,8 @@
 			</div>
 			<div class="energy-bar">
 				<div class="energy-label">
-					<span class="name">A Dyson swarm</span>
-					<span class="value">3.8 × 10²⁶ watts</span>
+					<span class="name">The Sun's total output</span>
+					<span class="value">380 trillion trillion watts</span>
 				</div>
 				<div class="bar-track">
 					<div class="bar-fill dyson" style="width: {energyBarsVisible ? '100%' : '0'}"></div>

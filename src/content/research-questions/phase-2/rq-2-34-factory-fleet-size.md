@@ -42,7 +42,7 @@ The BOM lists five self-copying factories and gives no final number. The film sh
 - **Sending 1 TW to Earth is not something the factories can carry.** The parts from Earth alone cost about $130 per MWh. The earlier bet of 2,600 factories misses 1 TW in 78% of draws.
 - **For power used on board, 320 factories reach 1 TW in year 25 of Phase 2** (13–86) and miss it in 6% of draws. This leaves out the load itself, which could weigh far more than the collectors.
 - **A copy takes 19 months (10–37)** if the factory spends 90% of its time on it, and 57 months (30–111) at the 30% the consensus recommends. With failures, wear and spares the fleet doubles in 30 months (13–134).
-- **What decides it:** how much machinery a factory makes per kilogram of itself. We use 0.66 kg a year (0.34–1.25), which is assumed.
+- **What decides it:** how much machinery a factory makes per kilogram of itself. We use 0.66 kg a year (0.34–1.25), which is assumed. An outside review found no measured value (rq-2-38). A doubling every 7 years, the best pace found for a whole stock of machines, is 0.20, below our own stop rule.
 - **Copying errors** hardly matter for 320 factories. They do after 25 copies or more (rq-0-45).
 
 *`publications/data/factory-fleet/` in the dyson-research repository.*
