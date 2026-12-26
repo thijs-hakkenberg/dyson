@@ -21,6 +21,8 @@ tags:
 createdDate: "2026-02-01"
 ---
 
+> **Test designed, 2026-12-25.** 144 cells per material at 345, 375 and 395 K and 1.5, 2.4 and 5 Suns of ultraviolet, in 21–33 months for roughly $0.6–1.8M (day rates from one laboratory, the rest assumed). The longest lamp test of a thin film cell we found lasted about 2,000 sun hours, which is 41 days at 0.70 AU. So the collector life of 10–25 years in our plans has no test behind it. *Protocol: `publications/handover/film-ageing-test-protocol.md` in the dyson-research repository.*
+
 ## Background
 
 The Solar Collector Unit (SCU) represents the fundamental power-generating element of the Phase 1 Dyson swarm, employing thin-film photovoltaic membrane architecture to maximize power-to-mass ratio. The consensus document specifies beginning-of-life conversion efficiencies of 28-31% using multi-junction or perovskite-silicon tandem cells, with expected degradation to 20-25% at end-of-life. However, this degradation curve is derived primarily from terrestrial accelerated testing and limited low-Earth orbit data—conditions that differ dramatically from the 0.3-0.5 AU operational environment under consideration.
@@ -47,7 +49,7 @@ This question is designated **critical priority** because the entire Phase 1 pow
 
 **Thermal-Radiation Coupling**: The consensus specifies passive radiative cooling to maintain operating temperatures below 120-200°C. At 0.3-0.5 AU, achieving these temperatures requires high-emissivity coatings (ε > 0.9) that may themselves degrade under radiation, creating a coupled failure mode.
 
-**Annealing Potential**: Some radiation damage in thin-film PV can self-anneal at elevated temperatures. The higher operating temperatures at inner orbits may partially compensate for increased damage rates—a factor requiring experimental quantification.
+**Annealing Potential**: Some radiation damage in thin-film PV can self-anneal at elevated temperatures. The higher operating temperatures at inner orbits may partially compensate for increased damage rates—a factor requiring experimental quantification. **Update, 2026-12-25:** in CIGS the damage heals with an energy of 1.1 eV, which means days at 345 K if it heals in about half an hour at 400 K (assumed). Protons may then not set its life at 0.70 or 0.81 AU.
 
 **Shielding Mass Tradeoffs**: If unshielded thin-film proves unviable, the project must evaluate whether thin cover glass (adding 20-50 g/m²) provides acceptable protection while remaining within mass budgets.
 
@@ -57,7 +59,7 @@ This question is designated **critical priority** because the entire Phase 1 pow
 
 2. **In-Situ Annealing Characterization**: Conduct irradiation testing at elevated temperatures (100-200°C) matching expected operational conditions to quantify thermal annealing effects on damage recovery rates.
 
-3. **Solar Probe Data Mining**: Analyze telemetry from Parker Solar Probe and Solar Orbiter missions for any photovoltaic performance data at perihelion distances, correlating observed degradation with modeled proton environments.
+3. **Solar Probe Data Mining**: Analyze telemetry from Parker Solar Probe and Solar Orbiter missions for any photovoltaic performance data at perihelion distances, correlating observed degradation with modeled proton environments. (2026-12-25: we found no published loss of array power against distance from any mission inside 1 AU.)
 
 4. **Pathfinder Mission Definition**: Design a dedicated radiation characterization payload for early pathfinder flights (3-10 units) that includes multiple PV technology samples with continuous performance monitoring at the target orbital distance.
 

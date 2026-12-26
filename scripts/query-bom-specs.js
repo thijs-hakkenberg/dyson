@@ -84,7 +84,6 @@ const PHASE_1_BOM_ITEMS = [
   { bomId: 'bom-1-2', slug: 'pv-blanket-arrays', name: 'PV Blanket Arrays', category: 'Power Systems' },
   { bomId: 'bom-1-3', slug: 'assembly-robots', name: 'Assembly Robots', category: 'Robotics' },
   { bomId: 'bom-1-4', slug: 'assembly-node', name: 'Assembly Node Hub', category: 'Infrastructure' },
-  { bomId: 'bom-1-5', slug: 'mass-drivers', name: 'Mass Drivers', category: 'Infrastructure' },
   { bomId: 'bom-1-6', slug: 'orbital-tugs', name: 'Orbital Tugs', category: 'Spacecraft' },
   { bomId: 'bom-1-7', slug: 'swarm-control-system', name: 'Swarm Control System', category: 'Computing' }
 ];
@@ -92,7 +91,8 @@ const PHASE_1_BOM_ITEMS = [
 const PHASE_2_BOM_ITEMS = [
   { bomId: 'bom-2-1', slug: 'collector-satellites', name: 'Solar Collector Satellites', category: 'Spacecraft' },
   { bomId: 'bom-2-2', slug: 'maintenance-drones', name: 'Maintenance Drones', category: 'Robotics' },
-  { bomId: 'bom-2-3', slug: 'manufacturing-expansion', name: 'Additional Manufacturing Capacity', category: 'Infrastructure' }
+  { bomId: 'bom-2-3', slug: 'manufacturing-expansion', name: 'Additional Manufacturing Capacity', category: 'Infrastructure' },
+  { bomId: 'bom-1-5', slug: 'mass-drivers', name: 'Mass Drivers', category: 'Infrastructure' } // moved from Phase 1 (D-10); the id stays
 ];
 
 // Phase 3a BOM items - Matrioshka Brain (determined by model consensus 2026-02-07)

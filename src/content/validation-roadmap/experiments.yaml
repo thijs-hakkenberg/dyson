@@ -260,7 +260,7 @@ experiments:
 
   - id: "exp-010"
     name: "Lunar Mass Driver Prototype"
-    description: "Ground-based demonstration of electromagnetic mass driver technology for lunar payload launch. Tests acceleration profiles, targeting accuracy, and power system integration for Phase 1 mass driver specifications."
+    description: "Ground-based demonstration of electromagnetic mass driver technology for lunar payload launch. Tests acceleration profiles, targeting accuracy, and power system integration for the decision on lunar mass drivers, which are in Phase 2 and built only if demand is large enough."
     targetDate: "2029"
     status: "proposed"
     estimatedCost: 75000000

@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { QuestionDetail, QuestionCard } from '$lib/components/questions';
 	import { ValidationStatus, ValidationCard } from '$lib/components/validation';
+	import { phaseOfItem } from '$lib/services/bom/bom-data';
 	import { trackQuestionView } from '$lib/services/mixpanel';
 
 	let { data } = $props();
@@ -132,7 +133,7 @@
 						All Questions
 					</a>
 					<a
-						href="/plan/{question.sourcePhaseId}/bom/{question.sourceBOMItemSlug}"
+						href="/plan/{phaseOfItem(question.sourceBOMItemSlug) ?? question.sourcePhaseId}/bom/{question.sourceBOMItemSlug}"
 						class="flex items-center gap-2 text-cosmic-cyan hover:underline"
 					>
 						<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">

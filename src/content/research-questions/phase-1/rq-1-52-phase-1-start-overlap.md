@@ -85,7 +85,7 @@ Tug propulsion at TRL 6 (T01), robotic mating and anchoring, funding headroom, a
 
 The peak yearly spend of 0A plus early Phase 1 exceeds the funding assumption (A4), or T01 slips past KDP-0B. Also when the forecast for KDP-0B moves by more than a year, or the desk studies stop 0B (then start in year 4).
 
-For the node gate: the evidence is forecast within two years of KDP-0B, the assembly demonstration fails, lunar material turns out to be needed before collector 1,000, or a funder sees more than about a 30% chance that Phase 1 stops at KDP-0B.
+For the node gate: the evidence is forecast within two years of KDP-0B, the assembly demonstration fails, lunar material turns out to be needed before collector 1,000 (checked on 25 December 2026: it is not, rq-1-53), or a funder sees more than about a 30% chance that Phase 1 stops at KDP-0B.
 
 ## How this gets answered
 

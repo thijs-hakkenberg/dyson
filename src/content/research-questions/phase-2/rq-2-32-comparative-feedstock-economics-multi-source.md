@@ -38,6 +38,19 @@ createdDate: "2026-02-13"
 
 > **Note, 2026-12-24.** Paper 05 does not answer the water part of this question: paper and code disagree, and the model supports no choice between asteroid and Moon. The round-trip time of a tug and the grade of the ore have to come first.
 
+> **Water, with real tug trips and ore grade, 2026-12-25.** Delivered to SEL1 over 20 years, median $ per kg:
+>
+> | t a year | Asteroid | Moon | Earth | Earth cheapest in |
+> |---|---|---|---|---|
+> | 20 | 23,100 | 27,200 | 4,100 | 100% of draws |
+> | 500 | 5,200 | 6,800 | 2,400 | 97% |
+> | 3,000 | 3,700 | 4,500 | 2,300 | 82% |
+> | 10,000 | 3,100 | 3,800 | 2,300 | 68% |
+>
+> **Phase 0 should bring its water from Earth, if it needs any.** Between asteroid and Moon there is still no choice: the asteroid is cheaper in 60–80% of draws, but in 5–99% depending on the reading, above all on how much ice the Moon's soil holds. What would change this: a customer for 100 t a year at the asteroid itself, demand above about 3,000 t a year at SEL1, launch above about $8,000 per kg at 500 t a year, or lunar ice measured in ground that can be mined. *Screening model, `publications/data/water-trips/` in the dyson-research repository.*
+
+> **Metals and film, 2026-12-25.** Lunar material does not pay in Phase 1 (rq-1-53). Asteroids were compared only roughly, Mercury and the gas giants not at all.
+
 ## Background
 
 Project Dyson's feedstock strategy has evolved around asteroid ISRU as the primary material source, with alternative sources (Mercury, Moon, gas giants) acknowledged but not systematically compared. As the project scales from Phase 1 demonstration (1,000 collector units) to Phase 2 mass production (100,000+ units), the economics of material acquisition become the dominant cost driver—potentially exceeding manufacturing costs by an order of magnitude.

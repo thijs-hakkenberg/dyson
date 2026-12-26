@@ -17,6 +17,8 @@ tags:
 > **Correction, 23 December 2026.** The "AI peer reviews" counted here are reviews by AI models. No person outside the project has reviewed the papers, and no outside organization has been contacted.
 >
 > **24 December 2026:** the result quoted for Paper 05, asteroids cheaper in 90% of scenarios, did not survive a check ([details](/blog/asteroid-vs-lunar-water-extraction-comparison)).
+>
+> **25 December 2026:** Papers 03 and 04 did not survive theirs either. In Paper 03 the printed vote counts do not match the archive, and the baselines and the ablation do not support the conclusions drawn from them, so it will not be submitted as it is. In Paper 04 four sources could not be found, and the gravity threshold and station mass are wrong ([publications](/publications)).
 
 > **Update, 20 October 2026.** Gate 1 and the other numbered gates were retired under decision D-02 in October 2026. See the [decision gates](/analysis/decision-gates).
 

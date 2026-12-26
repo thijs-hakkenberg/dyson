@@ -42,7 +42,7 @@ export const PHASES: Phase[] = [
 			'Manufacture first batch of solar collectors',
 			'Deploy initial swarm constellation (1,000 units)',
 			'Establish swarm control and communication network',
-			'Deploy mass drivers for lunar material transport',
+			'Test a mass driver track on Earth and glass and silicon from lunar soil, for the Phase 2 decision on lunar supply (rq-1-53)',
 			'Begin power transmission tests',
 			'Initiate ground receiver site selection (10-20 stations) for Phase 2 power delivery',
 			'Fly a relay pilot: laser in, microwave down, one pilot receiving station (provisional)'
@@ -155,21 +155,6 @@ export const PHASES: Phase[] = [
 				costBasis: 'Novel orbital manufacturing facility; no direct heritage systems for comparison'
 			},
 			{
-				id: 'bom-1-5',
-				name: 'Mass Drivers',
-				description: 'Electromagnetic coilgun systems for launching lunar materials to orbit',
-				quantity: 2,
-				unit: 'systems',
-				unitCost: 4000000000,
-				totalCost: 8000000000,
-				category: 'Infrastructure',
-				slug: 'mass-drivers',
-				costMin: 4800000000,
-				costMax: 12800000000,
-				costConfidence: 'low',
-				costBasis: 'Electromagnetic launch technology TRL 4-5; significant development costs expected'
-			},
-			{
 				id: 'bom-1-6',
 				name: 'Orbital Tugs',
 				description: 'Solar-electric propulsion spacecraft for cargo transport between orbits. Two-tier depot architecture: NRHO (cislunar) + L4/L5 (heliocentric); reaching L4/L5 takes about 4 km/s from low Earth orbit, so the outer depot orbit is open (rq-1-19)',
@@ -213,9 +198,8 @@ export const PHASES: Phase[] = [
 					}
 				]
 			},
-			...PROVISIONAL_BOM['phase-1']
 		],
-		totalCost: 158000000000 + provisionalCost('phase-1'),
+		totalCost: 150000000000,
 		estimatedDuration: '20-30 years',
 		dependencies: ['phase-0'],
 		relatedResearch: ['solar sail', 'space-based solar power', 'wireless power transmission', 'electromagnetic launch']
@@ -229,10 +213,11 @@ export const PHASES: Phase[] = [
 		status: 'planned',
 		objectives: [
 			'Achieve self-sustaining production capacity via self-replicating foundries',
-			'Deploy 100,000+ collector satellites (ISRU-manufactured)',
+			'Deploy 100,000+ collector satellites (ISRU-manufactured), once a user for their power is named (rq-1-11)',
 			'Reach Tier 1 threshold: 100 GW delivered to Earth (political sustainability milestone)',
 			'Reach Tier 2 threshold: 1 TW delivered to Earth (grid significance, irreversibility)',
 			'Deploy ~1,000 ground receiver stations',
+			'Decide on lunar supply (mass drivers, feedstock plant, cargo catcher): build only when both parts of the demand trigger hold (rq-1-53)',
 			'Establish redundant power transmission grid (15-30% end-to-end assumed; stage-by-stage estimate 3-6%, rq-2-23)',
 			'Develop autonomous maintenance systems'
 		],
@@ -308,9 +293,24 @@ export const PHASES: Phase[] = [
 				costConfidence: 'medium',
 				costBasis: 'CAPACITY MODEL: PRIMARY COST DRIVER. Seed foundry development + first-generation replication validation + quality assurance systems. Self-replicating foundries with 12-month cycle produce all subsequent capacity.'
 			},
+			{
+				id: 'bom-1-5',
+				name: 'Mass Drivers',
+				description: 'Electromagnetic coilgun systems for launching lunar materials to orbit. Moved here from Phase 1 in December 2026. Built only if demand is large enough: firm orders for at least 50 kilotonnes a year for 15 years at a launch price of $400 per kg, and a factory in space shown to make parts cheaper than from Earth (rq-1-53)',
+				quantity: 2,
+				unit: 'systems',
+				unitCost: 4000000000,
+				totalCost: 8000000000,
+				category: 'Infrastructure',
+				slug: 'mass-drivers',
+				costMin: 4800000000,
+				costMax: 12800000000,
+				costConfidence: 'low',
+				costBasis: 'Electromagnetic launch technology TRL 4-5; significant development costs expected'
+			},
 			...PROVISIONAL_BOM['phase-2']
 		],
-		totalCost: 375000000000 + provisionalCost('phase-2'),
+		totalCost: 383000000000 + provisionalCost('phase-2'),
 		estimatedDuration: '50-100 years',
 		dependencies: ['phase-1'],
 		relatedResearch: ['megastructure', 'orbital mechanics', 'autonomous systems', 'self-replicating systems']
@@ -795,26 +795,26 @@ export const PHASE_1_TIMELINE: PhaseDependencyGraph = {
 			linkTo: '/plan/phase-1/bom/assembly-node'
 		},
 		{
-			id: 'mass-driver-design',
-			name: 'Mass Driver Design',
+			id: 'launch-track-test',
+			name: 'Launch Track and Lunar Soil Tests on Earth',
 			type: 'activity',
 			startMonth: 0,
 			endMonth: 60,
 			dependencies: [],
 			status: 'pending',
 			criticalPath: false,
-			linkTo: '/plan/phase-1/bom/mass-drivers'
+			linkTo: '/plan/phase-2/bom/mass-drivers'
 		},
 		{
-			id: 'mass-driver-deploy',
-			name: 'Lunar Mass Driver Install',
-			type: 'milestone',
-			startMonth: 60,
-			endMonth: 96,
-			dependencies: ['mass-driver-design'],
+			id: 'lunar-supply-review',
+			name: 'First Review of Lunar Supply',
+			type: 'decision',
+			startMonth: 180,
+			endMonth: 192,
+			dependencies: ['launch-track-test'],
 			status: 'pending',
 			criticalPath: false,
-			linkTo: '/plan/phase-1/bom/mass-drivers'
+			linkTo: '/questions/lunar-driver-purpose'
 		},
 		{
 			id: 'tug-dev',
@@ -850,28 +850,6 @@ export const PHASE_1_TIMELINE: PhaseDependencyGraph = {
 			linkTo: '/plan/phase-1/bom/swarm-control-system'
 		},
 		{
-			id: 'lunar-plant-dev',
-			name: 'Lunar Feedstock Plant (provisional)',
-			type: 'activity',
-			startMonth: 24,
-			endMonth: 96,
-			dependencies: ['mass-driver-design'],
-			status: 'pending',
-			criticalPath: false,
-			linkTo: '/plan/phase-1/bom/lunar-feedstock-plant'
-		},
-		{
-			id: 'catcher-pilot',
-			name: 'Cargo Catcher Pilot (provisional)',
-			type: 'milestone',
-			startMonth: 72,
-			endMonth: 120,
-			dependencies: ['mass-driver-deploy'],
-			status: 'pending',
-			criticalPath: false,
-			linkTo: '/plan/phase-1/bom/cargo-catcher'
-		},
-		{
 			id: 'relay-pilot',
 			name: 'Relay Pilot: Laser In, Microwave Down (provisional)',
 			type: 'milestone',
@@ -899,7 +877,7 @@ export const PHASE_1_TIMELINE: PhaseDependencyGraph = {
 			type: 'decision',
 			startMonth: 120,
 			endMonth: 132,
-			dependencies: ['assembly-node-deploy', 'mass-driver-deploy'],
+			dependencies: ['assembly-node-deploy'],
 			status: 'pending',
 			criticalPath: true
 		},
@@ -1041,6 +1019,61 @@ export const PHASE_2_TIMELINE: PhaseDependencyGraph = {
 			dependencies: [],
 			status: 'pending',
 			criticalPath: false
+		},
+		{
+			id: 'lunar-supply-decision',
+			name: 'Lunar Supply: Build Only if Demand Is Met',
+			type: 'decision',
+			startMonth: 0,
+			endMonth: 12,
+			dependencies: [],
+			status: 'pending',
+			criticalPath: false,
+			linkTo: '/questions/lunar-driver-purpose'
+		},
+		{
+			id: 'mass-driver-design',
+			name: 'Mass Driver Design (if triggered)',
+			type: 'activity',
+			startMonth: 12,
+			endMonth: 72,
+			dependencies: ['lunar-supply-decision'],
+			status: 'pending',
+			criticalPath: false,
+			linkTo: '/plan/phase-2/bom/mass-drivers'
+		},
+		{
+			id: 'mass-driver-deploy',
+			name: 'Lunar Mass Driver Install (if triggered)',
+			type: 'milestone',
+			startMonth: 72,
+			endMonth: 108,
+			dependencies: ['mass-driver-design'],
+			status: 'pending',
+			criticalPath: false,
+			linkTo: '/plan/phase-2/bom/mass-drivers'
+		},
+		{
+			id: 'lunar-plant-dev',
+			name: 'Lunar Feedstock Plant (provisional, if triggered)',
+			type: 'activity',
+			startMonth: 36,
+			endMonth: 108,
+			dependencies: ['mass-driver-design'],
+			status: 'pending',
+			criticalPath: false,
+			linkTo: '/plan/phase-2/bom/lunar-feedstock-plant'
+		},
+		{
+			id: 'catcher-pilot',
+			name: 'Cargo Catcher Pilot (provisional, if triggered)',
+			type: 'milestone',
+			startMonth: 84,
+			endMonth: 132,
+			dependencies: ['mass-driver-deploy'],
+			status: 'pending',
+			criticalPath: false,
+			linkTo: '/plan/phase-2/bom/cargo-catcher'
 		},
 		{
 			id: 'relay-production',

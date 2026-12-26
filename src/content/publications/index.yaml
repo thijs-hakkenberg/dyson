@@ -28,6 +28,7 @@ publications:
     status: "draft"
     doi: null
     blogSlug: null
+    note: "Checked in December 2026: the printed vote counts do not match the archive, and most conclusions were written from one model's proposal. It needs a revision before anyone cites it."
 
   - number: "04"
     slug: "microgravity-metallurgy"
@@ -36,6 +37,7 @@ publications:
     status: "draft"
     doi: null
     blogSlug: null
+    note: "Checked in December 2026: four sources could not be found, five have wrong details, and the gravity threshold and station mass do not follow. It needs a revision before anyone cites it."
 
   - number: "05"
     slug: "isru-water-extraction"
@@ -44,7 +46,7 @@ publications:
     status: "draft"
     doi: null
     blogSlug: null
-    note: "Checked in December 2026: paper and code disagree, and the model supports no choice between asteroid and Moon."
+    note: "Checked in December 2026: paper and code disagree, and the model supports no choice between asteroid and Moon. With supply from Earth included, Earth is cheapest up to thousands of tonnes a year."
 
   - number: "06"
     slug: "cryogenic-propellant-architecture"

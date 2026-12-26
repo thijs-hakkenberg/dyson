@@ -16,11 +16,12 @@ const STAGES: Record<string, [number, number]> = {
 	'bom-0-4': [0.4, 1],
 	'bom-0-13': [0.45, 0.8], // receiving node before the first product arrives
 	'bom-1-4': [0, 0.3], // assembly node before collectors
-	'bom-1-5': [0.05, 0.45],
 	'bom-1-1': [0.2, 1],
 	// Provisional items (services/provisional-bom.ts)
-	'bom-1-8': [0.1, 0.5],
-	'bom-1-9': [0.2, 0.55],
+	// Lunar supply, only if the demand trigger of rq-1-53 is met. Same order as the Phase 2 timeline
+	'bom-1-5': [0.12, 0.3],
+	'bom-1-8': [0.12, 0.3],
+	'bom-1-9': [0.14, 0.35],
 	'bom-2-4': [0.1, 0.9],
 	'bom-2-5': [0, 0.9]
 };

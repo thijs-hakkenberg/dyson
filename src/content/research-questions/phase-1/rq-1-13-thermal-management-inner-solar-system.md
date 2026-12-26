@@ -44,7 +44,7 @@ The mass/reliability tradeoff identified in the consensus document is critical: 
 |---|---|---|---|---|
 | Film temperature, K | 411 | 392 | 375 (361–391) | 345 (332–360) |
 | Electricity, W per m² | 896 | 819 | 749 | 618 |
-| Film life against 0.70 AU (modelled, mostly assumed) | 0.28 | 0.59 | 1 | 1.76 |
+| Film life against 0.70 AU (modelled; corrected 2026-12-25, before: 0.28, 0.59, 1, 1.76) | 0.45 | 0.72 | 1 | 1.48 |
 
 Both faces of the film are equally hot, within 0.3 K. If the film may not pass a set temperature it has to lean away from the Sun, and a closer orbit then gains nothing: with a limit below 359 K, 0.81 AU beats 0.70. The specification of the Phase 1 collector allows 250–340 K, which does not fit 0.70 AU. The robots and tugs this page asks about are still open.
 

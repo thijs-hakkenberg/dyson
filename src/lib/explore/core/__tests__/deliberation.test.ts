@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { familyOf, roundScores, roundVotes, seatPosition, summarise, SEAT_RADIUS, ROUND_HEIGHT } from '../deliberation';
 import type { DiscussionRound, DiscussionThread } from '$lib/types/discussion';
+import { isTied } from '$lib/types/discussion';
 
 const round = {
 	roundNumber: 2,
@@ -50,5 +51,15 @@ describe('deliberation chamber', () => {
 			rounds: [round, round]
 		} as unknown as DiscussionThread;
 		expect(summarise(t).winners['gpt-5-2']).toBe(2);
+	});
+});
+
+describe('isTied', () => {
+	const v = (targetId: string, weightedScore: number, approveCount: number) => ({ targetId, weightedScore, approveCount }) as never;
+	it('names a round tied only when score and approvals are both equal to the winner\'s', () => {
+		const votes = (b: [number, number]) => ({ winnerId: 'claude-opus-4-6', votes: [v('claude-opus-4-6', 5, 3), v('gemini-3-pro', ...b)] }) as never;
+		expect(isTied(votes([5, 3]))).toBe(true);
+		expect(isTied(votes([5, 2]))).toBe(false);
+		expect(isTied(votes([4, 3]))).toBe(false);
 	});
 });
