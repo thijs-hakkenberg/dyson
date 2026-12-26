@@ -606,6 +606,7 @@ Facing the Sun drives neighbours into each other. Edge-on with the laser off is 
 ### CI-78 · The swarm is drawn on crossing orbits, and the plan needs one flat ring — `bom-2-1` · open
 The film shows units on many tilted orbits around the Sun, and the explorer a band from 0.5 to 0.8 AU that is 8 degrees thick. Spacing, debris and the calm orbit were worked out for one flat ring, where neighbours
 meet below 1 m/s. On crossing orbits they would meet at kilometres per second. 100,000 units fill less than 1% of one ring (A-037, A-038).
+**2026-12-26 (A-045):** both pictures are safe at 100,000 units, even if nobody steers. They still show another swarm than the plan's. A larger swarm can avoid crossings as a rope.
 
 ### CI-79 · No item refines lunar soil — `bom-1-8` · open
 The plant (80–250 t) presses soil into packages. Turning soil into metal, glass or silicon for one driver takes about 4,600 t of plant (2,700–8,500) (A-013).
@@ -622,6 +623,7 @@ The first 1,000 collectors come from Earth, so it need not (A-013). *Site:* depe
 ### CI-83 · Phase 2 has a number of collectors but no user — `bom-2-1` · open
 rq-2-37 said the swarm serves power used in space and named nobody. None was found before Phase 3 (A-040).
 Computers on board near the Earth were checked too: 1.4–1.5 times as dear as the ground at $20–150 per kg to orbit (A-048, 2026-12-26).
+Without a user for sent power nothing asks for the laser sheet: 12 t per collector instead of 31 (A-051, 2026-12-26). The BOM still has it.
 
 ### CI-84 · The discussion on power use puts Mercury first — rq-1-11 · open
 On cost, arrays beside the factory or a reactor beat a beam from the swarm (A-040). The record stays; the question carries the result.
@@ -670,12 +672,20 @@ The $150B names none. 320 factories and their collectors take about 260,000 t un
 
 ### CI-98 · The plan has no launch price by date — all phases · open
 Studies use $400 per kg to low orbit, also in the trigger for the lunar items. Forecasts for 2040 run from $24 to $300 (A-048).
+**2026-12-26 (A-052):** the plan now has 1,600 today, 750 in 2030, 200 in 2035 and 150 from 2040. The older studies still use $400.
 
 ### CI-99 · Failure rates of collectors run from 0.1% to 5% a year, without a source — `bom-2-1`, `bom-1-7` · open
 Satellites give 0.1–1.7%. A film life of 10–25 years and 2–3% random loss also do not fit together at 0.81 AU: film would end fewer than half of the units (A-049).
 
 ### CI-100 · The cell and film cannot be made in the numbers a real share of the Sun needs — `bom-2-1` · open
-At 1% the cells take hundreds of times more indium than Mercury holds, and the polymer film three times the carbon of the asteroid belt (A-050).
+A version of common elements only is about 1.5 times as heavy per m² (A-051). At 1% the cells take hundreds of times more indium than Mercury holds, and the polymer film three times the carbon of the asteroid belt (A-050).
 
 ### CI-101 · Nothing says where the heat of launching from Mercury goes — rq-1-49 · open
 About 16 MJ stays behind per kilogram launched (A-050). This limits Mercury more than energy or copying speed.
+
+### CI-102 · A dead collector is safe only if it keeps facing the Sun, and the plan turns it edge-on — `bom-2-1`, `bom-1-7` · open
+The safe state of rq-1-41 is edge-on, which takes away the push of sunlight. In a ring or rope such a unit leaves its path and moves through its neighbours at up to about 64 m/s, faster for a lighter collector (A-045).
+Edge-on is right for a cluster fault that is mended soon, and wrong for a unit that stays dead.
+
+### CI-103 · The factories copy themselves a little faster than all of Earth's industry could — `bom-2-3` · open
+Our model has 19 months per copy at 90% effort. US industry making only its own machines, with robots for people, would double in 2.0 years (1.7–2.5), and the robots are assumed (A-053).
