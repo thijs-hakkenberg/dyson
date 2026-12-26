@@ -56,7 +56,7 @@ The 100,000 collectors of Phase 2 catch about 3 parts in 100 trillion of the Sun
 **What else we found:**
 
 - **The source stays open.** Up to 0.01% the Moon does as well as Mercury. At 0.1% the belt does better. The belt's result rests on two assumptions about digging and heat.
-- **A swarm of 1% cannot lie in one flat ring.** It has to spread out of the plane, and a dead unit must be gone within about nine days.
+- **A swarm of 1% cannot lie in one flat ring.** It has to spread out of the plane. *Corrected the same day:* the paths can do that without ever crossing, as a rope (rq-2-30). Dead units stay the hard part: one that tumbles must be gone within about three days.
 - **Earth would lose sunlight,** at least 0.6%, unless collectors turn edge-on while they pass in front of the Sun.
 - **Nobody needs this power** before something like a brain around the Sun exists. Earth could not take more than about 3 parts in a trillion without warming.
 
@@ -81,6 +81,24 @@ Middle values, from Mercury, without the laser sheet. **So 0.01% takes one to fi
 
 *Review by one AI reviewer, main figures checked by us: `research/rq-2-38-doubling-time/` in the dyson-research repository.*
 
+### A yardstick from Earth (added 26 December)
+
+How fast could industry grow if it made nothing but its own machines? A growth rate has no unit, so national statistics can answer this without weighing anything. For the United States, with the tables of 2017:
+
+| What is counted | Doubling |
+|---|---|
+| Machine makers only, who buy all their parts | 0.9 years (0.7–1.0) |
+| The whole chain of suppliers, with people for free | 1.4 (1.2–1.6) |
+| **The whole chain, with robots in place of people** | **2.0 (1.7–2.5)** |
+| The same with buildings | 2.6 (2.3–3.2) |
+
+- **So about two years is possible for industry on Earth.** It is a calculation, not something anyone has done.
+- **Robots decide it, and their number is assumed:** half a dollar to three dollars of robot for each dollar of yearly wages. At five dollars a doubling takes over four years.
+- **For space this is a best case.** If everything there takes 2.8 times as many machines, a doubling takes five years. Our own factory model is a little faster than the Earth figure, so it is optimistic.
+
+*`publications/data/own-growth/` in the dyson-research repository. One author, no outside reader.*
+
+
 ## Proposed bet
 
 If the swarm grows beyond Phase 2, its next goal is **0.01% of the Sun**: about 370 trillion collectors, one to five centuries on. 1% stays an outlook with the conditions above. Collectors for growth carry no laser sheet and use common elements only.
@@ -93,4 +111,6 @@ If the swarm grows beyond Phase 2, its next goal is **0.01% of the Sun**: about 
 
 ## Next
 
-Weigh real plants: the machines of a tool builder, a foundry and a steel works, against the tonnes of machinery they ship in a year. No such figure was found. A small workshop that copies its own parts for a year would settle it.
+We plan a paper on this question. In order: search for earlier work on this growth rate; test the method on the American tables of 1939 and 1947 against what the machine tool industry really did; find out how much robot it takes to replace a worker; then list the machines of one factory with their weights.
+
+Weights of real plants were searched for again and not found. That needs letters and visits. A small workshop that copies its own parts for a year would measure the number directly, for one place.

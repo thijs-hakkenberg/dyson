@@ -54,6 +54,15 @@ The trigger to build has two parts, and both must hold: firm orders for at least
 
 **The bet before that:** option 2. Move the full-size tracks to the start of Phase 2, sized by the relay demand.
 
+**The trigger depends on the date** (26 December). It is the same rule at the launch prices now used in the plan:
+
+| | 2030 | 2035 | 2040 and later |
+|---|---|---|---|
+| Launch price, $ per kg to low orbit (middle, range) | 750 (400–1,600) | 200 (100–700) | 150 (24–300) |
+| Tonnes a year for 15 years before lunar stock pays (middle) | 11,000 | 350,000 | 890,000 |
+
+These are forecasts, some from sellers of launches. All 100,000 collectors without a laser sheet weigh 1.2 million tonnes together. **So on the middle price path the lunar drivers do not come for cost in Phase 2**, only if prices stall near $400 or the swarm grows further. (`publications/data/plain-collector/`)
+
 ## Revisit when
 
 Launch stays above $1,000 per kg when Phase 1 starts, a refining plant is shown at 0.10 t per yearly tonne or less, Phase 1 grows beyond about 10,000 collectors, or launch capacity rather than price limits the build-up.

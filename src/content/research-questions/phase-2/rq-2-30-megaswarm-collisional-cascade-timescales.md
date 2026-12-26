@@ -44,6 +44,17 @@ While existing questions (rq-1-6, rq-2-3) address collision avoidance during the
 *Screening model, `publications/data/swarm-debris/` in the dyson-research repository.*
 
 
+## One ring, a rope, or crossing orbits? (2026-12-26)
+
+- **One flat ring is enough for the whole plan.** 100,000 collectors use 0.3% of a single line of units 25 km apart. The line holds 30 million.
+- **Beyond that there is a shape in which paths never cross: a rope.** Every orbit is slightly stretched and slightly tilted by the same amount, and the bundle turns once per orbit. In our runs it holds up to about 1% of the Sun, also after 25 years with the pull of Venus, Earth and Jupiter: neighbouring paths keep at least 97% of their distance.
+- **Crossing orbits are no danger at 100,000 units.** If nobody steered at all, one unit would be struck once in trillions of years. The plan's limit is reached near 0.001% of the Sun.
+- **Dead units are the real limit of a large swarm.** One that keeps facing the Sun stays on its path. One that tumbles loses the push of sunlight and cuts through the rope at about 64 m/s. At 1% of the Sun it must be gone in about three days, and sooner in a thinner, denser rope or for a lighter collector.
+
+**Bet:** one flat ring up to 30 million units, a rope beyond. **Revisit when** the force to hold a rope turns out larger than sunlight can give, or collectors cannot be made to fail while facing the Sun. Neither has been worked out.
+
+*Screening model, one author, `publications/data/ring-shape/` in the dyson-research repository.*
+
 ## Why This Matters
 
 Project Dyson's Phase 2 swarm represents a civilization-scale investment ($50T+). Understanding how long it survives as a functioning energy collector—and what maintenance cadence keeps it viable—directly determines:
@@ -90,4 +101,4 @@ Lacki's finding that Jupiter's gravitational perturbations alone destroy a 1 AU 
 
 5. **Architecture optimization for longevity**: Evaluate whether Lacki's ring-based architecture is compatible with phased-array power transmission, and whether orbital geometry choices can extend cascade timescales by orders of magnitude while maintaining energy collection efficiency.
 
-> **Update, 2026-12-26: a much larger swarm.** At 1% of the Sun a flat ring no longer fits, so units cross each other. A unit that cannot steer is then hit after about 12 years, and dead units have to be gone within about nine days to stay below the plan's limit. At 0.01% there are 850 days (rq-2-38).
+> **Update, 2026-12-26: a much larger swarm.** At 1% of the Sun a flat ring no longer fits. (Corrected the same day: units need not cross, see the rope above.) On freely crossing orbits a unit that cannot steer is then hit after about 12 years, and dead units have to be gone within about nine days to stay below the plan's limit. At 0.01% there are 850 days (rq-2-38).
