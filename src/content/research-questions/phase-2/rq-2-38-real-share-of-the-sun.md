@@ -62,16 +62,35 @@ The 100,000 collectors of Phase 2 catch about 3 parts in 100 trillion of the Sun
 
 *`publications/data/one-percent/` in the dyson-research repository.*
 
+## How fast can factories double? (2026-12-26)
+
+The years above assume that factories double about every two years. **An outside review found no measurement that supports this**, and none that rules it out.
+
+- **Fast growth lived on supplies from outside.** US aircraft floor space doubled every 1.1 years in wartime and solar module output every 2.2, with money, power, parts and people from a much larger economy.
+- **Whole stocks of machines grew slower:** 7 years per doubling for US machine tools from 1940 to 1945, 17 for all machinery in the world. Most of those machines make other things, so a factory that only copies itself could be faster.
+- **Energy is not the brake** for solar power: panels that repay their energy in a year allow a doubling in about a year.
+
+| If factories double every | 0.001% of the Sun | 0.01% of the Sun |
+|---|---|---|
+| 2.2 years | 69 years | 93 years |
+| 5 years | 146 | 172 |
+| 7.3 years | 210 | 239 |
+| 16.6 years | 416 | 476 |
+
+Middle values, from Mercury, without the laser sheet. **So 0.01% takes one to five centuries.** The conclusion on 1% does not change: heat, rock and elements stop it.
+
+*Review by one AI reviewer, main figures checked by us: `research/rq-2-38-doubling-time/` in the dyson-research repository.*
+
 ## Proposed bet
 
-If the swarm grows beyond Phase 2, its next goal is **0.01% of the Sun**: about 370 trillion collectors, a century on. 1% stays an outlook with the conditions above. Collectors for growth carry no laser sheet and use common elements only.
+If the swarm grows beyond Phase 2, its next goal is **0.01% of the Sun**: about 370 trillion collectors, one to five centuries on. 1% stays an outlook with the conditions above. Collectors for growth carry no laser sheet and use common elements only.
 
 ## Revisit when
 
-- A review of real industries shows that equipment doubles slower than once in five years.
+- The first copies of a factory show how fast they really double.
 - A launcher is tested above 95% efficiency, or the heat of digging and loading is measured.
 - Somebody names a use for the power.
 
 ## Next
 
-How fast industrial equipment can really copy itself. No measurement stands behind our figure. A literature review is being prepared from a [written brief](https://github.com/thijs-hakkenberg/dyson-research/blob/main/publications/handover/rq-2-38-industrial-doubling-time-metastudy.md).
+Weigh real plants: the machines of a tool builder, a foundry and a steel works, against the tonnes of machinery they ship in a year. No such figure was found. A small workshop that copies its own parts for a year would settle it.
