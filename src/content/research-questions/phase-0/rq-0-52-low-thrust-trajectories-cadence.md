@@ -102,7 +102,7 @@ What it shows:
 4. **The scout, not the tug, limits a flyby-only plan.** A lunar flyby gives the scout at most 1.5 km/s, against 3.2 km/s from a C3 = 10 launch; 28 of the 150 shortlisted targets are within 3.5 km/s after a 1.5 km/s flyby, 141 after a C3 = 10 launch.
 5. **Thrust time rules out more legs than Δv does.** Of about 34,000 candidate legs, 38% can be flown by the tug as specified; the rest need more thrusting time than the flight allows. Where a leg can be flown, the optimised Δv is close to the impulsive figure (median ratio 1.01–1.03, 10th–90th percentile 0.76–1.51), so the flat 15% allowance was not biased on average, only too uniform.
 6. **Repeat windows are scarce.** With a 1.0 km/s flyby, 19 targets have departure opportunities in three or more separate years (6.5 km/s, cycle ≤ 4 yr); without a flyby, 4. A production run needs repeat windows, so this is the stricter test.
-7. **Taxonomy is still the gap.** Of the 82 targets in the loosest row above, 75 are unclassified and 3 are metal-plausible by taxonomy. (99942) Apophis, an Sq-type, is among the targets that close with a flyby.
+7. **Taxonomy is still the gap.** Of the 82 targets in the loosest row above, 75 are unclassified and 3 are metal-plausible by taxonomy. (99942) Apophis, an Sq-type, is among the targets that close with a flyby. *Note, 2026-12-26: these legs used its orbit from before it passes the Earth in April 2029. On the later orbit it still closes.*
 
 Limits of this pass:
 
@@ -477,6 +477,8 @@ The paper, if written, would rest on C1, C2, C4, C5 and C7, with C3, C6 and C9 a
 ## Tugs in regular service (2026-12-25)
 
 Everything above gives the shortest single cycle of a target. A tug that goes back and forth also waits for windows. Scheduled that way, with 225 t of water on board, it delivers every 6.0 years from Bennu and every 6.4–6.6 from Ryugu. For the metal targets, at 5 km/s per leg, it is 6.7 years (5.0–9.0) against 4.3 for the best single cycle. These use the stored legs, a thin sample of windows, and repeat them after 6, 7 or 13 years (assumed); a dense search may shorten the waits. *`publications/data/water-trips/` in the dyson-research repository.*
+
+**Dense search, 2026-12-26.** For the plan's ten best metal targets it is 5.4 years (4.3–6.5) with the best station place for every leg and 5.7 with one station. Most of them meet the Earth every 2.5–3.6 years; a round trip does not fit in that, so the tug takes the second window. Apophis, 2025 VD24 and 350523 deliver every 4–5 years. *`publications/data/tug-windows/`.*
 
 ## Next steps
 

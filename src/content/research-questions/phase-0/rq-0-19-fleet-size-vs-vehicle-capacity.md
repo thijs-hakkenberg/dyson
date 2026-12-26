@@ -76,7 +76,7 @@ The simulation compares configurations from 5×300t (few large vehicles) to 25×
 
 The 15×150t configuration benefits from several factors:
 
-1. **Transit Time Efficiency**: Smaller payloads (150t vs 250t) result in faster transit times due to better thrust-to-mass ratios. The simulation models transit time as scaling with payload mass.
+1. **Transit Time Efficiency**: Smaller payloads (150t vs 250t) result in faster transit times due to better thrust-to-mass ratios. The simulation models transit time as scaling with payload mass. *(Note, 2026-12-26: later work finds that windows set the pace, not thrust; see rq-0-89.)*
 
 2. **Redundancy**: With 15 vehicles instead of 8, the fleet tolerates more failures while maintaining throughput. At 3% annual failure rate over 15 years, expect 2-4 vehicle losses.
 

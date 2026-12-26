@@ -113,7 +113,7 @@ Limits of this pass:
 - It inherits the limits of rq-0-52, above all the unsourced lunar-flyby gain.
 - A leg that the study's tug could not fly is never added back for a more powerful tug, so the benefit of more power is understated in target count (not in cycle time for the targets shown).
 - 55% of tug mass and cost is assumed to scale with power; replacement lives and fractions are assumptions listed in the results file.
-- Repeat departure windows are not enforced: the fleet is sized from average cycle time.
+- Repeat departure windows are not enforced: the fleet is sized from average cycle time. **Done on 2026-12-26:** over 20 years the cost is 2.0× Earth supply with an asteroid chosen for its windows and 2.2× with any of the ten best, instead of 1.84× (`publications/data/tug-windows/`).
 
 ## Flyby assumption checked (2026-11-13)
 
@@ -186,7 +186,7 @@ Results: `publications/data/phase0-chain/direct-halo-120-c5-y5.json`; leg files 
 
 ## Next steps
 
-1. Enforce repeat departure windows in fleet sizing, using the third-pass legs.
-2. Enforce repeat departure windows per target when sizing the fleet.
+1. ~~Enforce repeat departure windows in fleet sizing.~~ Done 2026-12-26, see above.
+2. ~~Enforce them per target.~~ Done 2026-12-26.
 3. Put the import ratio and the launched-to-delivered mass ratio into the economics gate (rq-0-82), alongside $/kg.
 4. Re-run the bom-0-4 and bom-0-16 consensus with these findings.

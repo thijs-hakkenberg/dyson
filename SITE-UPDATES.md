@@ -57,3 +57,4 @@ The project manager role keeps it. A new result adds its rows the same day, or m
 | 2026-12-26 | rq-2-38, rq-2-34, rq-2-30, rq-1-19, rq-1-53, issue log (CI-102, CI-103 new) | results of the fifth batch: Earth yardstick for copying, rope of orbits, collector without laser sheet, launch price per date | A-045, 051, 052, 053 |
 | 2026-12-26 | rq-2-38, rq-2-34, rq-2-30, issue log (CI-102, CI-103) | results of the sixth batch: earlier work, history, robots, list of machines, dead collector that faces the Sun | A-054, 055, 056, 057 |
 | 2026-12-26 | rq-2-34, rq-2-38, rq-2-30, issue log (CI-102, CI-103, new CI-104) | results of the seventh batch: refinery by ore, weight of a steel mill, damper for a dead collector | A-058, 059, 060 |
+| 2026-12-26 | rq-0-89, rq-0-52, rq-0-61, rq-0-19, two blog posts, issue log (CI-89, CI-90 closed; CI-105, CI-106 new) | tugs in regular service wait for windows: 31 tugs, or 25 with a well-chosen asteroid | A-046 |

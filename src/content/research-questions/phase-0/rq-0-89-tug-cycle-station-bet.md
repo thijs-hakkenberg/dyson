@@ -23,7 +23,7 @@ tags:
 createdDate: "2026-12-23"
 ---
 
-> **To be checked, 2026-12-25: the fleet may be too small.** The 24–25 tugs below assume that each tug flies its target's best single cycle, 4.3 years (3.5–4.7). A tug that keeps serving one asteroid also waits for the next window. On the windows we have stored that gives one delivery every 6.7 years (5.0–9.0), and only 7 of 49 targets keep to five. The fleet would then be about 1.5 times larger. The stored windows are a thin sample, so a dense search comes first; the bet stands until then. *`publications/data/water-trips/` in the dyson-research repository.*
+> **Checked, 2026-12-26: the fleet depends on which asteroid is chosen.** A tug that keeps serving one asteroid waits for windows. A dense search gives one delivery every **5.7 years (4.4–6.7)** for any of the ten best asteroids of the plan, which takes 31 tugs (24–37). For one of three asteroids chosen for their windows it is **4.5 years (4.2–5.0) and 25 tugs**. Only about 7 asteroids keep to five years (a rough estimate), and none of the best is known to hold much metal. *`publications/data/tug-windows/` in the dyson-research repository.*
 
 ## Background
 
@@ -33,17 +33,17 @@ At the consensus limits (5 km/s per leg, four-year cycle, one station) only 3–
 
 | Option | Targets | Price |
 |---|---|---|
-| Five-year cycles, one station | 24–27 with the Moon's gravity in full | 24–25 tugs, import ratio 0.44–0.46, 6.0× Earth supply over a 6.25-year run |
+| Five-year cycles, one station | 24–27 with the Moon's gravity in full | 24–25 tugs if the asteroid is chosen on years per delivery, 31 (24–37) otherwise; import ratio 0.44–0.46, 6.0× Earth supply over a 6.25-year run |
 | 6.5 km/s legs, four-year cycles | 17–27 | import ratio above the 0.50 gate |
 | Four stations | 11–12 | does not reach 20 |
 
 ## Proposed bet
 
-Five-year cycles from one station.
+Five-year cycles from one station, with the asteroid chosen on years per delivery in regular service.
 
 ## Revisit when
 
-A dense search for windows confirms that a tug in regular service needs more than about six years per delivery. Also when: The full-gravity count at other station places falls below 20, or iodine thrusters are shown to run at 3,000 s or more.
+The chosen asteroid needs more than five years per delivery on legs solved from the real station, or surveys leave no asteroid with metal under five years. Then 31 tugs or a second mining site. Also when: The full-gravity count at other station places falls below 20, or iodine thrusters are shown to run at 3,000 s or more.
 
 ## How this gets answered
 
