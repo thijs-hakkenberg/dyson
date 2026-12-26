@@ -44,10 +44,11 @@ The BOM lists five self-copying factories and gives no final number. The film sh
 - **A copy takes 19 months (10–37)** if the factory spends 90% of its time on it, and 57 months (30–111) at the 30% the consensus recommends. With failures, wear and spares the fleet doubles in 30 months (13–134).
 - **What decides it:** how much machinery a factory makes per kilogram of itself. We use 0.66 kg a year (0.34–1.25), which is assumed. An outside review found no measured value (rq-2-38). A doubling every 7 years, the best pace found for a whole stock of machines, is 0.20, below our own stop rule.
 - **Compared with industry on Earth** (rq-2-38): US industry making only its own machines would add about 0.61 dollar of machines per dollar standing each year (0.49–0.74), and 0.45 with its buildings. Dollars are not kilograms, but the bet stops at 0.5, so it runs close to its own stop rule.
+- **A first list of steps gives 0.74 kg of machinery per kg a year (0.50–1.02)**, from rock to running machine. More than half of the factory's weight refines rock, and that figure comes from a design study for the Moon that was never built. Machining is quick. Every line still holds an assumption; with a refinery at the heavy end the output is 0.38, below our stop rule.
 - **Without the laser sheet** a collector weighs 12 t (8–18) instead of 31 and one factory makes 15 a year (10–24) instead of 10. No bet now asks for the sheet, so we propose to leave it out of the reference design.
 - **Copying errors** hardly matter for 320 factories. They do after 25 copies or more (rq-0-45).
 
-*`publications/data/factory-fleet/`, `own-growth/` and `plain-collector/` in the dyson-research repository.*
+*`publications/data/factory-fleet/`, `own-growth/`, `factory-machine-list/` and `plain-collector/` in the dyson-research repository.*
 
 ## Proposed bet
 
@@ -61,7 +62,7 @@ The BOM lists five self-copying factories and gives no final number. The film sh
 
 ## Next
 
-List the machines of one factory with their weights and yearly output, and what it cannot make itself. And weigh a small machine shop on Earth that runs without people for a year and makes its own parts. That measures the number that decides the copy time.
+Find the weight of a refinery per tonne of metal, for lunar rock and for a metal asteroid. And weigh a small machine shop on Earth that runs without people for a year and makes its own parts. That measures the number that decides the copy time.
 
 ## Earlier results, replaced (2026-12-23)
 

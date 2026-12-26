@@ -55,3 +55,4 @@ The project manager role keeps it. A new result adds its rows the same day, or m
 | 2026-12-26 | Question pages, three posts, item text bom-2-3, issue log (CI-94 to CI-101), new question rq-2-38, homepage headline | results of the fourth batch | A-015, 048, 049, 050 |
 | 2026-12-26 | Parts lists, totals, timelines and explorer (was S-15) | mass drivers, feedstock plant and catcher in Phase 2, behind the trigger: Phase 1 $175B to $150B, Phase 2 up by $25B. Item numbers stay, old addresses redirect | A-013, D-10 |
 | 2026-12-26 | rq-2-38, rq-2-34, rq-2-30, rq-1-19, rq-1-53, issue log (CI-102, CI-103 new) | results of the fifth batch: Earth yardstick for copying, rope of orbits, collector without laser sheet, launch price per date | A-045, 051, 052, 053 |
+| 2026-12-26 | rq-2-38, rq-2-34, rq-2-30, issue log (CI-102, CI-103) | results of the sixth batch: earlier work, history, robots, list of machines, dead collector that faces the Sun | A-054, 055, 056, 057 |

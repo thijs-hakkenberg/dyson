@@ -51,9 +51,16 @@ While existing questions (rq-1-6, rq-2-3) address collision avoidance during the
 - **Crossing orbits are no danger at 100,000 units.** If nobody steered at all, one unit would be struck once in trillions of years. The plan's limit is reached near 0.001% of the Sun.
 - **Dead units are the real limit of a large swarm.** One that keeps facing the Sun stays on its path. One that tumbles loses the push of sunlight and cuts through the rope at about 64 m/s. At 1% of the Sun it must be gone in about three days, and sooner in a thinner, denser rope or for a lighter collector.
 
-**Bet:** one flat ring up to 30 million units, a rope beyond. **Revisit when** the force to hold a rope turns out larger than sunlight can give, or collectors cannot be made to fail while facing the Sun. Neither has been worked out.
+**Bet:** one flat ring up to 30 million units, a rope beyond. **Revisit when** the force to hold a rope turns out larger than sunlight can give, or collectors cannot be made to fail while facing the Sun. Both were looked at the same day, see below.
 
-*Screening model, one author, `publications/data/ring-shape/` in the dyson-research repository.*
+**Can a dead collector keep facing the Sun?** On paper, yes. Put the heavy part on a 20 m boom on the sunward side of the film, and sunlight turns the unit like a weather vane, for about 0.1% more mass.
+
+- It catches a unit that turned slower than about once in 8 hours when it failed. A working collector turns once in 0.7 years.
+- **The swing has to die out.** Left swinging 10 degrees it may stay about 180 days in a swarm of 1% of the Sun, at 30 degrees 20 days. Tumbling or edge-on, a collector without laser sheet has 1.4 days.
+- Holding a rope takes about a fifth of the force a collector has.
+- Not worked out: the damper, and a film that bends.
+
+*Screening models, one author, `publications/data/ring-shape/` and `fail-facing-sun/` in the dyson-research repository.*
 
 ## Why This Matters
 
