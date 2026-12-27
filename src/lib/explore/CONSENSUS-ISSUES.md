@@ -700,6 +700,7 @@ Our model has 19 months per copy at 90% effort. US industry making only its own 
 **2026-12-27 (A-066):** our growth times leave out the time between making a machine and having it at work. With 3 to 12 months of it they grow by about a third, for whole copies by a half. The specification gives no such time.
 **2026-12-27 (A-070):** from real plants about 7 months, weighted by mass, and 12 for the refinery. The figures of A-066 hold.
 **2026-12-27 (A-080):** whole plants on Earth give a factory 0.75 (steel works) and 1.15 times (aluminium works) as heavy as our list. The pace stays within a factor of two, if the rule for size holds.
+**2026-12-27 (A-084):** the rule for size holds in five kinds of machine (exponent about 0.75). With their spread the ratios are 0.57 and 0.88.
 
 ### CI-104 · The factory mines asteroids in its specification and lunar rock in our studies — `bom-2-3`, rq-2-34 · open
 The consensus plans on asteroid material of unknown make-up. The copy time (A-015) and the list of machines (A-056) counted lunar rock. The ore changes the yearly output from about 0.74 to 1.3 kg per kg (A-058).
@@ -726,3 +727,4 @@ Our tug trips were computed with 10 t of cargo on the way out and 225 t on the w
 ### CI-108 · Lunar items without a lander — `bom-2-3` and the lunar items of Phase 2 · open
 The parts list has a feedstock plant, mass drivers and factories for the Moon, and nothing that lands them. A first factory of 2,400 t takes about 24 landings of 100 t and some 209 launches; two Starship sites are cleared for 69 launches a year (A-075). Neither landers nor launches have a line in the budget.
 **2026-12-27 (A-077):** a full first factory costs some $58 billion with development, machines and landing, one of 500 t that grows $25 billion. The whole item has $150 billion in the plan.
+**2026-12-27 (A-083):** on equal terms the small start costs $27 to 41 billion, half to two thirds of a full factory. The full one can cost $46 billion if it is built of small machines.
