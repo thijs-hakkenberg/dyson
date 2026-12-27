@@ -687,7 +687,12 @@ About 16 MJ stays behind per kilogram launched (A-050). This limits Mercury more
 The safe state of rq-1-41 is edge-on, which takes away the push of sunlight. In a ring or rope such a unit leaves its path and moves through its neighbours at up to about 64 m/s, faster for a lighter collector (A-045).
 Edge-on is right for a cluster fault that is mended soon, and wrong for a unit that stays dead.
 **2026-12-26 (A-057):** a 20 m boom on the sunward side makes a dead unit face the Sun by itself, if its swing dies out. No specification has such a boom.
+**2026-12-26 (A-060):** with a soft, damped hinge a unit held edge-on by its computer falls back to facing the Sun in one to two days when the computer dies. Exactly edge-on nothing turns it. The specification gives no stiffness for the film's frame, which this needs.
 
 ### CI-103 · The factories copy themselves a little faster than all of Earth's industry could — `bom-2-3` · open
 Our model has 19 months per copy at 90% effort. US industry making only its own machines, with robots for people, would double in 2.0 years (1.7–2.5), and the robots are assumed (A-053).
 **2026-12-26 (A-055, A-056):** with the cost of real robot systems 1.8 years (1.6–2.2). A first list of machines gives 0.74 kg per kg a year (0.50–1.02), decided by a refinery nobody has built.
+**2026-12-26 (A-058):** 1.1 on mare rock and 1.3 with a metal asteroid, faster still than Earth's industry. The list probably misses something.
+
+### CI-104 · The factory mines asteroids in its specification and lunar rock in our studies — `bom-2-3`, rq-2-34 · open
+The consensus plans on asteroid material of unknown make-up. The copy time (A-015) and the list of machines (A-056) counted lunar rock. The ore changes the yearly output from about 0.74 to 1.3 kg per kg (A-058).

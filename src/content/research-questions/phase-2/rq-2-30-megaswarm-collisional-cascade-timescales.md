@@ -58,9 +58,12 @@ While existing questions (rq-1-6, rq-2-3) address collision avoidance during the
 - It catches a unit that turned slower than about once in 8 hours when it failed. A working collector turns once in 0.7 years.
 - **The swing has to die out.** Left swinging 10 degrees it may stay about 180 days in a swarm of 1% of the Sun, at 30 degrees 20 days. Tumbling or edge-on, a collector without laser sheet has 1.4 days.
 - Holding a rope takes about a fifth of the force a collector has.
-- Not worked out: the damper, and a film that bends.
+- **A soft hinge with a damper between boom and film ends the swing in one to two days**, without power, and also catches units that fail while turning.
+- **Uneven ageing is then the limit.** If one edge of the film takes 2% more push than the other, the unit hangs about 14 degrees crooked with a soft hinge on a 20 m boom, 4 degrees with a stiffer hinge on 50 m.
+- **The first, small swarm is the hard case.** At 0.1% of the Sun a dead unit has about a tenth of the time, unless the units fly wider apart.
+- Not worked out: a real hinge and damper, and the frame that keeps the film stiff enough.
 
-*Screening models, one author, `publications/data/ring-shape/` and `fail-facing-sun/` in the dyson-research repository.*
+*Screening models, one author, `publications/data/ring-shape/`, `fail-facing-sun/` and `damped-swing/` in the dyson-research repository.*
 
 ## Why This Matters
 
