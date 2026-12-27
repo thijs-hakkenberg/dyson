@@ -55,28 +55,31 @@ The BOM lists five self-copying factories and gives no final number. The film sh
   | Stony asteroid with little, about 4%, like Apophis | 0.57 (0.40–0.77) | 0.9 |
   | Asteroid of solid metal | 0.97 (0.70–1.3) | 1.5 |
 
-- **So the factory belongs on an asteroid if a survey finds a good one within reach.** Of the 58 a tug can reach, 46 have no usable type and none is known to hold much metal. By the shares found in surveys, the chance that at least one does is 96%. It must stand at the ore: carrying the metal elsewhere by tug costs more than the ore gains. The lunar figures rest on one published plant design, the asteroid ones on our own estimate; if sorting metal grains takes three times the machinery, the lead is gone. That is unlikely: our sorting plant is already 17 times as heavy as machines on Earth. With lighter ones asteroids with 9% or 4% metal would also beat the pole, 1.6 and 1.3 times; nobody has run such a plant without gravity. These figures replace those of 26 December (0.74, 1.1 and 1.3).
+- **By its ore the factory belongs on an asteroid, by its supply at a lunar pole (2026-12-27).** A factory imports about 6% of itself. At an asteroid those parts come every four to six years. With our tugs, which carry 10 t out, it starves; with 25 loads of 225 t per window it only draws level with the pole. So the first factory goes to a pole, and an asteroid waits for freighters.
+- **Which asteroid it could be is open.** Of the 58 a tug can reach, 46 have no usable type and none is known to hold much metal. By the shares found in surveys, the chance that at least one does is 96%. It must stand at the ore: carrying the metal elsewhere by tug costs more than the ore gains. The lunar figures rest on one published plant design, the asteroid ones on our own estimate; if sorting metal grains takes three times the machinery, the lead is gone. That is unlikely: our sorting plant is already 17 times as heavy as machines on Earth. With lighter ones asteroids with 9% or 4% metal would also beat the pole, 1.6 and 1.3 times; nobody has run such a plant without gravity. These figures replace those of 26 December (0.74, 1.1 and 1.3).
 - **Large sites help a little.** A site of 20,000 t copies 13% faster than one of 2,400 t at a pole and about 20% faster on good ore. Letting each new machine work at once matters far more: 8.5 years instead of 13.8 from five factories to the mass of 320.
-- **The time to get a machine to work counts too.** With 3 to 12 months between finished parts and a running machine (assumed), growing in parts takes 10.6 years (8.1–13.6) and whole copies 18.9. The figures without it, 7.9 and 12.5 in the same model, are too short.
+- **The time to get a machine to work counts too.** With 3 to 12 months between finished parts and a running machine (about 7 by weight, from a few real plants; 12 for the refinery), growing in parts takes 10.6 years (8.1–13.6) and whole copies 18.9. The figures without it, 7.9 and 12.5 in the same model, are too short.
+- **A smaller first factory works on paper.** One of 500 t grows to 2,400 t in about 4.4 years (3.2–6.1) with 770 t from Earth in all. Below 300 t it often cannot grow, because the smallest useful machines already weigh 170–310 t together.
 - **We do not raise our estimate for it.** A pace above that of all of Earth's industry more likely means that the list still misses something.
 - **Without the laser sheet** a collector weighs 12 t (8–18) instead of 31 and one factory makes 15 a year (10–24) instead of 10. No bet now asks for the sheet, so we propose to leave it out of the reference design.
 - **Copying errors** hardly matter for 320 factories. They do after 25 copies or more (rq-0-45).
 
-*`publications/data/factory-fleet/`, `own-growth/`, `factory-machine-list/`, `refinery-weight/`, `factory-site/`, `site-size/`, `metal-asteroids/`, `metal-sorting/`, `building-order/` and `plain-collector/` in the dyson-research repository.*
+*`publications/data/factory-fleet/`, `own-growth/`, `factory-machine-list/`, `refinery-weight/`, `factory-site/`, `site-size/`, `metal-asteroids/`, `metal-sorting/`, `building-order/`, `asteroid-supply/`, `first-factory/`, `machine-start-up/` and `plain-collector/` in the dyson-research repository.*
 
 ## Proposed bet
 
-**At most 320 factories, with a stop at 40.** No fleet sized for sending power to Earth. While copying, a factory puts about 90% of its time into it. Build at about five sites that grow in parts, not as whole copies one by one. This replaces the bet of 2,600 of 23 December, and the 1,300 before it.
+**At most 320 factories, with a stop at 40.** No fleet sized for sending power to Earth. While copying, a factory puts about 90% of its time into it. Build at about five sites that grow in parts, not as whole copies one by one. The first stands at a lunar pole. This replaces the bet of 2,600 of 23 December, and the 1,300 before it.
 
 ## Revisit when
 
 - **Go beyond 40 only if** a user for the power has signed, and the first two copies show at least 0.75 kg of machinery per kg of factory a year.
 - **Stop copying if** the first copy shows less than 0.5, or more than about 10% of the factories are lost each year.
+- **Move to an asteroid if** one with much metal is found and either freighters bring more than about 50 full loads per window or the factory imports only about 2% of itself.
 - **Go beyond 320 only if** the link to Earth passes about 20%, or at least 90% of a collector including its lasers is made in space, or the swarm itself is to grow toward a real share of the Sun (rq-2-38).
 
 ## Next
 
-Find out how a factory at an asteroid gets its imported parts when tugs come every four to six years, how small a first factory can be, and how long real machines take from finished parts to work. Ask for telescope time on the asteroids without a type. And weigh a small machine shop on Earth that runs without people for a year and makes its own parts. That measures the number that decides the copy time.
+Count how many factories a lunar pole has room and light for, list what the imported 6% consists of, and work out a tug that carries a full load out. Ask for telescope time on the asteroids without a type. And weigh a small machine shop on Earth that runs without people for a year and makes its own parts. That measures the number that decides the copy time.
 
 ## Earlier results, replaced (2026-12-23)
 
