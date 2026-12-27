@@ -706,6 +706,7 @@ The consensus plans on asteroid material of unknown make-up. The copy time (A-01
 **2026-12-27 (A-065, A-067):** our sorting plant is about 17 times as heavy as machines on Earth. With lighter ones ordinary stony asteroids beat the pole too, by 1.3 to 1.6 times. Of 58 reachable asteroids 46 have no usable type.
 **2026-12-27 (A-068):** a factory at an asteroid gets its imported parts every four to six years. With the tugs of the plan it starves; the first factory belongs at a lunar pole. The specification still says asteroid.
 **2026-12-27 (A-071):** a pole has light for about 30 factories (18–53) with towers up to 100 m. The specification names no place for the others.
+**2026-12-27 (A-074):** the dark plains of the Moon can take them: 86% of the pole's output if the furnaces are kept hot through the night.
 
 ### CI-105 · Twenty asteroids and a five-year cycle do not go together in regular service — `bom-0-1`, `bom-0-4`, rq-0-89 · open
 Counted on single trips 24–27 asteroids close. Counted on a tug that keeps going back about 7 stay at five years or less (rough estimate, A-046). None of the best is known to hold much metal.
@@ -719,3 +720,6 @@ Fourteen tugs carry about 0.55–0.7 kt a year in regular service, not the 1.0�
 ### CI-107 · Tugs go out nearly empty, a factory at an asteroid needs thousands of tonnes — `bom-0-4`, `bom-2-3` · open
 Our tug trips were computed with 10 t of cargo on the way out and 225 t on the way home. A factory of 2,400 t at an asteroid, and the 6% of itself that it imports, would need up to about 100 full loads in one window (A-068). No item in the parts list carries that.
 **2026-12-27 (A-072, A-073):** the 10 t was our own choice. The same tug can take 100 t out with no delay to three of four asteroids, and 225 t with 0.1 to 1.7 years more. Imports can fall to about 3%. The parts list still has 14 tugs; a factory at an asteroid needs about 25 that serve only that place.
+
+### CI-108 · Lunar items without a lander — `bom-2-3` and the lunar items of Phase 2 · open
+The parts list has a feedstock plant, mass drivers and factories for the Moon, and nothing that lands them. A first factory of 2,400 t takes about 24 landings of 100 t and some 209 launches; two Starship sites are cleared for 69 launches a year (A-075). Neither landers nor launches have a line in the budget.
