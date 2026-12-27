@@ -699,6 +699,7 @@ Our model has 19 months per copy at 90% effort. US industry making only its own 
 **2026-12-27 (A-061):** with night, power and distance counted 0.64 at a lunar pole, 0.71 on the mare, 1.06 on a stony asteroid with much metal, 0.57 on one with little. These replace the figures of A-056 and A-058. The bet of 0.66 stays.
 **2026-12-27 (A-066):** our growth times leave out the time between making a machine and having it at work. With 3 to 12 months of it they grow by about a third, for whole copies by a half. The specification gives no such time.
 **2026-12-27 (A-070):** from real plants about 7 months, weighted by mass, and 12 for the refinery. The figures of A-066 hold.
+**2026-12-27 (A-080):** whole plants on Earth give a factory 0.75 (steel works) and 1.15 times (aluminium works) as heavy as our list. The pace stays within a factor of two, if the rule for size holds.
 
 ### CI-104 · The factory mines asteroids in its specification and lunar rock in our studies — `bom-2-3`, rq-2-34 · open
 The consensus plans on asteroid material of unknown make-up. The copy time (A-015) and the list of machines (A-056) counted lunar rock. The ore changes the yearly output from about 0.74 to 1.3 kg per kg (A-058).
