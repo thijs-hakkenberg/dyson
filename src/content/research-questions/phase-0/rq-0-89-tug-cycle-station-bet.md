@@ -25,6 +25,8 @@ createdDate: "2026-12-23"
 
 > **Checked, 2026-12-26: the fleet depends on which asteroid is chosen.** A tug that keeps serving one asteroid waits for windows. A dense search gives one delivery every **5.7 years (4.4–6.7)** for any of the ten best asteroids of the plan, which takes 31 tugs (24–37). For one of three asteroids chosen for their windows it is **4.5 years (4.2–5.0) and 25 tugs**. Only about 7 asteroids keep to five years (a rough estimate), and none of the best is known to hold much metal. *`publications/data/tug-windows/` in the dyson-research repository.*
 
+> **Checked again, 2026-12-27: the bet holds with every leg solved from the station itself.** Years per delivery, middle of eight places of the station (P10–P90): **Apophis 4.0 (4.0–4.6), 350523 4.4 (4.3–4.7), 401954 4.7 (4.4–5.4), 2025 VD24 4.8 (4.8–5.1)**. That takes 23 to 27 tugs, two of them in reserve. With the Moon's own pull added Apophis needs 4.5 (4.0–4.6), still under five from every place; 401954 goes over five from two of the three places checked. The first delivery comes 3 to 6 years after the start and is not in these figures. **Metal is now the open point:** Apophis resembles meteorites with about 4% metal, so a load of 225 t of its rock would hold about 9 t. *`publications/data/tug-station-legs/` in the dyson-research repository. One author, no outside reader.*
+
 ## Background
 
 At the consensus limits (5 km/s per leg, four-year cycle, one station) only 3–7 asteroids can be served; the target gate wants 20. One of three limits has to move. Registered from section 1.3 of the November plan.
@@ -33,7 +35,7 @@ At the consensus limits (5 km/s per leg, four-year cycle, one station) only 3–
 
 | Option | Targets | Price |
 |---|---|---|
-| Five-year cycles, one station | 24–27 with the Moon's gravity in full | 24–25 tugs if the asteroid is chosen on years per delivery, 31 (24–37) otherwise; import ratio 0.44–0.46, 6.0× Earth supply over a 6.25-year run |
+| Five-year cycles, one station | 24–27 with the Moon's gravity in full | 23–27 tugs if the asteroid is chosen on years per delivery, 31 (24–37) otherwise; import ratio 0.44–0.46, 6.0× Earth supply over a 6.25-year run |
 | 6.5 km/s legs, four-year cycles | 17–27 | import ratio above the 0.50 gate |
 | Four stations | 11–12 | does not reach 20 |
 
@@ -43,7 +45,7 @@ Five-year cycles from one station, with the asteroid chosen on years per deliver
 
 ## Revisit when
 
-The chosen asteroid needs more than five years per delivery on legs solved from the real station, or surveys leave no asteroid with metal under five years. Then 31 tugs or a second mining site. Also when: The full-gravity count at other station places falls below 20, or iodine thrusters are shown to run at 3,000 s or more.
+Surveys leave no asteroid with metal under five years per delivery, or the pull of the Moon, solved in full, takes the best ones over it. Then 31 tugs or a second mining site. Also when: The full-gravity count at other station places falls below 20, or iodine thrusters are shown to run at 3,000 s or more.
 
 ## How this gets answered
 

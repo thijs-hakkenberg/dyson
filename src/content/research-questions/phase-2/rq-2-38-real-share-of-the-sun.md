@@ -105,7 +105,7 @@ How fast could industry grow if it made nothing but its own machines? A growth r
 - **One steel mill has been weighed.** The caster and rolling mill of Geneva Steel in Utah, 36,000 tons for about 2.2 million tons of steel a year, were sold to China in 2005. Brought to the size of our factory that fits what our list assumes.
 - **One real plant has been counted.** At a Mazak plant in Japan in 1986, 60 machine tools and 30 robots made 250 machine tools a month: about 50 a year from each. Castings and electronics came from outside.
 
-*`publications/data/own-growth/`, `growth-history/`, `robots-per-job/`, `factory-machine-list/`, `refinery-weight/` and `plant-counts/` in the dyson-research repository. One author, no outside reader.*
+*`publications/data/own-growth/`, `growth-history/`, `robots-per-job/`, `factory-machine-list/`, `refinery-weight/`, `factory-site/` and `plant-counts/` in the dyson-research repository. One author, no outside reader.*
 
 
 ## Proposed bet
@@ -120,6 +120,6 @@ If the swarm grows beyond Phase 2, its next goal is **0.01% of the Sun**: about 
 
 ## Next
 
-A refinery weighed on paper gave about 0.5 tonnes of plant per tonne of metal a year on lunar highland rock, 0.2 on mare rock and 0.1 with a metal asteroid. So the ore decides the pace, and the site of the first factory comes next. We also still need more real plants like the ones above; a second machine tool plant was not found. A small workshop that copies its own parts for a year would still measure it directly, for one place.
+A factory on a stony asteroid with much metal would copy about 1.6 times as fast as one at a lunar pole; on the lunar mare, or on a stony asteroid with little metal, about as fast as at the pole (rq-2-34). So the next step is to find out what the reachable asteroids are made of. We also still need more real plants like the ones above; a second machine tool plant was not found. A small workshop that copies its own parts for a year would still measure it directly, for one place.
 
 We plan a paper on what history, real plants and a list of machines say about this. The calculation from national tables is not ours to claim: it was published in May 2026.
