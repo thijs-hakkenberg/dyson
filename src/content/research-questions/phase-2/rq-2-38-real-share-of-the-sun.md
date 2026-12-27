@@ -120,6 +120,6 @@ If the swarm grows beyond Phase 2, its next goal is **0.01% of the Sun**: about 
 
 ## Next
 
-A factory on a stony asteroid with much metal would copy about 1.6 times as fast as one at a lunar pole; on the lunar mare, or on a stony asteroid with little metal, about as fast as at the pole (rq-2-34). So the next step is to find out what the reachable asteroids are made of. We also still need more real plants like the ones above; a second machine tool plant was not found. A small workshop that copies its own parts for a year would still measure it directly, for one place.
+A factory on a stony asteroid with much metal would copy about 1.6 times as fast as one at a lunar pole; on the lunar mare, or on a stony asteroid with little metal, about as fast as at the pole (rq-2-34). Most reachable asteroids have no known type yet. A model that adds machines one by one shows that the months between finished parts and a running machine add about a third to the growth time, so we look for real figures for that. We also still need more real plants like the ones above; a second machine tool plant was not found. A small workshop that copies its own parts for a year would still measure it directly, for one place.
 
 We plan a paper on what history, real plants and a list of machines say about this. The calculation from national tables is not ours to claim: it was published in May 2026.
