@@ -642,11 +642,13 @@ The record on the site is trial 5 of the February repeats (A-031).
 ### CI-88 · The gravity asked for slag separation has no droplet size — `bom-0-3` · open
 T07 asks for 0.05–0.15 g. The equation gives 0.002 g for 1 mm droplets and 0.18 g for 0.1 mm (A-032).
 
-### CI-89 · The tug fleet is sized on each target's best single cycle — `bom-0-4` · open
+### CI-89 · The tug fleet is sized on each target's best single cycle — `bom-0-4` · resolved (2026-12-26)
 A tug in regular service waits for windows: 6.7 years per delivery (5.0–9.0) against 4.3 on the stored legs, so 24–25 tugs may be about 1.5 times too few (A-042). Thin sample.
+*Answer (A-046):* 5.7 years (4.4–6.7) and 31 tugs for any of the ten best asteroids, 4.5 and 25 for one chosen for its windows.
 
-### CI-90 · The thrust rule in the chain model is too kind to heavy tugs — `bom-0-4` · open
+### CI-90 · The thrust rule in the chain model is too kind to heavy tugs — `bom-0-4` · resolved (2026-12-26)
 Solved again, 64% of the return legs it allows exist at 300 t of load and 17% at 600 t (A-042).
+*Answer (A-046):* the model has a better rule as an option; the bet hardly moves. Neither rule is good at 600 t.
 
 ### CI-91 · The trigger for the swarm orbit used the tie of another pair of orbits — rq-1-19 · open
 The power of –0.4 belongs to 0.65 against 0.70 AU; for 0.81 against 0.70 it is –0.7 (A-017). *Plan:* corrected 2026-12-25. The share of losses that ignore distance is
@@ -696,3 +698,9 @@ Our model has 19 months per copy at 90% effort. US industry making only its own 
 
 ### CI-104 · The factory mines asteroids in its specification and lunar rock in our studies — `bom-2-3`, rq-2-34 · open
 The consensus plans on asteroid material of unknown make-up. The copy time (A-015) and the list of machines (A-056) counted lunar rock. The ore changes the yearly output from about 0.74 to 1.3 kg per kg (A-058).
+
+### CI-105 · Twenty asteroids and a five-year cycle do not go together in regular service — `bom-0-1`, `bom-0-4`, rq-0-89 · open
+Counted on single trips 24–27 asteroids close. Counted on a tug that keeps going back about 7 stay at five years or less (rough estimate, A-046). None of the best is known to hold much metal.
+
+### CI-106 · The parts list has 14 tugs, a steady product stream needs 24 or more — `bom-0-4` · open
+Fourteen tugs carry about 0.55–0.7 kt a year in regular service, not the 1.0–1.3 kt of the plant. They are enough for a run of 6.25 years, when no tug needs a second trip (A-046). The explorer keeps the figure of the specification, 71 t per tug a year.

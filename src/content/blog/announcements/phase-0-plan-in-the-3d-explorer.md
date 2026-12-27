@@ -26,7 +26,7 @@ The [3D explorer](/explore) used to show Phase 0 as it was planned in March: a l
 
 ## Lenses worth opening
 
-- **[Logistics](/explore?lens=logistics):** the Phase 0 chain now runs robots → plant → tugs → L1 node. Each stage's capacity comes from deployed units and consensus throughput. The plant and the tug fleet, at about 1 kt a year each, are the bottleneck.
+- **[Logistics](/explore?lens=logistics):** the Phase 0 chain now runs robots → plant → tugs → L1 node. Each stage's capacity comes from deployed units and consensus throughput. The plant and the tug fleet, at about 1 kt a year each, are the bottleneck. *(Note, 26 December 2026: a later study finds that 14 tugs waiting for windows carry 0.55–0.7 kt a year. The explorer still shows the figure of the specification.)*
 - **[Gates](/explore?lens=gates):** the decision gates of D-02 as rings on a month axis. Each technology column arrives at the readiness level its gate requires, and links turn red when a technology would miss its window.
 - **[Risk](/explore?lens=risk):** risk halos now blend the readiness gap with how hard the remaining path is (AD²), from the October TRL re-baseline.
 - **[Phase 0 tour](/explore?tour=phase-0):** a two-and-a-half-minute walk-through with the new figures, including the committed 0A cost and the cost if production goes ahead.

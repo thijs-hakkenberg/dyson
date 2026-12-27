@@ -41,6 +41,8 @@ This mid-range configuration outperforms both extremes:
 
 ## Why the Middle Wins
 
+> **Note, 26 December 2026.** Later work finds that launch windows set the pace, not thrust. A round trip takes 4–7 years, and in two of three asteroids tested a 150 t load came home no more often than a 225 t load. The advantage of the 150 t class described here should not be relied on. *`publications/data/tug-windows/` in the dyson-research repository.*
+
 ### Transit Time Efficiency
 
 The simulation models transit time as scaling with payload mass. A 150t vehicle achieves better thrust-to-mass ratios than a 250t vehicle, completing more round trips per year. This compounding effect over the 15-year mission duration creates substantial throughput differences.
