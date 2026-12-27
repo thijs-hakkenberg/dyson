@@ -63,3 +63,4 @@ The project manager role keeps it. A new result adds its rows the same day, or m
 | 2026-12-27 | rq-2-34, rq-2-38, rq-0-89, issue log (CI-103, CI-104, new CI-107) | results of the tenth batch: first factory at a lunar pole, smallest first factory, start-up times | A-068, 069, 070 |
 | 2026-12-27 | rq-2-34, rq-0-89, rq-0-45, issue log (CI-104, CI-107) | results of the eleventh batch: room at a lunar pole, list of imports, tugs with a load out | A-071, 072, 073 |
 | 2026-12-27 | rq-2-34, rq-0-45, issue log (CI-104, new CI-108) | results of the twelfth batch: lunar night, landers for the pole, extra plants | A-074, 075, 076 |
+| 2026-12-27 | rq-2-34, issue log (CI-104, CI-108) | results of the thirteenth batch: cost of the first factory, which test on Earth, furnaces at night | A-077, 078, 079 |

@@ -707,6 +707,7 @@ The consensus plans on asteroid material of unknown make-up. The copy time (A-01
 **2026-12-27 (A-068):** a factory at an asteroid gets its imported parts every four to six years. With the tugs of the plan it starves; the first factory belongs at a lunar pole. The specification still says asteroid.
 **2026-12-27 (A-071):** a pole has light for about 30 factories (18–53) with towers up to 100 m. The specification names no place for the others.
 **2026-12-27 (A-074):** the dark plains of the Moon can take them: 86% of the pole's output if the furnaces are kept hot through the night.
+**2026-12-27 (A-079):** corrected. Closed furnaces need about 40% of their working power, not 10%. The plains give about 76% with heat stored in rock, 87% with a small reactor.
 
 ### CI-105 · Twenty asteroids and a five-year cycle do not go together in regular service — `bom-0-1`, `bom-0-4`, rq-0-89 · open
 Counted on single trips 24–27 asteroids close. Counted on a tug that keeps going back about 7 stay at five years or less (rough estimate, A-046). None of the best is known to hold much metal.
@@ -723,3 +724,4 @@ Our tug trips were computed with 10 t of cargo on the way out and 225 t on the w
 
 ### CI-108 · Lunar items without a lander — `bom-2-3` and the lunar items of Phase 2 · open
 The parts list has a feedstock plant, mass drivers and factories for the Moon, and nothing that lands them. A first factory of 2,400 t takes about 24 landings of 100 t and some 209 launches; two Starship sites are cleared for 69 launches a year (A-075). Neither landers nor launches have a line in the budget.
+**2026-12-27 (A-077):** a full first factory costs some $58 billion with development, machines and landing, one of 500 t that grows $25 billion. The whole item has $150 billion in the plan.
