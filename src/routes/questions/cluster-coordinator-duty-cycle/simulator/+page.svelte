@@ -1,6 +1,6 @@
 <script lang="ts">
-	import SimulatorNotice from '$lib/components/simulators/SimulatorNotice.svelte';
-	import CoordinationSimulator from '$lib/components/simulators/swarm-coordination/CoordinationSimulator.svelte';
+	import SimulatorReplaced from '$lib/components/simulators/SimulatorReplaced.svelte';
+	import { REPLACED_SIMULATORS } from '$lib/services/replaced-simulators';
 
 	let { data } = $props();
 </script>
@@ -22,7 +22,7 @@
 				</a>
 			</li>
 			<li class="text-star-faint">/</li>
-			<li class="text-star-white">Simulator</li>
+			<li class="text-star-white">Results</li>
 		</ol>
 	</nav>
 
@@ -44,17 +44,12 @@
 		</a>
 	</div>
 
-	<SimulatorNotice questionSlug={data.questionSlug}>
-		It stops after minutes of the days it should cover, before any coordinator hands over. Overhead and size limits are formulas, not results.
-	</SimulatorNotice>
-
-	<!-- Simulator -->
-	<CoordinationSimulator />
+	<SimulatorReplaced questionSlug={data.questionSlug} result={REPLACED_SIMULATORS.coordination} />
 
 	<!-- Context Links -->
 	<div class="mt-12 text-center space-y-4">
 		<p class="text-star-dim">
-			This simulator also addresses
+			These results also bear on
 			<a href="/questions/swarm-coordination-architecture-scale" class="text-cosmic-cyan hover:underline">
 				RQ-1-24: Swarm coordination architecture at scale
 			</a>

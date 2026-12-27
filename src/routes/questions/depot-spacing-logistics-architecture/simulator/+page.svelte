@@ -1,6 +1,6 @@
 <script lang="ts">
-	import SimulatorNotice from '$lib/components/simulators/SimulatorNotice.svelte';
-	import DepotSimulator from '$lib/components/simulators/depot-logistics/DepotSimulator.svelte';
+	import SimulatorReplaced from '$lib/components/simulators/SimulatorReplaced.svelte';
+	import { REPLACED_SIMULATORS } from '$lib/services/replaced-simulators';
 
 	let { data } = $props();
 </script>
@@ -22,7 +22,7 @@
 				</a>
 			</li>
 			<li class="text-star-faint">/</li>
-			<li class="text-star-white">Simulator</li>
+			<li class="text-star-white">Results</li>
 		</ol>
 	</nav>
 
@@ -44,17 +44,12 @@
 		</a>
 	</div>
 
-	<SimulatorNotice questionSlug={data.questionSlug}>
-		It spreads depots over a flat disc around the whole Sun, while the swarm is a ring. It therefore asks for hundreds of thousands of depots where tens to hundreds are enough.
-	</SimulatorNotice>
-
-	<!-- Simulator -->
-	<DepotSimulator />
+	<SimulatorReplaced questionSlug={data.questionSlug} result={REPLACED_SIMULATORS.depots} />
 
 	<!-- Context Link -->
 	<div class="mt-12 text-center">
 		<p class="text-star-dim mb-4">
-			This simulator was built to investigate research question
+			These results bear on
 			<a href="/questions/{data.questionSlug}" class="text-cosmic-cyan hover:underline">
 				RQ-2-7: Optimal depot spacing and logistics architecture
 			</a>

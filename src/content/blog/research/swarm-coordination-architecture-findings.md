@@ -155,7 +155,7 @@ This constraint ensures the architecture scales without bandwidth bottlenecks.
 
 ## Try It Yourself
 
-We've published the [interactive simulator](/questions/swarm-coordination-architecture-scale/simulator) so you can explore coordination architectures. Adjust node count, topology, cluster size, and duty cycle to see how overhead and scalability change.
+The interactive simulator was taken off the site on 28 December 2026, because its results were wrong. [Its page](/questions/swarm-coordination-architecture-scale/simulator) shows what replaced it.
 
 ## Methodology
 
@@ -183,4 +183,4 @@ Remaining work:
 - [RQ-1-39: Cluster coordinator duty cycle](/questions/cluster-coordinator-duty-cycle)
 - [RQ-2-17: Fleet coordination scale constraints](/questions/fleet-coordination-scale-constraints)
 
-**Interactive Tool:** [Swarm Coordination Simulator](/questions/swarm-coordination-architecture-scale/simulator)
+**Newer results:** [the page where the simulator stood](/questions/swarm-coordination-architecture-scale/simulator)

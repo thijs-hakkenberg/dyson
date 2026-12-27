@@ -138,7 +138,7 @@ The simulation generates MTTR distributions:
 
 ## Try It Yourself
 
-We've published the [interactive simulator](/questions/depot-spacing-logistics-architecture/simulator) so you can explore depot architectures. Adjust spacing, fleet sizes, swarm scale, and failure rates to see how MTTR and costs change.
+The interactive simulator was taken off the site on 28 December 2026, because its results were wrong. [Its page](/questions/depot-spacing-logistics-architecture/simulator) shows what replaced it.
 
 ## Methodology
 
@@ -181,4 +181,4 @@ Remaining work:
 
 **Research Question:** [RQ-2-7: Optimal depot spacing and logistics architecture](/questions/depot-spacing-logistics-architecture)
 
-**Interactive Tool:** [Depot Logistics Simulator](/questions/depot-spacing-logistics-architecture/simulator)
+**Newer results:** [the page where the simulator stood](/questions/depot-spacing-logistics-architecture/simulator)

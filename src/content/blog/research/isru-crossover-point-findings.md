@@ -141,7 +141,7 @@ After the initial capital investment, ISRU savings compound dramatically.
 
 ## Try It Yourself
 
-We've published the [interactive simulator](/questions/isru-manufacturing-transition-point/simulator) so you can explore the economics. Adjust launch costs, ISRU capital, production rates, and learning curves to see how the crossover point shifts.
+The interactive simulator was taken off the site on 28 December 2026, because its results were wrong. [Its page](/questions/isru-manufacturing-transition-point/simulator) shows what replaced it.
 
 ## Methodology
 
@@ -166,4 +166,4 @@ Remaining work:
 
 **Research Question:** [RQ-1-12: In-space vs Earth manufacturing transition point](/questions/isru-manufacturing-transition-point)
 
-**Interactive Tool:** [ISRU Economics Simulator](/questions/isru-manufacturing-transition-point/simulator)
+**Newer results:** [the page where the simulator stood](/questions/isru-manufacturing-transition-point/simulator)

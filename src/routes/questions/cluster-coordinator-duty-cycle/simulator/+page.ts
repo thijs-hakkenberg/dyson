@@ -4,9 +4,8 @@ export const prerender = true;
 
 export const load: PageLoad = async () => {
 	return {
-		title: 'Cluster Coordinator Duty Cycle Simulator',
-		description:
-			'Discrete event simulation analyzing optimal coordinator rotation duty cycles for swarm clusters',
+		title: 'Cluster Coordinator Duty Cycle: results',
+		description: 'Results that replace a simulator found wrong and taken off the site',
 		questionSlug: 'cluster-coordinator-duty-cycle'
 	};
 };

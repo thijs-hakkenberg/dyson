@@ -122,7 +122,7 @@ With 20-100 m/s ΔV allocation, reserve the full budget for collision avoidance 
 
 ## Try It Yourself
 
-We've published the [interactive simulator](/questions/station-keeping-propellant-budget/simulator) so you can explore these trade-offs. Adjust orbital distance, collector size, swarm parameters, and propulsion type to see how control authority and collision probability change.
+The interactive simulator was taken off the site on 28 December 2026, because its results were wrong. [Its page](/questions/station-keeping-propellant-budget/simulator) shows what replaced it.
 
 ## Methodology
 
@@ -150,4 +150,4 @@ Remaining work:
 - [RQ-1-6: Swarm collision probability](/questions/swarm-collision-probability)
 - [RQ-1-37: Propulsion actuation authority](/questions/propulsion-actuation-authority)
 
-**Interactive Tool:** [Swarm Dynamics Simulator](/questions/station-keeping-propellant-budget/simulator)
+**Newer results:** [the page where the simulator stood](/questions/station-keeping-propellant-budget/simulator)

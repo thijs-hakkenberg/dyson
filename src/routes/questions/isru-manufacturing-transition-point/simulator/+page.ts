@@ -8,9 +8,8 @@ export const prerender = true;
 
 export const load: PageLoad = async () => {
 	return {
-		title: 'ISRU Manufacturing Transition Point Simulator',
-		description:
-			'Monte Carlo simulation comparing in-space manufacturing vs Earth-based manufacturing with launch costs',
+		title: 'ISRU Manufacturing Transition Point: results',
+		description: 'Results that replace a simulator found wrong and taken off the site',
 		questionSlug: 'isru-manufacturing-transition-point'
 	};
 };

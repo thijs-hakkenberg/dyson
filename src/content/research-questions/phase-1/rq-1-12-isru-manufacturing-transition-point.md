@@ -118,7 +118,7 @@ For revenue-generating infrastructure, deployment delay offsets cost savings abo
 4. **Hybrid strategy is value-positive** at program scales >= 20,000 units
 5. **K remains the critical unknown** -- investment in reducing K uncertainty has highest decision value
 
-[Launch Interactive Simulator](/questions/isru-manufacturing-transition-point/simulator)
+The simulator was taken off the site on 28 December 2026; [its page](/questions/isru-manufacturing-transition-point/simulator) shows the comparison on equal terms.
 
 ## Research Directions (Completed)
 

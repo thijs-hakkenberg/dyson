@@ -44,45 +44,13 @@ This question also gates the recommended approach to "start with 1,000–3,000 n
 
 **Orbital regime differences**: At 0.5 AU (Claude's proposal), SRP is 4× stronger than at 1 AU (GPT's proposal), significantly affecting the viability of SRP-only control.
 
-> **Not reproducible, 2026-12-23.** The tables below came in with one commit (df12a43, 3 February 2026) and the project's own simulator does not produce them, so treat them as unsupported. The question is open again (rerun below). It rests on the same station-keeping runs as rq-1-2. The simulator finds light pressure sufficient at every distance from 0.3 to 1 AU, where the page calls it insufficient at 1 AU.
+> **Not reproducible, 2026-12-23.** The tables of February came in with one commit (df12a43, 3 February 2026) and the project's own simulator does not produce them, so treat them as unsupported. The question is open again (rerun below). It rests on the same station-keeping runs as rq-1-2. The simulator finds light pressure sufficient at every distance from 0.3 to 1 AU, where the page calls it insufficient at 1 AU.
 
 > **New result, 2026-12-24.** Light pressure alone is not reliably strong enough. Leaning gives about 0.7 µm/s² sideways; the unit's own laser pushes three times as hard. A thruster of about 0.1 N holds a unit to 30 m. To avoid a broken neighbour, turning edge-on to the Sun works from about 3 km if the unit is warned within an hour. *Screening model, `publications/data/steering-swarm/` in the dyson-research repository.*
 
-## Answer (February 2026, unsupported)
+## Answer
 
-**Monte Carlo simulation validates that hybrid SRP + ion propulsion provides adequate control authority for collision avoidance at <10⁻⁶ probability per node-year, with SRP alone sufficient at orbital distances ≤0.5 AU.**
-
-### Key Findings
-
-| Propulsion Type | ΔV Available | Control Bandwidth | Emergency Response |
-|----------------|--------------|-------------------|-------------------|
-| SRP Only | 3-15 m/s/yr | Low (hours) | Inadequate |
-| Ion Thrusters | 50-100 m/s/yr | Medium (minutes) | Adequate |
-| Cold Gas | 20-50 m/s | High (seconds) | Excellent |
-| Hybrid (SRP+Ion) | 60-120 m/s/yr | Medium-High | Adequate |
-
-### Control Authority Assessment
-
-For the specified 50 kg satellite with 100 m² reflective area:
-- **At 0.5 AU**: SRP provides ~10⁻⁵ m/s² acceleration — sufficient for routine station-keeping
-- **At 1.0 AU**: SRP drops to ~2.5×10⁻⁶ m/s² — marginal for perturbation compensation
-- **Ion backup**: 50-200 W systems provide 0.5-2 mN thrust for emergency corrections
-
-### Conjunction Avoidance Performance
-
-With hybrid propulsion:
-- **Predictive avoidance**: 24-48 hour warning, SRP trimming sufficient
-- **Reactive avoidance**: 1-6 hour warning, ion propulsion required
-- **Emergency avoidance**: <1 hour warning, cold gas reserve recommended
-
-### Recommendation
-
-1. **Adopt hybrid architecture** with SRP primary and ion propulsion for reactive avoidance
-2. **Include cold gas reserve** (5-10 m/s) for emergency maneuvers
-3. **Prioritize 0.5 AU operations** where SRP authority is highest
-4. **Power system sizing**: 20 W average with 50 W peak for ion thruster activation
-
-[Launch Interactive Simulator](/questions/station-keeping-propellant-budget/simulator)
+The newest result is in the dated notes above, and the question is open. The tables of February 2026 that stood here were removed on 28 December 2026, because no simulation of ours produces them. They remain in the version history.
 
 ## Research Directions (Completed)
 

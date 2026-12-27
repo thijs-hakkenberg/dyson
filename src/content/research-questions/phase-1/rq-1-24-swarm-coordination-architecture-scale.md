@@ -51,47 +51,13 @@ Swarm coordination architecture is a critical path dependency for the entire Dys
 
 **Heterogeneous unit types**: Phase 1 may deploy uniform collector units, but later phases will include relay stations, maintenance vehicles, and upgraded collector designs. The architecture must accommodate heterogeneous participants with different capabilities and requirements.
 
-> **Not reproducible, 2026-12-23.** The tables below came in with one commit (df12a43, 3 February 2026) and the project's own simulator does not produce them, so treat them as unsupported. The question is open again (rerun below). A reduced run (100 and 1,000 nodes) gives about 21% overhead for the hierarchical design and 5–7% for the mesh, where the page says 0.5–8% and 8–25%. The simulator was also changed on 7 March 2026, after this page was written. The later design equations are in the coordination paper, which has its own open points.
+> **Not reproducible, 2026-12-23.** The tables of February came in with one commit (df12a43, 3 February 2026) and the project's own simulator does not produce them, so treat them as unsupported. The question is open again (rerun below). A reduced run (100 and 1,000 nodes) gives about 21% overhead for the hierarchical design and 5–7% for the mesh, where the page says 0.5–8% and 8–25%. The simulator was also changed on 7 March 2026, after this page was written. The later design equations are in the coordination paper, which has its own open points.
 
-> **New result, 2026-12-24.** The rerun does not support the tables below. The simulator's overhead is a formula: about 21% for the hierarchical design and 3–7% for the mesh, at any size. Its limits are not measured either. Packet-level ns-3 runs support one building block: 100 units, a report every 10 seconds, 35 kbps, one round of retries, if a radio locks on within 10 ms (we assume 5). *Screening model, `publications/data/steering-swarm/` in the dyson-research repository.*
+> **New result, 2026-12-24.** The rerun does not support the February tables. The simulator's overhead is a formula: about 21% for the hierarchical design and 3–7% for the mesh, at any size. Its limits are not measured either. Packet-level ns-3 runs support one building block: 100 units, a report every 10 seconds, 35 kbps, one round of retries, if a radio locks on within 10 ms (we assume 5). *Screening model, `publications/data/steering-swarm/` in the dyson-research repository.*
 
-## Answer (February 2026, unsupported)
+## Answer
 
-**Discrete event simulation demonstrates that hierarchical coordination architecture scales to 1 million+ units, while centralized architecture hits bottlenecks at ~10,000 nodes. Mesh topology provides best resilience but highest overhead.**
-
-### Key Findings
-
-| Architecture | Scalability Limit | Communication Overhead | Failure Resilience |
-|-------------|-------------------|----------------------|-------------------|
-| Centralized | ~10,000 nodes | 5-15% | Poor (SPOF) |
-| Hierarchical | 1,000,000+ nodes | 2-8% | Good |
-| Mesh | 100,000+ nodes | 10-25% | Excellent |
-
-### Architecture Comparison
-
-**Centralized (ANH as master)**:
-- Bottleneck threshold: 8,000-12,000 nodes (1s latency)
-- Bandwidth requirement: 1 Gbps aggregate at 10,000 nodes
-- Single point of failure risk: Critical
-
-**Hierarchical (100-node clusters)**:
-- Bottleneck threshold: >1,000,000 nodes
-- Bandwidth requirement: 100 Mbps aggregate at 1,000,000 nodes
-- Cluster coordinator rotation enables load balancing
-
-**Mesh (peer-to-peer)**:
-- Bottleneck threshold: ~100,000 nodes (overhead becomes prohibitive)
-- Bandwidth requirement: 500 Mbps aggregate at 100,000 nodes
-- Maximum resilience to node failures
-
-### Recommendation
-
-1. **Adopt hierarchical architecture** with 50-100 node clusters
-2. **Implement rotating coordinators** to distribute power load
-3. **Use mesh as fallback** for cluster-level coordination
-4. **Limit per-node bandwidth** to 0.5-1 kbps average for scalability
-
-[Launch Interactive Simulator](/questions/swarm-coordination-architecture-scale/simulator)
+The newest result is in the dated notes above, and the question is open. The tables of February 2026 that stood here were removed on 28 December 2026, because no simulation of ours produces them. They remain in the version history.
 
 ## Research Directions (Completed)
 

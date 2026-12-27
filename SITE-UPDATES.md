@@ -16,12 +16,7 @@ The project manager role keeps it. A new result adds its rows the same day, or m
 | S-02 | Same film, orbit and distances (`story.ts:217`, `world.ts`, `shaders.ts`, `film/README.md:15`, concept film `matrioshka.ts:72`, `space.ts:104`) | collectors at 0.7 AU, on many crossing orbits | about 0.81 AU, one flat ring (CI-78) | re-render | the same, and A-045 for the shape |
 | S-03 | Same film, ending (`story.ts:242`) | power for Earth comes home from the swarm | the plan proposes ground solar and wind first, and no user in space was found before Phase 3 (A-040, A-048). Say so beside the film; a new ending waits for a purpose | text, later scene | – |
 | S-04 | `film/PHASING.md:9`, `:16`, `:28` | 0.32 TW, 6.5%; 530 factories for replacements; launcher before the node | 0.16 TW, 3.2%; 3,800 (1,900–8,700) for 1 TW on Earth, 92 (50–190) for 1 TW used on board; no launcher in Phase 1 | edit | S-01, pull request #41 |
-| S-05 | Depot simulator page | notice: disc instead of ring | show the results of `steering-swarm` in dyson-research, or a ring model | replacement | – |
-| S-06 | Collision and station-keeping simulator, three pages | notice: units do not steer; `collision-model.ts` has a cascade function with drag that does not exist there | curves from `swarm-debris` and `steering-swarm` | replacement | – |
-| S-07 | Coordination simulator, three pages | notice: stops after minutes. Its timing check is repaired | show the ns-3 results, or run handovers to the end | replacement | – |
-| S-08 | February tables in ten questions (CI-51, rq-1-12) | unsupported tables under a notice | remove once a new table stands in their place | edit | S-05 to S-07 |
 | S-09 | Explorer: collector ring and depots | 0.7 AU | the chosen orbit and shape | edit | adoption of the orbit bet, A-045 |
-| S-11 | Local-production simulator | notice: compares unequal output | same output and dates for both routes, truss price selectable | replacement | A-041 |
 | S-12 | Orbit trade simulator | no 0.81 AU, no Venus, no film life | add 0.81 AU (3.3 km/s after leaving Earth), film life 1.5 times that at 0.70 (1.2–2.1), and a warning for 0.68–0.79 | edit | adoption of the orbit bet |
 | S-13 | Phase 1 timeline (`content.ts`, node launch) | no node gate, no demonstrator | as proposed in rq-1-52 | edit | adoption of that bet, A-004 |
 | S-14 | Consensus texts bom-1-1, bom-1-7, and the relay and ground station proposals | hit limit 10⁻⁶, film at 250–340 K, prices without a source | dated notes with the new values | edit | – |
@@ -68,3 +63,5 @@ The project manager role keeps it. A new result adds its rows the same day, or m
 | 2026-12-27 | rq-2-34, rq-2-38, issue log (CI-103, CI-108) | results of the fifteenth batch; corrected: cost of a small against a full first factory; proposed bet now 500 to 700 t; the test on history may not be new | A-083, 084, 085 |
 | 2026-12-28 | rq-2-34, rq-2-38 | results of the sixteenth batch: small starts slower, value of a year, condition for a full first factory | A-086, 087, 088 |
 | 2026-12-28 | rq-0-84, rq-1-25, rq-1-54, rq-2-34, issue log (CI-15, 27, 29, new CI-109) | results of the seventeenth batch: cost of 0A, package, throw from a pole | A-009, 014 |
+| 2026-12-28 | eight simulator pages, nine question pages, six blog posts | wrong simulators replaced by results (was S-05, 06, 07, 11); unsupported February tables removed (S-08) | A-039, 041 |
+| 2026-12-28 | rq-1-25, rq-2-34, issue log (CI-50, 51, 63, 64, 73, 109) | launcher near the equator; reading of D-02 proposed | A-089, 026 |

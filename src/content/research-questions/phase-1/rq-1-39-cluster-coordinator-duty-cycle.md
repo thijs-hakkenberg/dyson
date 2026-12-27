@@ -49,54 +49,13 @@ Incorrect duty cycle selection could cascade into collision avoidance failures i
 
 **Scalability to 10,000+ Nodes**: With 100 nodes per cluster, Phase 1 involves 10–30 clusters initially scaling to 100+ clusters. Rotation protocols must not require global coordination.
 
-> **Not reproducible, 2026-12-23.** The tables below came in with one commit (df12a43, 3 February 2026) and the project's own simulator does not produce them, so treat them as unsupported. The question is open again (rerun below). A reduced run (100 nodes, 30 days, 3 runs) gives the same power variance (25%), availability (100%) and overhead (21%) for shifts of 1 to 168 hours. The simulator does not tell the options apart, so the 24–48 hour recommendation has no support.
+> **Not reproducible, 2026-12-23.** The tables of February came in with one commit (df12a43, 3 February 2026) and the project's own simulator does not produce them, so treat them as unsupported. The question is open again (rerun below). A reduced run (100 nodes, 30 days, 3 runs) gives the same power variance (25%), availability (100%) and overhead (21%) for shifts of 1 to 168 hours. The simulator does not tell the options apart, so the 24–48 hour recommendation has no support.
 
 > **New result, 2026-12-24.** The simulator stops after minutes, before the first handover, so every shift length looks the same. Run to the end, shifts of 1 hour to 7 days all work. There is no basis for preferring 24 to 48 hours. *Screening model, `publications/data/steering-swarm/` in the dyson-research repository.*
 
-## Answer (February 2026, unsupported)
+## Answer
 
-**Discrete event simulation identifies 24-48 hour duty cycles as optimal for cluster coordinator rotation, balancing power distribution, handoff overhead, and single-point-of-failure exposure.**
-
-### Key Findings
-
-| Duty Cycle | Power Variance | Handoff Success | Coordinator Availability | Recommendation |
-|-----------|---------------|-----------------|-------------------------|----------------|
-| 1 hour | <5% | 95% | 99.9% | Too frequent |
-| 6 hours | 8% | 98% | 99.8% | Viable |
-| 24 hours | 12% | 99.5% | 99.5% | **Optimal** |
-| 48 hours | 18% | 99.8% | 99.2% | **Optimal** |
-| 7 days | 35% | 99.9% | 98% | Too long |
-
-### Power Budget Analysis
-
-With 5 W baseline and 15-20 W coordinator power:
-- **1-hour rotation**: All nodes experience similar power load
-- **24-hour rotation**: Coordinator nodes use ~3× power during duty
-- **7-day rotation**: Coordinator power depletion becomes significant
-
-### Handoff Overhead
-
-State transfer requirements:
-- Ephemeris catalog: 10-50 MB per cluster
-- Conjunction queue: 1-5 MB
-- Routing tables: 0.5-1 MB
-- **Total transfer time**: 1-10 seconds over optical ISL
-
-### Failure Recovery
-
-With 24-hour duty cycles and 2-3% annual failure rate:
-- **Expected coordinator failures**: ~0.07% per cluster per day
-- **Recovery time**: 10-30 seconds for backup promotion
-- **Collision probability impact**: Negligible with mesh backup
-
-### Recommendation
-
-1. **Adopt 24-hour baseline duty cycle** for predictable handoffs
-2. **Implement backup coordinator** always ready for immediate takeover
-3. **Trigger early rotation** if coordinator power drops below threshold
-4. **Avoid rotation during conjunction windows** (defer by up to 4 hours)
-
-[Launch Interactive Simulator](/questions/swarm-coordination-architecture-scale/simulator)
+The newest result is in the dated notes above, and the question is open. The tables of February 2026 that stood here were removed on 28 December 2026, because no simulation of ours produces them. They remain in the version history.
 
 ## Research Directions (Completed)
 

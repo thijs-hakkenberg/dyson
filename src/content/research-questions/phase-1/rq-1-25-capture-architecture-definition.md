@@ -95,6 +95,16 @@ Without a defined capture architecture, the entire mass driver investment—esti
 | 45° | 9–24° |
 | 85–89° | **32–46°** |
 
-A level throw swings 146–166° round the Moon before it is as far out as L2, and L2 stands 90° from the pole. The parts list puts the launcher at a pole. Ways out: a launcher within some 20–30° of the equator, a track up a steep slope, or a catcher in an orbit that passes high over the poles. None is worked out. Details: `publications/data/polar-throw/` in the dyson-research repository.
+A level throw swings 146–166° round the Moon before it is as far out as L2, and L2 stands 90° from the pole. The parts list puts the launcher at a pole. Ways out: a launcher within some 20–30° of the equator, a track up a steep slope, or a catcher in an orbit that passes high over the poles. Details: `publications/data/polar-throw/` in the dyson-research repository.
 
-**Next:** which of the three ways out; the thruster and propellant per package; what happens to packages that miss.
+**The three ways compared (28 December, A-089).** Only the first passes.
+
+| Way | Open | Slope | Arrival, m/s |
+|---|---|---|---|
+| **Launcher near the equator, catcher at L2** | all the time | level | 150–240 |
+| Pole, up a crater wall, flight of a day | all the time | 34° (Shackleton: 30.5° on average, 35° at most) | 630 |
+| Pole, level, catcher in the Gateway's halo orbit | 5%; 34% with 12 tracks | level | about 90–250 |
+
+**Proposed bet: the launcher stands near the equator.** Revisit if a catcher can take 630 m/s, or another orbit is open for half of the time. Details: `publications/data/launcher-catcher/`.
+
+**Next:** the thruster and propellant per package; what happens to packages that miss.

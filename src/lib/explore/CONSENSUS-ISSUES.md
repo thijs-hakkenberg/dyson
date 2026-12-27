@@ -520,12 +520,16 @@ In the readiness baseline four project-ending technologies have no model above T
 containment (T08), site power (T15) and bulk-solids handling (T19). Six to seven on AD² (T15: five to six). The gating
 since adopted may already be the right answer, but it is not written down.
 
-### CI-51 · Nine answers show tables that their simulator does not produce — `phase-1`, `phase-2` · open
+**2026-12-28 (A-026):** a reading is proposed under D-02: 0A is the research programme, with a stop at the mid-term review. The owner rules (A-091).
+
+### CI-51 · Nine answers show tables that their simulator does not produce — `phase-1`, `phase-2` · resolved (2026-12-28)
 rq-1-2, 1-6, 1-19, 1-24, 1-36, 1-37, 1-39, 2-7 and 2-17 came in with one commit (df12a43). Spacing, depot count and
 duty cycle rest on them. They carry a notice and are open again. The simulators also seeded their runs with consecutive
 numbers, so first draws covered 4% of the range; that is fixed (2026-12-23), and older browser results predate it.
 
 **Update 2026-12-24.** Rerun (A-024): none of the nine is supported. 2 km misses the collision limit, about 15 km meets it; 30–520 depots. New results are on the question pages.
+
+**Resolved 2026-12-28:** the tables are off the question pages. The blog posts keep them under their correction notice.
 
 ### CI-52 · Self-copying was simulated with 50 t factories; the design says 50,000 t — `bom-3a-4` · open
 `self-replication/monte-carlo.ts` uses 50,000 kg; the foundry consensus says ~50,000 t. The parts from Earth in rq-3a-2
@@ -549,13 +553,17 @@ together at 0.65 and 0.81 AU and scatter at 0.68–0.79. The band of 0.5–0.8 A
 The light a collector sends out pushes it with about a seventh of the push of sunlight, three times what leaning the sheet can
 correct sideways. A unit whose laser stops leaves its place although it still steers. See rq-1-37 (A-024).
 
-### CI-63 · The orbit simulator has wrong speed changes and counts the trip from Earth twice — `phase-1` · open
+### CI-63 · The orbit simulator has wrong speed changes and counts the trip from Earth twice — `phase-1` · resolved (2026-12-28)
 L4/L5 is 0.9 km/s "from low Earth orbit"; right is about 4.0–4.1. 0.7 AU is 5.1 (6.6), 0.5 AU 8.7 (11.0). With the right values its
 first choice is no longer L4/L5. *Site:* simulator repaired 2026-12-24.
 
-### CI-64 · The coordination simulator stops after minutes of a five-day run — `bom-1-7` · open
+**Resolved 2026-12-28 (A-039):** nothing is left to do for this simulator.
+
+### CI-64 · The coordination simulator stops after minutes of a five-day run — `bom-1-7` · resolved (2026-12-28)
 It reaches an event limit after 390 seconds, before any handover, so all shift lengths look the same. Overhead and node limits
 are formulas, not results. *Site:* a notice stands on the simulator pages; replacement is in `SITE-UPDATES.md` (A-039).
+
+**Resolved 2026-12-28 (A-039):** taken off the three pages, which show the newer results. The code is still in the repository and still wrong.
 
 ### CI-65 · A sequential plan cannot pass its own demand gate — `phase-0`, `phase-1` · open
 KDP-0B needs signed, financially backed Phase 1 demand (rulings G-1.1, G-1.2). If Phase 1 starts only after Phase 0, nobody can sign
@@ -588,8 +596,10 @@ bom-1-1 allows 250–340 K. The film runs at about 375 K at 0.70 AU and 345 K at
 The switch to parts made in space at ~4,300 units with 85% certainty becomes 3.5% with equal dates and a truss price (A-029). *Site:* text of
 bom-1-4 and rq-1-12 corrected 2026-12-24. The ISRU decision in the Phase 1 timeline still has no criterion.
 
-### CI-73 · The local-production simulator does not compare like with like — `bom-1-2` · open
+### CI-73 · The local-production simulator does not compare like with like — `bom-1-2` · resolved (2026-12-28)
 Earth makes 100 units a year by default and space 500, and year-end totals are compared at different unit counts (A-029).
+
+**Resolved 2026-12-28 (A-041):** taken off the site; its page shows the comparison on equal terms. The code is still in the repository and still wrong.
 
 ### CI-74 · The water comparison lets a tug fly for longer than the programme — `bom-0-4` · resolved (2026-12-25)
 It allows 10–30 round trips of about 10.7 years in a 30-year programme, and leaves the grade of the ore out of the cost (A-033).
@@ -734,3 +744,5 @@ The parts list has a feedstock plant, mass drivers and factories for the Moon, a
 
 ### CI-109 · A launcher at a lunar pole cannot reach the catcher — `bom-1-5`, `bom-1-9`, `bom-2-3` · open
 Two of three models put the mass driver at a lunar pole, the catcher is planned at Earth–Moon L2, and the track is drawn level. From a pole the track must rise 32–46° to reach L2; a level one works to about 20–30° from the equator (A-014). The first factory is proposed at a pole as well (A-074). *Also:* the 100 kg package drawn at 0.66 × 0.62 m has the density of a foam and would break.
+
+**2026-12-28 (A-089):** no way at the pole passes our rule; a launcher near the equator does. The specification still says polar.
