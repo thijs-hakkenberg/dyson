@@ -60,10 +60,10 @@ While existing questions (rq-1-6, rq-2-3) address collision avoidance during the
 - Holding a rope takes about a fifth of the force a collector has.
 - **A soft hinge with a damper between boom and film ends the swing in one to two days**, without power, and also catches units that fail while turning.
 - **Uneven ageing is then the limit.** If one edge of the film takes 2% more push than the other, the unit hangs about 14 degrees crooked with a soft hinge on a 20 m boom, 4 degrees with a stiffer hinge on 50 m.
-- **The first, small swarm is the hard case.** At 0.1% of the Sun a dead unit has about a tenth of the time, unless the units fly wider apart.
+- **A small swarm should fly as wide as a large one (2026-12-27).** The time a dead unit has depends on the spacing alone. About 60 km between units, 70 if films age less evenly, gives a unit that hangs still 100 days at every size. At 0.1% of the Sun that is 2.4 times the thickness of our old rule and costs the middle unit about a year of slow travel. A unit that tumbles would need 255 km, so it must still be fetched within days.
 - Not worked out: a real hinge and damper, and the frame that keeps the film stiff enough.
 
-*Screening models, one author, `publications/data/ring-shape/`, `fail-facing-sun/` and `damped-swing/` in the dyson-research repository.*
+*Screening models, one author, `publications/data/ring-shape/`, `fail-facing-sun/`, `damped-swing/` and `small-swarm/` in the dyson-research repository.*
 
 ## Why This Matters
 

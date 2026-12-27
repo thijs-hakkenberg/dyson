@@ -480,6 +480,8 @@ Everything above gives the shortest single cycle of a target. A tug that goes ba
 
 **Dense search, 2026-12-26.** For the plan's ten best metal targets it is 5.4 years (4.3–6.5) with the best station place for every leg and 5.7 with one station. Most of them meet the Earth every 2.5–3.6 years; a round trip does not fit in that, so the tug takes the second window. Apophis, 2025 VD24 and 350523 deliver every 4–5 years. *`publications/data/tug-windows/`.*
 
+**Legs solved from the station, 2026-12-27.** Apophis on its orbit after April 2029 delivers every 4.0 years (4.0–4.6), 350523 4.4, 401954 4.7 and 2025 VD24 4.8. From all eight places of the station tried, each has a round trip within five years. With the Moon's own pull added Apophis needs 4.5. Of about 2,700 legs solved one in six flies. *`publications/data/tug-station-legs/`.*
+
 ## Next steps
 
 1. Before framing a paper: (a) re-optimise five legs from scratch in the full model, to see how much of the 135 m/s is repair rather than the Moon; (b) let the tug wait whole revolutions on the halo before leaving, to test whether several stations are needed (Chen et al. 2016b).

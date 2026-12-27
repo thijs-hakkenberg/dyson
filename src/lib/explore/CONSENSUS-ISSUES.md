@@ -690,17 +690,22 @@ The safe state of rq-1-41 is edge-on, which takes away the push of sunlight. In 
 Edge-on is right for a cluster fault that is mended soon, and wrong for a unit that stays dead.
 **2026-12-26 (A-057):** a 20 m boom on the sunward side makes a dead unit face the Sun by itself, if its swing dies out. No specification has such a boom.
 **2026-12-26 (A-060):** with a soft, damped hinge a unit held edge-on by its computer falls back to facing the Sun in one to two days when the computer dies. Exactly edge-on nothing turns it. The specification gives no stiffness for the film's frame, which this needs.
+**2026-12-27 (A-063):** units about 60 km apart give one that hangs still 100 days at every size of the swarm. One that tumbles needs 255 km, so it must still be fetched within days.
 
 ### CI-103 · The factories copy themselves a little faster than all of Earth's industry could — `bom-2-3` · open
 Our model has 19 months per copy at 90% effort. US industry making only its own machines, with robots for people, would double in 2.0 years (1.7–2.5), and the robots are assumed (A-053).
 **2026-12-26 (A-055, A-056):** with the cost of real robot systems 1.8 years (1.6–2.2). A first list of machines gives 0.74 kg per kg a year (0.50–1.02), decided by a refinery nobody has built.
 **2026-12-26 (A-058):** 1.1 on mare rock and 1.3 with a metal asteroid, faster still than Earth's industry. The list probably misses something.
+**2026-12-27 (A-061):** with night, power and distance counted 0.64 at a lunar pole, 0.71 on the mare, 1.06 on a stony asteroid with much metal, 0.57 on one with little. These replace the figures of A-056 and A-058. The bet of 0.66 stays.
 
 ### CI-104 · The factory mines asteroids in its specification and lunar rock in our studies — `bom-2-3`, rq-2-34 · open
 The consensus plans on asteroid material of unknown make-up. The copy time (A-015) and the list of machines (A-056) counted lunar rock. The ore changes the yearly output from about 0.74 to 1.3 kg per kg (A-058).
+**2026-12-27 (A-061):** corrected to 0.57–1.06. An asteroid is faster than the Moon only if it holds much metal, and the factory must stand at the ore. The specification names no kind of asteroid and no metal content.
 
 ### CI-105 · Twenty asteroids and a five-year cycle do not go together in regular service — `bom-0-1`, `bom-0-4`, rq-0-89 · open
 Counted on single trips 24–27 asteroids close. Counted on a tug that keeps going back about 7 stay at five years or less (rough estimate, A-046). None of the best is known to hold much metal.
+**2026-12-27 (A-064):** with every leg solved from the station the four best need 4.0–4.8 years; with the pull of the Moon Apophis needs 4.5 and 401954 may go over five. Apophis, the best, resembles meteorites with about 4% metal; for 2025 VD24 and 401954 no type was found.
 
 ### CI-106 · The parts list has 14 tugs, a steady product stream needs 24 or more — `bom-0-4` · open
 Fourteen tugs carry about 0.55–0.7 kt a year in regular service, not the 1.0–1.3 kt of the plant. They are enough for a run of 6.25 years, when no tug needs a second trip (A-046). The explorer keeps the figure of the specification, 71 t per tug a year.
+**2026-12-27 (A-064):** 23 to 27 tugs for the four best asteroids, two of them in reserve.
