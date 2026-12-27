@@ -171,6 +171,7 @@ Shkadov cap. *Explorer:* thrust axis = ecliptic north, labelled illustrative.
 2026–27: LEO furnace free-flyer ~2028–29 (bom-0-12), Route Selection Review ~2029/30
 (bom-0-3), tug wear test started by 2030 (bom-0-4), KDP-0B slipping to ~2037–38 if
 first-pair sampling fails (bom-0-1). Still no stated start; the explorer keeps 2030.
+**2026-12-28 (A-009):** a start in 2030 puts KDP-0B at about 2044 (2041–2045). The start itself is for the owner (A-090).
 
 ### CI-17 · Transport vehicle fleet size — `bom-0-4` · resolved (2026-10-21)
 `phase-0/transport-vehicles/consensus.md` (March): "Fleet of 10 vehicles for initial
@@ -292,6 +293,7 @@ bom-0-14. bom-0-2 then means the initial fleet only." Read together, 2–4 robot
 ($190–300M). D-02 puts KDP-0B between month 72 and month 180, so 0A lasts 6–15 years;
 at the same rate that is $210–825M. The other 0A lines that run per year (bom-0-7,
 bom-0-9) do not state the duration they assume. *BOM:* carries the consensus 0A figure.
+**2026-12-28 (A-009):** the schedule model gives 0A 13.6 years (11.3–15). On that length the lines paid by the year cost almost three times what was priced.
 
 ### CI-28 · Launch mass floor is below the propellant it must carry — `bom-0-8`, `bom-0-16` · open
 `phase-0/launch-delivery` plans 1.3–6 kt delivered and rejects a 2.5 kt floor, the low
@@ -312,6 +314,7 @@ A4's falsifier is "no funding path". This log does not change the decision recor
 owner re-checks A4.
 *2026-10-25 (rq-0-84):* with historical cost growth on development lines, P(0A ≤ $16B) is
 0.63–0.81, and the 45% 0A rate buys about 57% confidence.
+**2026-12-28 (A-009):** on one basis $15.6B (P50) and $21.4B (P80); at most $16B with probability 0.53. New wording proposed, for the owner (A-090).
 
 ### CI-30 · Δv budgets do not close against the asteroid catalogue — `bom-0-1`, `bom-0-4` · open
 `phase-0/prospecting-satellites`: ≤3.5 km/s EP to the primary target from launch at C3 ≈ 0.
@@ -728,3 +731,6 @@ Our tug trips were computed with 10 t of cargo on the way out and 225 t on the w
 The parts list has a feedstock plant, mass drivers and factories for the Moon, and nothing that lands them. A first factory of 2,400 t takes about 24 landings of 100 t and some 209 launches; two Starship sites are cleared for 69 launches a year (A-075). Neither landers nor launches have a line in the budget.
 **2026-12-27 (A-077):** a full first factory costs some $58 billion with development, machines and landing, one of 500 t that grows $25 billion. The whole item has $150 billion in the plan.
 **2026-12-27 (A-083):** on equal terms the small start costs $27 to 41 billion, half to two thirds of a full factory. The full one can cost $46 billion if it is built of small machines.
+
+### CI-109 · A launcher at a lunar pole cannot reach the catcher — `bom-1-5`, `bom-1-9`, `bom-2-3` · open
+Two of three models put the mass driver at a lunar pole, the catcher is planned at Earth–Moon L2, and the track is drawn level. From a pole the track must rise 32–46° to reach L2; a level one works to about 20–30° from the equator (A-014). The first factory is proposed at a pole as well (A-074). *Also:* the 100 kg package drawn at 0.66 × 0.62 m has the density of a foam and would break.

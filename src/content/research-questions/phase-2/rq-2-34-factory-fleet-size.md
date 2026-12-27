@@ -71,6 +71,8 @@ The BOM lists five self-copying factories and gives no final number. The film sh
 
 *`publications/data/factory-fleet/`, `own-growth/`, `factory-machine-list/`, `refinery-weight/`, `factory-site/`, `site-size/`, `metal-asteroids/`, `metal-sorting/`, `building-order/`, `asteroid-supply/`, `pole-room/`, `lunar-night/`, `pole-landers/`, `extra-plants/`, `furnace-hold/`, `first-factory-cost/`, `earth-test/`, `refinery-test/`, `plant-weights/`, `shipping-order/`, `development-cost/`, `size-rule/`, `size-growth/`, `year-value/`, `import-list/`, `loaded-tug/`, `first-factory/`, `machine-start-up/` and `plain-collector/` in the dyson-research repository.*
 
+> **Open since 2026-12-28:** a launcher at the pole cannot throw to the planned catcher with a level track (rq-1-25). If the first factory has to feed a launcher, its place is not settled.
+
 ## Proposed bet
 
 **At most 320 factories, with a stop at 40.** No fleet sized for sending power to Earth. While copying, a factory puts about 90% of its time into it. Build at about five sites that grow in parts, not as whole copies one by one. The first stands at a lunar pole and starts at about 500 to 700 t; a full factory is sent at once only if buyers for most of the swarm have signed. This replaces the bet of 2,600 of 23 December, and the 1,300 before it.

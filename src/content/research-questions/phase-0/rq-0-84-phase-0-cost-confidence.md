@@ -52,6 +52,12 @@ Results: `publications/data/phase0-cost-risk/results.json`.
 2. **With historical growth, 0B's 65% is about right and 0A's 45% is not.** 0A is almost all first-of-kind development (NRE and the pathfinder); 80% confidence would need about 90%.
 3. **A4 holds with probability 0.6–0.8.** A longer 0A, as the D-02 window allows, is what pushes it down.
 
+## Length and cost on one basis (2026-12-28)
+
+With the length of 0A from the schedule model (13.6 years, 11.3–15) and a line for management, 0A costs **$15.6B (P50) and $21.4B (P80)**, some $1.2B a year. A4 holds with probability 0.53. Even in five years the P80 would be $16.7B.
+
+**Proposed wording for A4, for the owner:** "0A costs about $16 billion, $21 billion with 80% confidence, over about 14 years, and that can be funded." Details: `publications/data/phase0a-cost/` in the dyson-research repository.
+
 ## Next steps
 
 1. Item-specific growth factors by TRL and AD² instead of one factor.

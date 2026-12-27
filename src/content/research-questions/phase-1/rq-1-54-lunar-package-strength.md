@@ -35,3 +35,12 @@ The mass-driver spec says what is launched (100 kg) but not what it is. The film
 ## Done when
 
 A package design has a stated margin at 100 g and 500 g, and the plant has an energy and mass budget with ranges.
+
+## Results so far (2026-12-28)
+
+- **The package in the film is a foam.** 100 kg at 0.66 × 0.62 m has 84% pores and breaks. A sintered brick of 100 kg is 0.38 m across.
+- **A dense brick survives launch, with room to spare, at 100 and at 500 g if it is pushed at the base.** Going into sun or shade probably cracks it: the heat stress is too high in 86% of draws.
+- **A bag of loose soil has neither problem** and weighs under 2 kg by a hand calculation. **Proposed reference: the bag.** Revisit when a sintered block survives sun and shade in a vacuum chamber.
+- At the catch any package needs 11–94 m to stop at 100 g.
+
+Strengths come from search results, heat flow is assumed. Details: `publications/data/lunar-package/` in the dyson-research repository. The energy budget of the packing plant and a test are still open.

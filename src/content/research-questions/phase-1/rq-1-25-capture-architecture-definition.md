@@ -86,4 +86,15 @@ Without a defined capture architecture, the entire mass driver investment—esti
 
 **Proposed position:** catch at Earth–Moon L2 with short flights, small thrusters on reusable carriers, and tugs from there to Sun–Earth L1.
 
-**Next:** a polar launch site; the thruster and propellant per package; what happens to packages that miss.
+### 2026-12-28: a launcher at a pole cannot reach this catcher with a level track
+
+| Latitude of the launcher | Rise the track needs, flight of 1 to 3 days |
+|---|---|
+| 0° | level |
+| 20° | 0–12° |
+| 45° | 9–24° |
+| 85–89° | **32–46°** |
+
+A level throw swings 146–166° round the Moon before it is as far out as L2, and L2 stands 90° from the pole. The parts list puts the launcher at a pole. Ways out: a launcher within some 20–30° of the equator, a track up a steep slope, or a catcher in an orbit that passes high over the poles. None is worked out. Details: `publications/data/polar-throw/` in the dyson-research repository.
+
+**Next:** which of the three ways out; the thruster and propellant per package; what happens to packages that miss.
