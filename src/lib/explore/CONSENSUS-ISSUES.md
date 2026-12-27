@@ -698,11 +698,13 @@ Our model has 19 months per copy at 90% effort. US industry making only its own 
 **2026-12-26 (A-058):** 1.1 on mare rock and 1.3 with a metal asteroid, faster still than Earth's industry. The list probably misses something.
 **2026-12-27 (A-061):** with night, power and distance counted 0.64 at a lunar pole, 0.71 on the mare, 1.06 on a stony asteroid with much metal, 0.57 on one with little. These replace the figures of A-056 and A-058. The bet of 0.66 stays.
 **2026-12-27 (A-066):** our growth times leave out the time between making a machine and having it at work. With 3 to 12 months of it they grow by about a third, for whole copies by a half. The specification gives no such time.
+**2026-12-27 (A-070):** from real plants about 7 months, weighted by mass, and 12 for the refinery. The figures of A-066 hold.
 
 ### CI-104 · The factory mines asteroids in its specification and lunar rock in our studies — `bom-2-3`, rq-2-34 · open
 The consensus plans on asteroid material of unknown make-up. The copy time (A-015) and the list of machines (A-056) counted lunar rock. The ore changes the yearly output from about 0.74 to 1.3 kg per kg (A-058).
 **2026-12-27 (A-061):** corrected to 0.57–1.06. An asteroid is faster than the Moon only if it holds much metal, and the factory must stand at the ore. The specification names no kind of asteroid and no metal content.
 **2026-12-27 (A-065, A-067):** our sorting plant is about 17 times as heavy as machines on Earth. With lighter ones ordinary stony asteroids beat the pole too, by 1.3 to 1.6 times. Of 58 reachable asteroids 46 have no usable type.
+**2026-12-27 (A-068):** a factory at an asteroid gets its imported parts every four to six years. With the tugs of the plan it starves; the first factory belongs at a lunar pole. The specification still says asteroid.
 
 ### CI-105 · Twenty asteroids and a five-year cycle do not go together in regular service — `bom-0-1`, `bom-0-4`, rq-0-89 · open
 Counted on single trips 24–27 asteroids close. Counted on a tug that keeps going back about 7 stay at five years or less (rough estimate, A-046). None of the best is known to hold much metal.
@@ -712,3 +714,6 @@ Counted on single trips 24–27 asteroids close. Counted on a tug that keeps goi
 ### CI-106 · The parts list has 14 tugs, a steady product stream needs 24 or more — `bom-0-4` · open
 Fourteen tugs carry about 0.55–0.7 kt a year in regular service, not the 1.0–1.3 kt of the plant. They are enough for a run of 6.25 years, when no tug needs a second trip (A-046). The explorer keeps the figure of the specification, 71 t per tug a year.
 **2026-12-27 (A-064):** 23 to 27 tugs for the four best asteroids, two of them in reserve.
+
+### CI-107 · Tugs go out nearly empty, a factory at an asteroid needs thousands of tonnes — `bom-0-4`, `bom-2-3` · open
+Our tug trips were computed with 10 t of cargo on the way out and 225 t on the way home. A factory of 2,400 t at an asteroid, and the 6% of itself that it imports, would need up to about 100 full loads in one window (A-068). No item in the parts list carries that.

@@ -60,3 +60,4 @@ The project manager role keeps it. A new result adds its rows the same day, or m
 | 2026-12-26 | rq-0-89, rq-0-52, rq-0-61, rq-0-19, two blog posts, issue log (CI-89, CI-90 closed; CI-105, CI-106 new) | tugs in regular service wait for windows: 31 tugs, or 25 with a well-chosen asteroid | A-046 |
 | 2026-12-27 | rq-2-34, rq-2-38, rq-2-30, rq-0-89, rq-0-52, issue log (CI-102 to CI-106) | results of the eighth batch: site and size of the first factory, spacing of a small swarm, tug legs solved from the station | A-061, 062, 063, 064 |
 | 2026-12-27 | rq-2-34, rq-2-38, rq-0-89, rq-0-52, issue log (CI-103 to CI-105) | results of the ninth batch: metal in reachable asteroids, building order, sorting plant | A-065, 066, 067 |
+| 2026-12-27 | rq-2-34, rq-2-38, rq-0-89, issue log (CI-103, CI-104, new CI-107) | results of the tenth batch: first factory at a lunar pole, smallest first factory, start-up times | A-068, 069, 070 |
