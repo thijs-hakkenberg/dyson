@@ -66,3 +66,4 @@ The project manager role keeps it. A new result adds its rows the same day, or m
 | 2026-12-27 | rq-2-34, issue log (CI-104, CI-108) | results of the thirteenth batch: cost of the first factory, which test on Earth, furnaces at night | A-077, 078, 079 |
 | 2026-12-27 | rq-2-34, issue log (CI-103) | results of the fourteenth batch: weight against real plants, refinery test, shipping order; corrected: the test removes a third of the uncertainty, not half | A-080, 081, 082 |
 | 2026-12-27 | rq-2-34, rq-2-38, issue log (CI-103, CI-108) | results of the fifteenth batch; corrected: cost of a small against a full first factory; proposed bet now 500 to 700 t; the test on history may not be new | A-083, 084, 085 |
+| 2026-12-28 | rq-2-34, rq-2-38 | results of the sixteenth batch: small starts slower, value of a year, condition for a full first factory | A-086, 087, 088 |
