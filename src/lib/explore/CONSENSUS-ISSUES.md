@@ -686,6 +686,8 @@ About 16 MJ stays behind per kilogram launched (A-050). This limits Mercury more
 ### CI-102 · A dead collector is safe only if it keeps facing the Sun, and the plan turns it edge-on — `bom-2-1`, `bom-1-7` · open
 The safe state of rq-1-41 is edge-on, which takes away the push of sunlight. In a ring or rope such a unit leaves its path and moves through its neighbours at up to about 64 m/s, faster for a lighter collector (A-045).
 Edge-on is right for a cluster fault that is mended soon, and wrong for a unit that stays dead.
+**2026-12-26 (A-057):** a 20 m boom on the sunward side makes a dead unit face the Sun by itself, if its swing dies out. No specification has such a boom.
 
 ### CI-103 · The factories copy themselves a little faster than all of Earth's industry could — `bom-2-3` · open
 Our model has 19 months per copy at 90% effort. US industry making only its own machines, with robots for people, would double in 2.0 years (1.7–2.5), and the robots are assumed (A-053).
+**2026-12-26 (A-055, A-056):** with the cost of real robot systems 1.8 years (1.6–2.2). A first list of machines gives 0.74 kg per kg a year (0.50–1.02), decided by a refinery nobody has built.

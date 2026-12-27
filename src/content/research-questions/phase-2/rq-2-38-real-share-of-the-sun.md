@@ -96,7 +96,15 @@ How fast could industry grow if it made nothing but its own machines? A growth r
 - **Robots decide it, and their number is assumed:** half a dollar to three dollars of robot for each dollar of yearly wages. At five dollars a doubling takes over four years.
 - **For space this is a best case.** If everything there takes 2.8 times as many machines, a doubling takes five years. Our own factory model is a little faster than the Earth figure, so it is optimistic.
 
-*`publications/data/own-growth/` in the dyson-research repository. One author, no outside reader.*
+**Checked against more evidence, the same day:**
+
+- **The calculation is not new.** [An essay of May 2026](https://www.lesswrong.com/posts/rpqGWRoRWvqJ4Hqgn/ai-industrial-takeoff-part-1-maximum-growth-rates-with) did it in more detail and finds a doubling in about a year, with much cheaper robots than ours.
+- **Real robot systems** cost about 0.85 dollars per dollar of yearly pay they replace (0.57–1.28), for the jobs robots do now. That makes the yardstick **1.8 years (1.6–2.2)**.
+- **History shows the tables are no hard limit.** From 1973 to 2023 fast-growing US industries needed about half as many extra machines as the tables say, partly because idle machines went back to work. In the war, once machines were busy, the two grew nearly in step.
+- **But nobody has grown at this speed.** With the state paying, US industry took five to six years to double its machines from 1939 to 1944.
+- **One real plant has been counted.** At a Mazak plant in Japan in 1986, 60 machine tools and 30 robots made 250 machine tools a month: about 50 a year from each. Castings and electronics came from outside.
+
+*`publications/data/own-growth/`, `growth-history/`, `robots-per-job/` and `factory-machine-list/` in the dyson-research repository. One author, no outside reader.*
 
 
 ## Proposed bet
@@ -111,6 +119,6 @@ If the swarm grows beyond Phase 2, its next goal is **0.01% of the Sun**: about 
 
 ## Next
 
-We plan a paper on this question. In order: search for earlier work on this growth rate; test the method on the American tables of 1939 and 1947 against what the machine tool industry really did; find out how much robot it takes to replace a worker; then list the machines of one factory with their weights.
+Weigh a refinery on paper: tonnes of plant per tonne of metal a year, from lunar rock and from a metal asteroid. That number now decides the pace. Then count more real plants like the one above. A small workshop that copies its own parts for a year would still measure it directly, for one place.
 
-Weights of real plants were searched for again and not found. That needs letters and visits. A small workshop that copies its own parts for a year would measure the number directly, for one place.
+We plan a paper on what history, real plants and a list of machines say about this. The calculation from national tables is not ours to claim: it was published in May 2026.
