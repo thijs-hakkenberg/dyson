@@ -24,7 +24,7 @@ createdDate: "2026-02-10"
 
 > **Update, 2026-12-26.** The "25 copies per 12 months" below mixes two things: 4% imported parts limits copies per tonne sent from Earth, not copies per year. From mass flow a copy takes 19 months (10–37) at best effort (rq-2-34).
 >
-> **2026-12-27.** The imported 4–6% now has a list. About 1% of a factory must come from Earth in any case (electronics, plastics, lubricants), 3% without extra plants for furnace linings, bearings and solar cells, 5.4% if copper and alloying metals are not replaced (`import-list/` in the research repository).
+> **2026-12-27.** The imported 4–6% now has a list. About 1% of a factory must come from Earth in any case (electronics, plastics, lubricants), 3% without extra plants for furnace linings, bearings and solar cells, 5.4% if copper and alloying metals are not replaced (`import-list/` in the research repository). Of the extra plants the one for linings is worth building first: 1.3% of a factory's weight, and imports fall to 1.8% (`extra-plants/`).
 
 ## Background
 
