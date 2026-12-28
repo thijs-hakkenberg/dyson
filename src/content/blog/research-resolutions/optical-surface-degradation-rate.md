@@ -27,11 +27,11 @@ To answer this question, we drew on a decade of peer-reviewed research into the 
 
 **The Dawn of Dust Astronomy** by Grun, Kruger, and Srama (arXiv:1912.00707) provided our foundational understanding of the interplanetary dust environment. This comprehensive review from field pioneers establishes the flux models that all subsequent analysis depends on. Their work synthesizes decades of in-situ measurements from missions including Galileo, Ulysses, and Cassini.
 
-**GORID Detector Results** from Graps, Green, and McBride (arXiv:0609341) supplied actual flux measurements of interplanetary dust at geostationary orbit. While our swarm operates at different heliocentric distances, the GORID data provides crucial validation for theoretical flux models.
+**GORID Detector Results** from Graps, Green, and McBride (arXiv:astro-ph/0609341) supplied actual flux measurements of interplanetary dust at geostationary orbit. While our swarm operates at different heliocentric distances, the GORID data provides crucial validation for theoretical flux models.
 
 **DESTINY+ Dust Modeling** by Kruger, Strub, and Srama (arXiv:1904.07384) gave us detailed predictions for dust encounters during heliocentric cruise. This work applies both the Grun and Divine-Staubach models to predict what a spacecraft traveling through the inner solar system will actually encounter.
 
-**Space Weathering Studies** by Chrbolkova, Brunetto, and Durech (arXiv:2108.00870) provided insight into the damage mechanisms themselves. Using femtosecond laser irradiation to simulate hypervelocity impacts, this research characterizes how optical surfaces actually degrade under bombardment.
+**Space Weathering Studies** by Chrbolkova, Brunetto, and Durech (arXiv:2108.00870) looked at how ions and laser pulses, standing in for solar wind and small impacts, change the spectra of two asteroid minerals. It did not test mirrors or lenses, so the damage figures below are our own estimate.
 
 **Optical Communication Architecture** research from Carrasco-Casado et al. (arXiv:1811.03413) framed the engineering context, describing the terminal designs and environmental challenges facing space-based laser communication systems.
 

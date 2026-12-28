@@ -8,7 +8,7 @@ papers:
     relevance: critical
     summary: "State-of-art adiabatic CMOS achieving near-Landauer efficiency. Key for practical reversible computing."
 
-  - arxiv_id: "0504088"
+  - arxiv_id: "cs/0504088"
     title: "Time, Space, and Energy in Reversible Computing"
     authors: ["Paul Vitanyi"]
     relevance: critical

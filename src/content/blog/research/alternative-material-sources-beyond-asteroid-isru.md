@@ -24,7 +24,7 @@ relatedPhases:
   - "phase-3a"
 ---
 
-> **Correction, 25 December 2026.** The lunar trade study this post asks for has been done: Phase 1 needs no lunar material, and launching from Earth is cheaper until orders reach about 50,000 tonnes a year at $400 per kg. The $1,136 per kg for asteroid water is one paper's figure. Our own model gives about $23,000 at 20 tonnes a year and $3,100 at 10,000. See [lunar mass drivers](/questions/lunar-driver-purpose) and [feedstock costs](/questions/comparative-feedstock-economics-multi-source).
+> **Correction, 25 December 2026.** The lunar trade study this post asks for has been done: Phase 1 needs no lunar material, and launching from Earth is cheaper until orders reach about 50,000 tonnes a year at $400 per kg. The $1,136 per kg for asteroid water had no source: it is not in the paper we cited (checked 28 December 2026). Our own model gives about $23,000 at 20 tonnes a year and $3,100 at 10,000. See [lunar mass drivers](/questions/lunar-driver-purpose) and [feedstock costs](/questions/comparative-feedstock-economics-multi-source).
 
 # Beyond Asteroid ISRU: Alternative Material Sources for the Dyson Swarm
 
@@ -48,23 +48,23 @@ If Mercury is the long game, the Moon is the near game. It's 3 light-seconds awa
 
 **Molten Regolith Electrolysis (MRE)** emerges as the most promising processing route (Shaw et al. 2021, arxiv:2109.02201). MRE processes whole, unbeneficiated regolith—you shovel it in, apply electric current at ~1,600 C, and get a mixed metal alloy (Fe-Si-Ti-Al) at the cathode and oxygen at the anode. No mineral separation required. This is a major advantage over asteroid ISRU, where you might arrive at a target only to discover its composition doesn't match remote sensing predictions.
 
-De Guzman et al. (2026, arxiv:2601.14719) demonstrate oxygen extraction from lunar simulants at 70-90% efficiency. Oxygen is the mass-dominant product (43-45 wt% of regolith), valuable as propellant for orbital transfer vehicles and as a chemical processing reagent.
+De Guzman et al. (2026, arxiv:2601.14719) measured how readily lunar simulants give up oxygen to hydrogen: about 1% of the weight for the mineral ilmenite, 0.02% for highland soil. The 70-90% that stood here is not in the paper. Oxygen is the mass-dominant product (43-45 wt% of regolith), valuable as propellant for orbital transfer vehicles and as a chemical processing reagent.
 
 For construction, Gupta et al. (2023, arxiv:2308.14331) show lunar regolith can be sintered into structural bricks at 20-40 MPa compressive strength, and McCallum et al. (2025, arxiv:2506.06392) demonstrate 3D printing of structural blocks. Together, these enable building surface infrastructure—processing plants, mass driver foundations, habitats—from local material.
 
-The critical question is silicon purity. MRE produces ~2N-3N silicon; our rq-0-15 analysis found UMG-Si (4N-5N) may be viable for space PV. Bridging that 1-2 order of magnitude purity gap through vacuum directional solidification is plausible but undemonstrated.
+The critical question is silicon purity. MRE produces ~2N-3N silicon; cells need about 6N (we wrote 4N-5N in February, from a misread paper). Bridging that gap of three to four orders of magnitude through vacuum directional solidification is plausible but undemonstrated.
 
-For material export, electromagnetic launch from the lunar surface is compelling: 2.4 km/s escape velocity, no atmosphere, stable foundations for mass driver tracks. Two papers (arxiv:2106.11443, arxiv:2410.09616) advance coilgun and catapult designs for this application.
+For material export, electromagnetic launch from the lunar surface is compelling: 2.4 km/s escape velocity, no atmosphere, stable foundations for mass driver tracks. Two papers (arxiv:2106.11443, arxiv:2410.09616) bear on this: one designs a tower to carry the launcher, the other shows that from some places the Moon's uneven gravity keeps a passive load in orbit for up to nine days.
 
 **Assessment:** The Moon is the most actionable alternative source. We've created [rq-1-50](/questions/lunar-regolith-processing-swarm-materials) for processing and [rq-1-51](/questions/lunar-electromagnetic-launch-material-export) for export, both connected to the existing feedstock question rq-1-21.
 
 ## Asteroid Mining Economics: The Baseline We're Building On
 
-Five papers address asteroid mining economics, and the picture is sobering. Calla et al. (2018, arxiv:1808.05099) find a baseline cost of ~$1,136/kg for asteroid-returned water. At that price, only in-space use cases close economically—no one is shipping asteroid water to Earth.
+Five papers address asteroid mining economics, and the picture is sobering. Calla et al. (2018, arxiv:1808.05099) study small spacecraft that each bring back 100 kg of water per trip. The $1,136 per kg that stood here is not in the paper.
 
-But Hein et al. (2018, arxiv:1810.03836) provide the crucial insight: **throughput rate is the dominant cost driver**, more important than target selection or extraction efficiency. Doubling throughput reduces $/kg by ~40% through fixed-cost amortization. Equipment reuse is second. This means the cost curves at Project Dyson's industrial scale (thousands to millions of tonnes per year) could look radically different from single-mission economics.
+But Hein et al. (2018, arxiv:1810.03836) provide the crucial insight: **throughput has the largest influence on whether it pays**, followed by the number of spacecraft per mission. This means the cost curves at Project Dyson's industrial scale (thousands to millions of tonnes per year) could look radically different from single-mission economics.
 
-Graps et al. (2016, arxiv:1612.00709) catalog the resource landscape, and Lewicki et al. (2021, arxiv:2103.02435) address the bootstrap problem—how to make early missions viable enough to fund later capability. Zhang (2022, arxiv:2208.12617) takes the civilizational view, arguing that no single source sustains exponential material growth indefinitely.
+Graps et al. (2016, arxiv:1612.00709) catalog the resource landscape, and Lewicki et al. (2021, arxiv:2103.02435) give an overview of the state of the art and its gaps. Zhang (2022, arxiv:2208.12617) forecasts energy use up to 2060 and says nothing about sources of material.
 
 The total asteroid belt mass (~3x10^21 kg) is only 1% of Mercury and <5% of the Moon. This is a non-trivial constraint: at full Dyson swarm scale, asteroids alone may be literally insufficient.
 

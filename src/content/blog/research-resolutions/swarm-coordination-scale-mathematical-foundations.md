@@ -17,6 +17,8 @@ relatedPhases:
   - "phase-2"
 ---
 
+> **Correction, 28 December 2026.** The three papers do not show that a swarm of billions can be coordinated. One is about learning a single network property, one models microscopic robots by average rates, and one was tested with 200 small robots. Their descriptions below are corrected. The conclusions drawn from them ("validated", "mathematically sufficient", "tractable") have no source, and the question is open.
+
 # Swarm Coordination at Scale: Mathematical Foundations Validated
 
 A critical challenge for Project Dyson's Phase 2 architecture has always been the question: can we actually coordinate billions of autonomous swarm elements? Recent research provides strong theoretical backing that the answer is yes.
@@ -25,11 +27,11 @@ A critical challenge for Project Dyson's Phase 2 architecture has always been th
 
 Three key papers establish the theoretical foundations:
 
-**Graph Neural Networks for Multi-Robot Coordination** (arXiv:1805.03737) demonstrates that GNN-based controllers can maintain stable coordination as swarm size increases, with communication complexity scaling linearly rather than quadratically. This is essential for Project Dyson, where O(N^2) scaling would make billion-unit swarms computationally intractable.
+**Graph Neural Networks for Multi-Robot Coordination** (arXiv:1805.03737) is a short paper in which robots learn to estimate one property of their own network, how well connected it is. It does not test stability or communication load as a swarm grows.
 
-**Mean-Field Game Theory for Large Populations** (arXiv:0604110) provides the mathematical machinery to analyze swarm behavior statistically rather than individually. Instead of tracking each unit's state, we model the population distribution and prove convergence properties. This reduces the coordination problem from N-body dynamics to continuous field equations.
+**Modeling and Mathematical Analysis of Swarms of Microscopic Robots** (arXiv:cs/0604110) describes a swarm by average rates instead of robot by robot. That is the useful idea here. It is not mean-field game theory, and it proves nothing about spacecraft.
 
-**Decentralized Control with Limited Communication** (arXiv:2302.14587) addresses the practical constraint that units can only communicate with neighbors. The paper proves that local information propagates globally through the network in bounded time, enabling coherent swarm behavior from purely local decisions.
+**Decentralised construction of a global coordinate system** (arXiv:2302.14587) lets simple robots that hear only their neighbours work out where they are in the group. It was shown with up to 200 robots. It contains no proof about time.
 
 ## Impact on Project Dyson
 
@@ -63,4 +65,4 @@ These are engineering challenges, not fundamental limitations. The key insight i
 
 ---
 
-*This research synthesis informs [RQ-1-24](/questions/swarm-coordination-architecture-scale), [RQ-2-3](/questions/billion-unit-collision-avoidance), and [RQ-2-17](/questions/fleet-coordination-scale-constraints). Papers referenced: arXiv:1805.03737, arXiv:0604110, arXiv:2302.14587.*
+*This research synthesis informs [RQ-1-24](/questions/swarm-coordination-architecture-scale), [RQ-2-3](/questions/billion-unit-collision-avoidance), and [RQ-2-17](/questions/fleet-coordination-scale-constraints). Papers referenced: arXiv:1805.03737, arXiv:cs/0604110, arXiv:2302.14587.*

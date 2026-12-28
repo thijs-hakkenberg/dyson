@@ -8,7 +8,7 @@ papers:
     relevance: critical
     summary: "Comprehensive review of space dust science by field pioneers. Essential for understanding interplanetary dust environment."
 
-  - arxiv_id: "0609341"
+  - arxiv_id: "astro-ph/0609341"
     title: "GEO debris and interplanetary dust: fluxes and charging behavior"
     authors: ["Amara L. Graps", "Simon F. Green", "Neil McBride"]
     relevance: high
@@ -20,7 +20,7 @@ papers:
     relevance: high
     summary: "Interplanetary dust flux modeling for heliocentric mission. Uses Grün and Divine-Staubach models."
 
-  - arxiv_id: "0006209"
+  - arxiv_id: "astro-ph/0006209"
     title: "A Dust Cloud of Ganymede Maintained by Hypervelocity Impacts of Interplanetary Micrometeoroids"
     authors: ["Harald Krüger", "Alexander V. Krivov", "Eberhard Grün"]
     relevance: medium

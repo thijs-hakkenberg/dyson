@@ -3,13 +3,13 @@
 
 papers:
   - arxiv_id: "1612.00709"
-    title: "ASIME 2016 White Paper: In-Space Utilisation of Asteroids"
+    title: "ASIME 2016 White Paper: In-Space Utilisation of Asteroids: \"Answers to Questions from the Asteroid Miners\""
     authors: ["Amara L. Graps", "Philippe Blondel", "Grant Bonin", "Daniel Britt"]
     relevance: critical
     summary: "Comprehensive white paper from the Asteroid Science Intersections with In-Space Mine Engineering conference. Documents dialogue between asteroid scientists and mining companies (Planetary Resources, Deep Space Industries, TransAstra) on surface characteristics, subsurface conditions, and processing requirements. Directly addresses the practical questions of what waste streams asteroid processing generates and how compositions vary by asteroid type."
 
   - arxiv_id: "1904.11831"
-    title: "ASIME 2018 White Paper: Asteroid Composition -- Answers to Questions from the Asteroid Miners"
+    title: "ASIME 2018 White Paper. In-Space Utilisation of Asteroids: Asteroid Composition -- Answers to Questions from the Asteroid Miners"
     authors: ["Amara L. Graps", "Angel Abbud-Madrid", "Paul Abell"]
     relevance: critical
     summary: "Follow-up workshop documenting 21 questions from asteroid mining companies about composition and processing. Covers remote-sensing limitations, meteorite-asteroid connections, in-situ measurements, and laboratory analysis. Directly informs what slag compositions to expect from different asteroid types and what valuable trace elements may be recoverable from processing waste."

@@ -51,10 +51,10 @@ papers:
     summary: "Control system design for bucket-wheel excavation on asteroids. Addresses reaction force management and autonomous control during surface mining operations."
 
   - arxiv_id: "2212.04390"
-    title: "Cohesive regolith behavior under asteroid-level gravity conditions"
-    authors: ["Various"]
+    title: "Constraining surface properties of asteroid (162173) Ryugu from numerical simulations of Hayabusa2 mission impact experiment"
+    authors: ["Martin Jutzi", "Sabina D. Raducan", "Yun Zhang", "et al."]
     relevance: medium
-    summary: "Studies cohesive granular material behavior at asteroid surface gravity levels. Relevant to predicting excavation dynamics and debris cloud formation."
+    summary: "Simulates the Hayabusa2 impact on Ryugu; the soil there probably has very little cohesion. Not about digging or anchoring."
 
   - arxiv_id: "2308.11794"
     title: "OSIRIS-REx Sample Analysis Plan -- Revision 3.0"

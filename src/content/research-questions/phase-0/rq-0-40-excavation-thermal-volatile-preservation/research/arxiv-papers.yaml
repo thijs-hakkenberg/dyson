@@ -21,7 +21,7 @@ papers:
     summary: "Designs and optimizes bucket wheel excavation systems for asteroid regolith. While focused on mechanical design, addresses the physical interaction between excavation equipment and regolith, including energy input that may cause localized heating and volatile loss."
 
   - arxiv_id: "2212.09534"
-    title: "Mid-IR Observations of IRAS, AKARI, WISE/NEOWISE and Subaru for Large Icy Asteroid (704) Interamnia"
+    title: "Mid-IR Observations of IRAS, AKARI, WISE/NEOWISE and Subaru for Large Icy Asteroid (704) Interamnia: a New Perspective of Regolith Properties and Water Ice Fraction"
     authors: ["Haoxuan Jiang", "Jianghui Ji", "Liangliang Yu"]
     relevance: high
     summary: "Uses thermophysical modeling to constrain water ice fraction beneath the surface of large asteroid Interamnia. Demonstrates that significant water ice can persist at shallow depths on outer main-belt asteroids. Provides observational constraints on subsurface ice stability relevant to excavation planning."

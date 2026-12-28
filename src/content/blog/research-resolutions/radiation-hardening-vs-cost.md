@@ -16,6 +16,8 @@ relatedPhases:
   - "phase-1"
 ---
 
+> **Correction, 28 December 2026.** One paper was read the wrong way round: tungsten in a chip causes upsets from slow neutrons, it does not shield against them.
+
 # Finding the Sweet Spot: Radiation Hardening for an 800-Vehicle Space Fleet
 
 When you are building a fleet of 800+ orbital tugs to support Dyson swarm construction, every component decision gets multiplied hundreds of times over. Few decisions carry higher stakes than electronics radiation hardening, where the choice between a $300,000 RAD750 processor and a $5,000 automotive-grade chip could mean a $200 million difference in program cost. But skimp on protection and you risk systematic fleet failures during critical deployment phases.
@@ -42,13 +44,13 @@ Krynski et al. (arxiv:2305.10959) demonstrated that thermal annealing can partia
 
 Cao et al. (arxiv:1608.01345) used Monte Carlo simulations to characterize single-event upset (SEU) sensitivity in 3D integrated SRAMs. Their work shows that memory architecture choices significantly affect radiation tolerance. The newer 3D integrated designs that offer performance benefits may also change upset patterns in ways that require careful analysis.
 
-Zhang et al. (arxiv:1505.00852) found that tungsten and copper interconnects in modern CMOS actually provide some local shielding against neutron-induced SEUs. Your chip's own metallization offers a degree of protection, though not enough to rely upon exclusively.
+Zhang et al. (arxiv:1505.00852) simulated a chip with and without a tungsten layer under neutrons. Below 4 MeV only the chip with tungsten had upsets; above that both had about the same. Tungsten does not shield. A chip's own metal is one more reason to test parts as built.
 
 ### Real-World Baselines
 
 Horeau et al. (arxiv:1207.5597) provided critical data from the Herschel Space Observatory at the L2 Lagrange point. Since L2, like our L4/L5 destinations, sits outside Earth's protective magnetosphere, Herschel's bolometer glitch rates give us a realistic baseline for cosmic ray effects. The rates were manageable with proper design.
 
-Suparta and Zulkeple (arxiv:1511.03837) analyzed RazakSAT-1 anomalies, correlating them with the radiation environment. Their work serves as a cautionary case study of what happens when radiation effects are underestimated.
+Suparta and Zulkeple (arxiv:1511.03837) asked whether radiation could explain why contact with RazakSAT-1 was lost after a year, by comparing its environment with that of two working satellites.
 
 ## The Numbers That Matter
 

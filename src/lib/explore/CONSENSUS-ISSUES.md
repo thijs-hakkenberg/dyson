@@ -746,3 +746,6 @@ The parts list has a feedstock plant, mass drivers and factories for the Moon, a
 Two of three models put the mass driver at a lunar pole, the catcher is planned at Earth–Moon L2, and the track is drawn level. From a pole the track must rise 32–46° to reach L2; a level one works to about 20–30° from the equator (A-014). The first factory is proposed at a pole as well (A-074). *Also:* the 100 kg package drawn at 0.66 × 0.62 m has the density of a foam and would break.
 
 **2026-12-28 (A-089):** no way at the pole passes our rule; a launcher near the equator does. The specification still says polar.
+
+### CI-110 · How pure silicon must be rests on a misread paper — `bom-0-3`, `bom-2-1`, rq-0-15, rq-1-45, rq-2-14 · open
+Several pages say that silicon of 99.99–99.999% makes cells of 20.76%. The paper used 99.9999%, with metals below 0.5 parts per million (A-028). The parts lists still differ: some ask for 4N, some for 6N. No study of the refinery contains the step from raw silicon to cell silicon.

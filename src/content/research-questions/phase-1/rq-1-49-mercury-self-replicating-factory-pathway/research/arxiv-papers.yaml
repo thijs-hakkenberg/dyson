@@ -3,20 +3,20 @@
 
 papers:
   - arxiv_id: "2110.15198"
-    title: "Grey Solar Factory Replicators on Mercury"
+    title: "Guided Self Replicating Factory for Colonization of Solar System"
     authors: ["Alex Shubov"]
     relevance: critical
-    summary: "Proposes self-replicating factories on Mercury's surface that undergo ~50 doublings to convert planetary mass into Dyson swarm components. Analyzes exponential growth dynamics, material throughput, and the fundamental feasibility of using Mercury as the primary material source for megastructure construction."
+    summary: "Concept of a self-replicating factory on the Moon, Mercury, Mars or in the asteroid belt; about 50 doublings to a Dyson sphere civilisation."
 
   - arxiv_id: "1712.02187"
     title: "The Chemical Composition of Mercury"
-    authors: ["Larry R. Nittler", "Shoshana Z. Weider"]
+    authors: ["Larry R. Nittler", "Nancy L. Chabot", "Timothy L. Grove", "et al."]
     relevance: critical
     summary: "Comprehensive review of MESSENGER mission results on Mercury's surface and bulk composition. Reveals unexpectedly high sulfur content (1-4 wt%), high Mg/Si ratio, and volatile depletion. Essential for determining what materials are actually extractable from Mercury regolith and constraining processing assumptions."
 
   - arxiv_id: "1806.02024"
     title: "Mercury's Internal Structure"
-    authors: ["Jean-Luc Margot", "Steven A. Hauck II", "Erwan Mazarico"]
+    authors: ["Jean-Luc Margot", "Steven A. Hauck", "Erwan Mazarico", "et al."]
     relevance: high
     summary: "Constrains Mercury's interior structure using MESSENGER gravity, topography, and spin data. Confirms a large iron core (~85% of planetary radius) representing an enormous reservoir of structural metals for space manufacturing if deep extraction becomes feasible."
 

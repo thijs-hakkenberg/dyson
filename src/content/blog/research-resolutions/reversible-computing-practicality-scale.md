@@ -16,6 +16,8 @@ relatedPhases:
   - "phase-3a"
 ---
 
+> **Correction, 28 December 2026.** The energy savings quoted from two papers (10-50x and 10-100x "in laboratory settings") are not in those papers. No measured saving is known to us. Read the efficiency figures in the rest of this post as guesses.
+
 # Can Reversible Computing Power a Matrioshka Brain?
 
 When you design a computer that wraps around an entire star, every watt matters. The Matrioshka brain's computational capacity is ultimately bounded not by how much sunlight we can capture, but by how efficiently we can turn that energy into useful computation. Today's computers operate roughly one million times above the theoretical minimum energy required for computation. What if we could close that gap?
@@ -40,11 +42,11 @@ Michael P. Frank's work on generalized reversible computing (arXiv:1806.10183) p
 
 ### The 25-Year Survey
 
-Paul Vitanyi's comprehensive survey "Time, Space, and Energy in Reversible Computing" (arXiv:0504088) catalogs a quarter-century of progress in the field. The survey reveals a consistent theme: reversible computing involves fundamental trade-offs between energy, time, and space. You can reduce energy dissipation, but at the cost of slower operation and larger circuits. The practical sweet spot appears to be 10-50x energy reduction with 2-5x area overhead, operating at roughly 10x slower clock speeds but with increased parallelism to maintain throughput.
+Paul Vitanyi's comprehensive survey "Time, Space, and Energy in Reversible Computing" (arXiv:cs/0504088) catalogs a quarter-century of progress in the field. The survey reveals a consistent theme: reversible computing involves fundamental trade-offs between energy, time, and space. You can reduce energy dissipation, but at the cost of slower operation and larger circuits. Our own guess in February was 10-50x less energy for 2-5x the area at a tenth of the clock speed. The survey gives no such figures.
 
 ### The Practical Breakthrough
 
-The most exciting recent development comes from Frank, Brocato, and Tierney's work on fully adiabatic CMOS (arXiv:2009.00448). Adiabatic circuits gradually change voltages rather than switching abruptly, allowing energy to be recycled rather than dissipated as heat. This approach achieves 10-100x improvement over conventional CMOS in laboratory settings while remaining compatible with existing semiconductor fabrication infrastructure.
+The most exciting recent development comes from Frank, Brocato, and Tierney's work on fully adiabatic CMOS (arXiv:2009.00448). Adiabatic circuits gradually change voltages rather than switching abruptly, allowing energy to be recycled rather than dissipated as heat. The paper describes a new family of circuits on paper. It reports no laboratory measurement, so the 10-100x that stood here has no source.
 
 This is not exotic physics requiring superconductors or quantum effects. It is a refinement of the CMOS technology we already use, making it the most promising near-term path to practical reversible computing.
 
@@ -96,4 +98,4 @@ For the Matrioshka brain, reversible computing is not just an optimization. It m
 
 ---
 
-*This article summarizes findings from Research Question RQ-3a-4. Key references include Frank et al. (arXiv:2009.00448), Vitanyi (arXiv:0504088), and Frank (arXiv:1806.10183).*
+*This article summarizes findings from Research Question RQ-3a-4. Key references include Frank et al. (arXiv:2009.00448), Vitanyi (arXiv:cs/0504088), and Frank (arXiv:1806.10183).*

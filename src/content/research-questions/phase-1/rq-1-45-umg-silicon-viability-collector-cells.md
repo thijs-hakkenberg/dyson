@@ -23,13 +23,15 @@ arxivSources:
   - "2101.08019"
 ---
 
+> **Update, 2026-12-28.** The paper behind "4N–5N is good enough" (Forniés, arXiv:2101.08019) used silicon of 99.9999% purity with less than 0.5 parts per million of metals. It shows that a route without the Siemens process reaches that purity, for 25 instead of 85 kWh per kg. It does not show that dirtier silicon makes good cells. The question is open again (CI-110).
+
 ## Background
 
 Semiconductor-grade silicon (SoG-Si) used in conventional photovoltaic cells requires extensive purification processing, contributing significantly to cell cost and energy intensity. Upgraded metallurgical-grade silicon (UMG-Si) offers a potentially lower-cost alternative that has demonstrated efficiencies reaching 20.76% in research settings—competitive with many space-qualified cell technologies.
 
 The Siemens process for producing SoG-Si is energy-intensive and capital-intensive, requiring temperatures exceeding 1000°C and complex chemical handling. UMG-Si processes use metallurgical refining techniques that reduce both energy consumption and facility costs, potentially enabling faster production scale-up for the Dyson swarm's terawatt-scale requirements.
 
-Research paper arXiv:2101.08019 examines UMG-Si as a pathway to lower-cost terawatt-scale photovoltaic production, documenting achieved efficiencies, remaining purity challenges, and economic projections for high-volume manufacturing.
+Research paper arXiv:2101.08019 reports cells of up to 20.76% from this silicon on an ordinary production line, its defects, and two years of outdoor use. It gives no cost projections. *(Corrected 28 December 2026.)*
 
 ## Why This Matters
 

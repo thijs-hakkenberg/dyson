@@ -5,6 +5,8 @@ status: "partial-answer"
 confidence: "medium"
 ---
 
+> **Correction, 28 December 2026.** The paper behind "4N–5N is good enough" (Forniés, arXiv:2101.08019) used silicon of 99.9999% purity with less than 0.5 parts per million of metals. It shows that a route without the Siemens process reaches that purity, for 25 instead of 85 kWh per kg. It does not show that dirtier silicon makes good cells. The question is open again (CI-110).
+
 # Achievable Silicon Purity for Solar Cells: Literature Analysis
 
 ## Executive Summary

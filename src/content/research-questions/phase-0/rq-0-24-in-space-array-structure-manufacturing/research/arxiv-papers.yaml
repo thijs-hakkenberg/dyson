@@ -15,7 +15,7 @@ papers:
     summary: "Demonstrates ultrasound-assisted control of grain structure during fusion-based metal additive manufacturing. Achieves refined, equiaxed grain structure in stainless steel—a direct candidate for array structural components. Ultrasound substitutes for gravity-driven convection in controlling solidification, making this approach inherently microgravity-compatible. Already cross-referenced in rq-0-11 metallurgy research."
 
   - arxiv_id: "1612.00709"
-    title: "ASIME 2016 White Paper: In-Space Utilisation of Asteroids"
+    title: "ASIME 2016 White Paper: In-Space Utilisation of Asteroids: \"Answers to Questions from the Asteroid Miners\""
     authors: ["Amara L. Graps", "Philippe Blondel", "Grant Bonin", "Daniel Britt"]
     relevance: high
     summary: "Documents the intersection between asteroid science and mining engineering. Addresses material processing requirements and available feedstock compositions from different asteroid types. Provides context for what raw materials are available for in-space structural manufacturing from asteroid-derived feedstock."
@@ -24,7 +24,7 @@ papers:
     title: "Upgraded Metallurgical Grade Silicon for solar electricity production: a comparative Life Cycle Assessment"
     authors: ["Laura Méndez", "Eduardo Forniés", "Daniel Garraín"]
     relevance: medium
-    summary: "While focused on silicon, the life cycle assessment methodology demonstrates how to evaluate whether in-space manufacturing of any component (including structures) achieves lower total energy and mass cost than Earth launch. The 25% energy payback improvement for UMG-Si provides a benchmark for evaluating similar manufacturing shortcuts for structural materials."
+    summary: "Life-cycle study of upgraded metallurgical silicon: over 20% less climate impact than polysilicon and 25% shorter energy payback."
 
   - arxiv_id: "2004.09683"
     title: "Diamagnetic Levitation Using High-Temperature Superconducting Wires for Microgravity Research and Mitigation"

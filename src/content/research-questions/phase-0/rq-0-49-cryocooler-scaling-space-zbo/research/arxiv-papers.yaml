@@ -3,7 +3,7 @@
 
 papers:
   - arxiv_id: "2311.00605"
-    title: "Cooling power analysis of small scale 4K pulse tube cryocooler"
+    title: "Cooling power analysis of a small scale 4 K pulse tube cryocooler driven by an oil-free low input power Helium compressor"
     authors: ["T. Schmidt", "et al."]
     relevance: high
     summary: "Analyzes cooling capacity and performance characteristics of small-scale pulse tube cryocoolers operating at 4K. Demonstrates methods for characterizing cooling power as a function of operating parameters including frequency, pressure ratio, and regenerator geometry. The analytical framework for cooling capacity evaluation is directly applicable to assessing pulse tube scaling potential for the 20K ZBO application, where understanding how cooling power scales with physical dimensions and operating conditions is essential for projecting from current milliwatt-class units to the hundred-watt regime."
@@ -15,13 +15,13 @@ papers:
     summary: "Describes development of oil-free linear compressor technology for Gifford-McMahon and pulse tube cryocoolers. Dry compressors eliminate contamination risk and improve long-term reliability—both critical requirements for space applications. The compressor is typically the life-limiting component in reciprocating cryocoolers, so advances in dry linear compressor technology directly impact the feasibility of long-duration (30-year) space cryocooler operation. Relevant to understanding the compressor technology development pathway that feeds into flight cryocooler scaling."
 
   - arxiv_id: "1905.11247"
-    title: "Cold-tip temperature control of space-borne Stirling cryocooler"
+    title: "Cold-Tip Temperature Control of Space-borne SatelliteStirlingCryocooler: Mathematical Modeling and Control Investigation"
     authors: ["S. Nagarsheth", "et al."]
     relevance: high
     summary: "Addresses control system design and thermal modeling for space-borne Stirling cryocoolers, focusing on cold-tip temperature regulation under varying heat loads and environmental conditions. Demonstrates control strategies for maintaining stable cryogenic temperatures in the presence of orbital thermal transients. Directly relevant to the station's cryocooler control architecture—maintaining 20K within tight tolerances while managing variable heat loads from solar orientation changes, propellant transfer operations, and cryocooler duty cycling. The modeling approach extends to larger-scale systems."
 
   - arxiv_id: "2001.07821"
-    title: "Cryocooler conduction cooled SRF cavity at practical gradients"
+    title: "First demonstration of a cryocooler conduction cooled superconducting radiofrequency cavity operating at practical cw accelerating gradients"
     authors: ["R. Dhuley", "et al."]
     relevance: medium
     summary: "Demonstrates practical conduction cooling of superconducting radio-frequency cavities using commercial cryocoolers, achieving useful accelerating gradients without liquid helium. Shows that cryocooler conduction cooling can replace traditional bath cooling for specific applications. While the SRF application differs from propellant storage, the conduction cooling architecture—thermal bus connecting cryocooler cold head to distributed thermal loads—parallels the distributed cooling approach needed for large cryogenic tanks where the cryocooler cannot be co-located with the entire thermal load."

@@ -15,6 +15,8 @@ relatedPhases:
   - "phase-0"
 ---
 
+> **Correction, 28 December 2026.** Two sentences gave figures that are not in the papers cited (15-25% loss for Apollo-era cells; repair at 100-200 °C). Corrected below.
+
 # Can Solar Arrays Survive 15 Years at Lagrange Points? What the Research Says
 
 One of the most critical questions for Project Dyson's Phase 0 operations concerns the longevity of our power generation infrastructure. The Solar Power Arrays specification calls for 100 MW of capacity using InGaP/GaAs/Ge triple-junction cells, with a degradation target of less than 1.5% per year over a 15-year design life. But can we actually achieve this at the L4 or L5 Lagrange points, where our arrays will operate fully outside Earth's protective magnetosphere?
@@ -45,7 +47,7 @@ The papers also validate a powerful analytical tool: the Non-Ionizing Energy Los
 
 ### The Silver Lining: Annealing Effects
 
-Lang et al. (arxiv:2004.00308) provide encouraging data on thermal annealing---the partial self-repair of radiation damage at elevated temperatures. GaInAsP cells show 5-15% recovery of lost performance when heated to 100-200 degrees Celsius after irradiation.
+Lang et al. (arxiv:2004.00308) provide encouraging data on self-repair of radiation damage. GaInAsP cells recover in part at only 60 degrees Celsius in sunlight, and more so with more indium phosphide.
 
 This matters because solar arrays at L4/L5 will naturally cycle through temperatures of 60-80 degrees Celsius during illumination. This continuous "baking" may provide ongoing partial recovery that offsets damage accumulation. The trade-off is that higher operating temperatures also reduce baseline efficiency, requiring careful thermal design optimization.
 
@@ -53,7 +55,7 @@ This matters because solar arrays at L4/L5 will naturally cycle through temperat
 
 While no III-V cells have operated at L4/L5, we can draw insights from analogous environments. Horeau et al. (arxiv:1207.5597) documented radiation effects on the Herschel Space Observatory at the L2 Lagrange point, which shares L4/L5's exposure outside the magnetosphere. Their cosmic ray measurements validate environmental models for Sun-Earth Lagrange points.
 
-Girish and Aranya (arxiv:1012.0717) analyzed solar cell performance on the lunar surface, another environment without magnetospheric protection. Silicon cells from the Apollo era showed 15-25% degradation over multi-year exposures---a useful upper bound given that III-V cells are inherently more radiation-hard than silicon.
+Girish and Aranya (arxiv:1012.0717) analyzed solar cell performance on the lunar surface, another environment without magnetospheric protection. They expect 2-3% loss a year, and quote 30% over fifteen years for the gallium arsenide panels of the MIR station.
 
 ## The Bottom Line: Degradation Predictions
 

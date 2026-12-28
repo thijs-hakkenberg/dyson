@@ -20,6 +20,8 @@ tags:
 createdDate: "2026-02-01"
 ---
 
+> **Update, 2026-12-28.** The paper behind "4N–5N is good enough" (Forniés, arXiv:2101.08019) used silicon of 99.9999% purity with less than 0.5 parts per million of metals. It shows that a route without the Siemens process reaches that purity, for 25 instead of 85 kWh per kg. It does not show that dirtier silicon makes good cells. The question is open again (CI-110).
+
 ## Background
 
 The Manufacturing Expansion BOM item specifies Autonomous Manufacturing Nodes (AMNs) capable of producing 2,000-5,000 m²/day of thin-film solar collectors, with a target of 94% mass closure from in-situ resources and only 6-10% of total node mass sourced from Earth. Solar cells represent a critical output product, as the Dyson swarm's primary function is energy collection. The consensus document explicitly identifies silicon purity achievement as an unresolved question: specifically, whether 99.99% (4N) purity silicon can be produced via space-based zone refining, or whether solar-grade silicon must remain in the Earth-supplied mass fraction.

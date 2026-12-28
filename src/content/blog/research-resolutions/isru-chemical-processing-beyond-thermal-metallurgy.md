@@ -18,6 +18,8 @@ relatedPhases:
   - "phase-1"
 ---
 
+> **Correction, 28 December 2026.** The sulfuric acid process is real, but it is a paper study: its reactions and yields are calculated, not measured. It also needs steps up to about 1,250 °C to get sulfur from the minerals, so "peak temperature is 200C" is wrong for the process as a whole. The recovery rates and purities in the table are our February estimates, not results of the paper. The two supporting papers were described wrongly and are corrected below.
+
 # ISRU Chemical Processing: Beyond Thermal Metallurgy
 
 A persistent challenge for asteroid ISRU is handling molten materials in microgravity. Research question RQ-0-11 identified melt containment as a critical unknown for thermal metallurgy approaches. Recent research offers an alternative: chemical processing that never requires melting.
@@ -57,9 +59,9 @@ From typical asteroid silicate composition, the process yields:
 
 ## Supporting Research
 
-**arXiv:2408.04936** extends the chemical approach to carbonaceous chondrites, demonstrating compatibility with volatile-rich feedstocks. Water extraction can be integrated as a pre-processing step before acid digestion.
+**arXiv:2408.04936** is a design study of a lunar plant that makes oxygen from dry soil and takes water from icy soil. It does not treat asteroids or acid.
 
-**arXiv:2404.00800** addresses electrochemical cell design for microgravity operation. Gas bubble management in electrochemistry is a known challenge; the paper demonstrates membrane electrode assemblies that avoid free gas phases entirely.
+**arXiv:2404.00800** describes a cold electrolyzer for making methane and oxygen on Mars. It does not treat microgravity, so gas bubbles without gravity stay an open problem.
 
 ## Trade-offs and Limitations
 

@@ -30,7 +30,7 @@ Current global photovoltaic production capacity operates at approximately gigawa
 
 The transition from Phase 1's demonstration fleet (hundreds to thousands of units) to Phase 2's full-scale swarm (millions to billions of units) depends critically on establishing a manufacturing growth trajectory that can achieve the required production rates within reasonable timeframes. Without a clear understanding of the minimum viable production rate, project planners cannot establish realistic deployment schedules or infrastructure investment requirements.
 
-Research paper arXiv:2101.08019 examines pathways to terawatt-scale photovoltaic manufacturing, identifying key bottlenecks in silicon feedstock production, cell fabrication throughput, and capital equipment availability. Paper arXiv:1906.03962 provides analysis of exponential growth scenarios for space-based solar power systems, offering models for production rate scaling under various investment profiles.
+The two papers cited here do not treat growth of production. arXiv:2101.08019 reports solar cells from cheaper silicon; arXiv:1906.03962 is a design tool for thin-film cells. For growth, see rq-2-38. *(Corrected 28 December 2026.)*
 
 ## Why This Matters
 

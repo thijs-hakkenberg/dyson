@@ -18,13 +18,15 @@ relatedPhases:
   - "phase-2"
 ---
 
+> **Correction, 28 December 2026.** Two papers were described wrongly: the silicon in the 20.76% cells is purer than stated, and the 2D-material figures do not come from the papers cited. Corrected below; the claim that a collector could weigh grams per square metre has no source.
+
 # Alternative Materials for Collector Manufacturing
 
 One of Phase 1's most demanding requirements is the production of solar-grade silicon in space. Recent research suggests several alternative material pathways that could relax purity requirements, reduce mass, or improve radiation hardness.
 
 ## Upgraded Metallurgical-Grade Silicon (UMG-Si)
 
-**arXiv:2101.08019** demonstrates that UMG-Si with 99.9% purity (versus 99.9999% for traditional solar-grade) can achieve 18-20% cell efficiency with appropriate cell architectures. This is significant because:
+**arXiv:2101.08019** reports cells of up to 20.76% efficiency from upgraded metallurgical silicon, made on an ordinary production line. That silicon is 99.9999% pure, with less than 0.5 parts per million of metals: as pure as ordinary solar silicon asks for. It is made with less energy (25 against 85 kWh per kg), but it does not show that less pure silicon will do. In February we drew these conclusions from it, which do not follow:
 
 - Metallurgical-grade silicon is far easier to produce in microgravity
 - Eliminates the Siemens process or fluidized bed reactors from the space manufacturing chain
@@ -34,7 +36,7 @@ The trade-off is ~3-5% absolute efficiency loss versus high-purity silicon. For 
 
 ## 2D Material Heterostructures
 
-**arXiv:1503.05380** and **arXiv:1406.6710** explore graphene/MoS2 (molybdenum disulfide) heterostructures for photovoltaic applications:
+**arXiv:1503.05380** adds a thin MoS2 (molybdenum disulfide) film between graphene and ordinary silicon and reaches 11.1%. The silicon still does the work, so this is not an atom-thin cell. **arXiv:1406.6710** is about small glass-like spheres on thin silicon cells, not about 2D materials. The figures below have no source in these papers:
 
 - Theoretical efficiency limits of 25-27% for optimized structures
 - Atomically thin active layers (nanometers vs. micrometers for silicon)
