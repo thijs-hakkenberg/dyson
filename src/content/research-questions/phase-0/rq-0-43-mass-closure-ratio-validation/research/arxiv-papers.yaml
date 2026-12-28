@@ -6,10 +6,10 @@
 
 papers:
   - arxiv_id: "2109.02201"
-    title: "In-space manufacturing and assembly for the construction of large space structures"
-    authors: ["Various"]
+    title: "Mineral Processing and Metal Extraction on the Lunar Surface -- Challenges and Opportunities"
+    authors: ["Matthew G. Shaw", "Matthew S. Humbert", "Geoffrey A. Brooks", "et al."]
     relevance: critical
-    summary: "Reviews approaches to in-space manufacturing including material processing, assembly techniques, and manufacturing system architecture. Provides context for what fraction of a space manufacturing system can be produced from in-situ resources vs. what must be supplied from Earth, directly relevant to mass closure ratio analysis."
+    summary: "Reviews which metals can be won on the Moon and how. Names molten regolith electrolysis and vacuum thermal dissociation as the most promising routes."
 
   - arxiv_id: "2408.04936"
     title: "Hybrid lunar ISRU plant: a comparative analysis with carbothermal reduction and water extraction"

@@ -110,5 +110,5 @@ These become our research priorities and funding targets.
 
 1. Peters, I.M. (2025). Helmholtz Institute Erlangen-Nurnberg - Dyson swarm habitability study
 2. Smith, J. (2022). *Physica Scripta*, Vol. 97 - "Review and viability of a Dyson Swarm"
-3. Sandberg, A. & Armstrong, S. - Self-replicating spacecraft research (arXiv:2109.11443)
+3. Armstrong, S. & Sandberg, A. (2013). "Eternity in six hours", *Acta Astronautica* 89. (The arXiv number that stood here, 2109.11443, is the paper by Smith in item 2. Corrected 28 December 2026.)
 4. Caltech Space Solar Power Project (2023) - MAPLE demonstration

@@ -51,7 +51,7 @@ The resource extraction sequence fundamentally shapes Phase 0 infrastructure des
 - Water has immediate utility as propellant (H2/O2) for transport vehicles and orbital tugs
 - In-space propellant eliminates Earth-launch costs for fuel (~$10,000/kg to LEO)
 - Water processing is lower-temperature than metal refining (easier early operations)
-- Spacecraft reusability depends on propellant availability (arxiv 1810.03836 emphasizes this)
+- Spacecraft reusability depends on propellant availability (our reasoning; arxiv 1810.03836 names throughput as the main factor)
 
 **Dependencies affected:**
 - **Target asteroid selection**: Water-first favors C-type carbonaceous asteroids over M-type metallics
@@ -66,13 +66,13 @@ The resource extraction sequence fundamentally shapes Phase 0 infrastructure des
 
 ## Key Considerations
 
-**Water extraction process (from arxiv 1702.00335):**
+**Water extraction process (our estimate; arxiv 1702.00335 heats regolith to 1,000 °C):**
 - Heat regolith to 150-500°C to release adsorbed water
 - Higher temperatures (up to 1000°C) release chemically bound water from hydrated minerals
 - Condensation and electrolysis produce H2 and O2 propellants
 - Lower energy requirements than metal processing
 
-**Economic analysis (from arxiv 1810.03836):**
+**Economic analysis (our reading, not findings of arxiv 1810.03836):**
 - Spacecraft reusability is critical for positive NPV
 - Water/propellant enables reusability at lower infrastructure investment
 - Initial missions should prioritize enabling future missions over direct return

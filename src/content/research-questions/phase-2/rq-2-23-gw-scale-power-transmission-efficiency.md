@@ -42,7 +42,7 @@ The fundamental value proposition of a Dyson swarm depends on efficiently transm
 
 Current estimates for space-to-Earth microwave power transmission efficiency range from 52% to 70%, a substantial uncertainty range that significantly affects return-on-investment calculations for the entire project. The efficiency chain includes DC-to-RF conversion, antenna gain and pointing losses, atmospheric absorption, rectenna conversion efficiency, and distribution losses.
 
-Research papers arXiv:1803.07123, arXiv:2601.12386, and arXiv:2309.14274 analyze various aspects of large-scale wireless power transmission, including technology options, efficiency limitations, and scaling considerations for GW-class systems.
+Three papers treat parts of the chain at small scale: sending power and data together by radio (arXiv:1803.07123), a rectifier at 5.8 GHz with 68.1% efficiency (arXiv:2601.12386), and a beam that follows its receiver (arXiv:2309.14274). None treats gigawatts. *(Corrected 28 December 2026.)*
 
 ## Why This Matters
 

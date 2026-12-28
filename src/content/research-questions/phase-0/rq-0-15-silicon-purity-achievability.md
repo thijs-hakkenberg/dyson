@@ -32,6 +32,8 @@ arxivReferences:
 createdDate: "2026-01-31"
 ---
 
+> **Update, 2026-12-28.** The paper behind "4N–5N is good enough" (Forniés, arXiv:2101.08019) used silicon of 99.9999% purity with less than 0.5 parts per million of metals. It shows that a route without the Siemens process reaches that purity, for 25 instead of 85 kWh per kg. It does not show that dirtier silicon makes good cells. The question is open again (CI-110).
+
 ## Background
 
 The Material Processing Station is a critical Phase 0 infrastructure element designed to convert raw asteroid materials into usable components for Dyson swarm construction. With a processing throughput target of 50,000 tonnes/year at full capacity and a 30-year design life, this station must produce both structural metals (aluminum, iron, nickel) and solar-grade silicon for photovoltaic cell manufacturing.

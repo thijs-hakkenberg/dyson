@@ -16,6 +16,8 @@ relatedPhases:
   - "phase-0"
 ---
 
+> **Correction, 28 December 2026.** Seven sentences in this post said more than the papers they cite, or named the wrong authors. They are corrected below. The largest change: the cited cost study names throughput as the main factor, not reuse of spacecraft.
+
 > **Overtaken, 25 December 2026.** Phase 0 no longer starts with water: since October 2026 it makes iron-nickel, with water as a pilot at most. At the pilot's 10–30 tonnes a year, water launched from Earth is cheapest. The temperatures below are also too low for clays, which hold most of the water in these asteroids: they release it at 400–770 °C, not 150–500 °C. See [the open question](/questions/water-first-resource-strategy).
 
 # Resolved: Water First — Why Early ISRU Should Chase H2O, Not Metal
@@ -30,15 +32,15 @@ This isn't a close call. Five independent lines of evidence all point the same w
 
 Techno-economic analyses of asteroid mining consistently show that water/propellant operations achieve positive NPV before metal extraction does.
 
-Sonter's foundational framework and subsequent modeling (arxiv [1810.03836](https://arxiv.org/abs/1810.03836)) demonstrates that spacecraft reusability is the single most important factor for economic viability — and reusability depends entirely on propellant availability. Andrews et al. ([1808.05099](https://arxiv.org/abs/1808.05099)) reinforce this finding: the economic case for asteroid mining stands or falls on whether you can refuel in space.
+Hein and colleagues ([1810.03836](https://arxiv.org/abs/1810.03836)), building on Sonter's model, find that the rate of throughput matters most, then the number of spacecraft per mission. Reusing spacecraft helps, but is not named first. Calla and colleagues ([1808.05099](https://arxiv.org/abs/1808.05099)) study small spacecraft that each bring back 100 kg of water and refuel at the asteroid.
 
-More recent analysis ([2303.09011](https://arxiv.org/abs/2303.09011)) extends these models to show that water-derived propellant creates a self-reinforcing economic cycle where each mission's output directly enables the next mission at lower marginal cost.
+A later analysis by Metzger ([2303.09011](https://arxiv.org/abs/2303.09011)) treats propellant from the Moon, not from asteroids. It finds that the cost of getting equipment there, and how much product each kilogram of equipment makes, decide whether it can compete with launch from Earth.
 
 ### 2. Technical Simplicity: 150-500C vs. 1,500C+
 
 Water extraction from carbonaceous chondrites requires heating regolith to 150-500C to release adsorbed and chemically bound water. Metal smelting requires temperatures exceeding 1,500C with far more complex containment and separation challenges.
 
-Research on thermal extraction processes ([2408.04936](https://arxiv.org/abs/2408.04936)) confirms that water liberation from hydrated minerals is achievable with modest, well-understood thermal systems. The processing chain — heat, condense, electrolyze — uses technology with extensive terrestrial heritage.
+Research on thermal extraction processes ([2408.04936](https://arxiv.org/abs/2408.04936)) covers water from icy lunar soil, not from hydrated minerals. The processing chain — heat, condense, electrolyze — uses technology with extensive terrestrial heritage.
 
 This means water extraction can begin with simpler, lighter, lower-power equipment. The Material Processing Station's mineral processing chain for carbonaceous chondrites already involves heating regolith, which liberates volatiles including water as a natural byproduct.
 
@@ -46,13 +48,13 @@ This means water extraction can begin with simpler, lighter, lower-power equipme
 
 Water-first creates a self-reinforcing propellant cycle: water becomes propellant, propellant enables more mining missions, more mining produces more water. This is the fundamental bootstrap that makes autonomous space operations viable.
 
-Analysis by Graps et al. ([1902.03523](https://arxiv.org/abs/1902.03523)) emphasizes that water serves quadruple duty: propellant (H2/O2), life support, radiation shielding, and thermal management. No other extracted resource provides this breadth of immediate utility. Each function that water fills is one fewer system that needs Earth-launched consumables.
+Martinez and Thangavelautham ([1902.03523](https://arxiv.org/abs/1902.03523)), who propose steam engines for spacecraft, list what water is good for: life support, propulsion, attitude control, power, and protection against heat and radiation. No other extracted resource provides this breadth of immediate utility. Each function that water fills is one fewer system that needs Earth-launched consumables.
 
-The economic modeling in [1810.03836](https://arxiv.org/abs/1810.03836) explicitly identifies this bootstrap as the mechanism by which ISRU transitions from a cost center to a force multiplier. Metal extraction benefits from the bootstrap but cannot create it.
+The idea that this turns a cost into a multiplier is ours; [1810.03836](https://arxiv.org/abs/1810.03836) uses "bootstrapping factor" for the mass of water or platinum delivered per mass of spacecraft. Metal extraction benefits from the bootstrap but cannot create it.
 
 ### 4. Target Availability: Hydrated NEOs Are Abundant
 
-The question of whether suitable targets exist is settled. Survey data ([1812.02285](https://arxiv.org/abs/1812.02285)) confirms sufficient populations of hydrated near-Earth objects accessible within Project Dyson's Phase 0 timeline.
+Suitable targets probably exist, but few are identified. One estimate ([1812.02285](https://arxiv.org/abs/1812.02285)) expects 17 ± 9 hydrated asteroids larger than 1 km that are easier to reach than the surface of the Moon, and 700 ± 350 of any size.
 
 C-type carbonaceous asteroids contain 5-20% water by mass and represent a significant fraction of the accessible NEO population. The prospecting satellite constellation (bom-0-1) can prioritize water detection as a primary selection criterion without significantly constraining target options.
 
@@ -65,7 +67,7 @@ Water extraction is not merely an alternative to metal processing — it's a nat
 - Produces propellant that enables transport of refined metals
 - Generates operational experience with simpler chemistry before tackling complex metallurgy
 
-Research on volatile-rich asteroid processing ([2107.05872](https://arxiv.org/abs/2107.05872)) supports this sequential approach, showing that volatile removal is often a necessary pre-step before effective metal separation regardless of extraction priority.
+The acid process of [2107.05872](https://arxiv.org/abs/2107.05872) also starts by driving off water, and later uses it.
 
 ## What This Means for Phase 0 Design
 

@@ -3,25 +3,25 @@
 
 papers:
   - arxiv_id: "2109.02201"
-    title: "Lunar Regolith Processing for In-Situ Resource Utilization"
+    title: "Mineral Processing and Metal Extraction on the Lunar Surface -- Challenges and Opportunities"
     authors: ["Matthew Shaw", "Various"]
     relevance: critical
-    summary: "Evaluates lunar regolith processing routes including molten regolith electrolysis (MRE), carbothermal reduction, and hydrogen reduction. MRE emerges as the most promising for whole-regolith processing, extracting metals and oxygen without requiring mineral separation or beneficiation."
+    summary: "Reviews which metals can be won on the Moon and how. Names molten regolith electrolysis and vacuum thermal dissociation as the most promising routes."
 
   - arxiv_id: "2601.14719"
-    title: "Oxygen Production from Lunar Regolith Simulants"
+    title: "Physicochemical properties of lunar regolith simulant for in situ oxygen production"
     authors: ["De Guzman", "Various"]
     relevance: critical
-    summary: "Demonstrates oxygen extraction from lunar regolith simulants using electrolytic methods. Quantifies extraction efficiency, energy requirements, and product purity. Oxygen is both a propellant and a co-product of metal extraction, critical for the economic case of lunar ISRU."
+    summary: "Characterises lunar simulants and how hydrogen reduces them; ilmenite yields about 1.1% of its weight as oxygen, highland soil about 0.02%."
 
   - arxiv_id: "2308.14331"
-    title: "Sintered Bricks from Lunar Regolith Simulant"
+    title: "Synthetic space bricks from lunar and martian regolith via sintering"
     authors: ["Gupta", "Various"]
     relevance: high
     summary: "Demonstrates that lunar regolith can be sintered into structural bricks without binders at temperatures achievable with solar concentrators. Enables construction of surface infrastructure (processing plants, launch pads, habitats) from raw local material."
 
   - arxiv_id: "2506.06392"
-    title: "Additive Manufacturing of Structural Blocks from Lunar Regolith Simulant"
+    title: "Additive Manufacturing of Lunar Regolith for Reconfigurable Building Blocks toward Lunar Habitation"
     authors: ["McCallum", "Various"]
     relevance: high
     summary: "Advances in-situ construction by demonstrating additive manufacturing (3D printing) of structural blocks from lunar regolith simulant. Complements sintering approaches with more complex geometries and potential for building integrated structures."

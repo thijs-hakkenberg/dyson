@@ -40,7 +40,7 @@ implications:
 
 ## Background
 
-The Global Trajectory Optimization Competition 11 (GTOC 11) challenged teams to design optimal deployment strategies for a Dyson ring of collector stations around the Sun. The winning solutions (documented in arxiv 2205.10124) demonstrated that machine learning approaches, particularly neural network transfer estimators, can enable rapid trajectory optimization at megastructure scales. This research directly applies to Phase 1's challenge of deploying 1,000 collector units to optimal orbital positions.
+The Global Trajectory Optimization Competition 11 (GTOC 11) challenged teams to design optimal deployment strategies for a Dyson ring of collector stations around the Sun. The solution that came second (arxiv 2205.10124) demonstrated that machine learning approaches, particularly neural network transfer estimators, can enable rapid trajectory optimization at megastructure scales. This research directly applies to Phase 1's challenge of deploying 1,000 collector units to optimal orbital positions.
 
 Current swarm control system specifications (bom-1-7) describe hierarchical coordination architecture for deployed units but do not specify the methodology for computing optimal deployment sequences. The 1,000-unit Phase 1 deployment, scaling to 100,000+ in Phase 2, represents a combinatorial optimization problem beyond traditional analytical approaches.
 

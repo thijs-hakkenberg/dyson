@@ -33,10 +33,10 @@ papers:
     summary: "Studies particle dynamics near Bennu's surface. Demonstrates that surface stability varies significantly across asteroid topology, informing where anchoring must be strongest."
 
   - arxiv_id: "2212.04390"
-    title: "Cohesive regolith behavior under asteroid-level gravity conditions"
-    authors: ["Various"]
+    title: "Constraining surface properties of asteroid (162173) Ryugu from numerical simulations of Hayabusa2 mission impact experiment"
+    authors: ["Martin Jutzi", "Sabina D. Raducan", "Yun Zhang", "et al."]
     relevance: high
-    summary: "Investigates how cohesive regolith responds at asteroid gravity levels. Relevant to predicting whether anchoring systems can maintain grip during excavation reaction forces."
+    summary: "Simulates the Hayabusa2 impact on Ryugu; the soil there probably has very little cohesion. Not about digging or anchoring."
 
   - arxiv_id: "1706.03385"
     title: "Disaggregation of Small, Cohesive Rubble Pile Asteroids due to YORP"

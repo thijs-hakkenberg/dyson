@@ -20,7 +20,7 @@ papers:
     relevance: high
     summary: "Proposes HTS electromagnets for large-scale diamagnetic levitation to simulate or mitigate microgravity. Relevant to containerless processing of molten metals using electromagnetic confinement."
 
-  - arxiv_id: "0401250"
+  - arxiv_id: "cond-mat/0401250"
     title: "Three-dimensional phase-field simulations of directional solidification"
     authors: ["M. Dejmek", "R. Folch", "A. Parisi"]
     relevance: high
@@ -33,10 +33,10 @@ papers:
     summary: "Studies powder behavior in microgravity including compression and jamming. Relevant to feedstock handling and powder metallurgy processes at industrial scale."
 
   - arxiv_id: "2109.02201"
-    title: "In-space manufacturing and assembly for the construction of large space structures"
-    authors: ["Various"]
+    title: "Mineral Processing and Metal Extraction on the Lunar Surface -- Challenges and Opportunities"
+    authors: ["Matthew G. Shaw", "Matthew S. Humbert", "Geoffrey A. Brooks", "et al."]
     relevance: high
-    summary: "Reviews approaches to in-space manufacturing including metal processing. Provides context for scaling laboratory demonstrations to industrial production in orbit."
+    summary: "Reviews which metals can be won on the Moon and how. Names molten regolith electrolysis and vacuum thermal dissociation as the most promising routes."
 
   - arxiv_id: "2301.04999"
     title: "Stress Flow Guided Non-Planar Print Trajectory Optimization for Additive Manufacturing of Anisotropic Polymers"

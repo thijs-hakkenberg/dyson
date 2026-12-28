@@ -29,7 +29,7 @@ arxivSources:
 
 Effective swarm coordination requires inter-unit communication to share state information, propagate commands, and achieve consensus. The minimum bandwidth required per unit fundamentally constrains hardware design, power allocation, and coordination algorithm selection. At Dyson swarm scales, communication hardware represents a significant fraction of unit mass and power budget.
 
-Research papers arXiv:1805.03737 and arXiv:2302.14587 analyze communication requirements for large-scale distributed space systems, providing models for bandwidth needs under various coordination paradigms and identifying tradeoffs between communication capacity and system performance.
+Research papers arXiv:1805.03737 and arXiv:2302.14587 are about small robots, not spacecraft: a method to learn how well a team is connected, and a way for up to 200 robots to agree on positions. Neither gives a bandwidth. *(Corrected 28 December 2026.)*
 
 The communication subsystem design must balance multiple competing requirements: sufficient bandwidth for coordination, acceptable power consumption, manageable hardware mass, and resilience to interference and jamming in a dense RF environment.
 

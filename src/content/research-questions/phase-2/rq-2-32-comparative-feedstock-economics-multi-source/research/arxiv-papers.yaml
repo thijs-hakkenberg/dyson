@@ -3,34 +3,34 @@
 
 papers:
   - arxiv_id: "1808.05099"
-    title: "Asteroid Mining Economics: Assessment of a Potential Space Industry"
+    title: "Asteroid mining with small spacecraft and its economic feasibility"
     authors: ["Patrick Calla", "Various"]
     relevance: critical
-    summary: "Develops a comprehensive economic model for asteroid water extraction, finding baseline costs of approximately $1,136/kg for returned water. Identifies that only in-space use cases (propellant, radiation shielding) close economically at current technology levels. Provides the most cited cost baseline for asteroid ISRU."
+    summary: "Small spacecraft under 500 kg that bring back 100 kg of water a trip. The $1,136/kg quoted here before is not in the paper."
 
   - arxiv_id: "1810.03836"
-    title: "Techno-Economic Assessment of Asteroid Mining"
+    title: "A Techno-Economic Analysis of Asteroid Mining"
     authors: ["Andreas M. Hein", "Various"]
     relevance: critical
     summary: "Provides a rigorous techno-economic framework for evaluating asteroid mining ventures. Identifies throughput rate and equipment reuse as the two dominant cost drivers—more important than target selection or extraction efficiency. Essential for understanding cost scaling behavior."
 
   - arxiv_id: "1612.00709"
-    title: "ASIME 2016 White Paper: Asteroid Mining in the Context of In-Situ Resource Utilization"
+    title: "ASIME 2016 White Paper: In-Space Utilisation of Asteroids: \"Answers to Questions from the Asteroid Miners\""
     authors: ["Amara L. Graps", "Various"]
     relevance: high
     summary: "Surveys the asteroid mining landscape through the Asteroid Science Intersections with In-Space Mine Engineering (ASIME) initiative. Catalogs available resources across asteroid taxonomic types, extraction challenges, and near-term commercial pathways. Provides broad context for the asteroid mining value proposition."
 
   - arxiv_id: "2103.02435"
-    title: "Near-Term Asteroid Utilization: Assessment and Pathways"
+    title: "Furthering Asteroid Resource Utilization in the Next Decade through Technology Leadership"
     authors: ["Chris Lewicki", "Various"]
     relevance: high
-    summary: "Analyzes near-term pathways for asteroid resource utilization, focusing on water and platinum-group metals as initial commercial targets. Addresses the bootstrap problem: how to make early asteroid mining missions economically viable to fund subsequent capability development."
+    summary: "Overview of the state of the art in using asteroids and of the gaps in knowledge."
 
   - arxiv_id: "2208.12617"
-    title: "Energy Economics and Kardashev Scale Advancement"
+    title: "2060: Civilization, Energy, and Progression of Mankind on the Kardashev Scale"
     authors: ["Zhang", "Various"]
     relevance: medium
-    summary: "Analyzes energy economics pathways for advancing on the Kardashev scale, including multi-source material strategies. Provides the civilizational-scale perspective essential for understanding why a single feedstock source is insufficient for a complete Dyson swarm. Connects material economics to energy capture growth rates."
+    summary: "Forecasts world energy use to 2060 (928-940 EJ). Says nothing about sources of material."
 
 key_findings:
   - "Asteroid water baseline cost of ~$1,136/kg makes Earth-return uneconomical; only in-space use closes the business case"

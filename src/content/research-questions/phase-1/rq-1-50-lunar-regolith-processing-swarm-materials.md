@@ -57,7 +57,7 @@ Lunar regolith processing addresses several critical gaps in the current feedsto
 
 ## Key Considerations
 
-- **Silicon Purity Challenge**: Lunar regolith contains ~20 wt% silicon as SiO₂, but achieving solar-grade purity (6N, 99.9999%) requires energy-intensive refining. Our rq-0-15 analysis found UMG-Si (4N-5N) may be viable for space PV, which aligns better with MRE output purity levels.
+- **Silicon Purity Challenge**: Lunar regolith contains ~20 wt% silicon as SiO₂, but achieving solar-grade purity (6N, 99.9999%) requires energy-intensive refining. The cheaper metallurgical route reaches the same 6N on Earth. That 4N-5N would do rested on a misread paper (CI-110).
 
 - **Gravity Well Export Cost**: Despite lower escape velocity than Earth, launching material from the lunar surface still requires significant energy. Mass drivers (bom-1-5) are the leading candidate for economical bulk export, with lunar electromagnetic catapults proposed since O'Neill's 1970s studies.
 

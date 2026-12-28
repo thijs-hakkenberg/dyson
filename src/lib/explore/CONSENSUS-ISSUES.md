@@ -353,6 +353,7 @@ modelled and would add candidates.
 **Update 2026-11-19 (cheaper phasing).** Phasing with many burns over up to a year costs about 187 m/s per eighth of the orbit, against about 206 m/s with two burns. Waiting longer barely helps: the cost follows the chord of the phase shift, as for a linear oscillator. The parking counts do not change (6–11 at the consensus caps), so several stations still beat parking. The number of stations stays an operational choice that no spec makes.
 
 **Update 2026-11-23 (Moon's gravity on the node legs).** Flying the five-year one-station legs with the Moon's gravity all the way, instead of a patched instant swingby, adds a median 135 m/s per leg (upper bound; 90th percentile 348 m/s). The legs spend months near the Moon's orbit before the swingby. The count falls from 32 to 24–27 targets, which still meets the falsifier of 20 with less margin. The counts at the consensus caps, which had none, are the most exposed. No spec states the leg Δv margin for lunar perturbations, and none is set here.
+**28 December 2026 (A-008):** with the Moon counted in full, 26 asteroids close at 5 km/s per leg and five years, 21 of them not known to be poor in metal. The limits in the specs are unchanged; the question for the panel is finding P0-F20.
 
 ### CI-31 · Propellant demand assumes lighter legs than the catalogue supports — `bom-0-16` · open
 `phase-0/ep-propellant-supply` plans 230–400 t/yr of iodine and an import-ratio gate of ≤0.50
@@ -362,6 +363,7 @@ and an import ratio of 0.66 at P50, failing the ≤0.50 limit in 97% of draws. I
 3,000–3,500 s, the bom-0-16 trade range, brings it to about 0.48.
 
 **Update 2026-11-12 (second pass, rq-0-61).** With the optimised legs of rq-0-52 and a lunar flyby at each end, propellant falls to about 420 t/yr and the import ratio to 0.41–0.43 inside the 5 km/s leg cap, so the ≤0.50 limit is met. Without flybys it is 0.58. The specs do not plan on lunar flybys and the flyby gain is unsourced. Still open.
+**28 December 2026:** put to the panel as finding P0-F21.
 
 ## Found while making the film (2026-12-23)
 
@@ -728,6 +730,7 @@ The consensus plans on asteroid material of unknown make-up. The copy time (A-01
 Counted on single trips 24–27 asteroids close. Counted on a tug that keeps going back about 7 stay at five years or less (rough estimate, A-046). None of the best is known to hold much metal.
 **2026-12-27 (A-064):** with every leg solved from the station the four best need 4.0–4.8 years; with the pull of the Moon Apophis needs 4.5 and 401954 may go over five. Apophis, the best, resembles meteorites with about 4% metal; for 2025 VD24 and 401954 no type was found.
 **2026-12-27 (A-065):** the chance that at least one asteroid with much metal can be served within five years is about 38%.
+**28 December 2026 (A-008):** on single trips it is now 26 instead of 24–27. The gap with regular service stays.
 
 ### CI-106 · The parts list has 14 tugs, a steady product stream needs 24 or more — `bom-0-4` · open
 Fourteen tugs carry about 0.55–0.7 kt a year in regular service, not the 1.0–1.3 kt of the plant. They are enough for a run of 6.25 years, when no tug needs a second trip (A-046). The explorer keeps the figure of the specification, 71 t per tug a year.
@@ -746,3 +749,6 @@ The parts list has a feedstock plant, mass drivers and factories for the Moon, a
 Two of three models put the mass driver at a lunar pole, the catcher is planned at Earth–Moon L2, and the track is drawn level. From a pole the track must rise 32–46° to reach L2; a level one works to about 20–30° from the equator (A-014). The first factory is proposed at a pole as well (A-074). *Also:* the 100 kg package drawn at 0.66 × 0.62 m has the density of a foam and would break.
 
 **2026-12-28 (A-089):** no way at the pole passes our rule; a launcher near the equator does. The specification still says polar.
+
+### CI-110 · How pure silicon must be rests on a misread paper — `bom-0-3`, `bom-2-1`, rq-0-15, rq-1-45, rq-2-14 · open
+Several pages say that silicon of 99.99–99.999% makes cells of 20.76%. The paper used 99.9999%, with metals below 0.5 parts per million (A-028). The parts lists still differ: some ask for 4N, some for 6N. No study of the refinery contains the step from raw silicon to cell silicon.

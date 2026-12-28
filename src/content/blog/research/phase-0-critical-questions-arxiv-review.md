@@ -18,6 +18,8 @@ relatedPhases:
   - "phase-0"
 ---
 
+> **Correction, 28 December 2026.** The part on silicon rested on a misreading. The solar cells from cheap silicon used silicon of 99.9999% purity, not 99.99–99.999%. How impure silicon may be is open again: see [the question](/questions/silicon-purity-achievability).
+
 > **Update, 20 October 2026.** Phase 0 no longer plans a central station processing 50,000 tonnes a year. The re-assessment co-locates processing at the target asteroid, narrows the product to Fe-Ni at roughly 1 kt/yr, and judges each metallurgy route separately. See the [feasibility report](/analysis/feasibility).
 
 # Four Critical Unknowns: What ArXiv Research Tells Us About Asteroid Mining and Processing
@@ -75,7 +77,7 @@ That is a gap of roughly **eight orders of magnitude**.
 
 D'Angelo et al. (arxiv:2102.09815) demonstrated a gravity-independent powder-based additive manufacturing process that works in microgravity—a genuine achievement. But this is precision manufacturing of small components, not bulk smelting of raw ore.
 
-The solidification science is actually promising. Phase-field simulations (Dejmek et al., arxiv:0401250) predict that microgravity solidification can produce more uniform microstructures than terrestrial processing. Todaro et al. (arxiv:2008.04485) showed that ultrasound can substitute for gravity-driven convection in controlling grain structure—a potential breakthrough for microgravity metal quality.
+The solidification science is actually promising. Phase-field simulations (Dejmek et al., arxiv:cond-mat/0401250) predict that microgravity solidification can produce more uniform microstructures than terrestrial processing. Todaro et al. (arxiv:2008.04485) showed that ultrasound can substitute for gravity-driven convection in controlling grain structure—a potential breakthrough for microgravity metal quality.
 
 But the fundamental challenges at scale remain unsolved:
 
@@ -95,7 +97,7 @@ This question produced our most encouraging finding. The conventional wisdom is 
 
 Then we found Fornies et al. (arxiv:2101.08019).
 
-Their work on Upgraded Metallurgical Grade silicon (UMG-Si) demonstrates that **the metallurgical route alone—without chemical purification—can produce silicon at 4N-5N purity that makes functional solar cells at 15-18% efficiency.** This was validated in mass production on commercial cell lines.
+Their work on Upgraded Metallurgical Grade silicon (UMG-Si) demonstrates that **the metallurgical route alone—without the Siemens process—can make silicon good enough for ordinary solar cells: 18.4% and 20.1% on average, a little below cells from polysilicon.** This was validated on commercial cell lines. The silicon is 99.9999% (6N) pure. We wrote 4N-5N here in February; that was wrong, and so is the step to a lower target below.
 
 That changes the calculus entirely. Instead of chasing 6N purity with unproven microgravity zone refining, we can target 4N-5N using methods that are more adaptable to space:
 

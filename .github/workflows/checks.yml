@@ -1,0 +1,50 @@
+# The same checks as the pre-commit hook, on GitHub, so that a commit made with --no-verify is caught too.
+# The Python tests are run by the dyson-research repository.
+name: checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        run:
+          - npm run check
+          - npm run test:run
+          - npm run build
+          - node scripts/pm-status.js --check
+    name: ${{ matrix.run }}
+    env:
+      DYSON_RESEARCH_DIR: ${{ github.workspace }}/dyson-research
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: dyson
+      # A batch has a research branch and a site branch. Research is merged first, so main is the right one to
+      # test against; until then the status check of the site may be red.
+      - uses: actions/checkout@v4
+        with:
+          repository: thijs-hakkenberg/dyson-research
+          path: dyson-research
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: dyson/package-lock.json
+      - run: npm ci
+        working-directory: dyson
+      - run: ${{ matrix.run }}
+        working-directory: dyson

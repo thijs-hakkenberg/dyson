@@ -43,7 +43,7 @@ For our 22,000-cycle application, even the most durable lithium iron phosphate (
 
 ### The Hidden Killer: Calendar Aging
 
-Perhaps more sobering is research on calendar aging. Independent of cycling, batteries degrade simply by existing. The seminal work by Pinson and Bazant (arxiv:1210.3672) on solid electrolyte interphase (SEI) formation explains why: this protective layer on the anode grows continuously, consuming cyclable lithium at a rate of 0.1-0.5% per month at room temperature.
+Perhaps more sobering is research on calendar aging. Independent of cycling, batteries degrade simply by existing. The seminal work by Pinson and Bazant (arxiv:1210.3672) on solid electrolyte interphase (SEI) formation explains why: this protective layer on the anode grows continuously, consuming cyclable lithium. The paper gives a model for the pace; the 0.1-0.5% per month at room temperature that we used is our own estimate.
 
 Our projections show that calendar aging alone reduces Li-ion batteries to 50-80% capacity in 20 years. Combined with cycle aging, realistic replacement intervals fall to 10-12 years.
 
@@ -57,7 +57,7 @@ At current launch costs, that mass penalty translates to $60-100 billion in addi
 
 ### The Promise of Tomorrow: Solid-State and Sodium-Ion
 
-Emerging technologies offer hope for future missions. Solid-state batteries, with their theoretical 10,000+ cycle life and non-flammable electrolytes, could be transformative. Reviews of solid electrolyte advances (arxiv:2203.09269, arxiv:2307.00998) show ionic conductivity approaching practical thresholds.
+Emerging technologies offer hope for future missions. Solid-state batteries, with their theoretical 10,000+ cycle life and non-flammable electrolytes, could be transformative. Two laboratory studies (arxiv:2203.09269, arxiv:2307.00998) report progress with electrolytes that work at room temperature.
 
 Similarly, sodium-ion technology (arxiv:2412.00340, arxiv:2511.08449) offers abundant raw materials and comparable energy density to LFP cells. But both technologies remain at technology readiness levels too low for immediate deployment.
 

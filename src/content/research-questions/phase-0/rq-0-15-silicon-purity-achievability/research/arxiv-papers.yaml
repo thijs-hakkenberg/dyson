@@ -15,22 +15,22 @@ papers:
     summary: "Direct measurement of growth parameters during float zone silicon crystal growth. Establishes baseline process parameters for zone refining that must be adapted for microgravity conditions."
 
   - arxiv_id: "2102.11571"
-    title: "Silicon crystal growth and purification techniques for photovoltaic applications"
-    authors: ["Various"]
+    title: "Upgraded Metallurgical Grade Silicon for solar electricity production: a comparative Life Cycle Assessment"
+    authors: ["Laura Méndez", "Eduardo Forniés", "Daniel Garrain", "et al."]
     relevance: high
-    summary: "Reviews silicon purification pathways from metallurgical grade to solar grade. Covers Siemens process, fluidized bed, and directional solidification approaches relevant to alternative purification methods."
+    summary: "Life-cycle study of upgraded metallurgical silicon: over 20% less climate impact than polysilicon and 25% shorter energy payback."
 
   - arxiv_id: "2106.15926"
-    title: "Impurity effects on silicon solar cell performance and degradation"
-    authors: ["Various"]
+    title: "Reduction of Trapping and Recombination in Upgraded Metallurgical Grade Silicon: Impact of Phosphorous Diffusion Gettering"
+    authors: ["N. Dasilva-Villanueva", "S. Catalán-Gómez", "D. Fuertes Marrón", "et al."]
     relevance: high
-    summary: "Quantifies relationship between specific impurity concentrations and solar cell efficiency loss. Establishes minimum purity thresholds for viable PV production."
+    summary: "Measures defects and charge trapping in upgraded metallurgical silicon and what phosphorus gettering repairs. Gives no minimum purity."
 
   - arxiv_id: "2111.13522"
-    title: "Advanced zone refining techniques for semiconductor-grade silicon"
-    authors: ["Various"]
+    title: "Bulk carrier lifetime surpassing 600 us in Upgraded Metallurgical-grade Silicon multicrystalline wafers after Phosphorus Diffusion Gettering"
+    authors: ["Nerea Dasilva-Villanueva", "Sergio Catalán-Gómez", "David Fuertes Marrón", "et al."]
     relevance: high
-    summary: "Reviews zone refining process optimization including multi-pass techniques and impurity segregation coefficients. Provides theoretical framework for predicting achievable purity levels."
+    summary: "Phosphorus gettering lifts the carrier lifetime in upgraded metallurgical silicon above 600 microseconds. Not about zone refining."
 
   - arxiv_id: "1905.08024"
     title: "Novel high efficiency quadruple junction solar cell with current matching and quantum efficiency simulations"

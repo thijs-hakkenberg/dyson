@@ -17,6 +17,8 @@ relatedPhases:
   - "phase-0"
 ---
 
+> **Correction, 28 December 2026.** The part on silicon rested on a misreading. The solar cells from cheap silicon used silicon of 99.9999% purity, not 99.99–99.999%. How impure silicon may be is open again: see [the question](/questions/silicon-purity-achievability).
+
 # Four More Unknowns: Electrostatic Charging, Zero-G Refining, Cryogenic Storage, and Spectral Algorithms
 
 Our [first literature review](/blog/phase-0-critical-questions-arxiv-review) tackled the four critical-priority unknowns in Phase 0: regolith excavation, anchoring reliability, metallurgy scaling, and silicon purity. This second review addresses four high-priority engineering questions that, while not existential threats, carry significant design risk. One of them produced a finding that may partially retire the question before any experiment is conducted.
@@ -45,7 +47,7 @@ This is where the literature produced a surprise. Zone refining—passing a molt
 
 But then we looked at the UMG-Si data.
 
-Forniés et al. (arxiv:2101.08019) demonstrate that **upgraded metallurgical grade silicon at 4N-5N purity—produced through the metallurgical route alone, without any zone refining—achieves 20.76% cell efficiency in commercial production.** Méndez et al. (arxiv:2102.11571) confirm the economics: 20% lower emissions, 25% better energy payback. This isn't a laboratory curiosity; it's mass-production validated.
+Forniés et al. (arxiv:2101.08019) demonstrate that **upgraded metallurgical grade silicon—produced through the metallurgical route alone, without any zone refining—achieves up to 20.76% cell efficiency in commercial production.** Its purity is 99.9999% (6N), not 4N-5N as we wrote in February. Méndez et al. (arxiv:2102.11571) confirm the economics: 20% lower emissions, 25% better energy payback. This isn't a laboratory curiosity; it's mass-production validated.
 
 The purification pathway that avoids zone refining entirely:
 1. **Directional solidification** (gravity-independent): 2N to 3N-4N

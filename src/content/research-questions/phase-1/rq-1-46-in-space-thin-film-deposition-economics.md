@@ -32,7 +32,7 @@ The economic case for in-space resource utilization (ISRU) versus Earth-based ma
 
 Current launch costs have decreased dramatically over the past decade and continue trending downward. Simultaneously, in-space manufacturing concepts have matured from theoretical proposals to demonstration-ready systems. The crossover point—where in-space production becomes more economical than Earth launch—is a moving target that depends on assumptions about future cost trajectories for both approaches.
 
-Research paper arXiv:2107.05872 analyzes ISRU economics for space-based solar power systems, modeling production facility mass, operating costs, and breakeven analysis against launch alternatives. Paper arXiv:1810.04749 provides complementary analysis of thin-film deposition in space environments, including equipment requirements and processing constraints.
+The two papers cited here do not treat this question. arXiv:2107.05872 is a proposal to extract iron, silica and oxygen from rock with sulfuric acid; arXiv:1810.04749 compares the environmental cost of asteroid mining with mining on Earth. We know of no published cost study of making thin film in space. *(Corrected 28 December 2026.)*
 
 ## Why This Matters
 

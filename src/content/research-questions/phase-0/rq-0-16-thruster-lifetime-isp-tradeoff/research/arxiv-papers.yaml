@@ -16,13 +16,13 @@ papers:
     relevance: critical
     summary: "Develops in-situ monitoring of BN sputtering from Hall thruster channel walls using CRDS. BN erosion is the primary lifetime-limiting mechanism in conventional Hall thrusters. Provides quantitative erosion rate measurement methodology essential for lifetime prediction."
 
-  - arxiv_id: "0410170"
+  - arxiv_id: "physics/0410170"
     title: "Plasma Diagnostic and Performance of a Permanent Magnet Hall Thruster"
     authors: ["Jose Leonardo Ferreira", "Joao Henrique Campos De Souza", "Israel Da Silveira Rego"]
     relevance: high
     summary: "Characterizes plasma diagnostics and performance of a permanent magnet Hall thruster. Permanent magnet designs simplify thruster architecture and may affect erosion patterns differently than electromagnetic coil designs. Provides baseline performance data for Hall thruster operation."
 
-  - arxiv_id: "0310080"
+  - arxiv_id: "physics/0310080"
     title: "Effect of Anode Dielectric Coating on Hall Thruster Operation"
     authors: ["L. Dorf", "Y. Raitses", "N. J. Fisch"]
     relevance: high

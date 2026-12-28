@@ -28,13 +28,13 @@ papers:
 
   - arxiv_id: "1701.07547"
     title: "Optimized Bucket Wheel Design for Asteroid Excavation"
-    authors: ["Ravi Teja Nallapu", "Jeffrey Delaune", "Jekan Thangavelautham"]
+    authors: ["Ravi Teja Nallapu", "Andrew Thoesen", "Laurence Garvie", "et al."]
     relevance: critical
     summary: "Directly addresses bucket wheel excavation system design for asteroid ISRU applications. Develops optimization framework for bucket geometry, wheel diameter, rotation speed, and penetration depth as functions of target material properties. Analyzes power consumption and throughput for regolith with cohesive strengths ranging from 0 to 1 kPa. Finds optimal wheel diameter of 0.5-1.5 m with bucket depths of 3-8 cm for typical rubble pile properties. Provides the engineering bridge between material characterization data and excavation system design parameters."
 
   - arxiv_id: "1805.01750"
     title: "DISCUS -- The Deep Interior Scanning CubeSat mission to a rubble pile near-Earth asteroid"
-    authors: ["Patrick Bambach", "Alain Herique", "Dirk Plettemeier", "et al."]
+    authors: ["Patrick Bambach", "Jakob Deller", "Esa Vilenius", "et al."]
     relevance: medium
     summary: "Proposes a CubeSat mission concept using bistatic low-frequency radar to tomographically image the deep interior of a rubble pile NEA. Radar frequencies of 5-15 MHz penetrate 10-100 m into low-loss asteroid material. Would provide direct measurement of subsurface density gradients, boulder size distribution, and void fraction. While a mission concept rather than characterization data, it establishes the technical feasibility of remote subsurface characterization that could precede mining operations."
 
@@ -51,13 +51,13 @@ papers:
     summary: "Derives actual interior mechanical properties of asteroid Bennu from OSIRIS-REx gravitational, shape, and surface observations. Constrains bulk density at 1.19 g/cm3, macroporosity of ~50%, and identifies evidence for a denser core with lower porosity (25-35%). Finds that surface boulders are weaker than meteorite analogs, with compressive strengths as low as 0.2-1 MPa. Provides the most direct ground truth for rubble pile interior properties available, serving as the primary calibration point for excavation force models."
 
   - arxiv_id: "2104.13516"
-    title: "SPH Simulations for Shape Deformation of Rubble-Pile Asteroids Through Spinup"
+    title: "SPH Simulations for Shape Deformation of Rubble-Pile Asteroids Through Spinup: The Challenge for Making Top-Shaped Asteroids Ryugu and Bennu"
     authors: ["Keisuke Sugiura", "Hiroshi Kobayashi", "Shu-ichiro Inutsuka"]
     relevance: medium
     summary: "Uses smoothed particle hydrodynamics (SPH) to model rubble pile deformation under rotational stress. Validates that rubble piles with bulk cohesion of 10-100 Pa deform into oblate spheroids before failure, consistent with observed asteroid shapes. The SPH approach captures large-scale deformation behavior that DEM cannot efficiently model. Relevant to understanding how excavation-induced stress redistribution may cause structural changes in the target body at scales larger than the excavation site."
 
   - arxiv_id: "2009.12605"
-    title: "Critical spin periods of sub-km-sized cohesive rubble-pile asteroids"
+    title: "Critical spin periods of sub-km-sized cohesive rubble-pile asteroids: dependencies on material parameters"
     authors: ["Shoucun Hu", "Derek C. Richardson", "et al."]
     relevance: medium
     summary: "Applies DEM modeling with explicit cohesive contacts to determine critical spin periods for sub-km rubble piles. Maps the relationship between body size, cohesive strength, and failure spin rate. Finds that cohesion of 25 Pa allows 200-m bodies to spin at periods as short as 2 hours. Demonstrates strong sensitivity to particle size distribution and packing geometry. The material parameter dependencies established here directly constrain the range of mechanical properties an excavation system must accommodate."

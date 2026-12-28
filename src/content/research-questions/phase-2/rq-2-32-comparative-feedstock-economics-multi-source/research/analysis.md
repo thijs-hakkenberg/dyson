@@ -5,6 +5,8 @@ status: "preliminary"
 confidence: "low-medium"
 ---
 
+> **Correction, 28 December 2026.** The $1,136/kg for asteroid water is not in the paper it is given to (arXiv:1808.05099). Throughput, then spacecraft per mission, lead in arXiv:1810.03836, not reuse. Do not use the figures below without looking them up.
+
 # Comparative Feedstock Economics: Literature Analysis
 
 ## Executive Summary

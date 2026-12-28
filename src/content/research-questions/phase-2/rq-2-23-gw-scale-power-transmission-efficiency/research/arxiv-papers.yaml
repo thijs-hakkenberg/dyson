@@ -3,22 +3,22 @@
 
 papers:
   - arxiv_id: "1803.07123"
-    title: "Space-based solar power: Possible defence applications and opportunities for Australia"
-    authors: ["Multiple authors"]
+    title: "Fundamentals of Wireless Information and Power Transfer: From RF Energy Harvester Models to Signal and System Designs"
+    authors: ["Bruno Clerckx", "Rui Zhang", "Robert Schober", "et al."]
     relevance: medium
-    summary: "Analysis of space-based solar power including power transmission technology options and efficiency considerations for large-scale systems."
+    summary: "Reviews sending data and power together by radio, at small scale. Not about space solar power."
 
   - arxiv_id: "2601.12386"
-    title: "Wireless power transfer technology overview"
-    authors: ["Multiple authors"]
+    title: "A C-band microwave rectifier without capacitors for microwave power transmission"
+    authors: ["Biao Zhang", "Wan Jiang", "Chengyang Yu", "et al."]
     relevance: high
-    summary: "Overview of wireless power transfer technologies applicable to space-to-ground transmission at scale."
+    summary: "A 5.8 GHz rectifier without capacitors, 68.1% efficient. One component, not an overview."
 
   - arxiv_id: "2309.14274"
-    title: "Retrodirective beam steering and phase coherence for large transmitter arrays"
-    authors: ["Multiple authors"]
+    title: "Analysis and Experimental Validation of the WPT Efficiency of the Both-Sides Retrodirective System"
+    authors: ["Charleston Dale M. Ambatali", "Shinichi Nakasuka", "Bo Yang", "et al."]
     relevance: high
-    summary: "Analysis of retrodirective beam steering requirements for maintaining phase coherence across large transmitter arrays."
+    summary: "Theory and test of a power link in which both ends follow each other. Small scale."
 
 key_findings:
   - "Novel rising-sun magnetron achieves >85% DC-to-microwave efficiency at >100 kW (vs conventional ~54%)"
