@@ -54,47 +54,17 @@ Depot orbit selection is a critical path decision that locks in operational para
 
 5. **Propellant resupply**: Ground-launched xenon must reach the depot. NRHO offers lower Earth-departure Δv than heliocentric options, reducing tanker mission costs.
 
-> **Not reproducible, 2026-12-23.** The tables below came in with one commit (df12a43, 3 February 2026) and the project's own simulator does not produce them, so treat them as unsupported. The question is open again (rerun below). It rests on the same orbit runs as rq-1-19, whose table the simulator does not produce.
+> **Not reproducible, 2026-12-23.** The tables of February came in with one commit (df12a43, 3 February 2026) and the project's own simulator does not produce them, so treat them as unsupported. The question is open again (rerun below). It rests on the same orbit runs as rq-1-19, whose table the simulator does not produce.
 
 > **New result, 2026-12-24.** Reaching L4 or L5 from low Earth orbit takes about 4 km/s and two years, or about 5 km/s and one year. The simulator used 0.9 km/s, which leaves out getting away from Earth. With the right values L4 and L5 win 2% of its runs instead of all, and its scoring counts the trip twice. The choice of depot orbit is open. *Screening model, `publications/data/steering-swarm/` in the dyson-research repository.*
 
 > **Simulator repaired, 2026-12-24.** It now counts every velocity change from low Earth orbit, counts the trip from Earth once, and uses the right signal delays. With its default settings the lunar halo orbit leads in 54% of 2,000 runs and a 1 AU solar orbit in 32%; L4 and L5 together have 13%. The scores lie within 2% of each other and rest on chosen weights, so this is no choice of orbit.
 
-## Answer (February 2026, unsupported)
+## Answer
 
-**Monte Carlo trade analysis recommends a two-tier depot architecture: NRHO for cislunar staging and Sun-Earth L4/L5 for heliocentric operations. This hybrid approach minimizes delta-V costs while maintaining thermal feasibility.**
+The newest result is in the dated notes above, and the question is open. The tables of February 2026 that stood here were removed on 28 December 2026, because no simulation of ours produces them. They remain in the version history.
 
-### Key Findings
-
-| Depot Location | Round-trip to 1 AU | Thermal Margin | Propellant Resupply | Recommendation |
-|---------------|-------------------|----------------|---------------------|----------------|
-| Lunar NRHO | 7.0 km/s | >100% | Easy (lunar) | **Staging depot** |
-| Sun-Earth L1 | 4.5 km/s | >100% | Medium (Earth) | Alternative |
-| Sun-Earth L4/L5 | 5.0 km/s | >100% | Medium (Earth) | **Primary depot** |
-| Heliocentric 0.7 AU | 3.0 km/s | 50% | Difficult | Not recommended |
-
-### Delta-V Budget Analysis
-
-For 50 kW SEP tugs (2,000-2,800 s Isp):
-- **NRHO to swarm (1 AU)**: 3.5 km/s one-way, achievable with single tank
-- **L4/L5 to swarm (1 AU)**: 2.5 km/s one-way, enables multiple sorties
-- **Round-trip with payload**: 4-8 km/s total, within mission capability
-
-### Thermal Constraints
-
-The baseline 50 kW power system limits operations to:
-- **Inner boundary**: 0.7 AU (solar flux 2.8× nominal)
-- **Safe operations**: >0.85 AU without thermal redesign
-- **Depot placement**: Must remain outside thermal cliff
-
-### Recommendation
-
-1. **Establish NRHO depot** for cislunar operations and Earth propellant delivery
-2. **Deploy L4/L5 depot** for heliocentric tug operations
-3. **Avoid inner system depots** until thermal management technology matures
-4. **Size propellant reserves** for 4-6 km/s round-trip capability
-
-[Launch Interactive Simulator](/questions/orbital-location-trade-analysis/simulator)
+The orbit simulator was repaired on 24 December 2026: [launch interactive simulator](/questions/orbital-location-trade-analysis/simulator).
 
 ## Research Directions (Completed)
 

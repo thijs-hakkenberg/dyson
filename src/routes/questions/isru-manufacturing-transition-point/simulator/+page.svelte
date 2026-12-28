@@ -1,6 +1,6 @@
 <script lang="ts">
-	import SimulatorNotice from '$lib/components/simulators/SimulatorNotice.svelte';
-	import ISRUSimulator from '$lib/components/simulators/isru-economics/ISRUSimulator.svelte';
+	import SimulatorReplaced from '$lib/components/simulators/SimulatorReplaced.svelte';
+	import { REPLACED_SIMULATORS } from '$lib/services/replaced-simulators';
 
 	let { data } = $props();
 </script>
@@ -22,7 +22,7 @@
 				</a>
 			</li>
 			<li class="text-star-faint">/</li>
-			<li class="text-star-white">Simulator</li>
+			<li class="text-star-white">Results</li>
 		</ol>
 	</nav>
 
@@ -44,17 +44,12 @@
 		</a>
 	</div>
 
-	<SimulatorNotice questionSlug={data.questionSlug}>
-		Earth builds 100 units a year here and space 500, and the cost totals are compared at different unit counts. Its crossover point means nothing.
-	</SimulatorNotice>
-
-	<!-- Simulator -->
-	<ISRUSimulator />
+	<SimulatorReplaced questionSlug={data.questionSlug} result={REPLACED_SIMULATORS.localProduction} />
 
 	<!-- Context Link -->
 	<div class="mt-12 text-center">
 		<p class="text-star-dim mb-4">
-			This simulator was built to investigate research question
+			These results bear on
 			<a href="/questions/{data.questionSlug}" class="text-cosmic-cyan hover:underline">
 				RQ-1-12: At what scale does in-space manufacturing become more economical?
 			</a>

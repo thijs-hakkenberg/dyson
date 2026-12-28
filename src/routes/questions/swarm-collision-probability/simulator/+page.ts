@@ -4,9 +4,8 @@ export const prerender = true;
 
 export const load: PageLoad = async () => {
 	return {
-		title: 'Swarm Collision Probability Simulator',
-		description:
-			'Monte Carlo simulation analyzing collision probability and safe spacing requirements for Dyson swarm formations',
+		title: 'Swarm Collision Probability: results',
+		description: 'Results that replace a simulator found wrong and taken off the site',
 		questionSlug: 'swarm-collision-probability'
 	};
 };

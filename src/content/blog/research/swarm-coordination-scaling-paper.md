@@ -146,4 +146,4 @@ The ns-3 scenario is in `publications/ns3-validation/packet-level/` of the [dyso
 - [RQ-1-39: Cluster coordinator duty cycle](/questions/cluster-coordinator-duty-cycle)
 - [RQ-2-17: Fleet coordination scale constraints](/questions/fleet-coordination-scale-constraints)
 
-**Interactive Tool:** [Swarm Coordination Simulator](/questions/swarm-coordination-architecture-scale/simulator) (updated with TDMA feasibility analysis)
+**Newer results:** [the page where the simulator stood](/questions/swarm-coordination-architecture-scale/simulator)

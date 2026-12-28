@@ -51,57 +51,13 @@ Fleet sizing estimates vary dramatically based on depot assumptions: Claude's 50
 
 **Thermal constraints**: Operations inside 1 AU impose thermal management challenges. Depot placement must account for whether drones can safely loiter at certain heliocentric distances during refueling.
 
-> **Not reproducible, 2026-12-23.** The tables below came in with one commit (df12a43, 3 February 2026) and the project's own simulator does not produce them, so treat them as unsupported. The question is open again (rerun below). The simulator's depot formula gives about 620,000 depots at 150,000 km spacing and 348,000 at 200,000 km, where the page says 400 and 250. The recommended spacing, fleet and repair time have no run behind them.
+> **Not reproducible, 2026-12-23.** The tables of February came in with one commit (df12a43, 3 February 2026) and the project's own simulator does not produce them, so treat them as unsupported. The question is open again (rerun below). The simulator's depot formula gives about 620,000 depots at 150,000 km spacing and 348,000 at 200,000 km, where the page says 400 and 250. The recommended spacing, fleet and repair time have no run behind them.
 
-> **New result, 2026-12-24.** The number of depots depends on how long a repair may wait: about 520 (420–640) to reach every unit within 30 days, about 120 (90–150) within 90 days. The cheapest number is about 31 (19–74) if a depot costs $50M–1G, which is assumed. The table below pairs 150,000 km with 400 depots; 400 depots round the ring are 1.6 million km apart. The site simulator gives 348,000–620,000 because it fills a disc, not a ring. Open: a broken unit drifts away before help arrives. *Screening model, `publications/data/steering-swarm/` in the dyson-research repository.*
+> **New result, 2026-12-24.** The number of depots depends on how long a repair may wait: about 520 (420–640) to reach every unit within 30 days, about 120 (90–150) within 90 days. The cheapest number is about 31 (19–74) if a depot costs $50M–1G, which is assumed. The old table paired 150,000 km with 400 depots; 400 depots round the ring are 1.6 million km apart. The site simulator gives 348,000–620,000 because it fills a disc, not a ring. Open: a broken unit drifts away before help arrives. *Screening model, `publications/data/steering-swarm/` in the dyson-research repository.*
 
-## Answer (February 2026, unsupported)
+## Answer
 
-**Discrete event simulation identifies 150,000-200,000 km depot spacing as optimal for billion-unit maintenance operations, achieving <7 day mean time to repair with 85%+ fleet utilization.**
-
-### Key Findings
-
-| Depot Spacing | Depots Required | MTTR | Fleet Utilization | Cost/Mission |
-|--------------|-----------------|------|-------------------|--------------|
-| 50,000 km | 2,500+ | 2 days | 60% | $500k |
-| 100,000 km | 800 | 4 days | 75% | $350k |
-| **150,000 km** | 400 | 5 days | 85% | **$280k** |
-| **200,000 km** | 250 | 7 days | 88% | **$250k** |
-| 500,000 km | 50 | 15 days | 95% | $400k |
-
-> **Update, 2026-12-26.** The 2% a year below has no source. Satellites give 0.1–1.7%, and we now plan with 1% (rq-2-2).
-
-### Fleet Sizing Analysis
-
-For 10 million collector swarm with 2% annual failure rate:
-- **Failures per year**: 200,000
-- **Inspector drones required**: 15,000-25,000
-- **Servicer drones required**: 1,500-3,000
-- **Propellant consumption**: 500-1,500 tonnes/year
-
-### Depot Architecture
-
-Optimal configuration (150,000 km spacing):
-- **Total depots**: ~400 distributed across swarm volume
-- **Drones per depot**: 40-60 inspectors, 5-10 servicers
-- **Propellant storage**: 10-50 tonnes per depot
-- **ORU inventory**: 500-1,000 common spares
-
-### Propellant Logistics
-
-With Hall-effect thrusters (1,500-2,000 s Isp):
-- **Inspector sortie**: 50-100 kg xenon round-trip
-- **Servicer mission**: 200-500 kg xenon
-- **Annual resupply per depot**: 50-150 tonnes
-
-### Recommendation
-
-1. **Adopt 150,000-200,000 km baseline spacing** for cost efficiency
-2. **Size inspector fleet** at 20,000 drones for 10M collector swarm
-3. **Size servicer fleet** at 2,000 drones
-4. **Implement dedicated tanker network** for depot resupply
-
-[Launch Interactive Simulator](/questions/depot-spacing-logistics-architecture/simulator)
+The newest result is in the dated notes above, and the question is open. The tables of February 2026 that stood here were removed on 28 December 2026, because no simulation of ours produces them. They remain in the version history.
 
 ## Research Directions (Completed)
 

@@ -46,44 +46,13 @@ The answer determines:
 
 **Formation Coherence Requirements**: With 1,000+ units maintaining phased-array transmission coherence, inter-unit spacing tolerances and autonomous avoidance capabilities must be quantified against achievable control precision.
 
-> **Not reproducible, 2026-12-23.** The tables below came in with one commit (df12a43, 3 February 2026) and the project's own simulator does not produce them, so treat them as unsupported. The question is open again (rerun below). The simulator finds light pressure more than strong enough at every distance from 0.3 to 1 AU, and a yearly need that falls outward (27 m/s at 0.3 AU, 2.4 m/s at 1 AU). The page says the opposite on both.
+> **Not reproducible, 2026-12-23.** The tables of February came in with one commit (df12a43, 3 February 2026) and the project's own simulator does not produce them, so treat them as unsupported. The question is open again (rerun below). The simulator finds light pressure more than strong enough at every distance from 0.3 to 1 AU, and a yearly need that falls outward (27 m/s at 0.3 AU, 2.4 m/s at 1 AU). The page says the opposite on both.
 
 > **New result, 2026-12-24.** Sister units drift apart because sunlight and laser recoil push them unequally. At 0.7 AU this costs about 6 m/s a year (2.5–15), and it falls further from the Sun: 7.4 m/s at 0.65 AU, 5.2 (2.2–11) at 0.81. Leaning the collector does this without propellant in half of the cases. With thrusters only, 100,000 units would use about 1,100 tonnes of xenon a year, many times what the world makes. So units need both: light first, a small thruster for the rest. *Screening model, `publications/data/steering-swarm/` in the dyson-research repository.*
 
-## Answer (February 2026, unsupported)
+## Answer
 
-**Monte Carlo simulation confirms that solar radiation pressure provides sufficient station-keeping authority for 10,000 m² collectors at distances ≤0.7 AU, with hybrid propulsion recommended for operations at 1.0 AU.**
-
-### Key Findings
-
-| Orbital Distance | SRP Authority | Required ΔV | Recommendation |
-|-----------------|---------------|-------------|----------------|
-| 0.3 AU | Excellent | 2-5 m/s/yr | SRP-only viable |
-| 0.5 AU | Sufficient | 5-15 m/s/yr | SRP-primary, ion backup |
-| 0.7 AU | Marginal | 15-30 m/s/yr | Hybrid required |
-| 1.0 AU | Insufficient | 30-60 m/s/yr | Ion propulsion primary |
-
-### SRP Control Authority Analysis
-
-For a 10,000 m² collector at 1,850 kg (area-to-mass ratio ~5.4 m²/kg):
-- At 0.5 AU: SRP provides ~0.5 mm/s² acceleration, sufficient for routine perturbation correction
-- At 1.0 AU: SRP drops to ~0.12 mm/s² acceleration, marginal for perturbation compensation
-
-The simulation models solar radiation pressure, gravitational perturbations, and solar wind variability across 100 Monte Carlo runs per configuration.
-
-### Propellant Budget Impact
-
-With SRP-optimized operations:
-- **Inner system (0.3-0.5 AU)**: 20-100 m/s ΔV budget extends to 10+ year mission life
-- **1.0 AU operations**: Same budget limits mission to 3-5 years without propellant replenishment
-
-### Recommendation
-
-1. **Prioritize inner system deployment** (0.5 AU) for initial Phase 1 to maximize SRP benefits
-2. **Implement hybrid control architecture** with SRP primary and ion propulsion backup
-3. **Reserve propellant** for collision avoidance and emergency maneuvers only
-
-[Launch Interactive Simulator](/questions/station-keeping-propellant-budget/simulator)
+The newest result is in the dated notes above, and the question is open. The tables of February 2026 that stood here were removed on 28 December 2026, because no simulation of ours produces them. They remain in the version history.
 
 ## Research Directions (Completed)
 

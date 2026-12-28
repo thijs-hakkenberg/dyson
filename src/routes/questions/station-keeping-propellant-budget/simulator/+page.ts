@@ -8,9 +8,8 @@ export const prerender = true;
 
 export const load: PageLoad = async () => {
 	return {
-		title: 'Swarm Dynamics Simulator',
-		description:
-			'Monte Carlo simulation for Dyson swarm station-keeping, collision probability, and propulsion authority analysis',
+		title: 'Swarm Dynamics: results',
+		description: 'Results that replace a simulator found wrong and taken off the site',
 		questionSlug: 'station-keeping-propellant-budget'
 	};
 };

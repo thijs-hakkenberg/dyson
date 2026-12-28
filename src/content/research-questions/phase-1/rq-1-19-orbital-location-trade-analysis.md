@@ -53,7 +53,7 @@ The simulation must parametrically evaluate:
 
 The recommended approach specifies 1 AU baseline for Phase 1 to "minimize thermal management complexity" and "reduce development risk," but this must be validated against lifecycle cost and schedule impacts of deferring inner-system migration.
 
-> **Not reproducible, 2026-12-23.** The tables below came in with one commit (df12a43, 3 February 2026) and the project's own simulator does not produce them, so treat them as unsupported. The question is open again (rerun below). The simulator gives other velocity changes from Earth than the page: 0.9 km/s to L4/L5 (page: 4.5), 9.5 to Mercury L1 (12), 5.1 to 0.7 AU (6). Its low L4/L5 value looks wrong too, so neither table should be used.
+> **Not reproducible, 2026-12-23.** The tables of February came in with one commit (df12a43, 3 February 2026) and the project's own simulator does not produce them, so treat them as unsupported. The question is open again (rerun below). The simulator gives other velocity changes from Earth than the page: 0.9 km/s to L4/L5 (page: 4.5), 9.5 to Mercury L1 (12), 5.1 to 0.7 AU (6). Its low L4/L5 value looks wrong too, so neither table should be used.
 
 > **New result, 2026-12-24.** Reaching L4 or L5 from low Earth orbit takes about 4 km/s and two years, or about 5 km/s and one year. The simulator used 0.9 km/s, which leaves out getting away from Earth. With the right values L4 and L5 win 2% of its runs instead of all, and its scoring counts the trip twice. **The orbit itself is in question too:** the ring at 0.7 AU lies 3.5 million km inside Venus's orbit. Units there wander by about a million km in 50 years, so no fixed place can be held; at 0.65 AU the wander is at least ten times smaller. *Screening model, `publications/data/steering-swarm/` in the dyson-research repository.*
 
@@ -71,42 +71,11 @@ The recommended approach specifies 1 AU baseline for Phase 1 to "minimize therma
 >
 > **The bet now falls if** random losses that ignore distance pass 10% a year (3% if film lasts 40 years at 0.70 AU), if units are replaced by plan before about 13 years, or if film lasts beyond about 45 years at 0.70 AU. Planned replacement is the new weak spot: swapped after five years, as Starlink does, 0.81 AU costs 1–2% more. *Screening model, `publications/data/loss-causes/` in the dyson-research repository.*
 
-## Answer (February 2026, unsupported)
+## Answer
 
-**Multi-objective Monte Carlo analysis recommends Sun-Earth L1/L4 or heliocentric 1.0 AU for Phase 1 Assembly Hub, balancing thermal feasibility, delta-V costs, and communication latency. Mercury orbit (0.39 AU) offers superior power but requires significant thermal management investment.**
+The newest result is in the dated notes above, and the question is open. The tables of February 2026 that stood here were removed on 28 December 2026, because no simulation of ours produces them. They remain in the version history.
 
-### Key Findings
-
-| Location | Delta-V from Earth | Solar Flux | Thermal Feasibility | Recommendation |
-|----------|-------------------|------------|---------------------|----------------|
-| Lunar NRHO | 3.5 km/s | 1,361 W/m² | Excellent | Staging only |
-| Sun-Earth L1 | 4.0 km/s | 1,361 W/m² | Excellent | **Primary** |
-| Sun-Earth L4/L5 | 4.5 km/s | 1,361 W/m² | Excellent | **Primary** |
-| Heliocentric 0.7 AU | 6.0 km/s | 2,780 W/m² | Good | Secondary |
-| Heliocentric 0.5 AU | 8.0 km/s | 5,444 W/m² | Marginal | Not recommended |
-| Sun-Mercury L1 | 12.0 km/s | 8,900 W/m² | Critical | Future only |
-
-### Pareto Frontier Analysis
-
-The simulation evaluates cost, risk, and capability objectives:
-- **Cost-optimal**: Sun-Earth L1 (lowest delta-V from Earth)
-- **Capability-optimal**: 0.7 AU heliocentric (2× power, manageable thermal)
-- **Risk-optimal**: 1.0 AU locations (proven technology)
-
-### Thermal Feasibility Thresholds
-
-For 1.5-2.0 MW power systems with passive radiators:
-- **>0.7 AU**: Standard radiator sizing (~3,000 m²)
-- **0.5-0.7 AU**: Oversized radiators required (~6,000 m²)
-- **<0.5 AU**: Active cooling mandatory
-
-### Recommendation
-
-1. **Phase 1 baseline**: Sun-Earth L1 or L4/L5 for minimal thermal risk
-2. **Phase 2 expansion**: Consider 0.7 AU heliocentric for power benefits
-3. **Mercury operations**: Defer to Phase 3+ pending thermal technology maturation
-
-[Launch Interactive Simulator](/questions/orbital-location-trade-analysis/simulator)
+The orbit simulator was repaired on 24 December 2026: [launch interactive simulator](/questions/orbital-location-trade-analysis/simulator).
 
 ## Research Directions (Completed)
 

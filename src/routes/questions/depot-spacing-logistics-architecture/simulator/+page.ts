@@ -8,9 +8,8 @@ export const prerender = true;
 
 export const load: PageLoad = async () => {
 	return {
-		title: 'Depot Spacing Logistics Simulator',
-		description:
-			'Monte Carlo discrete event simulation for Dyson swarm depot logistics and maintenance drone operations',
+		title: 'Depot Spacing Logistics: results',
+		description: 'Results that replace a simulator found wrong and taken off the site',
 		questionSlug: 'depot-spacing-logistics-architecture'
 	};
 };

@@ -8,9 +8,8 @@ export const prerender = true;
 
 export const load: PageLoad = async () => {
 	return {
-		title: 'Swarm Coordination Architecture Simulator',
-		description:
-			'Monte Carlo simulation comparing coordination topologies for large-scale Dyson swarms',
+		title: 'Swarm Coordination Architecture: results',
+		description: 'Results that replace a simulator found wrong and taken off the site',
 		questionSlug: 'swarm-coordination-architecture-scale'
 	};
 };

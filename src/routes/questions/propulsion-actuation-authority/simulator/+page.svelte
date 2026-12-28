@@ -1,6 +1,6 @@
 <script lang="ts">
-	import SimulatorNotice from '$lib/components/simulators/SimulatorNotice.svelte';
-	import SwarmDynamicsSimulator from '$lib/components/simulators/swarm-dynamics/SwarmDynamicsSimulator.svelte';
+	import SimulatorReplaced from '$lib/components/simulators/SimulatorReplaced.svelte';
+	import { REPLACED_SIMULATORS } from '$lib/services/replaced-simulators';
 
 	let { data } = $props();
 </script>
@@ -22,7 +22,7 @@
 				</a>
 			</li>
 			<li class="text-star-faint">/</li>
-			<li class="text-star-white">Simulator</li>
+			<li class="text-star-white">Results</li>
 		</ol>
 	</nav>
 
@@ -44,17 +44,12 @@
 		</a>
 	</div>
 
-	<SimulatorNotice questionSlug={data.questionSlug}>
-		It treats collectors as gas drifting at random: they do not steer and none breaks down. Its collision and station-keeping figures are therefore wrong in both directions.
-	</SimulatorNotice>
-
-	<!-- Simulator -->
-	<SwarmDynamicsSimulator />
+	<SimulatorReplaced questionSlug={data.questionSlug} result={REPLACED_SIMULATORS.swarm} />
 
 	<!-- Context Links -->
 	<div class="mt-12 text-center space-y-4">
 		<p class="text-star-dim">
-			This simulator also addresses
+			These results also bear on
 			<a href="/questions/station-keeping-propellant-budget" class="text-cosmic-cyan hover:underline">
 				RQ-1-2: Station-keeping propellant budget
 			</a>

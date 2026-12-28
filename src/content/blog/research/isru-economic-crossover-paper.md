@@ -186,4 +186,4 @@ The paper is ready for submission to *Advances in Space Research*. Meanwhile, th
 
 **Research Question:** [RQ-1-12: In-space vs Earth manufacturing transition point](/questions/isru-manufacturing-transition-point)
 
-**Interactive Tool:** [ISRU Economics Simulator](/questions/isru-manufacturing-transition-point/simulator) (uses preliminary model; update planned)
+**Newer results:** [the page where the simulator stood](/questions/isru-manufacturing-transition-point/simulator)

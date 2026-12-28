@@ -53,51 +53,13 @@ The consensus document's Recommended Approach explicitly states: "Operations wil
 
 **Failure mode correlation**: Shared software, common suppliers for the 6-10% Earth-sourced components, and similar operational environments create correlated failure risks that coordination systems must detect and isolate.
 
-> **Not reproducible, 2026-12-23.** The tables below came in with one commit (df12a43, 3 February 2026) and the project's own simulator does not produce them, so treat them as unsupported. The question is open again (rerun below). It rests on the same coordination runs as rq-1-24. A reduced run gives about 21% overhead for the hierarchical design, not 0.5–8%.
+> **Not reproducible, 2026-12-23.** The tables of February came in with one commit (df12a43, 3 February 2026) and the project's own simulator does not produce them, so treat them as unsupported. The question is open again (rerun below). It rests on the same coordination runs as rq-1-24. A reduced run gives about 21% overhead for the hierarchical design, not 0.5–8%.
 
-> **New result, 2026-12-24.** The rerun does not support the tables below. The simulator's overhead is a formula: about 21% for the hierarchical design and 3–7% for the mesh, at any size. Its limits are not measured either. Packet-level ns-3 runs support one building block: 100 units, a report every 10 seconds, 35 kbps, one round of retries, if a radio locks on within 10 ms (we assume 5). *Screening model, `publications/data/steering-swarm/` in the dyson-research repository.*
+> **New result, 2026-12-24.** The rerun does not support the February tables. The simulator's overhead is a formula: about 21% for the hierarchical design and 3–7% for the mesh, at any size. Its limits are not measured either. Packet-level ns-3 runs support one building block: 100 units, a report every 10 seconds, 35 kbps, one round of retries, if a radio locks on within 10 ms (we assume 5). *Screening model, `publications/data/steering-swarm/` in the dyson-research repository.*
 
-## Answer (February 2026, unsupported)
+## Answer
 
-**Discrete event simulation identifies coordination overhead inflection point at approximately 50,000 manufacturing nodes. Hierarchical architecture maintains <5% overhead to 100,000+ nodes; mesh becomes prohibitive beyond 10,000 nodes.**
-
-### Key Findings
-
-| Fleet Size | Hierarchical Overhead | Mesh Overhead | Coordination Viable? |
-|-----------|----------------------|---------------|---------------------|
-| 100 | 0.5% | 2% | Yes (either) |
-| 1,000 | 1% | 8% | Yes (either) |
-| 10,000 | 2% | 25% | Hierarchical only |
-| 50,000 | 4% | >50% | Hierarchical only |
-| 100,000 | 6% | >100% | Hierarchical only |
-
-### Scalability Analysis
-
-**Hierarchical coordination**:
-- Message complexity: O(N × log(N))
-- Bandwidth per node: 0.5-2 kbps average
-- Inflection point: ~80,000 nodes at 5% overhead
-
-**Mesh coordination**:
-- Message complexity: O(N²) for full mesh
-- Bandwidth per node: 5-50 kbps average
-- Inflection point: ~5,000 nodes at 5% overhead
-
-### Software Update Propagation
-
-With 30-day autonomous windows:
-- **Canary deployment**: 1-5% of fleet, 7-day validation
-- **Staged rollout**: 10% per wave, 3-day intervals
-- **Rollback capability**: Within 24 hours of deployment
-
-### Recommendation
-
-1. **Adopt hierarchical architecture** exclusively for >1,000 node fleets
-2. **Limit coordination bandwidth** to 1 kbps average per node
-3. **Implement regional clustering** at ~100 nodes per coordinator
-4. **Design for 100,000+ node scalability** from Phase 1
-
-[Launch Interactive Simulator](/questions/swarm-coordination-architecture-scale/simulator)
+The newest result is in the dated notes above, and the question is open. The tables of February 2026 that stood here were removed on 28 December 2026, because no simulation of ours produces them. They remain in the version history.
 
 ## Research Directions (Completed)
 

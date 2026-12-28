@@ -51,50 +51,15 @@ This question directly gates the swarm coordination subsystem design and influen
 
 **Debris Environment**: Operations at 0.3-1.0 AU expose the swarm to both natural micrometeoroid flux and any self-generated debris from deployment failures or component shedding.
 
-> **Not reproducible, 2026-12-23.** The tables below came in with one commit (df12a43, 3 February 2026) and the project's own simulator does not produce them, so treat them as unsupported. The question is open again (rerun below). For a 10,000 m² collector the simulator gives a collision probability of 6–10% a year at 1 km and 0.05–0.2% at 5 km, not 0.03% and 0.00002%, and puts the spacing for one in a million at 80–130 km, not 2 km. It models a swarm that does not steer, so this does not show that 2 km is unsafe; it shows that 2 km is unsupported.
+> **Not reproducible, 2026-12-23.** The tables of February came in with one commit (df12a43, 3 February 2026) and the project's own simulator does not produce them, so treat them as unsupported. The question is open again (rerun below). For a 10,000 m² collector the simulator gives a collision probability of 6–10% a year at 1 km and 0.05–0.2% at 5 km, not 0.03% and 0.00002%, and puts the spacing for one in a million at 80–130 km, not 2 km. It models a swarm that does not steer, so this does not show that 2 km is unsafe; it shows that 2 km is unsupported.
 
 > **New result, 2026-12-24.** A new model lets units steer. For the 50,000 m² collector, 2 km gives about 30 hits per million units a year; our limit is 1. About 15 km meets it (5.5–25), if the units fly in one flat sheet and none flies behind another. Broken units cause the risk. Neighbours can usually turn away in time; what remains is the chance that one cannot react, which is assumed (0.1–5%). At a limit of 1 in 10,000, 2 km passes. **Proposed bet: 25 km.** Nothing we know of needs units closer than that. Not yet studied: debris, and faults that hit a whole group. *Screening model, `publications/data/steering-swarm/` in the dyson-research repository.*
 
 > **Debris and shared faults studied, 2026-12-24.** Our limit of one hit in a million units a year had no basis. Counted in lost units, 1 in 10,000 adds only 0.1% to normal replacement, so that is the proposed limit. Single failures then need 1 to 1.5 km. What asks for more is a fault that strikes a whole cluster, such as a solar storm or a bad update: 5 to 7 km without special measures. We keep 25 km as a margin. A cluster that loses control should turn edge-on to the Sun with its lasers off, which cuts hits about a hundredfold. All this holds for one flat ring; units on crossing orbits would meet at kilometres per second. *Screening model, `publications/data/swarm-debris/` in the dyson-research repository.*
 
-## Answer (February 2026, unsupported)
+## Answer
 
-**Monte Carlo simulation establishes safe spacing thresholds to achieve <10⁻⁶ collision probability per unit-year. For 10,000 m² collectors, minimum safe spacing ranges from 1.5 km (inner system) to 3 km (1 AU operations).**
-
-### Key Findings
-
-| Collector Size | Safe Spacing (10⁻⁶) | Collision Prob at 1 km | Collision Prob at 5 km |
-|---------------|---------------------|------------------------|------------------------|
-| 100 m² | 500 m | 2×10⁻⁵ | <10⁻⁸ |
-| 1,000 m² | 1.0 km | 5×10⁻⁵ | <10⁻⁷ |
-| 10,000 m² | 2.0 km | 3×10⁻⁴ | 2×10⁻⁷ |
-
-### Collision Model
-
-The simulation uses a gas kinetics model for collision probability:
-- **Collision cross-section**: Scales with collector area (π × r²)
-- **Relative velocity uncertainty**: 0.1-1.0 m/s typical for station-kept swarms
-- **Sweep volume**: Cross-section × velocity × time
-
-At 10,000 units with 2 km spacing:
-- Expected collisions per year: <0.01 (meeting 10⁻⁶ per unit-year target)
-- Cascade risk: Negligible at recommended spacing
-
-### Phased Array Coherence Trade-off
-
-For 2.45 GHz transmission (λ ≈ 12.2 cm):
-- Element spacing can exceed 1 km without significant coherence degradation
-- Safe collision spacing (2 km) is compatible with phased array requirements
-- Position accuracy (±10 m) remains achievable with SRP + ion control
-
-### Recommendation
-
-1. **Adopt 2 km minimum spacing** as baseline for 10,000 m² units
-2. **Implement 3-layer collision avoidance** (predictive, reactive, emergency)
-3. **Reserve 2-5 m/s/year ΔV** for collision avoidance maneuvers
-4. **Monitor spacing violations** with mesh network tracking
-
-[Launch Interactive Simulator](/questions/station-keeping-propellant-budget/simulator)
+The newest result is in the dated notes above, and the question is open. The tables of February 2026 that stood here were removed on 28 December 2026, because no simulation of ours produces them. They remain in the version history.
 
 ## Research Directions (Completed)
 

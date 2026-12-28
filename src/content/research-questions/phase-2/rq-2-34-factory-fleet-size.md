@@ -71,7 +71,7 @@ The BOM lists five self-copying factories and gives no final number. The film sh
 
 *`publications/data/factory-fleet/`, `own-growth/`, `factory-machine-list/`, `refinery-weight/`, `factory-site/`, `site-size/`, `metal-asteroids/`, `metal-sorting/`, `building-order/`, `asteroid-supply/`, `pole-room/`, `lunar-night/`, `pole-landers/`, `extra-plants/`, `furnace-hold/`, `first-factory-cost/`, `earth-test/`, `refinery-test/`, `plant-weights/`, `shipping-order/`, `development-cost/`, `size-rule/`, `size-growth/`, `year-value/`, `import-list/`, `loaded-tug/`, `first-factory/`, `machine-start-up/` and `plain-collector/` in the dyson-research repository.*
 
-> **Open since 2026-12-28:** a launcher at the pole cannot throw to the planned catcher with a level track (rq-1-25). If the first factory has to feed a launcher, its place is not settled.
+> **Condition added 2026-12-28 (A-089):** the pole holds for a factory that feeds no launcher. A launcher has to stand near the equator (rq-1-25). A factory that feeds one goes there too, with a reactor for the night: it copies itself as fast as at the pole (0.71 against 0.64 kg per kg a year). Hauling from the pole takes about 1,300 t of trucks for 17,500 t a year.
 
 ## Proposed bet
 
