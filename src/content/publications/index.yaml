@@ -5,12 +5,12 @@
 publications:
   - number: "01"
     slug: "isru-economic-crossover"
-    title: "Economic Inflection Points in Space Manufacturing: Monte Carlo Analysis of In-Situ Resource Utilization vs. Earth Launch for Large-Scale Space Infrastructure"
+    title: "Does making trusses in space cost less than launching them? A comparison on equal terms"
     venue: "Advances in Space Research"
     status: "draft"
     doi: null
     blogSlug: "isru-economic-crossover-paper"
-    note: "Checked in December 2026: the headline does not hold on equal terms. It needs a revision before anyone cites it."
+    note: "Rewritten in December 2026 (version AQ). With equal delivery dates and the price of a truss, a lunar plant becomes cheaper in 3.5% of model runs, not 85%. No outside expert has read it yet."
 
   - number: "02"
     slug: "swarm-coordination-scaling"
@@ -23,12 +23,12 @@ publications:
 
   - number: "03"
     slug: "multi-model-ai-consensus"
-    title: "Multi-Model AI Deliberation for Complex Engineering Decisions: A Structured Methodology with Divergent View Preservation"
+    title: "Three language models vote on engineering questions: what the archive of 16 discussions shows"
     venue: "Systems Engineering (INCOSE) / IEEE Intelligent Systems (backup)"
     status: "draft"
     doi: null
     blogSlug: null
-    note: "Checked in December 2026: the printed vote counts do not match the archive, and most conclusions were written from one model's proposal. It needs a revision before anyone cites it."
+    note: "Rewritten in December 2026 (version O). It no longer claims that the method works: 70% of rounds were tied, and most conclusions were written from one model's proposal. No outside expert has read it yet."
 
   - number: "04"
     slug: "microgravity-metallurgy"
@@ -37,16 +37,16 @@ publications:
     status: "draft"
     doi: null
     blogSlug: null
-    note: "Checked in December 2026: four sources could not be found, five have wrong details, and the gravity threshold and station mass do not follow. It needs a revision before anyone cites it."
+    note: "Corrected in December 2026 (version C): four sources that could not be found are removed, and the gravity threshold depends on the size of the slag droplets. Masses and costs are estimates by hand. No outside expert has read it yet."
 
   - number: "05"
     slug: "isru-water-extraction"
-    title: "ISRU Water Extraction for Space Propellant: Monte Carlo Comparison of Asteroid and Lunar Sources at Industrial Scale"
+    title: "Water for a node at Sun–Earth L1: asteroid, Moon or Earth? A cost model with dated spending, tug windows and one set of inputs"
     venue: "Advances in Space Research"
     status: "draft"
     doi: null
     blogSlug: null
-    note: "Checked in December 2026: paper and code disagree, and the model supports no choice between asteroid and Moon. With supply from Earth included, Earth is cheapest up to thousands of tonnes a year."
+    note: "Rewritten in December 2026 (version C). Launching from Earth is cheapest up to thousands of tonnes a year, and the model supports no choice between asteroid and Moon. No outside expert has read it yet."
 
   - number: "06"
     slug: "cryogenic-propellant-architecture"

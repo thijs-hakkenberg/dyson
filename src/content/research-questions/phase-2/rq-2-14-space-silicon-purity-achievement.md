@@ -20,6 +20,8 @@ tags:
 createdDate: "2026-02-01"
 ---
 
+> **Update, 2026-12-28 (batch 20).** We worked this out from published cell tests and NASA's tests with melted lunar soil. **Silicon of 99.99% is not enough. It takes about 99.9999%, and titanium decides:** at most 0.11 parts per million in the melt, against 6 to 39 in 99.99% silicon made from lunar soil. The silicon has to be melted and frozen slowly three to four times. About half of it is left (31–61%). The purifier weighs 1.8 t per tonne of silicon a year (1.1–3.0), and from rock to pure silicon takes about 550 GJ per tonne (390–840). This is a desk study without an outside reader, and nobody has made a cell from lunar silicon of known purity that we could find.
+
 > **Update, 2026-12-28.** The paper behind "4N–5N is good enough" (Forniés, arXiv:2101.08019) used silicon of 99.9999% purity with less than 0.5 parts per million of metals. It shows that a route without the Siemens process reaches that purity, for 25 instead of 85 kWh per kg. It does not show that dirtier silicon makes good cells. The question is open again (CI-110).
 
 ## Background

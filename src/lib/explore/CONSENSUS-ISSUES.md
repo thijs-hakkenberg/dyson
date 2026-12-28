@@ -749,3 +749,4 @@ Two of three models put the mass driver at a lunar pole, the catcher is planned 
 
 ### CI-110 · How pure silicon must be rests on a misread paper — `bom-0-3`, `bom-2-1`, rq-0-15, rq-1-45, rq-2-14 · open
 Several pages say that silicon of 99.99–99.999% makes cells of 20.76%. The paper used 99.9999%, with metals below 0.5 parts per million (A-028). The parts lists still differ: some ask for 4N, some for 6N. No study of the refinery contains the step from raw silicon to cell silicon.
+**28 December 2026 (A-092):** worked out. Cells need about 99.9999%, and titanium under 0.1 parts per million in the melt decides. The parts lists that ask for 99.99% cannot be right. Better than one figure is a limit per metal. The parts lists are not changed here; that is for the panel.
