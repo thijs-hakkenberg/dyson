@@ -433,6 +433,8 @@ Where the cost comes from: the patched path is far off from the start, not only 
 
 Two set-ups were tried and dropped, recorded here so they are not repeated. Holding the Earth fixed and adding the Moon's pull on it makes the tug drift about 12.5 m/s (about 10,000 km per 10 days) against every patched state. That is an artefact of mixing frames: it more than doubled the apparent cost. Allowing only one correction, two days before the swingby, rarely converges. Neither does a continuation from a small share of the Moon's mass, because at a small share the swingby passes tens of km from a point Moon.
 
+> **Update, 2026-12-28 (A-008).** Four of the unsolved legs were tried again with the dates left free, and three now join. **26 asteroids close with one station, 5 km/s and five years, against a mark of 20**, where this section says 24–27. Without the five known to be poor in metal 21 are left, and 18 of those have never been measured. *`publications/data/moon-gravity-scratch/` in the dyson-research repository.*
+
 What this settles:
 
 1. **The proposed position survives the Moon's gravity: 24–27 targets with one station at 5 km/s and five years**, against 32 patched. That still clears the falsifier's 20, with less room. Neither end of the range is preferred. Unjoined legs may have a full-model path that a better start would find, or none.
