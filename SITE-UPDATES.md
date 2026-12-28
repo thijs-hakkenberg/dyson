@@ -66,3 +66,4 @@ The project manager role keeps it. A new result adds its rows the same day, or m
 | 2026-12-28 | eight simulator pages, nine question pages, six blog posts | wrong simulators replaced by results (was S-05, 06, 07, 11); unsupported February tables removed (S-08) | A-039, 041 |
 | 2026-12-28 | rq-1-25, rq-2-34, issue log (CI-50, 51, 63, 64, 73, 109) | launcher near the equator; reading of D-02 proposed | A-089, 026 |
 | 2026-12-28 | 13 blog posts, 15 question pages, 19 literature lists, issue log (new CI-110) | 57 of 153 citations of arXiv papers said something the paper does not; corrected with dated notes | A-028 |
+| 2026-12-28 | rq-0-52, rq-0-89, issue log (CI-30, 31, 105) | results of the nineteenth batch: 26 asteroids with the Moon's gravity, 21 not known to be poor in metal | A-008 |
