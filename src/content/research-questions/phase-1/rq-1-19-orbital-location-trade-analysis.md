@@ -75,6 +75,8 @@ The recommended approach specifies 1 AU baseline for Phase 1 to "minimize therma
 
 The newest result is in the dated notes above, and the question is open. The tables of February 2026 that stood here were removed on 28 December 2026, because no simulation of ours produces them. They remain in the version history.
 
+The orbit simulator was repaired on 24 December 2026: [launch interactive simulator](/questions/orbital-location-trade-analysis/simulator).
+
 ## Research Directions (Completed)
 
 1. ~~**Develop Multi-Objective Orbital Trade Model**: Construct a parametric simulation spanning 0.3–1.2 AU heliocentric distance, incorporating thermal balance, power generation, communication link budget, and delta-v cost functions. Weight objectives according to Phase 1 priorities (risk reduction, schedule, cost) versus full-program optimization.~~ **COMPLETED** — see simulator

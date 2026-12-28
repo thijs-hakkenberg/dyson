@@ -64,6 +64,8 @@ Depot orbit selection is a critical path decision that locks in operational para
 
 The newest result is in the dated notes above, and the question is open. The tables of February 2026 that stood here were removed on 28 December 2026, because no simulation of ours produces them. They remain in the version history.
 
+The orbit simulator was repaired on 24 December 2026: [launch interactive simulator](/questions/orbital-location-trade-analysis/simulator).
+
 ## Research Directions (Completed)
 
 1. ~~**Develop a parametric Δv model** comparing round-trip mission costs from candidate depot locations (NRHO, Sun-Earth L1/L2, L4/L5, and 1 AU heliocentric circular) to representative swarm element deployment zones at 0.7, 1.0, and 1.3 AU.~~ **COMPLETED** — see simulator
