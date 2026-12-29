@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { REPLACED_BY_QUESTION } from '$lib/services/replaced-simulators';
 	import type { ResearchQuestion } from '$lib/types/entities';
 	import type { DiscussionThread } from '$lib/types/discussion';
 	import { phaseOfItem } from '$lib/services/bom/bom-data';
@@ -38,75 +39,26 @@
 		deferred: 'Deferred'
 	};
 
-	// Slugs that have interactive simulators available
-	const simulatorSlugs = [
-		'minimum-constellation-size',
-		'fleet-size-vs-vehicle-capacity',
-		'onboard-vs-ground-spectral-unmixing',
-		// Swarm Dynamics simulator (3 questions)
-		'station-keeping-propellant-budget',
-		'swarm-collision-probability',
-		'propulsion-actuation-authority',
-		// ISRU Economics simulator
-		'isru-manufacturing-transition-point',
-		// Orbital Trade simulator (2 questions)
-		'orbital-location-trade-analysis',
-		'standard-orbit-depot-selection',
-		// Swarm Coordination simulator (3 questions)
-		'swarm-coordination-architecture-scale',
-		'cluster-coordinator-duty-cycle',
-		'fleet-coordination-scale-constraints',
-		// Depot Logistics simulator
-		'depot-spacing-logistics-architecture',
-		// Shkadov Mirror simulator
-		'shkadov-standoff-distance-optimization',
-		// Thermal Warping simulator
-		'thermal-warping-large-membranes',
-		// Thermodynamic Cascade simulator
-		'thermodynamic-cascade-efficiency-limits',
-		// Self-Replication simulator
-		'self-replication-closure-threshold',
-		// Membrane Dynamics simulator
-		'large-scale-membrane-deployment-dynamics',
-		// ML Deployment Optimization simulator
-		'ml-trajectory-deployment-optimization',
-		// Solar Mass Extraction simulator
-		'solar-mass-extraction-rate-limits'
-	];
 	const simulatorDescriptions: Record<string, string> = {
-		'minimum-constellation-size': 'Explore this research question with our Monte Carlo constellation coverage simulator. Adjust parameters and see real-time coverage curves.',
-		'fleet-size-vs-vehicle-capacity': 'Explore fleet configurations with our discrete event logistics simulator. Compare throughput and cost efficiency across different vehicle counts and payload sizes.',
+		'minimum-constellation-size': 'A record: it sizes a survey fleet that the plan dropped in October 2026.',
 		'onboard-vs-ground-spectral-unmixing': 'Compare on-board vs ground processing with our spectral analysis simulator. See how latency and bandwidth affect survey efficiency.',
-		// Swarm Dynamics descriptions
-		'station-keeping-propellant-budget': 'Analyze station-keeping requirements with our Monte Carlo swarm dynamics simulator. Compare solar radiation pressure vs propulsive control authority.',
-		'swarm-collision-probability': 'Model collision probability across swarm configurations with our Monte Carlo simulator. Explore spacing vs collision risk trade-offs.',
-		'propulsion-actuation-authority': 'Evaluate propulsion authority requirements for collision avoidance with our swarm dynamics simulator.',
-		// ISRU Economics description
-		'isru-manufacturing-transition-point': 'Find the Earth-to-space manufacturing crossover point with our Monte Carlo cost model. Compare launch costs vs ISRU capital investment.',
-		// Orbital Trade descriptions
-		'orbital-location-trade-analysis': 'Compare orbital locations with our multi-objective Monte Carlo trade analysis. Evaluate delta-V, thermal, and communication trade-offs.',
-		'standard-orbit-depot-selection': 'Analyze depot placement options with our orbital trade simulator. Compare Mercury, Earth, L4/L5, and NRHO locations.',
-		// Swarm Coordination descriptions
-		'swarm-coordination-architecture-scale': 'Test swarm coordination architectures at scale with our discrete event simulator. Compare centralized, hierarchical, and mesh topologies.',
-		'cluster-coordinator-duty-cycle': 'Optimize coordinator duty cycles with our swarm coordination simulator. Balance power distribution and update propagation.',
-		'fleet-coordination-scale-constraints': 'Identify coordination scaling limits with our discrete event simulator. Find bottleneck thresholds for million-unit swarms.',
-		// Depot Logistics description
-		'depot-spacing-logistics-architecture': 'Optimize depot spacing for billion-unit maintenance with our discrete event simulator. Balance response time, propellant, and fleet utilization.',
-		// Shkadov Mirror description
+		'orbital-location-trade-analysis': 'Compare places for a hub or depot by velocity change, heat and signal delay. It does not choose the orbit of the swarm.',
+		'standard-orbit-depot-selection': 'Compare places for a depot, from the Moon to Mercury, by velocity change, heat and signal delay.',
 		'shkadov-standoff-distance-optimization': 'Explore Shkadov mirror standoff distance trade-offs with our parametric trade study simulator. Analyze thrust, mass, temperature, and thermal feasibility across 0.1-2.0 AU.',
-		// Thermal Warping description
 		'thermal-warping-large-membranes': 'Model thermal warping effects on large membranes with our Monte Carlo simulator. Sweep membrane area and see deflection vs phased array and structural tolerances.',
-		// Thermodynamic Cascade description
 		'thermodynamic-cascade-efficiency-limits': 'Simulate energy flow through nested Matrioshka brain shells. Determine viable layer count and total system efficiency with TPV and spectral selectivity parameters.',
-		// Self-Replication description
-		'self-replication-closure-threshold': 'Model exponential growth of self-replicating foundries with our Monte Carlo simulator. Explore closure ratio, degradation, and vitamin supply constraints.',
-		// Membrane Dynamics description
+		'self-replication-closure-threshold': 'Let a fleet of factories copy itself while some fail and all wear out. See how long a target takes, and how often it is never reached.',
 		'large-scale-membrane-deployment-dynamics': 'Analyze structural stability and flutter boundaries for large-scale membrane deployment. Map stable vs flutter regimes across diameter and tension.',
-		// ML Deployment Optimization description
 		'ml-trajectory-deployment-optimization': 'Compare deployment strategies using neural network trajectory estimation. Evaluate sequential, batch, greedy, and NN-guided approaches head-to-head.',
-		// Solar Mass Extraction description
 		'solar-mass-extraction-rate-limits': 'Model solar mass extraction rate limits and stellar response. Sweep extraction rates and visualize stability margins, efficiency, and luminosity impact.'
 	};
+	// Wrong simulators were taken off; their pages show the results that replace them
+	const replaced = $derived(question.slug in REPLACED_BY_QUESTION);
+	const simulatorText = $derived(
+		replaced
+			? 'A simulator stood here and was found wrong. The page now shows the results that replace it, and what was wrong.'
+			: simulatorDescriptions[question.slug]
+	);
 
 	// Render context markdown if available
 	const renderedContext = $derived(
@@ -189,7 +141,7 @@
 		{/if}
 
 		<!-- Interactive Tool Link (for simulation questions with available tools) -->
-		{#if question.questionType === 'simulation' && simulatorSlugs.includes(question.slug)}
+		{#if question.questionType === 'simulation' && simulatorText}
 			<div class="mt-8 p-6 rounded-lg bg-cosmic-cyan/10 border border-cosmic-cyan/30">
 				<div class="flex items-start gap-4">
 					<div class="p-3 rounded-lg bg-cosmic-cyan/20">
@@ -199,9 +151,9 @@
 						</svg>
 					</div>
 					<div class="flex-1">
-						<h3 class="text-lg font-semibold text-cosmic-cyan mb-2">Interactive Simulator Available</h3>
+						<h3 class="text-lg font-semibold text-cosmic-cyan mb-2">{replaced ? 'Results in place of a simulator' : 'Interactive simulator'}</h3>
 						<p class="text-star-dim text-sm mb-4">
-							{simulatorDescriptions[question.slug]}
+							{simulatorText}
 						</p>
 						<a
 							href="/questions/{question.slug}/simulator"
@@ -211,7 +163,7 @@
 								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
 								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
 							</svg>
-							Launch Simulator
+							{replaced ? 'See the results' : 'Open the simulator'}
 						</a>
 					</div>
 				</div>

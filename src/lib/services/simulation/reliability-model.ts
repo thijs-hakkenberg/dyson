@@ -163,25 +163,3 @@ export function calculateRequiredConstellation(
 
 	return n;
 }
-
-/**
- * Bathtub curve hazard rate model
- * Models infant mortality, useful life, and wear-out phases
- */
-export function bathtubHazardRate(
-	year: number,
-	baseRate: number,
-	infantMortalityRate: number = 0.05,
-	wearOutStart: number = 8
-): number {
-	if (year === 0) {
-		// First year: higher failure rate (infant mortality)
-		return baseRate + infantMortalityRate;
-	} else if (year >= wearOutStart) {
-		// Wear-out phase: increasing failure rate
-		const yearsInWearout = year - wearOutStart + 1;
-		return baseRate * (1 + yearsInWearout * 0.2);
-	}
-	// Useful life: constant failure rate
-	return baseRate;
-}

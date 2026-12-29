@@ -17,6 +17,8 @@ relatedPhases:
 
 # Simulation Reveals: Propulsion, Not Fleet Size, Limits NEA Survey Coverage
 
+> **Overtaken, 29 December 2026.** The plan dropped this survey fleet in October 2026 for six scouts that visit asteroids one by one. The numbers below also rest on made-up asteroids and an assumed loss of 3% a year.
+
 We built an interactive Monte Carlo simulator to answer a fundamental question for Phase 0: **How many prospecting satellites do we actually need?** The answer surprised us—and could save Project Dyson $100 million.
 
 ## The Question

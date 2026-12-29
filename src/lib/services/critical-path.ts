@@ -582,7 +582,7 @@ export const QUESTION_DEPENDENCIES: QuestionDependency[] = [
 		questionId: 'rq-0-19',
 		slug: 'fleet-size-vs-vehicle-capacity',
 		title: 'Fleet size vs vehicle capacity tradeoff',
-		status: 'answered',
+		status: 'investigating',
 		priority: 'medium',
 		threadId: 'propulsion-transport',
 		dependsOn: ['rq-0-16'],

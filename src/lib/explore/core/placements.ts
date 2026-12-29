@@ -363,7 +363,7 @@ export const PLACEMENTS: Placement[] = [
 		phaseId: 'phase-2',
 		anchor: { kind: 'band', rMin: 0.5, rMax: 0.8, thicknessDeg: 8 },
 		baselineModels: [],
-		note: 'Consensus compromise: 0.5–0.8 AU operating orbit.',
+		note: 'Consensus compromise: 0.5–0.8 AU operating orbit. The proposed bet is now one flat ring at about 0.81 AU, just outside this band: Venus scatters a ring between 0.68 and 0.79 AU (rq-1-19).',
 		alternatives: [
 			{
 				anchor: { kind: 'band', rMin: 0.49, rMax: 0.51 },

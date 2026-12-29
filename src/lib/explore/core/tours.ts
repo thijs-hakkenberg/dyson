@@ -854,7 +854,7 @@ export const TOURS: Tour[] = [
 			},
 			{
 				title: 'Simulated: how fast it copies itself',
-				body: 'The sandbox runs the **self-replication Monte Carlo** on each model’s cycle time and closure: Claude 18 months at 94%, Gemini 14 at 96%, GPT 12 at 96%. Small differences compound into very different fleets.',
+				body: 'The sandbox takes each model’s own copy time, Claude 18 months, Gemini 14, GPT 12, and lets factories **fail and wear out**. Growth then takes years longer. No machine has shown any of these copy times yet.',
 				duration: 14,
 				workbench: 'bom-3a-4',
 				wbSelection: null,

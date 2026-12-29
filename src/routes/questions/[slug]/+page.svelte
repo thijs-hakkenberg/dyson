@@ -14,7 +14,9 @@
 	const phaseLabels: Record<string, string> = {
 		'phase-0': 'Phase 0',
 		'phase-1': 'Phase 1',
-		'phase-2': 'Phase 2'
+		'phase-2': 'Phase 2',
+		'phase-3a': 'Phase 3a',
+		'phase-3b': 'Phase 3b'
 	};
 
 	// Track question view

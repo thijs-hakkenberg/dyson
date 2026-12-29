@@ -35,6 +35,7 @@
 					<p>
 						The first purpose is power for the Earth. The project has received no money and is not a
 						legal entity yet. Nobody outside it has reviewed or tested the work so far.
+						See <a href="/status" class="text-cosmic-cyan hover:underline">where we stand and what comes next</a>.
 					</p>
 				</div>
 			</div>

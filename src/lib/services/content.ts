@@ -12,7 +12,7 @@ export const PHASES: Phase[] = [
 		number: 0,
 		title: 'Space Resource Processing',
 		description:
-			'Find out whether asteroid material can supply the swarm. Phase 0A funds the research, rendezvous scouts and a pathfinder; Phase 0B, iron-nickel production at the target asteroid, is held as an option and committed only at KDP-0B (decision D-01).',
+			'Find out whether asteroid material can supply the swarm. Phase 0A covers the research, rendezvous scouts and a pathfinder; Phase 0B, iron-nickel production at the target asteroid, is held as an option and committed only at KDP-0B (decision D-01).',
 		status: 'in-progress',
 		objectives: [
 			'Survey and sample candidate near-Earth asteroids with rendezvous scouts',
@@ -281,7 +281,7 @@ export const PHASES: Phase[] = [
 			{
 				id: 'bom-2-3',
 				name: 'Additional Manufacturing Capacity',
-				description: 'Self-replicating orbital factories—PRIMARY COST DRIVER for Phase 2. Cost represents seed foundry development, first-generation validation, and quality assurance. A copy takes about 19 months at best effort (10–37), and the fleet doubles in about 30; imported parts for later factories are not in this cost (rq-2-34).',
+				description: 'Self-replicating orbital factories—PRIMARY COST DRIVER for Phase 2. Five are bought; they copy themselves, and the proposed limit is 320, with a stop at 40 until a user has signed. Cost represents seed foundry development, first-generation validation, and quality assurance. A copy takes about 19 months at best effort (10–37), and the fleet doubles in about 30; imported parts for later factories are not in this cost (rq-2-34).',
 				quantity: 5,
 				unit: 'self-replicating facilities',
 				unitCost: 30000000000,

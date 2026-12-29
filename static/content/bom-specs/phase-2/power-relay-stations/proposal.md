@@ -20,6 +20,8 @@ Phase 2 promises power on Earth. Direct microwave from 0.7 AU would need antenna
 
 ## Working size, per station (10 GW to the grid)
 
+> **Note, 2026-12-29.** With areal masses from published designs a station weighs about 120 kt (82–173), and a swarm at 0.81 AU needs a light receiver of 6.9 km. The cost below rests on a price per kilogram without a source; made on Earth the relays would cost $14–29T (rq-2-37). The plan no longer proposes this route for power to Earth.
+
 From `publications/scripts/power_link_model.py`. The areal masses are assumed. Updated 2026-12-23 for the smaller emitter found in rq-2-36; the first sizing had a 3.8 km receiver, ~60 kt per station and $2T for the fleet.
 
 | Part | Size | What sets it |

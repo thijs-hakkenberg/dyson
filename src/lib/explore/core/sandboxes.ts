@@ -10,7 +10,7 @@ import {
 	runRadiationDegradationMonteCarlo,
 	type PVTechnology
 } from '$lib/services/simulation/radiation-degradation';
-import { DEFAULT_REPLICATION_CONFIG, runReplicationMonteCarlo } from '$lib/services/simulation/self-replication';
+import { DEFAULT_GROWTH_CONFIG, runGrowth } from '$lib/services/simulation/self-replication';
 import { DEFAULT_SHKADOV_CONFIG, runShkadovTradeSweep } from '$lib/services/simulation/shkadov-mirror';
 import type { ModelName } from '$lib/types/divergent-views';
 
@@ -128,79 +128,69 @@ export const SANDBOXES: Sandbox[] = [
 	},
 	{
 		id: 'replication',
-		title: 'Self-replication growth',
-		question: 'How quickly do self-replicating factories multiply under each model’s cycle time and closure?',
+		title: 'Factories that copy themselves',
+		question: 'If each model’s copy time were true, how fast would the fleet grow once factories also fail and wear out?',
 		bomIds: ['bom-2-3', 'bom-3a-4'],
 		simulatorHref: '/questions/self-replication-closure-threshold/simulator',
 		params: [
 			{
-				id: 'seed',
-				label: 'Seed factories',
+				id: 'share',
+				label: 'Time spent on copies',
 				options: [
-					{ value: '2', label: '2' },
-					{ value: '5', label: '5' },
-					{ value: '20', label: '20' }
+					{ value: '0.3', label: '30% (models)' },
+					{ value: '0.6', label: '60%' },
+					{ value: '0.9', label: '90% (our bet)' }
 				]
 			},
 			{
-				id: 'degr',
-				label: 'Annual degradation',
+				id: 'fail',
+				label: 'Factories lost a year',
 				options: [
-					{ value: '0.01', label: '1%' },
-					{ value: '0.03', label: '3%' },
-					{ value: '0.06', label: '6%' }
+					{ value: '0.02', label: '2%' },
+					{ value: '0.05', label: '5%' },
+					{ value: '0.1', label: '10%' }
 				]
 			}
 		],
-		defaults: { seed: '5', degr: '0.01' },
+		defaults: { share: '0.9', fail: '0.05' },
 		source:
-			'self-replication Monte Carlo, 80 runs. Cycle/closure: Claude 18 mo / 94% (P2 nodes), Gemini 14 mo / 96%, GPT 12 mo / 96% (P3a foundries)',
+			'growth model, 80 runs. Copy time/share made on site: Claude 18 mo / 94% (P2 nodes), Gemini 14 mo / 96%, GPT 12 mo / 96% (P3a foundries). Our own estimate of the copy time is 19 mo (10–37) at 90%.',
 		async run(p) {
-			const variants: { model: ModelName; cycle: number; closure: number }[] = [
-				{ model: 'Claude', cycle: 18, closure: 0.94 },
-				{ model: 'Gemini', cycle: 14, closure: 0.96 },
-				{ model: 'GPT', cycle: 12, closure: 0.96 }
+			const variants: { model: ModelName; copyMonths: number; madeOnSite: number }[] = [
+				{ model: 'Claude', copyMonths: 18, madeOnSite: 0.94 },
+				{ model: 'Gemini', copyMonths: 14, madeOnSite: 0.96 },
+				{ model: 'GPT', copyMonths: 12, madeOnSite: 0.96 }
 			];
-			const out = await Promise.all(
-				variants.map(async (v) => {
-					const r = await runReplicationMonteCarlo({
-						...DEFAULT_REPLICATION_CONFIG,
-						cycleTimeMonths: v.cycle,
-						closureRatio: v.closure,
-						initialFoundries: Number(p.seed),
-						degradationRate: Number(p.degr),
-						targetFoundries: 1000,
-						iterations: 80,
-						seed: 11
-					});
-					return { v, r: r.result };
+			const out = variants.map((v) => ({
+				v,
+				r: runGrowth({
+					...DEFAULT_GROWTH_CONFIG,
+					// The output that gives the claimed copy time when all of a factory's time goes into it
+					outputPerKg: v.madeOnSite / (v.copyMonths / 12),
+					madeOnSite: v.madeOnSite,
+					shareOnCopying: Number(p.share),
+					failuresPerYear: Number(p.fail),
+					runs: 80,
+					seed: 11
 				})
-			);
+			}));
 			return {
 				xLabel: 'Years',
 				yLabel: 'Factories',
 				logY: true,
 				series: out.map(({ v, r }) => ({
-					label: `${v.cycle} mo · ${Math.round(v.closure * 100)}%`,
+					label: `${v.copyMonths} mo · ${Math.round(v.madeOnSite * 100)}%`,
 					model: v.model,
-					points: r.meanGrowthCurve.map((pt) => [pt.timeMonths / 12, pt.foundryCount] as [number, number]),
-					band: r.meanGrowthCurve.map(
-						(pt, i) =>
-							[
-								pt.timeMonths / 12,
-								r.lowerGrowthCurve[i]?.foundryCount ?? pt.foundryCount,
-								r.upperGrowthCurve[i]?.foundryCount ?? pt.foundryCount
-							] as [number, number, number]
-					)
+					points: r.curve.map((c, i) => [r.years[i], c.middle] as [number, number]),
+					band: r.curve.map((c, i) => [r.years[i], c.low, c.high] as [number, number, number])
 				})),
 				markers: [],
 				facts: out.map(({ v, r }) => ({
-					label: `${v.model} · ${v.cycle} mo cycle`,
+					label: `${v.model} · ${v.copyMonths} mo per copy`,
 					model: v.model,
-					text:
-						r.timeToTargetStats.median !== null
-							? `1,000 factories in ~${(r.timeToTargetStats.median / 12).toFixed(1)} yr (${Math.round(r.probabilityOfTarget * 100)}% of runs)`
-							: `never reaches 1,000 (final ~${Math.round(r.finalCountStats.mean)})`
+					text: Number.isFinite(r.yearsToTarget[1])
+						? `320 factories in ~${r.yearsToTarget[1].toFixed(0)} yr; ${Math.round(r.missed * 100)}% of runs never get there`
+						: `the middle run never reaches 320; ${Math.round(r.missed * 100)}% miss it`
 				}))
 			};
 		}

@@ -51,6 +51,7 @@ export const DEFAULT_ORBITAL_TRADE_CONFIG: OrbitalTradeConfig = {
 		'sun_earth_l4',
 		'sun_earth_l5',
 		'helio_1au',
+		'helio_0p81au',
 		'helio_0p7au',
 		'helio_0p5au',
 		'sun_mercury_l1'

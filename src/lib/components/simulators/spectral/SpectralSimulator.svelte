@@ -110,11 +110,11 @@
 						<span><strong>On-board:</strong> Limited processing power</span>
 					</li>
 					<li class="flex items-start gap-2">
-						<span class="text-solar-gold">+</span>
+						<span class="text-sun-gold">+</span>
 						<span><strong>Ground:</strong> Powerful analysis, detailed results</span>
 					</li>
 					<li class="flex items-start gap-2">
-						<span class="text-solar-gold">-</span>
+						<span class="text-sun-gold">-</span>
 						<span><strong>Ground:</strong> High latency, bandwidth intensive</span>
 					</li>
 				</ul>

@@ -18,7 +18,7 @@
 			Changelog
 		</h1>
 		<p class="text-lg text-star-dim">
-			All notable changes to Project Dyson are documented here. This project follows semantic versioning principles.
+			All notable changes to Project Dyson are documented here.
 		</p>
 	</div>
 

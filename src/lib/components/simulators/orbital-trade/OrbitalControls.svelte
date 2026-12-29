@@ -18,6 +18,7 @@
 		{ id: 'sun_earth_l4', name: 'Sun-Earth L4' },
 		{ id: 'sun_earth_l5', name: 'Sun-Earth L5' },
 		{ id: 'helio_1au', name: 'Heliocentric 1 AU' },
+		{ id: 'helio_0p81au', name: 'Heliocentric 0.81 AU' },
 		{ id: 'helio_0p7au', name: 'Heliocentric 0.7 AU' },
 		{ id: 'helio_0p5au', name: 'Heliocentric 0.5 AU' },
 		{ id: 'sun_mercury_l1', name: 'Sun-Mercury L1 (0.39 AU)' }
@@ -205,7 +206,7 @@
 						value={config.objectiveWeights.cost}
 						oninput={(e) => updateWeight('cost', parseFloat(e.currentTarget.value))}
 						{disabled}
-						class="w-full h-1.5 bg-space-600 rounded-lg appearance-none cursor-pointer accent-solar-gold"
+						class="w-full h-1.5 bg-space-600 rounded-lg appearance-none cursor-pointer accent-sun-gold"
 					/>
 				</div>
 

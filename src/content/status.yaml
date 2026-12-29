@@ -1,0 +1,71 @@
+# The /status page. Kept by the project-manager role; scripts/pm-status.js checks `next` against the action register in
+# dyson-research: every action that is not done must be listed here once, and no action that is done.
+# Plain language, one or two sentences per entry. Links are paths on this site.
+updated: '2026-12-29'
+summary: >-
+  The plan exists on paper and in simulations. Nothing has been built or flown. The project has no money and no legal entity,
+  and nobody outside it has checked the work. The large simulation programme of December 2026 is finished: most of what is left needs
+  a laboratory, a telescope, a panel of AI models or a person.
+
+known:
+  - text: Solar and wind on the ground, with storage, bring power to Earth for less than any route from space we could work out. The swarm is no longer proposed for that. We found no buyer for power used in space before Phase 3.
+    link: /questions/earth-power-route
+  - text: 100,000 collectors would deliver about 0.16 TW to Earth, not the 1 TW the plan started with. About 3% of the power survives the trip.
+    link: /questions/earth-power-route
+  - text: A fleet of factories doubles in about 30 months at best effort, with a range of 13 to 134. This is the weakest link of the whole plan, and no factory has ever copied itself.
+    link: /questions/factory-fleet-size
+  - text: The first factory should weigh about 500 to 700 tonnes and grow from there. That costs half to two thirds of a complete one.
+    link: /questions/factory-fleet-size
+  - text: The swarm fits best at about 0.81 times the distance from the Sun to the Earth. Closer to Venus, the ring is scattered within a century.
+    link: /questions/orbital-location-trade-analysis
+  - text: 26 asteroids can be served within five years on single trips. Of these, 21 are not known to be poor in metal and 18 have never been measured. In regular service about seven are left.
+    link: /questions/tug-cycle-station-bet
+  - text: The first part of Phase 0, research with scouts and one test flight, costs about $16 billion, or $21 billion if you want to be 80% sure. Nobody has offered to pay for it.
+    link: /questions/phase-0-cost-confidence
+
+corrected:
+  - text: "Paper 01 said that making parts in space becomes cheaper in 85% of runs. On equal terms it is 3.5%."
+    link: /publications
+  - text: "Paper 03 said that voting between AI models improves the result. A recount does not support that, and the claim is withdrawn."
+    link: /publications
+  - text: "Paper 04 claimed the lowest mass for its furnace. Withdrawn: the masses were estimated by hand."
+    link: /publications
+  - text: "Paper 05 said that water from an asteroid wins in 90% of runs. In the amounts we need, water from Earth is cheapest."
+    link: /publications
+  - text: "57 of 153 citations of arXiv papers claimed something the paper does not say. All are corrected, with a dated note."
+    link: /blog
+  - text: "Six simulators on this site were wrong and are gone. Nine pages now show the results that replace five of them, and the factory simulator is rebuilt."
+    link: /questions/self-replication-closure-threshold/simulator
+
+next:
+  - who: The owner of the project
+    note: Rulings and contacts that nobody else can give.
+    items:
+      - { id: A-023, text: Send the comparison of power routes to a power engineer outside the project., link: /questions/earth-power-route }
+      - { id: A-093, text: Name a reader who did not write paper 02 and who can repeat its results., link: /publications }
+      - { id: A-044, text: Rule on the month in which Phase 0 stops by itself and on a second test flight. Month 180 keeps 68% of the cases that would succeed., link: /questions/phase-0-sunset-rule }
+      - { id: A-090, text: Rule on the cost figure behind Phase 0 and on its start date. }
+      - { id: A-091, text: Rule on how one condition of the gate decision should be read., link: /analysis/decision-gates }
+      - { id: A-027, text: Publish a tagged release and appoint a second administrator. }
+      - { id: A-035, text: Ask GitHub to clear old cached pages of the repository. }
+  - who: The panel of AI models
+    note: Waits for a run on a machine with access to the models.
+    items:
+      - { id: A-004, text: Review the parts list of Phase 1 again with the new results., link: /plan/phase-1 }
+      - { id: A-005, text: "Review Phase 2 again: one power table, the number of factories and the provisional items.", link: /plan/phase-2 }
+      - { id: A-006, text: Review Phases 3a and 3b again., link: /plan/phase-3a }
+      - { id: A-007, text: "Review Phase 0 again: tugs, launch and robots that were counted twice.", link: /plan/phase-0 }
+      - { id: A-047, text: Rewrite the conclusions that were based on only one of the three proposals., link: /questions }
+      - { id: A-020, text: Update the film once the panel has settled the collector. }
+  - who: A laboratory, or a person with access
+    note: Cannot be answered with a computer.
+    items:
+      - { id: A-017, text: "Measure how long solar film lasts in space conditions. The test is designed: 21 to 33 months and roughly $0.6 to 1.8 million.", link: /questions/membrane-long-term-degradation }
+      - { id: A-088, text: Read a book chapter from 1957 on how fast industry can copy itself. Paper 14 waits for it., link: /questions/factory-fleet-size }
+      - { text: "Measure the 18 asteroids that nobody has measured, with a large telescope.", link: /questions/tug-cycle-station-bet }
+  - who: Parked
+    note: Only needed if sending power to Earth by laser comes back into the plan.
+    items:
+      - { id: A-025, text: One design for the laser sheet on a collector., link: /questions/membrane-as-emitter }
+      - { id: A-011, text: Sourced figures for the relay stations., link: /questions/power-relay-architecture }
+      - { id: A-016, text: Prepare a test station on the ground., link: /questions/ground-receiver-rollout }

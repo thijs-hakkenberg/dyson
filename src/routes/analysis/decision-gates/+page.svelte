@@ -59,7 +59,7 @@
 	<div class="mb-10">
 		<h1 class="text-3xl md:text-4xl font-bold text-star-white mb-4">Decision Gates</h1>
 		<p class="text-star-dim text-lg max-w-3xl">
-			Phase 0 is split in two: 0A (research and pathfinders) is funded; 0B (production) is held as an option and
+			Phase 0 is split in two: 0A (research and pathfinders) comes first; 0B (production) is held as an option and
 			exercised only at KDP-0B. The gates below decide whether and when. Stringency follows reversibility: the one-way
 			commitment at KDP-0B needs TRL 6 in a relevant environment with no waivers for project-ending technologies;
 			internal 0A milestones need TRL 4–5. Four discriminating gates test what TRL cannot: the target, demand,

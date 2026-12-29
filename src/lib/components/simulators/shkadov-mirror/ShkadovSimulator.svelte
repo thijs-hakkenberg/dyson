@@ -104,7 +104,7 @@
 			<button
 				onclick={() => { compareBy = 'density'; }}
 				class="px-3 py-1.5 text-xs rounded transition-colors {compareBy === 'density'
-					? 'bg-solar-gold/20 border border-solar-gold text-solar-gold'
+					? 'bg-sun-gold/20 border border-sun-gold text-sun-gold'
 					: 'bg-space-600 border border-space-500 text-star-dim hover:bg-space-500'}"
 			>
 				Vary Areal Density
@@ -112,7 +112,7 @@
 			<button
 				onclick={() => { compareBy = 'reflectivity'; }}
 				class="px-3 py-1.5 text-xs rounded transition-colors {compareBy === 'reflectivity'
-					? 'bg-solar-gold/20 border border-solar-gold text-solar-gold'
+					? 'bg-sun-gold/20 border border-sun-gold text-sun-gold'
 					: 'bg-space-600 border border-space-500 text-star-dim hover:bg-space-500'}"
 			>
 				Vary Reflectivity
@@ -220,7 +220,7 @@
 									{/if}
 								</td>
 								<td class="py-2 px-4">
-									<span class="{result.analysis.optimalTemp > 2000 ? 'text-sun-red' : result.analysis.optimalTemp > 1000 ? 'text-solar-gold' : 'text-star-dim'}">
+									<span class="{result.analysis.optimalTemp > 2000 ? 'text-sun-red' : result.analysis.optimalTemp > 1000 ? 'text-sun-gold' : 'text-star-dim'}">
 										{result.analysis.optimalTemp.toFixed(0)}
 									</span>
 								</td>
@@ -234,7 +234,7 @@
 									{/if}
 								</td>
 								<td class="py-2 px-4">
-									<span class="{feasibleCount > 15 ? 'text-cosmic-cyan' : feasibleCount > 8 ? 'text-solar-gold' : 'text-sun-red'}">
+									<span class="{feasibleCount > 15 ? 'text-cosmic-cyan' : feasibleCount > 8 ? 'text-sun-gold' : 'text-sun-red'}">
 										{feasibleCount}/{result.tradePoints.length}
 									</span>
 								</td>

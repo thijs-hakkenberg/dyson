@@ -28,6 +28,7 @@
 			'sun_earth_l4': 'SE-L4',
 			'sun_earth_l5': 'SE-L5',
 			'helio_1au': '1.0 AU',
+			'helio_0p81au': '0.81 AU',
 			'helio_0p7au': '0.7 AU',
 			'helio_0p5au': '0.5 AU',
 			'sun_mercury_l1': 'Hg-L1'
@@ -46,7 +47,7 @@
 	// Get color class based on score
 	function getScoreColor(score: number): string {
 		if (score >= 0.7) return 'text-cosmic-cyan';
-		if (score >= 0.5) return 'text-solar-gold';
+		if (score >= 0.5) return 'text-sun-gold';
 		if (score >= 0.3) return 'text-star-dim';
 		return 'text-sun-red';
 	}
@@ -100,7 +101,7 @@
 				<p class="text-sm text-star-dim mb-2">Pareto-Optimal Locations (robust)</p>
 				<div class="flex flex-wrap gap-2">
 					{#each output.robustParetoFrontier as location}
-						<span class="px-2 py-1 text-xs rounded bg-solar-gold/20 text-solar-gold border border-solar-gold/30">
+						<span class="px-2 py-1 text-xs rounded bg-sun-gold/20 text-sun-gold border border-sun-gold/30">
 							{getShortName(location)}
 						</span>
 					{/each}
@@ -118,7 +119,7 @@
 							class="p-3 rounded-lg border transition-colors {isRecommended
 								? 'bg-cosmic-cyan/10 border-cosmic-cyan/30'
 								: isPareto
-									? 'bg-solar-gold/5 border-solar-gold/20'
+									? 'bg-sun-gold/5 border-sun-gold/20'
 									: 'bg-space-700/50 border-space-600'}"
 						>
 							<div class="flex items-center justify-between mb-2">
@@ -133,7 +134,7 @@
 										</span>
 									{/if}
 									{#if isPareto && !isRecommended}
-										<span class="px-1.5 py-0.5 text-xs bg-solar-gold/20 text-solar-gold rounded">
+										<span class="px-1.5 py-0.5 text-xs bg-sun-gold/20 text-sun-gold rounded">
 											Pareto
 										</span>
 									{/if}

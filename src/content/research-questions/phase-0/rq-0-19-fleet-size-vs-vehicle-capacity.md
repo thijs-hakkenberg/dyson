@@ -4,7 +4,7 @@ slug: "fleet-size-vs-vehicle-capacity"
 title: "Fleet size vs vehicle capacity tradeoff"
 questionType: "simulation"
 priority: "medium"
-status: "answered"
+status: "investigating"
 sourcePhase: "phase-0"
 sourceBOMItemId: "bom-0-4"
 sourceBOMItemSlug: "transport-vehicles"
@@ -57,86 +57,9 @@ The fleet architecture decision cascades through nearly every aspect of the tran
 
 ## Answer
 
-**Discrete event simulation identifies 15×150t (15 vehicles with 150,000 kg payload) as the optimal fleet configuration, achieving the best balance of throughput and cost efficiency.**
+**Launch windows set the pace, not the size of the tug** (26 December 2026, `publications/data/tug-windows/` in the dyson-research repository). A tug comes home every 5.7 years (4.4–6.7), or 4.5 if the asteroid is chosen for its windows. In two of three asteroids tested a load of 150 t came home no more often than one of 225 t, so larger loads pay. A steady 1,150 t a year needs about 31 tugs (24–37), or 25 with the chosen asteroid. The choice goes on in [the tug cycle question](/questions/tug-cycle-station-bet).
 
-### Key Finding: Mid-Range Configuration Dominates
-
-The simulation compares configurations from 5×300t (few large vehicles) to 25×80t (many small vehicles), all constrained by the $2B budget. The optimal point emerges at the 15×150t configuration:
-
-| Configuration | Throughput (kg/yr) | Cost per kg | Optimal? |
-|---------------|-------------------|-------------|----------|
-| 5×300t | Lower | Higher | No |
-| 8×250t | Moderate | Moderate | No |
-| 10×200t | Moderate | Moderate | No |
-| **15×150t** | **High** | **$0.2k/kg** | **YES** |
-| 20×100t | Moderate | Higher | No |
-| 25×80t | Lower | Higher | No |
-
-### Why 15×150t Wins
-
-The 15×150t configuration benefits from several factors:
-
-1. **Transit Time Efficiency**: Smaller payloads (150t vs 250t) result in faster transit times due to better thrust-to-mass ratios. The simulation models transit time as scaling with payload mass. *(Note, 2026-12-26: later work finds that windows set the pace, not thrust; see rq-0-89.)*
-
-2. **Redundancy**: With 15 vehicles instead of 8, the fleet tolerates more failures while maintaining throughput. At 3% annual failure rate over 15 years, expect 2-4 vehicle losses.
-
-3. **Turnaround Optimization**: More frequent, smaller deliveries smooth the material flow to the Manufacturing Hub, reducing queue depth variability.
-
-4. **Cost per kg**: Despite having more vehicles, the 15×150t configuration achieves the lowest cost per kg delivered (~$200/kg) due to higher throughput.
-
-### Trade-off Analysis
-
-**Large Vehicles (8×250t)**:
-- Fewer docking cycles
-- Higher per-failure impact (12.5% capacity loss per vehicle)
-- Longer transit times due to mass
-- Better for human-rating upgrades
-
-**Small Vehicles (20×100t)**:
-- Maximum redundancy (5% capacity loss per vehicle)
-- Highest operational complexity
-- More frequent deliveries
-- Higher total vehicle costs
-
-**Optimal (15×150t)**:
-- Balanced redundancy (6.7% capacity loss per vehicle)
-- Good transit time efficiency
-- Moderate operational complexity
-- Lowest cost per kg
-
-### Sensitivity Analysis
-
-The simulation tested various failure rates (0-10%) and mission durations (5-25 years):
-- Higher failure rates favor more numerous smaller vehicles
-- Longer missions amplify the benefit of the optimal configuration
-- Budget constraints ($2B) favor mid-range vehicle sizes
-
-## Recommendation
-
-1. **Adopt 15×150t as baseline configuration** — Provides optimal throughput-to-cost ratio
-
-2. **Standardize cargo containers for 150t vehicle bays** — Early standardization enables logistics optimization
-
-3. **Maintain design margin for human rating** — The 150t vehicle size can accommodate structural upgrades
-
-4. **Plan for propulsion system scaling** — Hall-effect thruster clusters should be optimized for 150t payload class
-
-### Cost Implications
-
-At $200/kg delivered, the fleet can transport:
-- 15 years × throughput/year = substantial material mass to Manufacturing Hub
-- Total investment: $2B fleet + operations
-- Enables multi-gigawatt solar collector production schedule
-
-## Methodology
-
-Results derived from discrete event simulation with Monte Carlo analysis:
-- Full logistics cycle: loading, transit, unloading, return
-- Transit time scaling with payload mass
-- Exponential failure distribution
-- 50+ runs per configuration for statistical validity
-
-[Launch Interactive Simulator](/questions/fleet-size-vs-vehicle-capacity/simulator)
+The February answer, 15 vehicles of 150 t, was removed on 29 December 2026. Its simulator let a tug leave at any time. It remains in the version history. [What replaced the simulator](/questions/fleet-size-vs-vehicle-capacity/simulator).
 
 ## Research Directions (Completed)
 

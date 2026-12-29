@@ -277,7 +277,7 @@
 				y={yScale(log10(STRUCTURAL_TOLERANCE))}
 				text-anchor="start"
 				dominant-baseline="middle"
-				class="fill-solar-gold"
+				class="fill-sun-gold"
 				font-size="9"
 			>
 				Structural (10cm)

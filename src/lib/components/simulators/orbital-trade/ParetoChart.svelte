@@ -16,6 +16,7 @@
 			'sun_earth_l4': 'SE-L4',
 			'sun_earth_l5': 'SE-L5',
 			'helio_1au': '1.0 AU',
+			'helio_0p81au': '0.81 AU',
 			'helio_0p7au': '0.7 AU',
 			'helio_0p5au': '0.5 AU',
 			'sun_mercury_l1': 'Hg-L1'
@@ -192,7 +193,7 @@
 						class="text-xs {point.isRecommended
 							? 'fill-cosmic-cyan font-semibold'
 							: point.isParetoOptimal
-								? 'fill-solar-gold'
+								? 'fill-sun-gold'
 								: 'fill-star-dim'}"
 					>
 						{point.name}
@@ -288,7 +289,7 @@
 				<span class="text-star-dim">Recommended</span>
 			</div>
 			<div class="flex items-center gap-1.5">
-				<div class="w-4 h-4 rounded-full bg-solar-gold/80 border border-solar-gold"></div>
+				<div class="w-4 h-4 rounded-full bg-sun-gold/80 border border-sun-gold"></div>
 				<span class="text-star-dim">Pareto-optimal</span>
 			</div>
 			<div class="flex items-center gap-1.5">
@@ -296,7 +297,7 @@
 				<span class="text-star-dim">Dominated</span>
 			</div>
 			<div class="flex items-center gap-1.5">
-				<div class="w-3 h-0.5 border-t-2 border-dashed border-solar-gold"></div>
+				<div class="w-3 h-0.5 border-t-2 border-dashed border-sun-gold"></div>
 				<span class="text-star-dim">Pareto frontier</span>
 			</div>
 		</div>

@@ -118,6 +118,16 @@
 
 		<!-- Right Column: Results -->
 		<div class="lg:col-span-2 space-y-6">
+			<div class="card-glow p-5 text-sm text-star-dim space-y-2">
+				<p>
+					This compares places for a hub or depot, with weights that we chose. It does not choose the orbit of the swarm:
+					film life and Venus decide that, and the scores leave both out.
+					<a href="/questions/orbital-location-trade-analysis" class="text-cosmic-cyan hover:underline">Why 0.81 AU is the proposed bet</a>
+				</p>
+				{#each config.candidateLocations.filter((l) => ORBITAL_LOCATIONS[l].swarmNote) as l (l)}
+					<p><strong class="text-star-white">{ORBITAL_LOCATIONS[l].distanceAU} AU:</strong> {ORBITAL_LOCATIONS[l].swarmNote}</p>
+				{/each}
+			</div>
 			<ParetoChart {output} />
 			<OrbitalResults {output} {progress} {isRunning} />
 		</div>
@@ -155,7 +165,7 @@
 												REC
 											</span>
 										{:else if isPareto}
-											<span class="px-1.5 py-0.5 text-xs bg-solar-gold/20 text-solar-gold rounded">
+											<span class="px-1.5 py-0.5 text-xs bg-sun-gold/20 text-sun-gold rounded">
 												P
 											</span>
 										{/if}
@@ -164,7 +174,7 @@
 								<td class="py-2 px-4 text-star-dim">{data.distanceAU} AU</td>
 								<td class="py-2 px-4 text-star-dim">{data.deltaVFromEarth} km/s</td>
 								<td class="py-2 px-4">
-									<span class="{data.solarFluxMultiplier > 4 ? 'text-sun-red' : data.solarFluxMultiplier > 2 ? 'text-solar-gold' : 'text-star-dim'}">
+									<span class="{data.solarFluxMultiplier > 4 ? 'text-sun-red' : data.solarFluxMultiplier > 2 ? 'text-sun-gold' : 'text-star-dim'}">
 										{data.solarFluxMultiplier.toFixed(2)}x
 									</span>
 								</td>
@@ -173,7 +183,7 @@
 									<span class="{data.stabilityClass === 'dynamically_stable'
 										? 'text-cosmic-cyan'
 										: data.stabilityClass === 'quasi_stable'
-											? 'text-solar-gold'
+											? 'text-sun-gold'
 											: 'text-sun-red'} capitalize">
 										{data.stabilityClass.replace('_', ' ')}
 									</span>

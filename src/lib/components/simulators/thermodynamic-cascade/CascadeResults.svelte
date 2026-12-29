@@ -70,7 +70,7 @@
 				<!-- Viable Shells -->
 				<div class="p-4 bg-space-700/50 rounded-lg">
 					<p class="text-xs text-star-faint uppercase tracking-wider">Viable Shells</p>
-					<p class="text-2xl font-bold text-solar-gold">
+					<p class="text-2xl font-bold text-sun-gold">
 						{output.result.meanViableShellCount.toFixed(1)}
 					</p>
 					<p class="text-xs text-star-dim mt-1">
@@ -160,7 +160,7 @@
 									<td class="py-2 px-2 text-right font-mono text-star-dim"
 										>{shell.tempCold.toFixed(0)} K</td
 									>
-									<td class="py-2 px-2 text-right font-mono text-solar-gold"
+									<td class="py-2 px-2 text-right font-mono text-sun-gold"
 										>{(shell.carnotEfficiency * 100).toFixed(1)}%</td
 									>
 									<td class="py-2 px-2 text-right font-mono text-cosmic-cyan"

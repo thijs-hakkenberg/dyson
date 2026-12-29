@@ -2,7 +2,43 @@
 
 All notable changes to Project Dyson are documented here.
 
-## [Unreleased] - 2026-03-07
+## December 2026
+
+### Added
+- [Where we stand](/status): what we know, what we got wrong and what comes next, checked against the action list on every commit
+- About twenty batches of studies on power routes, factories, orbits, tugs and materials, with results on the question pages
+- Four films: the swarm from one hillside, the expansion of the swarm, the Matrioshka brain and the stellar engine
+- Four provisional items in the parts lists: lunar feedstock plant, cargo catcher, relay stations and ground stations
+- Checks that run on GitHub for every change
+
+### Changed
+- For power on Earth the plan now proposes solar and wind on the ground, with storage. The swarm delivers 0.16 TW, not 1 TW
+- Lunar mass drivers, feedstock plant and cargo catcher moved from Phase 1 to Phase 2, behind a demand test
+- The factory simulator is rebuilt: factories now fail, wear out and make copying errors
+- The orbit simulator has the proposed orbit at 0.81 AU and warns where Venus scatters a ring
+- The questions on closure of factories and on fleet size are open again, because their simulators were wrong
+- The licence is MIT. Research files moved to the [dyson-research](https://github.com/thijs-hakkenberg/dyson-research) repository
+
+### Removed
+- Five wrong simulators. Nine pages now show the results that replace them
+- February tables that no simulation of ours produces, and twelve validation entries that were sample data
+- Claims of money, a legal entity or outside review: the project has none of these
+
+### Fixed
+- 57 of 153 citations of arXiv papers that said something the paper does not
+- Main claims of papers 01, 03, 04 and 05, see [publications](/publications)
+
+## October and November 2026
+
+### Added
+- 3D explorer of the plan at [/explore](/explore)
+- New assessment of Phase 0 by three AI models: 26 critical technologies, new decision gates, new parts list
+- Orbits of tugs to near-Earth asteroids, computed with the Moon's gravity
+
+### Changed
+- Phase 0 is split in two: research and a test flight first (0A), production at an asteroid only if it passes a gate (0B)
+
+## 2026-03-07
 
 ### Changed
 
@@ -22,7 +58,7 @@ All notable changes to Project Dyson are documented here.
 - Add scroll progress bar on home page
 - Update button styles site-wide: primary buttons use gold/amber gradient, secondary buttons use transparent with subtle border
 
-## [Unreleased] - 2026-02-13
+## 2026-02-13
 
 ### Added
 

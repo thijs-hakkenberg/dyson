@@ -183,8 +183,8 @@
 		</div>
 
 		<!-- Total Power Summary -->
-		<div class="p-3 rounded-lg border {powerFraction > 0.1 ? 'bg-sun-red/10 border-sun-red/30' : powerFraction > 0.01 ? 'bg-solar-gold/10 border-solar-gold/30' : 'bg-cosmic-cyan/10 border-cosmic-cyan/30'}">
-			<p class="text-xs {powerFraction > 0.1 ? 'text-sun-red' : powerFraction > 0.01 ? 'text-solar-gold' : 'text-cosmic-cyan'}">
+		<div class="p-3 rounded-lg border {powerFraction > 0.1 ? 'bg-sun-red/10 border-sun-red/30' : powerFraction > 0.01 ? 'bg-sun-gold/10 border-sun-gold/30' : 'bg-cosmic-cyan/10 border-cosmic-cyan/30'}">
+			<p class="text-xs {powerFraction > 0.1 ? 'text-sun-red' : powerFraction > 0.01 ? 'text-sun-gold' : 'text-cosmic-cyan'}">
 				Total Beam Power: <strong>{formatPower(totalPower)}</strong>
 			</p>
 			<p class="text-xs mt-1 {powerFraction > 0.1 ? 'text-sun-red' : 'text-star-dim'}">

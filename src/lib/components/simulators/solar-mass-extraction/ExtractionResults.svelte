@@ -40,7 +40,7 @@
 	function riskColor(risk: RiskLevel): string {
 		switch (risk) {
 			case 'safe': return 'text-green-400';
-			case 'caution': return 'text-solar-gold';
+			case 'caution': return 'text-sun-gold';
 			case 'danger': return 'text-orange-400';
 			case 'critical': return 'text-sun-red';
 		}
@@ -49,7 +49,7 @@
 	function riskBorder(risk: RiskLevel): string {
 		switch (risk) {
 			case 'safe': return 'bg-green-400/10 border-green-400/30';
-			case 'caution': return 'bg-solar-gold/10 border-solar-gold/30';
+			case 'caution': return 'bg-sun-gold/10 border-sun-gold/30';
 			case 'danger': return 'bg-orange-400/10 border-orange-400/30';
 			case 'critical': return 'bg-sun-red/10 border-sun-red/30';
 		}
