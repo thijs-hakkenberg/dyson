@@ -77,8 +77,8 @@
 				</div>
 
 				<!-- Ground Results -->
-				<div class="p-4 bg-space-700/50 rounded-lg border border-solar-gold/30">
-					<h4 class="text-sm font-semibold text-solar-gold mb-3">Ground Processing</h4>
+				<div class="p-4 bg-space-700/50 rounded-lg border border-sun-gold/30">
+					<h4 class="text-sm font-semibold text-sun-gold mb-3">Ground Processing</h4>
 
 					<div class="space-y-3">
 						<div>

@@ -4,7 +4,7 @@ slug: "self-replication-closure-threshold"
 title: "Self-replication closure threshold for autonomous manufacturing foundries"
 questionType: "simulation"
 priority: "critical"
-status: "answered"
+status: "investigating"
 sourcePhase: "phase-3a"
 sourceBOMItemId: "bom-3a-4"
 sourceBOMItemSlug: "self-replicating-manufacturing-foundries"
@@ -23,16 +23,11 @@ tags:
   - "closure-ratio"
   - "von-neumann"
 createdDate: "2026-02-08"
-resolutionStatus: "resolved"
-resolutionDate: "2026-02-10"
-resolutionSource: "simulation"
-resolutionSummary: "Monte Carlo replication simulation shows all closure ratios ≥85% reach 10,000 foundries with 100% probability. 99% closure is fastest (25.2 years) and cheapest (91K tonnes vitamins). Degradation rate per generation is the critical risk—5%/generation drops success to 69%."
-implications:
-  - "Manufacturing quality control (degradation <2%/gen) matters more than pushing closure above 96%"
-  - "Zero degradation cuts time-to-target from 27 years to 15 years—quality is speed"
-  - "Vitamin supply chain of 85-170K tonnes required regardless of closure ratio"
-  - "At 5% degradation, foundry population plateaus below target—a showstopper"
 ---
+
+> **Reopened, 29 December 2026.** The February answer said that every closure ratio of 85% or more reaches 10,000 foundries, in 25.2 years at 99%, and that quality matters more than closure. Its simulator took the copy time as given, and its factories never failed or wore out. It has been replaced.
+>
+> **What we find now.** How much machinery a factory makes per kilogram of itself, and what share of its time goes to copies, set the pace. A copy takes about 19 months at best effort (10–37) and the fleet doubles in about 30 months (13–134). If factories spend 30% of their time on copies, 57% of runs never double. See [how many factories](/questions/factory-fleet-size) and the [new simulator](/questions/self-replication-closure-threshold/simulator). The share that must come from Earth is still open: about 3 to 6% in our lists, and nobody has shown it.
 
 ## Background
 

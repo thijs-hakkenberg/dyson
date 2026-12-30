@@ -14,16 +14,11 @@ The project manager role keeps it. A new result adds its rows the same day, or m
 |---|---|---|---|---|---|
 | S-01 | Film "From one hillside" (`film/src/story.ts:115`) | 6.5% of the power arrives, 0.32 TW | 3.2% (2.3–4.5), 0.16 TW (0.11–0.23); 15% less at 0.81 AU | re-render | adoption of the orbit bet (rq-1-19), so orbit and power change in one render |
 | S-02 | Same film, orbit and distances (`story.ts:217`, `world.ts`, `shaders.ts`, `film/README.md:15`, concept film `matrioshka.ts:72`, `space.ts:104`) | collectors at 0.7 AU, on many crossing orbits | about 0.81 AU, one flat ring (CI-78) | re-render | the same, and A-045 for the shape |
-| S-03 | Same film, ending (`story.ts:242`) | power for Earth comes home from the swarm | the plan proposes ground solar and wind first, and no user in space was found before Phase 3 (A-040, A-048). Say so beside the film; a new ending waits for a purpose | text, later scene | – |
-| S-04 | `film/PHASING.md:9`, `:16`, `:28` | 0.32 TW, 6.5%; 530 factories for replacements; launcher before the node | 0.16 TW, 3.2%; 3,800 (1,900–8,700) for 1 TW on Earth, 92 (50–190) for 1 TW used on board; no launcher in Phase 1 | edit | S-01, pull request #41 |
-| S-09 | Explorer: collector ring and depots | 0.7 AU | the chosen orbit and shape | edit | adoption of the orbit bet, A-045 |
-| S-12 | Orbit trade simulator | no 0.81 AU, no Venus, no film life | add 0.81 AU (3.3 km/s after leaving Earth), film life 1.5 times that at 0.70 (1.2–2.1), and a warning for 0.68–0.79 | edit | adoption of the orbit bet |
+| S-09 | Explorer: collector ring and depots (a note names the bet since 29 December) | 0.7 AU | the chosen orbit and shape | edit | adoption of the orbit bet, A-045 |
 | S-13 | Phase 1 timeline (`content.ts`, node launch) | no node gate, no demonstrator | as proposed in rq-1-52 | edit | adoption of that bet, A-004 |
-| S-14 | Consensus texts bom-1-1, bom-1-7, and the relay and ground station proposals | hit limit 10⁻⁶, film at 250–340 K, prices without a source | dated notes with the new values | edit | – |
 | S-16 | Film "From one hillside" (`story.ts:227-233`), `film/README.md:21` | the Moon launches before the workshop | after the first thousand collectors, or marked as an option | re-render | with S-01 and S-02 |
-| S-18 | Factory simulator (`simulation/self-replication/`, `sandboxes.ts:157`) | copy time is an input; factories never fail or wear out | output per kilogram, factory life and failures as inputs (A-015) | simulator repair | – |
-| S-19 | Depot and fleet simulators (`depot-logistics/monte-carlo.ts:32`, `fleet-logistics/monte-carlo.ts:26`), `reliability-model.ts:171-190` | 2%, 3% and 5% losses, no source | one shared 1% a year, 3% early losses (0.5–15), wear set by film life; rerun the page results (A-049) | simulator repair | S-05 |
-| S-20 | Item bom-2-3: quantity | 5 self-replicating facilities | 5 at the start, up to 320 | edit | adoption of the factory bet (rq-2-34) |
+| S-20 | Item bom-2-3: quantity (the text names the limit since 29 December) | 5 self-replicating facilities | 5 at the start, up to 320 | edit | adoption of the factory bet (rq-2-34) |
+| S-21 | Film "From one hillside", ending (`story.ts:242`) | power for Earth comes home from the swarm; `film/README.md` has a text to say beside it | a new ending | later scene | a purpose for the swarm |
 | S-17 | T07 in `phase-0-readiness.json` | 0.05–0.15 g | add a droplet size (CI-88) | generated | A-007 |
 
 ## Done
@@ -68,3 +63,8 @@ The project manager role keeps it. A new result adds its rows the same day, or m
 | 2026-12-28 | 13 blog posts, 15 question pages, 19 literature lists, issue log (new CI-110) | 57 of 153 citations of arXiv papers said something the paper does not; corrected with dated notes | A-028 |
 | 2026-12-28 | rq-0-15, rq-1-45, rq-2-14, publications list, issue log (CI-110) | results of the twentieth batch: silicon purity; new versions of papers 01, 03, 04, 05 | A-092, A-043 |
 | 2026-12-28 | rq-0-52, rq-0-89, issue log (CI-30, 31, 105) | results of the nineteenth batch: 26 asteroids with the Moon's gravity, 21 not known to be poor in metal | A-008 |
+| 2026-12-29 | Status page `/status`, menu, home page, About | new: current state, corrections, next items; checked against the register | A-094 |
+| 2026-12-29 | Simulators (was S-12, S-18, S-19) | fleet simulator replaced by results; factory simulator rebuilt; 0.81 AU in the orbit simulator; constellation simulator marked as a record; unused engines removed | A-015, 046, 049, 094 |
+| 2026-12-29 | rq-3a-2, rq-0-19 | back to investigating, February answers replaced; three posts corrected | A-015, A-046 |
+| 2026-12-29 | bom-1-1, bom-1-7, bom-2-4, bom-2-5 (was S-14), `film/PHASING.md`, `film/README.md` (was S-03, S-04) | dated notes with the new values | A-023, 037, 045 |
+| 2026-12-29 | Changelog, README, CLAUDE.md | October to December added, counts and folders corrected | A-094 |

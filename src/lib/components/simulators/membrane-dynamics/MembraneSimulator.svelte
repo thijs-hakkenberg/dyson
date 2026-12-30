@@ -69,8 +69,8 @@
 	<!-- Data Source Indicator -->
 	{#if gridAvailable !== null}
 		<div class="flex justify-center">
-			<div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs {gridAvailable ? 'bg-cosmic-cyan/10 text-cosmic-cyan border border-cosmic-cyan/30' : 'bg-solar-gold/10 text-solar-gold border border-solar-gold/30'}">
-				<span class="w-2 h-2 rounded-full {gridAvailable ? 'bg-cosmic-cyan' : 'bg-solar-gold'}"></span>
+			<div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs {gridAvailable ? 'bg-cosmic-cyan/10 text-cosmic-cyan border border-cosmic-cyan/30' : 'bg-sun-gold/10 text-sun-gold border border-sun-gold/30'}">
+				<span class="w-2 h-2 rounded-full {gridAvailable ? 'bg-cosmic-cyan' : 'bg-sun-gold'}"></span>
 				{gridAvailable ? 'Pre-computed FE grid available' : 'Using analytical plate theory (FE grid not found)'}
 			</div>
 		</div>

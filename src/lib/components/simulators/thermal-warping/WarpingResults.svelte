@@ -34,7 +34,7 @@
 		if (!output) return { label: 'Unknown', color: 'text-star-dim' };
 		const d = output.result.configuredAreaStats.meanDeflection;
 		if (d <= PHASED_ARRAY_TOLERANCE) return { label: 'Excellent', color: 'text-green-400' };
-		if (d <= STRUCTURAL_TOLERANCE) return { label: 'Acceptable', color: 'text-solar-gold' };
+		if (d <= STRUCTURAL_TOLERANCE) return { label: 'Acceptable', color: 'text-sun-gold' };
 		return { label: 'Exceeds Tolerance', color: 'text-sun-red' };
 	});
 
@@ -42,7 +42,7 @@
 		if (!output) return { label: 'Unknown', color: 'text-star-dim' };
 		const ratio = output.result.configuredAreaStats.meanTensionRatio;
 		if (ratio >= 1.0) return { label: 'Fully Flattened', color: 'text-green-400' };
-		if (ratio >= 0.5) return { label: 'Partially Effective', color: 'text-solar-gold' };
+		if (ratio >= 0.5) return { label: 'Partially Effective', color: 'text-sun-gold' };
 		return { label: 'Insufficient', color: 'text-sun-red' };
 	});
 </script>
@@ -83,7 +83,7 @@
 
 				<div class="p-4 bg-space-700/50 rounded-lg">
 					<p class="text-xs text-star-faint uppercase tracking-wider">Equilibrium Temp</p>
-					<p class="text-2xl font-bold text-solar-gold">
+					<p class="text-2xl font-bold text-sun-gold">
 						{stats.meanTemp.toFixed(0)} K
 					</p>
 					<p class="text-xs text-star-dim mt-1">

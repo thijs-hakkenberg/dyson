@@ -23,7 +23,7 @@
 		if (!output) return { label: 'Unknown', color: 'text-star-dim', bg: 'bg-space-700/50' };
 		const s = output.result.modalResult.stability;
 		if (s === 'stable') return { label: 'Stable', color: 'text-green-400', bg: 'bg-green-500/10' };
-		if (s === 'marginal') return { label: 'Marginal', color: 'text-solar-gold', bg: 'bg-solar-gold/10' };
+		if (s === 'marginal') return { label: 'Marginal', color: 'text-sun-gold', bg: 'bg-sun-gold/10' };
 		return { label: 'Flutter', color: 'text-sun-red', bg: 'bg-sun-red/10' };
 	});
 
@@ -58,7 +58,7 @@
 	{:else if output}
 		<div class="space-y-6">
 			<!-- Stability Classification (prominent) -->
-			<div class="p-4 rounded-lg border {stabilityDisplay.bg} {output.result.modalResult.stability === 'stable' ? 'border-green-500/30' : output.result.modalResult.stability === 'marginal' ? 'border-solar-gold/30' : 'border-sun-red/30'}">
+			<div class="p-4 rounded-lg border {stabilityDisplay.bg} {output.result.modalResult.stability === 'stable' ? 'border-green-500/30' : output.result.modalResult.stability === 'marginal' ? 'border-sun-gold/30' : 'border-sun-red/30'}">
 				<div class="flex items-center justify-between">
 					<div>
 						<p class="text-xs text-star-faint uppercase tracking-wider">Stability Classification</p>
@@ -86,7 +86,7 @@
 
 				<div class="p-4 bg-space-700/50 rounded-lg">
 					<p class="text-xs text-star-faint uppercase tracking-wider">Effective Tension</p>
-					<p class="text-2xl font-bold text-solar-gold">
+					<p class="text-2xl font-bold text-sun-gold">
 						{output.result.modalResult.effectiveTension.toFixed(3)} N/m
 					</p>
 				</div>
@@ -100,7 +100,7 @@
 
 				<div class="p-4 bg-space-700/50 rounded-lg">
 					<p class="text-xs text-star-faint uppercase tracking-wider">Data Source</p>
-					<p class="text-lg font-bold {output.usedPrecomputed ? 'text-cosmic-cyan' : 'text-solar-gold'}">
+					<p class="text-lg font-bold {output.usedPrecomputed ? 'text-cosmic-cyan' : 'text-sun-gold'}">
 						{output.usedPrecomputed ? 'Pre-computed' : 'Analytical'}
 					</p>
 					<p class="text-xs text-star-faint mt-1">
@@ -127,11 +127,11 @@
 					<div class="flex items-center gap-2">
 						<div class="flex-1">
 							<div class="flex justify-between text-xs mb-1">
-								<span class="text-solar-gold">Marginal</span>
+								<span class="text-sun-gold">Marginal</span>
 								<span class="text-star-white">{(output.result.marginalFraction * 100).toFixed(0)}%</span>
 							</div>
 							<div class="w-full bg-space-600 rounded-full h-2">
-								<div class="bg-solar-gold h-2 rounded-full" style="width: {output.result.marginalFraction * 100}%"></div>
+								<div class="bg-sun-gold h-2 rounded-full" style="width: {output.result.marginalFraction * 100}%"></div>
 							</div>
 						</div>
 					</div>

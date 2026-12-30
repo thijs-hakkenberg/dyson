@@ -18,6 +18,8 @@ relatedPhases:
 
 # Self-Replication: Quality Control Beats Closure Ratio Every Time
 
+> **Correction, 29 December 2026.** Do not use the years and success rates below. In the simulator behind them factories never failed or wore out, and the copy time was an input. It has been replaced, and the question is open again.
+>
 > **Correction, 26 December 2026.** That quality beats closure holds for many generations. Two things were missing here. How much machinery a factory makes per kilogram of itself decides the copy time: about 19 months at best effort (10–37). And finding and repairing faults in each copy holds quality without perfect manufacturing. See [rq-2-34](/questions/factory-fleet-size).
 
 Von Neumann self-replication is the linchpin of Dyson swarm construction at scale. Without foundries that can build copies of themselves from in-situ resources, we are stuck launching millions of tonnes from Earth—a logistical impossibility. The entire Matrioshka brain timeline rests on exponential manufacturing growth, and that growth depends on how well each foundry can reproduce.
@@ -108,7 +110,7 @@ Each new foundry should undergo acceptance testing before being authorized to re
 
 ## Try It Yourself
 
-We have published the [interactive simulator](/questions/self-replication-closure-threshold/simulator) so you can explore these dynamics. Adjust closure ratio, degradation rate, vitamin supply rate, and target population to see how the replication campaign unfolds. Watch how the foundry population grows—or plateaus—under different assumptions.
+The simulator behind this post was replaced on 29 December 2026. The [new one](/questions/self-replication-closure-threshold/simulator) lets factories fail and wear out, and works out the copy time from what a factory can make.
 
 ## Methodology
 
@@ -123,7 +125,7 @@ Results should be interpreted as relative comparisons between strategies.
 
 ## What's Next
 
-This research answers RQ-3a-2 and provides critical guidance for Phase 3a foundry design. The simulation validates the consensus target of 96% closure while revealing that manufacturing fidelity is the true bottleneck.
+This post was written as the answer to RQ-3a-2. The question is open again since 29 December 2026.
 
 Remaining work:
 - Detailed metrology system design for self-inspecting foundries

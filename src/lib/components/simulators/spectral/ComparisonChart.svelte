@@ -123,7 +123,7 @@
 					x={barX(i, true) + barWidth() / 2}
 					y={barY(data.ground, data.max) - 5}
 					text-anchor="middle"
-					class="text-xs fill-solar-gold"
+					class="text-xs fill-sun-gold"
 				>
 					{data.ground.toFixed(data.unit === '%' ? 0 : 1)}{data.unit}
 				</text>
@@ -147,7 +147,7 @@
 				<span class="text-sm text-star-dim">On-board</span>
 			</div>
 			<div class="flex items-center gap-2">
-				<div class="w-4 h-4 rounded bg-solar-gold"></div>
+				<div class="w-4 h-4 rounded bg-sun-gold"></div>
 				<span class="text-sm text-star-dim">Ground</span>
 			</div>
 		</div>

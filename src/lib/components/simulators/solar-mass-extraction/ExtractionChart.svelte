@@ -175,7 +175,7 @@
 				x={chartWidth - padding.right - 4}
 				y={cautionZoneY - 4}
 				text-anchor="end"
-				class="text-xs fill-solar-gold"
+				class="text-xs fill-sun-gold"
 				opacity="0.6"
 			>
 				Caution (90%)

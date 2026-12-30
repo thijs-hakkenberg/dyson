@@ -53,14 +53,6 @@ import {
 	type CascadeConfig
 } from '$lib/services/simulation/thermodynamic-cascade';
 
-// ========== Self-Replication (RQ-3a-2) ==========
-import {
-	DEFAULT_REPLICATION_CONFIG,
-	runReplicationMonteCarlo,
-	runReplicationComparison,
-	type ReplicationConfig
-} from '$lib/services/simulation/self-replication';
-
 // ========== Membrane Dynamics (RQ-1-7) ==========
 import {
 	DEFAULT_MEMBRANE_CONFIG,
@@ -238,50 +230,6 @@ async function runCascade() {
 	return result;
 }
 
-async function runReplication() {
-	section('4. SELF-REPLICATION CLOSURE THRESHOLD (RQ-3a-2)');
-
-	// Default run
-	subsection('Monte Carlo: Default Config (96% closure, 12mo cycle)');
-	const result = await runReplicationMonteCarlo(DEFAULT_REPLICATION_CONFIG);
-
-	const r = result.result;
-	console.log(`Probability of reaching target (${DEFAULT_REPLICATION_CONFIG.targetFoundries}): ${(r.probabilityOfTarget * 100).toFixed(1)}%`);
-	console.log(`Time to target: ${r.timeToTargetStats.mean.toFixed(1)} months (${(r.timeToTargetStats.mean / 12).toFixed(1)} years), median=${r.timeToTargetStats.median.toFixed(1)}mo, range=[${r.timeToTargetStats.min.toFixed(0)}, ${r.timeToTargetStats.max.toFixed(0)}]`);
-	console.log(`Final count: ${r.finalCountStats.mean.toFixed(0)} ± ${r.finalCountStats.stdDev.toFixed(0)} [${r.finalCountStats.min}, ${r.finalCountStats.max}]`);
-	console.log(`Total vitamin imports: ${fmt(r.totalVitaminStats.mean)} ± ${fmt(r.totalVitaminStats.stdDev)} kg`);
-	console.log(`Peak growth rate: ${r.peakGrowthStats.mean.toFixed(2)} foundries/cycle (max: ${r.peakGrowthStats.max.toFixed(0)})`);
-
-	// Closure ratio comparison
-	subsection('Comparison: Closure Ratio [85-99%]');
-	const closureConfigs: ReplicationConfig[] = [0.85, 0.90, 0.93, 0.96, 0.98, 0.99].map(c => ({
-		...DEFAULT_REPLICATION_CONFIG, closureRatio: c, iterations: 100
-	}));
-	const closureLabels = closureConfigs.map(c => `${(c.closureRatio * 100).toFixed(0)}% closure`);
-	const closureResult = await runReplicationComparison(closureConfigs, closureLabels);
-	console.log(`Fastest to target: ${closureResult.analysis.fastestToTarget}`);
-	console.log(`Lowest vitamin cost: ${closureResult.analysis.lowestVitaminCost}`);
-	console.log(`Recommendation: ${closureResult.analysis.recommendation}`);
-	for (let i = 0; i < closureResult.labels.length; i++) {
-		const cr = closureResult.results[i];
-		console.log(`  ${closureResult.labels[i]}: P(target)=${(cr.probabilityOfTarget * 100).toFixed(0)}%, time=${cr.timeToTargetStats.mean.toFixed(0)}mo (${(cr.timeToTargetStats.mean / 12).toFixed(1)}yr), range=[${cr.timeToTargetStats.min.toFixed(0)}-${cr.timeToTargetStats.max.toFixed(0)}mo], vitamins=${fmt(cr.totalVitaminStats.mean)}kg`);
-	}
-
-	// Degradation comparison
-	subsection('Comparison: Degradation Rate [0-5%]');
-	const degConfigs: ReplicationConfig[] = [0, 0.005, 0.01, 0.02, 0.05].map(d => ({
-		...DEFAULT_REPLICATION_CONFIG, degradationRate: d, iterations: 100
-	}));
-	const degLabels = degConfigs.map(c => `${(c.degradationRate * 100).toFixed(1)}% degradation`);
-	const degResult = await runReplicationComparison(degConfigs, degLabels);
-	for (let i = 0; i < degResult.labels.length; i++) {
-		const dr = degResult.results[i];
-		console.log(`  ${degResult.labels[i]}: P(target)=${(dr.probabilityOfTarget * 100).toFixed(0)}%, time=${dr.timeToTargetStats.mean.toFixed(0)}mo, final=${dr.finalCountStats.mean.toFixed(0)}, vitamins=${fmt(dr.totalVitaminStats.mean)}kg`);
-	}
-
-	return result;
-}
-
 async function runMembrane() {
 	section('5. MEMBRANE DEPLOYMENT DYNAMICS (RQ-1-7)');
 
@@ -411,7 +359,7 @@ async function runExtraction() {
 // ========== MAIN ==========
 async function main() {
 	console.log('PROJECT DYSON - SIMULATION RESULTS REPORT');
-	console.log('Running all 7 simulators with Monte Carlo analysis...\n');
+	console.log('Running all simulators with Monte Carlo analysis...\n');
 	const startTime = Date.now();
 
 	const results: Record<string, unknown> = {};
@@ -420,7 +368,6 @@ async function main() {
 		results.shkadov = await runShkadov();
 		results.warping = await runWarping();
 		results.cascade = await runCascade();
-		results.replication = await runReplication();
 		results.membrane = await runMembrane();
 		results.deployment = await runDeployment();
 		results.extraction = await runExtraction();

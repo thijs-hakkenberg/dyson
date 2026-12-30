@@ -12,7 +12,7 @@ Project Dyson is an independent, unfunded Dyson swarm construction planning plat
 npm run dev          # Dev server (typically localhost:5173 or 5174)
 npm run check        # Svelte + TypeScript checking
 npm run build        # Production build (Cloudflare Pages static adapter)
-npm run test:run     # Run all Vitest tests (24 files, ~2654 tests)
+npm run test:run     # Run all Vitest tests (about 3,100 tests, a few seconds)
 
 # Python tests: in the dyson-research repository
 cd ../dyson-research/publications/scripts && source .venv/bin/activate
@@ -59,8 +59,8 @@ Paths such as `reconciliation/...` and `publications/...` below mean that reposi
 |------|------|
 | `src/lib/services/content.ts` | Phase definitions, BOM details, timelines |
 | `src/lib/services/bom/bom-data.ts` | BOM item metadata (slug, name, quantity, cost) |
-| `src/lib/services/critical-path.ts` | 49 research questions with status, dependencies, thread assignments |
-| `src/lib/services/trl-assessment.ts` | 10 TRL assessments with current/target levels and risk ratings |
+| `src/lib/services/critical-path.ts` | Phase 0 research questions with status, dependencies, thread assignments |
+| `src/lib/services/trl-assessment.ts` | 26 TRL assessments with current/target levels and risk ratings |
 | `src/lib/services/decision-gates.ts` | Gate milestones and readiness criteria |
 | `src/lib/services/bom-specs.ts` | Fetches/parses markdown specs from `static/content/bom-specs/` |
 
@@ -68,7 +68,7 @@ Paths such as `reconciliation/...` and `publications/...` below mean that reposi
 
 ### Research Questions
 
-49 Phase 0 questions in `src/content/research-questions/phase-0/`. Each RQ has:
+191 questions in `src/content/research-questions/<phase>/`. Each RQ has:
 - `rq-0-XX-slug.md` — Frontmatter with questionId, slug, questionType, status
 - `rq-0-XX-slug/` directory (if literature or discussion exists):
   - `research/arxiv-papers.yaml` + `research/analysis.md` — Literature review
@@ -81,7 +81,7 @@ Status values in `critical-path.ts`: `'open'`, `'investigating'`, `'answered'`
 
 ### Simulation Modules
 
-`src/lib/services/simulation/` contains 20 Monte Carlo simulation modules (TypeScript), each with `__tests__/` dirs using Vitest. These run in-browser for interactive analysis pages.
+`src/lib/services/simulation/` contains the Monte Carlo simulators that run in the browser (TypeScript), most with a `__tests__/` dir. Simulators found wrong are removed, not kept with a warning: their pages show the results that replace them (`src/lib/services/replaced-simulators.ts`), and `publications/scripts/RETIRED-SIMULATORS.md` in dyson-research lists them with the last commit that holds the code.
 
 `publications/scripts/` contains Python simulation code for papers:
 - `isru_model.py` + `isru_mc.py` — Paper 01 ISRU economics
@@ -135,7 +135,7 @@ All LLM-calling scripts require `DATABRICKS_TOKEN` and `DATABRICKS_WORKSPACE` en
 
 ## Project management
 
-`/project-manager` (`.claude/skills/project-manager/SKILL.md`) and the agent of the same name keep findings, plan, roadmap and questions consistent. Every open consensus issue and finding has an entry in `reconciliation/REGISTER.yaml`. `node scripts/pm-status.js` shows the state; `--check` fails on contradictions, and the same audit runs in Vitest on every commit. Owner decisions: `reconciliation/DECISIONS.md`. Provisional BOM items: `src/lib/services/provisional-bom.ts`.
+`/project-manager` (`.claude/skills/project-manager/SKILL.md`) and the agent of the same name keep findings, plan, roadmap and questions consistent. Every open consensus issue and finding has an entry in `reconciliation/REGISTER.yaml`. `node scripts/pm-status.js` shows the state; `--check` fails on contradictions, and the same audit runs in Vitest on every commit. The public `/status` page is `src/content/status.yaml`: the audit fails when an action that is not done is missing there, or a finished one is still listed. Merge dyson-research first, then the site. What the site still has to change: `SITE-UPDATES.md`. Owner decisions: `reconciliation/DECISIONS.md`. Provisional BOM items: `src/lib/services/provisional-bom.ts`.
 
 ## Roles
 

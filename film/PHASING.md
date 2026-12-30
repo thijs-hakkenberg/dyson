@@ -6,14 +6,14 @@ Checked before making the film, because its order and counters depend on it. Ari
 
 | # | Finding | Evidence | In the film |
 |---|---------|----------|-------------|
-| 1 | **Phase 2 output is overstated about 2×.** 50,000 m² at 0.7 AU and 35% is 48.6 MW per unit, so 100,000 units make 4.9 TW, not 9.5 TW. | rq-2-20, `content.ts` bom-2-1 | Uses 4.9 TW at the collectors and 0.32 TW delivered: 6.5%, counting heat and every stage of the link (rq-2-37). Earlier cuts said 1 TW, then 0.5 TW. The same study finds that arrays in geostationary orbit deliver more per m² of film. |
+| 1 | **Phase 2 output is overstated about 2×.** 50,000 m² at 0.7 AU and 35% is 48.6 MW per unit, so 100,000 units make 4.9 TW, not 9.5 TW. | rq-2-20, `content.ts` bom-2-1 | Uses 4.9 TW at the collectors and 0.32 TW delivered, 6.5%. **Out of date:** the figure is now 0.16 TW (0.11–0.23), 3.2% (rq-2-37), and 15% less at 0.81 AU. Earlier cuts said 1 TW, then 0.5 TW. The same study finds that arrays in geostationary orbit deliver more per m² of film. |
 | 2 | **The link to Earth is missing from the parts list.** At 0.3–1.7 AU, 5.8 GHz needs apertures of about 75–180 km at both ends; units are 0.28 km. Optical links to relays, then microwave to the ground, do close (about 0.3–0.8 km, then about 2 km). No BOM item covers relays, or the ~1,000 ground stations rq-2-20 prices at $2–5T, against $0.375T for all of Phase 2. | rq-1-11, rq-2-20 | Shows a relay. Relays and ground stations joined the parts list provisionally on 2026-12-23 (D-06). |
 | 3 | **Two conclusions disagree on when Earth gets power.** rq-1-11 says Phase 3+; rq-2-20 and the Phase 2 objectives say 1 TW by the end of Phase 2. Both put the switch near 10,000 units, which is inside Phase 2. | both conclusions | Follows rq-2-20. |
 | 4 | **Phase 1 does not depend on asteroid metal.** The node starts on Earth-made feedstock and the first 1,000–2,000 units are Earth-made, but the timeline starts Phase 1 only when all of Phase 0 ends. 0B is a gated option that makes iron-nickel, not solar cells. Phase 1 could overlap Phase 0; how much is open. | bom-1-4 consensus, D-01 | Asteroid work is shown as a pathfinder and an option. |
 
 Also worth knowing:
 
-- **Factories must come first in Phase 2.** Five that never copy themselves would need about 550–1,370 years for 100,000 units. Doubling every 12–24 months brings it to roughly 9–18 years if every node copies itself throughout. Against a 50–100 year phase, factory growth is probably not the limit; receivers, imported parts and demand may be. **Corrected the same day:** this left out wear. Collectors last 10–25 years, so holding 1 TW takes about 530 factories just for replacements (rq-2-34, CI-39).
+- **Factories must come first in Phase 2.** Five that never copy themselves would need about 550–1,370 years for 100,000 units. Doubling every 12–24 months brings it to roughly 9–18 years if every node copies itself throughout. Against a 50–100 year phase, factory growth is probably not the limit; receivers, imported parts and demand may be. **Corrected the same day:** this left out wear. Collectors last 10–25 years, so holding 1 TW takes many factories just for replacements: about 3,800 (1,900–8,700) for 1 TW on Earth, 92 (50–190) for 1 TW used on board (rq-2-34, CI-39). The first estimate was 530.
 - **The swarm is small.** All 100,000 collectors would cover a 71 km square, 4×10⁻¹⁴ of the sphere at 0.7 AU (see CI-25).
 
 ## Second cut (2026-12-23)
@@ -25,7 +25,7 @@ The first cut did not match the specification in three places. Now the plant has
 - Light leaves the collectors directly. The emitter model asks for a separate turning sheet of about 120 m on each (CI-42), which nobody has designed yet.
 
 - Events that overlap for decades are shown one after another. Dates are the explorer's nominal timeline with its assumed 2030 start.
-- The lunar launcher appears before the node. The specs defer catching its cargo to Phase 2.
+- The lunar launcher appears before the node. The plan now has no launcher in Phase 1: it is a Phase 2 option that waits for firm orders (rq-1-53, D-10).
 - Collectors go to 0.7 AU (rq-2-20). The models proposed 0.3, 0.5 and 1.0 AU, and rq-1-11 prefers 0.3 AU early on.
 - Factory growth stops at 320 to keep them countable. Since 26 December 2026 that is also the proposed limit (rq-2-34).
 - Collector size is the 50,000 m² reference unit from Phase 1 on. The Phase 1 consensus starts at 100–1,000 m².

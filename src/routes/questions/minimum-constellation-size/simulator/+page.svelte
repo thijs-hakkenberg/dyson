@@ -41,6 +41,11 @@
 		</a>
 	</div>
 
+	<p class="max-w-3xl mx-auto mb-10 p-4 rounded-lg border border-sun-gold/40 bg-sun-gold/10 text-sm text-star-dim">
+		<strong class="text-star-white">Overtaken.</strong> This sizes a survey fleet that the plan dropped in October 2026 for six scouts
+		that visit asteroids one by one. It flies past made-up asteroids and its loss of 3% a year is assumed. Kept as a record.
+	</p>
+
 	<!-- Simulator -->
 	<ConstellationSimulator />
 

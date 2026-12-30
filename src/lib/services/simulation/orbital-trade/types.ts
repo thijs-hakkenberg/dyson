@@ -15,6 +15,7 @@ export type OrbitalLocation =
 	| 'sun_earth_l4'
 	| 'sun_earth_l5'
 	| 'helio_1au'
+	| 'helio_0p81au'
 	| 'helio_0p7au'
 	| 'helio_0p5au'
 	| 'sun_mercury_l1';
@@ -39,6 +40,8 @@ export interface OrbitalLocationData {
 	thermalLoadFactor: number;
 	/** Stability class (dynamically stable, quasi-stable, unstable) */
 	stabilityClass: 'dynamically_stable' | 'quasi_stable' | 'unstable';
+	/** What the scores leave out for a swarm at this distance */
+	swarmNote?: string;
 }
 
 /**

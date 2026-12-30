@@ -4,9 +4,9 @@ export const prerender = true;
 
 export const load: PageLoad = async () => {
 	return {
-		title: 'Self-Replication Closure Threshold Simulator',
+		title: 'How Fast Do Factories Copy Themselves? Simulator',
 		description:
-			'Simulate exponential growth of self-replicating manufacturing foundries with closure ratio, degradation, and vitamin supply constraints',
+			'A fleet of factories copies itself while some fail and all wear out: time to a target, and how often it never gets there',
 		questionSlug: 'self-replication-closure-threshold'
 	};
 };

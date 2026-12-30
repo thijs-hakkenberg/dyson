@@ -22,7 +22,7 @@ All three models converge on the following technical parameters:
 - **Power Transmission Method**: Microwave wireless power transmission at 2.45 GHz or 5.8 GHz using phased array antennas with electronic beam steering
 - **Autonomy Requirement**: High unit-level autonomy with fault detection, isolation, and recovery (FDIR) due to communication latency (minutes to Earth)
 - **Propulsion**: Ion or electrospray propulsion for station-keeping with 20-100 m/s ΔV capability over mission life; solar radiation pressure utilized for attitude control
-- **Thermal Management**: Passive radiative cooling using high-emissivity rear coatings (ε > 0.9) to maintain PV operating temperatures below 120-200°C
+- **Thermal Management**: Passive radiative cooling using high-emissivity rear coatings (ε > 0.9) to maintain PV operating temperatures below 120-200°C. *Note, 2026-12-29: we compute 345 K (72°C) at 0.81 AU and 375 K (102°C) at 0.70 AU, and film life falls with heat (rq-1-13, rq-1-19).*
 - **Redundancy Philosophy**: Graceful degradation design where loss of 10% of units or components does not compromise mission; no single-point failures
 - **Communications Architecture**: Mesh network topology with inter-SCU links; hierarchical control with "shepherd" or relay nodes for Earth communication
 

@@ -235,7 +235,7 @@
 											>{(result.meanEfficiency * 100).toFixed(2)}%</td
 										>
 										<td
-											class="py-2 px-2 text-right font-mono text-solar-gold"
+											class="py-2 px-2 text-right font-mono text-sun-gold"
 											>{result.meanViableShellCount.toFixed(1)}</td
 										>
 										<td class="py-2 px-2 text-right font-mono text-star-dim">
@@ -243,7 +243,7 @@
 										</td>
 										<td class="py-2 pl-2 text-center">
 											{#if i === comparison.bestEfficiencyIndex}
-												<span class="text-solar-gold">Best</span>
+												<span class="text-sun-gold">Best</span>
 											{/if}
 										</td>
 									</tr>

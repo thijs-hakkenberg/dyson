@@ -1,6 +1,6 @@
 # Project Dyson
 
-An independent, unfunded open project planning the construction of a Dyson swarm - a megastructure composed of thousands to millions of orbiting solar collectors designed to capture a significant fraction of the Sun's energy output.
+An independent, unfunded open project planning the construction of a Dyson swarm - a megastructure composed of thousands to millions of orbiting solar collectors that would catch part of the Sun's light.
 
 ## Overview
 
@@ -8,32 +8,28 @@ Project Dyson is an open-source planning platform that aggregates technical spec
 
 ### Phases
 
-- **Phase 0: Space Resource Processing** - Establishing asteroid mining and material processing infrastructure
-- **Phase 1: Initial Swarm Deployment** - Building and deploying the first 1,000 solar collector units
-- **Phase 2: Swarm Expansion** - Scaling to 100,000+ collector satellites
+- **Phase 0: Space Resource Processing** - research, scouts and a test flight (0A); production at an asteroid only if it passes a gate (0B)
+- **Phase 1: Initial Swarm Deployment** - the first 1,000 solar collectors
+- **Phase 2: Swarm Expansion** - 100,000 collectors, once somebody needs their power
+- **Phase 3a and 3b: Matrioshka Brain and Stellar Engine** - concepts, no engineering plan
 
-## Directory Structure
+Where the project stands and what comes next: [project-dyson.pages.dev/status](https://project-dyson.pages.dev/status).
+
+## Directory structure
 
 ```
-project_dyson/
-├── src/
-│   ├── routes/              # SvelteKit pages
-│   │   └── plan/           # Phase and BOM item pages
-│   └── lib/
-│       ├── services/
-│       │   ├── bom/        # BOM data and utilities
-│       │   │   └── bom-data.ts    # Phase BOM items metadata
-│       │   └── content.ts  # Phase definitions with full BOM details
-│       └── types/          # TypeScript interfaces
-├── static/
-│   └── content/
-│       └── bom-specs/      # LLM-generated specifications
-│           ├── phase-0/    # Phase 0 BOM item specs
-│           ├── phase-1/    # Phase 1 BOM item specs
-│           └── phase-2/    # Phase 2 BOM item specs
-├── scripts/
-│   └── query-bom-specs.js  # LLM specification generator
-└── terraform/              # Cloudflare deployment config
+src/
+├── routes/                 # pages; /status is written in src/content/status.yaml
+├── content/                # bundled at build: questions, posts, publications, validations, status
+└── lib/
+    ├── services/           # plan, parts lists, gates; simulation/ holds the simulators
+    ├── explore/            # the 3D explorer, and CONSENSUS-ISSUES.md
+    └── components/
+static/content/bom-specs/   # specifications per model and the consensus, per phase and item
+scripts/                    # model panel, parts list, checks (pm-status, check-content)
+film/                       # the films, see film/README.md
+SITE-UPDATES.md             # what the site still has to change
+terraform/                  # Cloudflare Pages
 ```
 
 ## Research
@@ -62,7 +58,7 @@ node scripts/query-bom-specs.js --phase=phase-1
 node scripts/query-bom-specs.js --phase=phase-1 --model=claude-opus-4-5
 ```
 
-**Output:** Creates `claude-opus-4-5.md`, `gemini-3-pro.md`, and `gpt-5-2.md` in `static/content/bom-specs/<phase>/<item>/`
+**Output:** one file per model of the chosen panel (`--panel=feb|may|oct|latest`), for example `claude-opus-4-5.md`, in `static/content/bom-specs/<phase>/<item>/`
 
 ### 2. Generate Consensus Documents
 
@@ -77,14 +73,15 @@ node scripts/query-bom-specs.js --phase=phase-1 --consensus-only
 ### 3. Update Cost Data
 
 Extract consensus cost estimates and update:
-- `src/lib/services/bom/bom-data.ts` - Phase BOM metadata
+- Phase 0: `reconciliation/phase-0/bom-numbers.yaml` in dyson-research, then `node scripts/build-bom-data.js`
+- Other phases: `src/lib/services/bom/bom-data.ts` - Phase BOM metadata
 - `src/lib/services/content.ts` - Full phase definitions with costs
 
 ## Development
 
 ### Prerequisites
 
-- Node.js 18+
+- Node.js 22 or later (`.node-version`)
 - npm
 
 ### Setup
@@ -98,6 +95,10 @@ npm run dev
 
 # Type checking
 npm run check
+
+# Tests, and the same checks as on GitHub
+npm run test:run
+node scripts/pm-status.js --check
 
 # Build for production
 npm run build
@@ -146,9 +147,8 @@ Each BOM item directory contains:
 
 | File | Description |
 |------|-------------|
-| `claude-opus-4-5.md` | Claude's technical proposal |
-| `gemini-3-pro.md` | Gemini's technical proposal |
-| `gpt-5-2.md` | GPT's technical proposal |
+| `<model>.md` | Proposal of one model, for example `gemini-3-pro.md` |
+| `proposal.md` | Provisional item that no panel has specified yet |
 | `consensus.md` | Synthesized specification with key agreements |
 | `divergent-views.yaml` | Structured data on model disagreements |
 

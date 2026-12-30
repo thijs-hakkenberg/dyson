@@ -1,5 +1,5 @@
 /**
- * Fleet Logistics Simulator Page Load
+ * Results in place of the fleet simulator
  */
 
 import type { PageLoad } from './$types';
@@ -8,9 +8,9 @@ export const prerender = true;
 
 export const load: PageLoad = async () => {
 	return {
-		title: 'Fleet Size vs Vehicle Capacity Simulator',
+		title: 'Fleet Size vs Vehicle Capacity: results',
 		description:
-			'Monte Carlo discrete event simulation comparing fleet configurations for asteroid mining logistics',
+			'Results that replace a simulator found wrong and taken off the site',
 		questionSlug: 'fleet-size-vs-vehicle-capacity'
 	};
 };

@@ -18,11 +18,13 @@ relatedPhases:
 
 # Optimal Fleet Configuration: Why 15×150t Beats Both Extremes
 
+> **Withdrawn, 29 December 2026.** The simulator behind this post let a tug leave at any time. Real tugs wait for the planets to line up, so a round trip takes 4–7 years and larger loads pay. A steady supply needs about 31 tugs, or 25 with a well-chosen asteroid. [Newer results](/questions/fleet-size-vs-vehicle-capacity/simulator).
+
 We built a discrete event simulator to answer a fundamental fleet sizing question for Phase 0: **Should we deploy fewer large vehicles or more small ones?** The answer lies in the middle, and it could save Project Dyson significant operational costs.
 
 ## The Question
 
-The consensus specification for Transport Vehicles calls for a $2B fleet budget with flexibility on configuration. The divergent views range from Gemini's preference for 150,000 kg payloads (faster transit) to Claude's 200,000 kg baseline to GPT's variable configuration. We built a [Monte Carlo simulator](/questions/fleet-size-vs-vehicle-capacity/simulator) to find the optimal trade-off.
+The consensus specification for Transport Vehicles calls for a $2B fleet budget with flexibility on configuration. The divergent views range from Gemini's preference for 150,000 kg payloads (faster transit) to Claude's 200,000 kg baseline to GPT's variable configuration. We built a Monte Carlo simulator to find the optimal trade-off.
 
 ## The Key Finding
 
@@ -111,7 +113,7 @@ The $200/kg figure compares favorably to Earth launch costs while providing the 
 
 ## Try It Yourself
 
-We've published the [interactive simulator](/questions/fleet-size-vs-vehicle-capacity/simulator) so you can explore these trade-offs. Adjust vehicle count, payload capacity, failure rates, and mission duration to see how cost per kg and throughput change.
+The interactive simulator was taken off the site on 29 December 2026, because its results were wrong. [Its page](/questions/fleet-size-vs-vehicle-capacity/simulator) shows what we know now.
 
 ## Methodology
 
@@ -126,7 +128,7 @@ Results should be interpreted as relative comparisons between configurations.
 
 ## What's Next
 
-This research answers RQ-0-19 and provides the second validated fleet optimization for Phase 0. Combined with the constellation sizing results (RQ-0-3) and spectral processing findings (RQ-0-2), we're building a rigorous, simulation-validated foundation for the construction plan.
+This post was written as the answer to RQ-0-19. The question is open again since 29 December 2026.
 
 Remaining research priorities include:
 - Detailed propulsion system sizing for 150t payload class
@@ -137,4 +139,4 @@ Remaining research priorities include:
 
 **Research Question:** [RQ-0-19: Fleet size vs vehicle capacity tradeoff](/questions/fleet-size-vs-vehicle-capacity)
 
-**Interactive Tool:** [Fleet Logistics Simulator](/questions/fleet-size-vs-vehicle-capacity/simulator)
+**Newer results:** [the page where the simulator stood](/questions/fleet-size-vs-vehicle-capacity/simulator)

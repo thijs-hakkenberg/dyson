@@ -27,7 +27,7 @@ rq-2-20 says 1 TW needs about 1,000 stations at $2–5T and calls them "on the c
 | At 40–45° latitude | ellipse, ~1.4–1.6 times longer north to south | beam arrives at a slant |
 | Structure | mesh panels on posts a few metres up; crops or solar panels below | common design in the literature |
 | Rectenna efficiency | 75–88% | assumed range |
-| Cost | $2–5B | rq-2-20 |
+| Cost | $2–5B | rq-2-20, no source behind it. *2026-12-29: three published designs give $0.4–4.1B, middle $1.7B (rq-2-37)* |
 
 A 5 GW station is 8.9 km across. Going big saves no land per watt, because the beam limit fixes the power per square metre.
 

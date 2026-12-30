@@ -48,6 +48,8 @@ export function load(root = ROOT) {
 	const provisional = [...read('src/lib/services/provisional-bom.ts').matchAll(/id: '(bom-[\w-]+)'/g)].map((m) => m[1]);
 	const roadmap = ls('reconciliation').filter((f) => /^ROADMAP-\d{4}-\d{2}\.md$/.test(f)).sort().at(-1);
 	return {
+		// What the site says comes next (/status); absent in a tree without the page
+		statusIds: fs.existsSync(path.join(root, 'src/content/status.yaml')) ? yaml.load(read('src/content/status.yaml')).next.flatMap((g) => g.items.map((i) => i.id)).filter(Boolean) : null,
 		root, questions, issues, panels, findings, criticalPath: cp, provisional, roadmap,
 		roadmapText: roadmap ? read(`reconciliation/${roadmap}`) : '',
 		actions: yaml.load(read('reconciliation/REGISTER.yaml')).actions ?? [],
@@ -86,6 +88,12 @@ export function audit(d, today = new Date()) {
 		if (!/^A-/.test(a.waits_on ?? '')) continue;
 		if (!A.has(a.waits_on)) errors.push(`${a.id}: waits on ${a.waits_on}, which does not exist`);
 		else if (a.state === 'waiting' && A.get(a.waits_on).state === 'done') warnings.push(`${a.id}: can start, ${a.waits_on} is done`);
+	}
+	if (d.statusIds) {
+		const shown = new Set(d.statusIds), at = 'src/content/status.yaml:';
+		if (shown.size < d.statusIds.length) errors.push(`${at} an action is listed twice`);
+		for (const a of d.actions) if (a.state !== 'done' && !shown.has(a.id)) errors.push(`${at} ${a.id} is not done and not on the status page (${a.title})`);
+		for (const id of shown) if (!A.has(id)) errors.push(`${at} ${id} does not exist`); else if (A.get(id).state === 'done') errors.push(`${at} ${id} is done, take it off the page`);
 	}
 	const covered = new Set(d.actions.flatMap((a) => a.sources ?? []));
 	for (const i of d.issues) if (i.status === 'open' && !covered.has(i.id)) errors.push(`${i.id} is open and has no action (${i.title})`);

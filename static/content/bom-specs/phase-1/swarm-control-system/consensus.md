@@ -28,6 +28,8 @@ All three models converge on the following technical parameters:
 
 - **Collision Avoidance Requirement**: Target collision probability <10⁻⁶ per node-year (Claude targets 10⁻¹², Gemini and GPT target 10⁻⁶), with multi-layer avoidance (predictive + reactive + emergency).
 
+*Note, 2026-12-29: no source was found for 10⁻⁶. The proposed limit is 10⁻⁴, one hit in 10,000 units a year, which adds 0.1% to normal replacement (rq-1-6).*
+
 - **Autonomous Operation**: All models require nodes to survive 7–30+ days without ground contact, with local collision avoidance executed without human-in-the-loop.
 
 - **Time Synchronization**: Agreement on ≤10 ms swarm-wide time sync using OCXO or chip-scale atomic clocks disciplined by a central time authority.

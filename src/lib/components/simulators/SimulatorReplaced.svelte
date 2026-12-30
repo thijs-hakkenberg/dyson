@@ -13,7 +13,7 @@
 <section class="max-w-3xl mx-auto">
 	<h1 class="text-3xl font-bold text-star-white mb-4">{result.title}</h1>
 	<p class="text-star-dim mb-6">
-		An interactive simulator stood here until 28 December 2026. {result.fault} These are the results that replace it.
+		An interactive simulator stood here until {result.until}. {result.fault} These are the results that replace it.
 	</p>
 	<div class="overflow-x-auto mb-6">
 		<table class="w-full text-left text-sm">

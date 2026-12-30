@@ -272,7 +272,7 @@
 						<tr class="border-b border-space-700/50">
 							<td class="text-star-white py-1.5 px-2">{point.diameter} m</td>
 							<td class="py-1.5 px-2">
-								<span class="{point.stability === 'stable' ? 'text-green-400' : point.stability === 'marginal' ? 'text-solar-gold' : 'text-sun-red'}">
+								<span class="{point.stability === 'stable' ? 'text-green-400' : point.stability === 'marginal' ? 'text-sun-gold' : 'text-sun-red'}">
 									{point.stability}
 								</span>
 							</td>

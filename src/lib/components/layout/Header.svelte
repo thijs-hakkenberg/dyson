@@ -30,6 +30,7 @@
 		{
 			label: 'Explore',
 			links: [
+				{ label: 'Where We Stand', href: '/status' },
 				{ label: 'The Plan', href: '/plan' },
 				{ label: 'Research Hub', href: '/research' },
 				{ label: 'Publications', href: '/publications' },

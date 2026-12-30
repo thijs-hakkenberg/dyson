@@ -41,7 +41,7 @@ import type { OrbitalLocation } from '../types';
 describe('Delta-V Calculator', () => {
 	describe('ORBITAL_LOCATIONS', () => {
 		it('should have all 8 locations defined', () => {
-			expect(Object.keys(ORBITAL_LOCATIONS)).toHaveLength(8);
+			expect(Object.keys(ORBITAL_LOCATIONS)).toHaveLength(9);
 		});
 
 		it('should have valid distance values', () => {
@@ -195,6 +195,7 @@ describe('Corrections of 2026-12-24 (A-024, A-039)', () => {
 
 	it('counts every velocity change from low Earth orbit', () => {
 		expect(ORBITAL_LOCATIONS.helio_1au.deltaVFromEarth).toBeCloseTo(fromLeo(1), 1);
+		expect(Math.abs(ORBITAL_LOCATIONS.helio_0p81au.deltaVFromEarth - fromLeo(0.81))).toBeLessThan(0.15);
 		expect(Math.abs(ORBITAL_LOCATIONS.helio_0p7au.deltaVFromEarth - fromLeo(0.7))).toBeLessThan(0.15);
 		expect(Math.abs(ORBITAL_LOCATIONS.helio_0p5au.deltaVFromEarth - fromLeo(0.5))).toBeLessThan(0.15);
 		expect(Math.abs(ORBITAL_LOCATIONS.sun_mercury_l1.deltaVFromEarth - fromLeo(0.39))).toBeLessThan(0.25);
@@ -271,7 +272,7 @@ describe('Communication Latency Model', () => {
 describe('Monte Carlo Simulation', () => {
 	describe('DEFAULT_ORBITAL_TRADE_CONFIG', () => {
 		it('should have all candidate locations', () => {
-			expect(DEFAULT_ORBITAL_TRADE_CONFIG.candidateLocations).toHaveLength(8);
+			expect(DEFAULT_ORBITAL_TRADE_CONFIG.candidateLocations).toHaveLength(9);
 		});
 
 		it('should have valid objective weights summing to ~1', () => {
@@ -292,7 +293,7 @@ describe('Monte Carlo Simulation', () => {
 			);
 
 			expect(result.runs).toBe(10);
-			expect(result.locationStats).toHaveLength(8);
+			expect(result.locationStats).toHaveLength(9);
 			expect(result.recommendation).toBeDefined();
 			expect(result.robustParetoFrontier.length).toBeGreaterThan(0);
 		});
@@ -312,7 +313,7 @@ describe('Monte Carlo Simulation', () => {
 				5
 			);
 
-			expect(result.deltaVMatrix.length).toBe(64); // 8 x 8
+			expect(result.deltaVMatrix.length).toBe(81); // 9 x 9
 		});
 	});
 

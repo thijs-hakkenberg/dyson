@@ -7,6 +7,12 @@
 | The Matrioshka brain (Phase 3a, concept) | 2:28 | `FILM=matrioshka film/full.sh` | `matrioshka-brain.mp4` |
 | The stellar engine (Phase 3b, concept) | 2:26 | `FILM=engine film/full.sh` | `stellar-engine.mp4` |
 
+## Say this beside "From one hillside"
+
+> The film shows power for Earth coming home from the swarm. Our later work finds that solar and wind on the ground, with storage, bring that power for less, and we have found no buyer for power in space before Phase 3. The film also shows about twice the power that would arrive, and an orbit at 0.7 AU where we now propose about 0.81.
+
+The film itself changes when the orbit is adopted (S-01, S-02, S-16 in `SITE-UPDATES.md`).
+
 Every film ends with the address of the site, kept in `src/site.ts`.
 
 The concept films and the expansion film live in `src/concept/`. Their figures come from `node film/concept-check.mjs`, and [PHASING.md](PHASING.md#concept-films) lists what was invented. `film/look.sh` takes `FILM=` too. Make the sound first: `score.py`, or `score_concept.py expansion|matrioshka|engine`.

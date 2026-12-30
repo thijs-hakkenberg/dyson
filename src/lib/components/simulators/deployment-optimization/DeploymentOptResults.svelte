@@ -85,7 +85,7 @@
 							<td class="py-3">
 								<div class="flex items-center gap-2">
 									{#if isBest}
-										<span class="text-solar-gold text-xs">*</span>
+										<span class="text-sun-gold text-xs">*</span>
 									{/if}
 									<span class="{strategyColors[stats.strategy]} font-medium">
 										{strategyLabels[stats.strategy]}
@@ -128,7 +128,7 @@
 		<!-- Winner Banner -->
 		<div class="mt-4 p-4 bg-space-700/30 rounded-lg border border-space-600">
 			<p class="text-sm text-star-white">
-				<span class="text-solar-gold font-semibold">Best strategy:</span>
+				<span class="text-sun-gold font-semibold">Best strategy:</span>
 				<span class="{strategyColors[output.result.bestStrategy]}">
 					{strategyLabels[output.result.bestStrategy]}
 				</span>

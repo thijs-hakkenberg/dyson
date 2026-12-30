@@ -278,7 +278,7 @@
 							x={barX(i)}
 							y={bh - 5}
 							text-anchor="middle"
-							class="text-xs fill-solar-gold font-semibold"
+							class="text-xs fill-sun-gold font-semibold"
 						>
 							BEST
 						</text>

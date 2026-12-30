@@ -67,7 +67,7 @@
 	function riskColor(risk: string): string {
 		switch (risk) {
 			case 'safe': return 'text-green-400';
-			case 'caution': return 'text-solar-gold';
+			case 'caution': return 'text-sun-gold';
 			case 'danger': return 'text-orange-400';
 			case 'critical': return 'text-sun-red';
 			default: return 'text-star-dim';
@@ -121,7 +121,7 @@
 			<button
 				onclick={() => { compareBy = 'activity'; }}
 				class="px-3 py-1.5 text-xs rounded transition-colors {compareBy === 'activity'
-					? 'bg-solar-gold/20 border border-solar-gold text-solar-gold'
+					? 'bg-sun-gold/20 border border-sun-gold text-sun-gold'
 					: 'bg-space-600 border border-space-500 text-star-dim hover:bg-space-500'}"
 			>
 				Vary Solar Activity
@@ -129,7 +129,7 @@
 			<button
 				onclick={() => { compareBy = 'efficiency'; }}
 				class="px-3 py-1.5 text-xs rounded transition-colors {compareBy === 'efficiency'
-					? 'bg-solar-gold/20 border border-solar-gold text-solar-gold'
+					? 'bg-sun-gold/20 border border-sun-gold text-sun-gold'
 					: 'bg-space-600 border border-space-500 text-star-dim hover:bg-space-500'}"
 			>
 				Vary Lifting Efficiency

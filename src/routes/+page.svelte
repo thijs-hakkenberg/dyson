@@ -10,7 +10,7 @@
 	const phases = getPhases();
 	const recentPosts = $derived(data.recentPosts);
 	const counts = $derived(data.questionCounts);
-	// Phase 0 is shown as envelopes: 0A is committed, 0B is a gated option (D-01)
+	// Phase 0 is shown as envelopes: 0A comes first, 0B is a gated option (D-01)
 	const phase0A = moneyRange(PHASE_0_TOTALS.a);
 	const phase0All = moneyRange(PHASE_0_TOTALS.all);
 
@@ -207,7 +207,7 @@
 						</h3>
 						<div class="phase-meta">
 							{#if phase.id === 'phase-0'}
-								<span class="cost" title="Consensus envelopes with contingency. 0A is committed; 0B production is a gated option decided at KDP-0B.">0A {phase0A} · with 0B {phase0All}</span>
+								<span class="cost" title="Consensus envelopes with contingency. 0A comes first; 0B production is a gated option decided at KDP-0B.">0A {phase0A} · with 0B {phase0All}</span>
 							{:else}
 								<span class="cost" title="Rough placeholder from the early model rounds. See the phase page.">rough placeholder, see the <a href="/plan/{phase.id}">phase page</a></span>
 							{/if}
@@ -243,7 +243,8 @@
 			{/each}
 		</div>
 		<div class="now-actions reveal reveal-delay-4">
-			<a href="/research" class="btn-primary" onclick={() => trackCTA('Explore All Research', 'Right Now', '/research')}>Explore All Research</a>
+			<a href="/status" class="btn-primary" onclick={() => trackCTA('Where We Stand', 'Right Now', '/status')}>Where We Stand and What Is Next</a>
+			<a href="/research" class="btn-secondary" onclick={() => trackCTA('Explore All Research', 'Right Now', '/research')}>Explore All Research</a>
 			<a href="/questions" class="btn-secondary" onclick={() => trackCTA('See Open Questions', 'Right Now', '/questions')}>See Open Questions</a>
 		</div>
 	</div>

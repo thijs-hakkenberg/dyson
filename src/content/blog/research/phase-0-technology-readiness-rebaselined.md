@@ -25,7 +25,7 @@ All three models in the re-assessment agreed on the main changes:
 - **Process at the asteroid, ship product.** Beneficiation and primary processing move to the target near-Earth asteroid. The product narrows to native iron-nickel, of order 1,000 tonnes a year rather than 50,000.
 - **No crew, no cryogenic depot.** Phase 0 is uncrewed, and there is no production of liquid hydrogen and oxygen.
 - **MW-class tugs.** Cargo moves on electric-propulsion tugs of 1 to 2.5 megawatts each.
-- **Split the phase.** Phase 0A (research, scouts and a pathfinder) is funded. Phase 0B (production) is held as an option.
+- **Split the phase.** Phase 0A (research, scouts and a pathfinder) comes first; no money has been raised for it. Phase 0B (production) is held as an option.
 
 That last change is decision D-01, which the project owner accepted on 12 October. Phase 0 is a capability programme, not a cost saving. Whether asteroid production is worth building is not yet known, and the plan no longer pretends otherwise.
 

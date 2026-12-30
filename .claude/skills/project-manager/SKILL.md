@@ -22,6 +22,7 @@ Work that touches both needs a branch and a pull request in each.
 | Plan, roadmap, design review | newest `reconciliation/{PLAN,ROADMAP,DESIGN-REVIEW}-YYYY-MM.md` |
 | Questions | `src/content/research-questions/`; Phase 0 also in `src/lib/services/critical-path.ts` |
 | Provisional BOM items | `src/lib/services/provisional-bom.ts` |
+| Public status page (`/status`) | `src/content/status.yaml`: change it together with the register, and set `updated` |
 
 Always start with `node scripts/pm-status.js`. Finish with `--check`: it must report "consistent".
 

@@ -76,6 +76,17 @@ export const ORBITAL_LOCATIONS: Record<OrbitalLocation, OrbitalLocationData> = {
 		thermalLoadFactor: 1.0,
 		stabilityClass: 'dynamically_stable'
 	},
+	helio_0p81au: {
+		id: 'helio_0p81au',
+		name: 'Heliocentric 0.81 AU',
+		distanceAU: 0.81,
+		deltaVFromEarth: 5.0, // Escape and Hohmann transfer from LEO; 3.3 after leaving Earth
+		solarFluxMultiplier: 1.52, // 1/0.81^2
+		commLatencyMinutes: 9.7, // Mean over all phase angles
+		thermalLoadFactor: 1.52,
+		stabilityClass: 'dynamically_stable',
+		swarmNote: 'The proposed orbit of the swarm. Film lasts about 1.5 times as long as at 0.70 AU (1.2\u20132.1), and a whole collector about 25 years against 14.'
+	},
 	helio_0p7au: {
 		id: 'helio_0p7au',
 		name: 'Heliocentric 0.7 AU',
@@ -84,7 +95,8 @@ export const ORBITAL_LOCATIONS: Record<OrbitalLocation, OrbitalLocationData> = {
 		solarFluxMultiplier: 2.04, // 1/0.7^2
 		commLatencyMinutes: 9.4, // Mean over all phase angles
 		thermalLoadFactor: 2.04,
-		stabilityClass: 'dynamically_stable'
+		stabilityClass: 'quasi_stable', // Venus: units wander about a million km in 50 years (A-024, A-037)
+		swarmNote: 'Between 0.68 and 0.79 AU Venus scatters a ring of collectors within a century.'
 	},
 	helio_0p5au: {
 		id: 'helio_0p5au',
